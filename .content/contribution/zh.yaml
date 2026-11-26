@@ -1,0 +1,56 @@
+# 贡献攻略页面数据（/zh/contribution/ 与 /en/contribution/，zh）
+#
+# look_map / look_desc: 顶部双 Tab 文案（贡献攻略地图 / 查看文字版攻略，detail 页）
+# link_list: 攻略地图上的热点链接（数组顺序与样式 .link:nth-child 定位强相关，勿增删/换序！）
+#   url: 目标链接（外链已展开绝对 URL；detail 锚点保持原样）
+#   alt: 悬停 title 文案（部分条目源数据即以 URL 作文案，保留原样）
+#   blank: 是否新窗口打开（模板据此设 target=_blank）
+
+look_map: 贡献攻略地图
+look_desc: 查看文字版攻略
+link_list:
+  - url: https://atomgit.com/opengauss/community/blob/master/code-of-conduct.md
+    alt: openGauss社区行为守则
+    blank: true
+  - url: https://atomgit.com/opengauss
+    alt: https://atomgit.com/opengauss
+    blank: true
+  - url: https://docs.atomgit.com/docs/start/quick
+    alt: https://docs.atomgit.com/docs/start/quick
+    blank: true
+  - url: https://atomgit.com/setting/email
+    alt: https://atomgit.comsetting/email
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=zh
+    alt: 贡献者许可协议
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=zh
+    alt: 个人CLA
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=zh
+    alt: 企业CLA
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=zh
+    alt: 员工CLA
+    blank: true
+  - url: /zh/contribution/detail.html#_3-找到您感兴趣的-sig
+    alt: 查看全部SIG
+    blank: true
+  - url: /zh/contribution/detail.html#感兴趣的-sig-组还未出现？
+    alt: 成立新的SIG
+    blank: true
+  - url: https://atomgit.com/opengauss/community/blob/master/community-membership.md
+    alt: openGauss社区角色介绍
+    blank: true
+  - url: https://atomgit.com/org/opengauss/issues
+    alt: Issue列表
+    blank: true
+  - url: https://atomgit.com/opengauss/community
+    alt: Community仓库
+    blank: true
+  - url: https://atomgit.com/opengauss/community/blob/master/contributors/issue-submit.md
+    alt: Issue提交指南
+    blank: true
+  - url: https://sage.thesharps.us/2014/09/01/the-gentle-art-of-patch-review/
+    alt: 补丁审核的柔和艺术
+    blank: true

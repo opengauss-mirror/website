@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { computed, ref, Ref, onMounted, onUnmounted } from 'vue';
-import { useI18n } from '@/i18n';
 import { useData } from 'vitepress';
 import AppContent from '@/components/AppContent.vue';
 import BannerLevel2 from '@/components/BannerLevel2.vue';
+import memberContent from '#content/member';
 
 import banner from '@/assets/illustrations/banner-secondary.png';
 import illustration from '@/assets/illustrations/member.png';
@@ -14,14 +14,14 @@ import IconMail from '~icons/app/icon-mail.svg';
 import IconUser from '~icons/app/icon-user.svg';
 import IconArrowRight from '~icons/app/icon-arrow-right.svg';
 
-const i18n = useI18n();
 const { lang } = useData();
+const memberData = computed(() => (lang.value === 'zh' ? memberContent.zh : memberContent.en));
 
 const tabShow = ref(0);
 const tabIndex = ref(0);
 
 const anchor = computed(() => {
-  return i18n.value.member.MEMBER_LIST.map((item: any) => item.id);
+  return memberData.value.member_list.map((item) => item.id ?? '');
 });
 // 用于存放dom元素以方便识别滚动距离进而改变导航栏
 const navRef: Ref<Array<HTMLElement | undefined>> = ref([]);
@@ -70,17 +70,17 @@ const handleChangeActiveMobile = (activeNames: any) => {
 </script>
 
 <template>
-  <BannerLevel2 :background-image="banner" :title="i18n.member.PAGE_TITLE" :illustration="illustration" />
+  <BannerLevel2 :background-image="banner" :title="memberData.page_title" :illustration="illustration" />
 
   <div id="tab" class="tab-box">
     <OTabs v-model="tabShow" @tab-click="selectTab">
-      <OTabPane v-for="(item, index) in i18n.member.MEMBER_LIST" :key="item.name" :label="item.name" :name="index"></OTabPane>
+      <OTabPane v-for="(item, index) in memberData.member_list" :key="item.name" :label="item.name" :name="index"></OTabPane>
     </OTabs>
   </div>
   <AppContent>
     <!-- 手机端 -->
     <OCollapse v-model="activeMobile" class="member-mobile" accordion @change="handleChangeActiveMobile">
-      <OCollapseItem v-for="(item, index) in i18n.member.MEMBER_LIST" :key="item.id" :name="index" class="member-panel">
+      <OCollapseItem v-for="(item, index) in memberData.member_list" :key="item.id" :name="index" class="member-panel">
         <template #title>
           <div class="member-mobile-title">
             {{ item.name }}
@@ -89,16 +89,16 @@ const handleChangeActiveMobile = (activeNames: any) => {
         <div class="member-mobile">
           <template v-if="!item.children">
             <ul class="member-info lable-name">
-              <li v-if="item.gitPath">
+              <li v-if="item.git_path">
                 <IconHome />
-                <a :href="item.gitPath" target="_blank" rel="noopener noreferrer">{{ i18n.member.GIT_TEXT }}</a>
+                <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
               </li>
-              <li v-if="item.emial">
+              <li v-if="item.email">
                 <IconMail />
-                {{ i18n.member.EMIAL_TEXT }}
-                <a class="lable-name" :href="'mailto:' + item.emial">{{ item.emial }}</a>
+                {{ memberData.email_text }}
+                <a class="lable-name" :href="'mailto:' + item.email">{{ item.email }}</a>
               </li>
-              <li v-if="item.nameText"><IconUser />{{ item.nameText }}</li>
+              <li v-if="item.name_text"><IconUser />{{ item.name_text }}</li>
             </ul>
             <ul v-if="item.list && item.list.length" class="member-list">
               <li v-for="(user, i) in item.list" :key="i">
@@ -120,7 +120,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
             <div v-if="item.id === 'board'" class="board-view">
               <a :href="`/${lang}/member/detail/`" target="_blank" rel="noopener noreferrer">
                 <OButton animation type="text" class="case-more-item">
-                  {{ i18n.member.VIEW_BOARD }}
+                  {{ memberData.view_board }}
                   <template #suffixIcon>
                     <IconArrowRight class="more"></IconArrowRight>
                   </template>
@@ -137,14 +137,14 @@ const handleChangeActiveMobile = (activeNames: any) => {
                 <ul class="member-info lable-name7">
                   <li>
                     <IconHome />
-                    <a :href="subitem.gitPath" target="_blank" rel="noopener noreferrer">{{ i18n.member.GIT_TEXT }}</a>
+                    <a :href="subitem.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
                   </li>
                   <li>
                     <IconMail />
-                    {{ i18n.member.EMIAL_TEXT }}
-                    <a :href="'mailto:' + subitem.emial">{{ subitem.emial }}</a>
+                    {{ memberData.email_text }}
+                    <a :href="'mailto:' + subitem.email">{{ subitem.email }}</a>
                   </li>
-                  <li><IconUser />{{ i18n.member.NAMEL_TEXT }}</li>
+                  <li><IconUser />{{ memberData.namel_text }}</li>
                 </ul>
                 <ul v-if="subitem.list && subitem.list.length" class="member-list lable-name8">
                   <li v-for="(user, i) in subitem.list" :key="i">
@@ -173,23 +173,23 @@ const handleChangeActiveMobile = (activeNames: any) => {
         </div>
       </OCollapseItem>
     </OCollapse>
-    <div v-for="item in i18n.member.MEMBER_LIST" :key="item.id" class="member-panel member-pc">
+    <div v-for="item in memberData.member_list" :key="item.id" class="member-panel member-pc">
       <template v-if="!item.children">
         <h2 :id="item.id" :ref="navTitle" class="member-title">
           {{ item.name }}
         </h2>
         <div class="member-panel-content">
           <ul class="member-info">
-            <li v-if="item.gitPath">
+            <li v-if="item.git_path">
               <IconHome />
-              <a :href="item.gitPath" target="_blank" rel="noopener noreferrer">{{ i18n.member.GIT_TEXT }}</a>
+              <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
             </li>
-            <li v-if="item.emial">
+            <li v-if="item.email">
               <IconMail />
-              {{ i18n.member.EMIAL_TEXT }}
-              <a :href="'mailto:' + item.emial">{{ item.emial }}</a>
+              {{ memberData.email_text }}
+              <a :href="'mailto:' + item.email">{{ item.email }}</a>
             </li>
-            <li v-if="item.nameText"><IconUser />{{ item.nameText }}</li>
+            <li v-if="item.name_text"><IconUser />{{ item.name_text }}</li>
           </ul>
           <template v-if="item.id === 'counselor'">
             <ul v-if="item.list && item.list.length > 0" class="member-list">
@@ -247,7 +247,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
           <div v-if="item.id === 'board'" class="board-view">
             <a :href="`/${lang}/member/detail/`" target="_blank" rel="noopener noreferrer">
               <OButton animation type="text" class="case-more-item">
-                {{ i18n.member.VIEW_BOARD }}
+                {{ memberData.view_board }}
                 <template #suffixIcon>
                   <IconArrowRight class="more"></IconArrowRight>
                 </template>
@@ -267,14 +267,14 @@ const handleChangeActiveMobile = (activeNames: any) => {
               <ul class="member-info">
                 <li>
                   <IconHome />
-                  <a :href="subitem.gitPath" target="_blank" rel="noopener noreferrer">{{ i18n.member.GIT_TEXT }}</a>
+                  <a :href="subitem.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
                 </li>
                 <li>
                   <IconMail />
-                  {{ i18n.member.EMIAL_TEXT }}
-                  <a :href="'mailto:' + subitem.emial">{{ subitem.emial }}</a>
+                  {{ memberData.email_text }}
+                  <a :href="'mailto:' + subitem.email">{{ subitem.email }}</a>
                 </li>
-                <li><IconUser />{{ i18n.member.NAMEL_TEXT }}</li>
+                <li><IconUser />{{ memberData.namel_text }}</li>
               </ul>
               <ul v-if="subitem.list && subitem.list.length" class="member-list">
                 <li v-for="(user, i) in subitem.list" :key="i">

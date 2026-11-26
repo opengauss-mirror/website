@@ -1,0 +1,1725 @@
+# 组织成员页面数据（/zh/member/ 列表页与 member/detail/ 历届理事会页共用）
+#
+# page_title: 页面标题（banner 区）
+# git_text: 「前往仓库主页」链接文案
+# email_text: 「邮件列表：」标签文案
+# namel_text: 「核心成员：」标签文案
+# view_board: 理事会区块底部「查看历届理事会成员」按钮文案
+# board_text: 历届理事会页标签文案
+#
+# member_list: 组织成员分组列表（页面锚点 Tab 顺序）
+#   name: 分组名称（Tab 文案）
+#   id: 分组锚点 id（页面滚动定位依赖，勿改）
+#   git_path: 该组织仓库链接（可选）
+#   email: 组织邮件列表（可选，字段 emial 拼写已修正）
+#   name_text: 成员列表说明文案（可选）
+#   list: 成员列表（已按「主席置顶 + 单位拼音」预排序，zh/en 须保持同序）
+#     img: 头像（./images/ 相对路径）
+#     name: 姓名
+#     title: 职务（可选）
+#     company: 单位（\n 分行显示）
+#     email: 邮箱（可选）
+#     wider: 样式标记（长名字收窄，值为 wider）
+#   children: 用户组等子分组列表（与 list 互斥）
+#     子项字段同上；最后一项为引导块：
+#       other/other1/other2: 发起用户组引导文案
+#       email: 申请邮箱
+#
+# member_list_old: 历届理事会（member/detail/ 页），字段同 member_list
+
+page_title: 社区组织
+git_text: 前往AtomGit仓库主页
+email_text: 邮件列表：
+namel_text: 核心成员：
+view_board: 查看历届理事会成员
+board_text: 历届理事会成员
+
+# member_list: 组织成员分组（Tab 顺序：顾问委员会/理事会/用户委员会/技术委员会/品牌宣传委员会/秘书处/用户组）
+member_list:
+  - name: 顾问委员会
+    id: counselor
+    list:
+      - img: ./images/panyan.png
+        name: 潘妍
+        company: |-
+          国家工业信息安全发展
+          研究中心软件所所长
+      - img: ./images/zhouaoying.png
+        name: 周傲英
+        company: |-
+          华东师范大学数据学院教授
+          中国计算机学会常务理事
+      - img: ./images/zhengweimin.png
+        name: 郑纬民
+        company: 中国工程院院士
+      - img: ./images/jiangdayong.png
+        name: 江大勇
+        company: |-
+          中国科学院软件研究所
+          副总工
+      - img: ./images/wangxiaoyun.png
+        name: 王小云
+        company: 中国科学院院士
+      - img: ./images/chenguo.png
+        name: 陈国
+        company: |-
+          中移信息技术中心
+          副总经理
+  - name: 理事会
+    id: board
+    git_path: https://atomgit.com/opengauss/board
+    email: board@opengauss.org
+    name_text: 理事会成员：
+    list:
+      - img: ./images/xiongwei.png
+        name: 熊伟
+        title: 理事长
+        company: 华为技术有限公司
+        email: xiongwei888@huawei.com
+      - img: ./images/caiyajie.png
+        name: 蔡亚杰
+        title: 秘书长
+        company: 华为技术有限公司
+        email: jikey.cai@huawei.com
+      - img: ./images/wanghaitao.png
+        name: 王海涛
+        title: 理事
+        company: 北京超图软件股份有限公司
+        email: wanghaitao@supermap.com
+      - img: ./images/xiaofeng.png
+        name: 肖枫
+        title: 理事
+        company: 北京海量数据技术股份有限公司
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/hezhenyan.png
+        name: 何振岩
+        title: 理事
+        company: 超聚变数字技术有限公司
+        email: hezhenyan@xfusion.com
+      - img: ./images/mingyz.png
+        name: 明玉琢
+        title: 理事
+        company: 成都虚谷伟业科技有限公司
+        email: mingyz@xugudb.com
+      - img: ./images/sunguorong.png
+        name: 孙国荣
+        title: 理事
+        company: 建信金融科技有限责任公司
+        email: informixer@163.com
+      - img: ./images/guozhijun.png
+        name: 郭志军
+        title: 理事
+        company: 交通银行股份有限公司
+        email: guo.zj@bankcomm.com
+      - img: ./images/liuchen.png
+        name: 刘辰
+        title: 理事
+        company: 京东科技集团
+        email: liuchen12@jd.com
+      - img: ./images/liguoliang.png
+        name: 李国良
+        title: 理事
+        company: 清华大学
+        email: andyli1@huawei.com
+      - img: ./images/zhouzhengde.png
+        name: 周正德
+        title: 理事
+        company: 深信服科技股份有限公司
+        email: zhouzhengde@sangfor.com
+      - img: ./images/zhangyi.png
+        name: 张益
+        title: 理事
+        company: 天津南大通用数据技术股份有限公司
+        email: zhangyi@gbase.cn
+      - img: ./images/guyunsu.png
+        name: 顾云苏
+        title: 理事
+        company: 天津神舟通用数据技术有限公司
+        email: guyunsu@shentongdata.com
+      - img: ./images/lipeiyuan.png
+        name: 李培源
+        title: 理事
+        company: 天翼云科技有限公司
+        email: lipeiyuan@chinatelecom.cn
+      - img: ./images/zhouweiran.png
+        name: 周伟然
+        title: 理事
+        company: 兴业银行股份有限公司
+        email: zhouwr@cib.com.cn
+      - img: ./images/gaiguoqiang.png
+        name: 盖国强
+        title: 理事
+        company: 云和恩墨(北京)信息技术有限公司
+        email: eygle@enmotech.com
+      - img: ./images/tianyongjiang.png
+        name: 田永江
+        title: 理事
+        company: 招商银行股份有限公司
+        email: tianyongjiang@cmbchina.com
+      - img: ./images/liujing.png
+        name: 刘劲
+        title: 理事
+        company: 中国海洋石油集团有限公司
+        email: liujing6@cnooc.com.cn
+      - img: ./images/xubing.png
+        name: 徐兵
+        title: 理事
+        company: 中国交通信息科技集团有限公司
+        email: xubing@ccccltd.cn
+      - img: ./images/zhongxin.png
+        name: 钟忻
+        title: 理事
+        company: 中国联合网络通信集团有限公司
+        email: zhongx59@chinaunicom.cn
+      - img: ./images/hejiajia.png
+        name: 何佳佳
+        title: 理事
+        company: 中国邮政储蓄银行股份有限公司
+        email: hejiajia@psbcoa.com.cn
+  - name: 用户委员会
+    id: uc
+    git_path: https://atomgit.com/opengauss/uc
+    email: uc@opengauss.org
+    name_text: 用户委员会成员：
+    list:
+      - img: ./images/xiaofeng.png
+        name: 肖枫
+        title: 主席
+        company: 北京海量数据技术股份有限公司
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/hanzhaoxia.png
+        name: 韩朝霞
+        title: 委员
+        company: 北京超图软件股份有限公司
+        email: hanzhaoxia@supermap.com
+      - img: ./images/zhangquan.png
+        name: 张荃
+        title: 委员
+        company: 北京东方通科技股份有限公司
+        email: zhangquan@tongtech.com
+      - img: ./images/wangxiaotao.png
+        name: 王晓涛
+        title: 委员
+        company: 超聚变数字技术有限公司
+        email: wangxiaotao@xfusion.com
+      - img: ./images/yanht.png
+        name: 晏海婷
+        title: 委员
+        company: 成都虚谷伟业科技有限公司
+        email: yanHT@xugudb.com
+      - img: ./images/lihongju.png
+        name: 李洪举
+        title: 委员
+        company: 烽火通信科技股份有限公司
+        email: lhjnjnu@sina.com
+      - img: ./images/huangxianru.png
+        name: 黄贤儒
+        title: 委员
+        company: 华为技术有限公司
+        email: huangxianru@huawei.com
+      - img: ./images/yangzhenquan.png
+        name: 杨震泉
+        title: 委员
+        company: 四川长虹电子控股集团
+        email: zhenquan1.yang@changhong.com
+      - img: ./images/huangnan.png
+        name: 黄楠
+        title: 委员
+        company: 天津南大通用数据技术股份有限公司
+        email: huangnan@gbase.cn
+      - img: ./images/gengqiang.png
+        name: 耿强
+        title: 委员
+        company: 天津神舟通用数据技术有限公司
+        email: gengqiang@shentongdata.com
+      - img: ./images/dashimin.png
+        name: 达世敏
+        title: 委员
+        company: 兴业银行股份有限公司
+        email: dashimin@cib.com.cn
+      - img: ./images/raohaoquan.png
+        name: 饶昊泉
+        title: 委员
+        company: 邮储银行运营数据中心
+        email: rhqjy@126.com
+      - img: ./images/sunpeiyuan.png
+        name: 孙培源
+        title: 委员
+        company: 云和恩墨(北京)信息技术有限公司
+        email: peiyuan.sun@enmotech.com
+      - img: ./images/liutianyu.png
+        name: 刘田宇
+        title: 委员
+        company: 中国人民保险集团股份有限公司
+        email: liutianyu01@picc.com.cn
+      - img: ./images/cuikaifeng.png
+        name: 崔凯峰
+        title: 委员
+        company: 中国移动通信集团有限公司
+        email: 13810767894@139.com
+  - name: 技术委员会 (TC)
+    id: tc
+    git_path: https://atomgit.com/opengauss/tc
+    email: tc@opengauss.org
+    name_text: TC成员：
+    list:
+      - img: ./images/liguoliang.png
+        name: 李国良
+        title: Chair
+        email: andyli1@huawei.com
+      - img: ./images/chaipeng.png
+        name: 柴鹏
+        title: Member
+        email: chaip3@chinaunicom.cn
+      - img: ./images/chendong.png
+        name: 陈栋
+        title: Member
+        email: 1209756284@qq.com
+      - img: ./images/guangang.png
+        name: 关刚
+        title: Member
+        email: guangang@vastadata.com.cn
+      - img: ./images/herui.png
+        name: 何睿
+        title: Member
+        email: he.rui@139.com
+      - img: ./images/lishifu.png
+        name: 李士福
+        title: Member
+        email: lishifu@huawei.com
+      - img: ./images/liuyongsheng.png
+        name: 刘勇生
+        title: Member
+        email: Liuyongsheng@shentongdata.com
+      - img: ./images/pengjiong.png
+        name: 彭炯
+        title: Member
+        email: pengjiong1@huawei.com
+      - img: ./images/quemingjian.png
+        name: 阙鸣健
+        title: Member
+        email: quemingjian2@huawei.com
+      - img: ./images/wanglei.png
+        name: 王磊
+        title: Member
+        email: wanglei110@huawei.com
+      - img: ./images/wangwei.png
+        name: 王炜
+        title: Member
+        email: wangwei5@huawei.com
+      - img: ./images/weikewei.png
+        name: 魏可伟
+        title: Member
+        email: weikewei@chinamobile.com
+      - img: ./images/wumingyuan2.png
+        name: 吴明远
+        title: Member
+        email: wumingyuan@gbase.cn
+      - img: ./images/xiongqin.png
+        name: 熊钦
+        title: Member
+        email: xiongqin3@huawei.com
+      - img: ./images/xiongxiaojun.png
+        name: 熊小军
+        title: Member
+        email: xiong_xiaojun@yeah.net
+      - img: ./images/yanghao.png
+        name: 杨皓
+        title: Member
+        email: yanghao37@huawei.com
+      - img: ./images/yangweiqiang.png
+        name: 杨维强
+        title: Member
+        email: wqyang@cmbchina.com
+      - img: ./images/zhangchengwei.png
+        name: 张程伟
+        title: Member
+        email: flashspy@hotmail.com
+      - img: ./images/zhouqin.png
+        name: 周芹
+        title: Member
+        email: zhouqin@supermap.com
+      - img: ./images/zhouzhaoqi.png
+        name: 周兆琦
+        title: Member
+        email: zhouzhaoqi1@huawei.com
+      - img: ./images/zhujinwei.png
+        name: 朱金伟
+        title: Member
+        email: zhujinwei@huawei.com
+  - name: 品牌宣传委员会
+    id: bc
+    git_path: https://atomgit.com/opengauss/bc
+    email: bc@opengauss.org
+    name_text: 品牌宣传委员会成员：
+    list:
+      - img: ./images/liangbing11.png
+        name: 梁冰
+        title: 主席
+        company: 华为技术有限公司
+        email: liangbing11@huawei.com
+      - img: ./images/wangdan2.png
+        name: 王丹
+        title: 委员
+        company: 北京超图软件股份有限公司
+        email: wangdan@supermap.com.cn
+      - img: ./images/baiyue.png
+        name: 白玥
+        title: 委员
+        company: 北京海量数据技术股份有限公司
+        email: baiyue@vastdata.com.cn
+      - img: ./images/songxuedong.png
+        name: 宋雪冬
+        title: 委员
+        company: 超聚变数字技术有限公司
+        email: xuedong0sox@qq.com
+      - img: ./images/huangyuanxia.png
+        name: 黄元霞
+        title: 委员
+        company: 成都虚谷伟业科技有限公司
+        email: huangyuanxia@xugudb.com
+      - img: ./images/wangkaihui.png
+        name: 王凯慧
+        title: 委员
+        company: 华为技术有限公司
+        email: wangkaihui4@huawei.com
+      - img: ./images/zhangyong05.png
+        name: 张勇
+        title: 委员
+        company: 清华大学
+        email: zhangyong05@tsinghua.edu.cn
+      - img: ./images/wangwei3.png
+        name: 王薇
+        title: 委员
+        company: 天津南大通用数据技术股份有限公司
+        email: wangwei1@gbase.cn
+      - img: ./images/maoyaming.png
+        name: 茆亚明
+        title: 委员
+        company: 天津神舟通用数据技术有限公司
+        email: maoyaming@shentongdata.com
+      - img: ./images/wangxiao.png
+        name: 王潇
+        title: 委员
+        company: 云和恩墨(北京)信息技术有限公司
+        email: xiao.wang@enmotech.com
+      - img: ./images/zhangwz95.png
+        name: 张文召
+        title: 委员
+        company: 中国联合网络通信集团有限公司
+        email: zhangwz95@chinaunicom.cn
+      - img: ./images/zhaoxiaomin.jpg
+        name: 赵晓敏
+        title: 委员
+        company: 中国移动通信集团有限公司
+        email: zhaoxiaomin@chinamobile.com
+  - name: 秘书处
+    id: secretariat
+    name_text: 秘书处成员：
+    list:
+      - img: ./images/caiyajie.png
+        name: 蔡亚杰
+        title: 秘书长
+        email: jikey.cai@huawei.com
+      - img: ./images/wangjiang.png
+        name: 王江
+        title: 执行秘书
+        email: wangjiang16@huawei.com
+      - img: ./images/huangxianru.png
+        name: 黄贤儒
+        title: 执行秘书
+        email: huangxianru@huawei.com
+      - img: ./images/sunshuang.png
+        name: 孙爽
+        title: 执行秘书
+        email: sunshuang18@huawei.com
+      - img: ./images/wangkaihui.png
+        name: 王凯慧
+        title: 执行秘书
+        email: wangkaihui4@huawei.com
+      - img: ./images/zhangwei.png
+        name: 张伟
+        title: 法务专家
+        email: platform.zhang@huawei.com
+  - name: 用户组（oGUG）
+    id: ogug
+    children:
+      - name: 深圳用户组
+        id: ShenZhen
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ShenZhen
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/lijine.png
+            name: 李景娥
+            title: Organizer
+            company: 海量数据
+            email: lije@vastdata.com.cn
+          - img: ./images/zhubin.png
+            name: 朱彬
+            title: Member
+            company: 华为
+            email: zhubin6@huawei.com
+          - img: ./images/wangmingyue.png
+            name: 王铭玥
+            title: Member
+            company: 海量数据
+            email: wangmy@vastdata.com.cn
+          - img: ./images/lingen.png
+            name: 林根
+            title: Ambassador
+            company: 海量数据
+            email: lingen@vastdata.com.cn
+          - img: ./images/tianwengang.png
+            name: 田文罡
+            title: Ambassador
+            company: 华为
+            email: tianwengang@huawei.com
+          - img: ./images/lisihao.png
+            name: 李思昊
+            title: Ambassador
+            company: 华为
+            email: sean.lisihao@huawei.com
+          - img: ./images/xiongxiaojun.png
+            name: 熊小军
+            title: Ambassador
+            company: 华为
+            email: xiongxiaojun2@huawei.com
+          - img: ./images/zhoujun.png
+            name: 周俊
+            title: Ambassador
+            company: 视源股份
+            email: zhoujun@cvte.com
+      - name: 北京用户组
+        id: BeiJing
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/BeiJing
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zhouzhi.png
+            name: 周志
+            title: Organizer
+            company: 北京鲲鹏联合创新中心
+            email: zhi.zhou@huawei.com
+          - img: ./images/wangxiao.png
+            name: 王潇
+            title: Member
+            company: 云和恩墨
+            email: xiao.wang@enmotech.com
+          - img: ./images/yujiang.png
+            name: 余江
+            title: Member
+            company: 海量数据
+            email: yujiang@vastdata.com.cn
+          - img: ./images/jiangdianbin.png
+            name: 姜殿斌
+            title: Ambassador
+            company: 云和恩墨
+            email: dianbin.jiang@enmotech.com
+          - img: ./images/zhangwanchuan.png
+            name: ' 张皖川'
+            title: Ambassador
+            company: 云和恩墨
+            email: wanchuan.zhang@enmotech.com
+          - img: ./images/zhangmingxing.png
+            name: 章明星
+            title: Ambassador
+            company: 深信服
+            email: zhangmingxing@sangfor.com.cn
+          - img: ./images/zhangliang.png
+            name: 张亮
+            title: Ambassador
+            company: SphereEx
+            email: zhangliang@sphere-ex.com
+          - img: ./images/zhannianke.png
+            name: 詹年科
+            title: Ambassador
+            company: 宝兰德
+            email: nianke.zhan@bessystem.com
+          - img: ./images/yaobin.png
+            name: 姚斌
+            title: Ambassador
+            company: 普元信息
+            email: yaobin@primeton.com
+      - name: 南京用户组
+        id: NanJing
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/NanJing
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/dongliang.png
+            name: 董亮
+            title: Organizer
+            company: 江苏鲲鹏·昇腾生态创新中心
+            email: gavin.dongliang@huawei.com
+            wider: wider
+          - img: ./images/danghongbo.png
+            name: 党宏博
+            title: Member
+            company: 个人
+            email: yafeishiorcl@gmail.com
+          - img: ./images/lizhenfeng.png
+            name: 李臻峰
+            title: Ambassador
+            company: 中软国际
+            email: lzfeng2008@aliyun.com
+          - img: ./images/wuruilei.png
+            name: 吴瑞磊
+            title: Ambassador
+            company: 南京唯优
+            email: wuruilei@willbingo.com
+      - name: 西安用户组
+        id: XiAn
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/XiAn
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/wangtao.png
+            name: 王涛
+            title: Organizer
+            company: 陕西鲲鹏生态创新中心
+            email: 545188@qq.com
+            wider: wider
+          - img: ./images/liuhui.png
+            name: 刘珲
+            title: Member
+            company: 云和恩墨
+            email: hui.liu@enmotech.com
+          - img: ./images/jiyabin.png
+            name: 季亚斌
+            title: Member
+            company: 云和恩墨
+            email: yabin.ji@enmotech.com
+          - img: ./images/yaoqian.png
+            name: 姚前
+            title: Member
+            company: 云和恩墨
+            email: qian.yao@enmotech.com
+          - img: ./images/jingshaofei.png
+            name: 敬少飞
+            title: Member
+            company: 宝兰德
+            email: shaofei.jing@dev.bessystem.com
+          - img: ./images/kangyang2.png
+            name: 康阳
+            title: Member
+            company: Gauss松鼠会
+            email: kangyang@huawei.com
+          - img: ./images/qixiaofeng.png
+            name: 齐小丰
+            title: Member
+            company: Gauss松鼠会
+            email: 813304690@qq.com
+          - img: ./images/lichun.png
+            name: 李春
+            title: Member
+            company: 沃趣科技
+            email: pickup.li@woqutech.com
+          - img: ./images/zhangcuiping.png
+            name: 张翠娉
+            title: Ambassador
+            company: 云和恩墨
+            email: cuiping.zhang@enmotech.com
+          - img: ./images/guohuan.png
+            name: 郭欢
+            title: Ambassador
+            company: 云和恩墨
+            email: huan.guo@enmotech.com
+          - img: ./images/shiqing.png
+            name: 石青
+            title: Ambassador
+            company: 海量数据
+            email: shiqing_Elsa@163.com
+          - img: ./images/liyang.png
+            name: 李杨
+            title: Ambassador
+            company: 中软国际
+            email: liyang463@huawei.com
+      - name: 长沙用户组
+        id: ChangSha
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ChangSha
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/kuangjun.png
+            name: 旷俊
+            title: Organizer
+            company: 湖南省鲲鹏生态创新中心
+            email: kuangjun1@huawei.com
+            wider: wider
+          - img: ./images/kuixiaoyan.png
+            name: 奎晓燕
+            title: Member
+            company: 中南大学
+            email: xykui@csu.edu.cn
+          - img: ./images/tanguanghua.png
+            name: 谭光华
+            title: Member
+            company: 湖南大学
+            email: guanghuatan@hnu.edu.cn
+          - img: ./images/jiangjiujiu.png
+            name: 姜赳赳
+            title: Member
+            company: 创星科技
+            email: 77604885@qq.com
+          - img: ./images/liyong.png
+            name: 李勇
+            title: Member
+            company: 中南勘测设计研究院
+            email: liyong357@126.com
+          - img: ./images/sundecheng.png
+            name: 孙德成
+            title: Ambassador
+            company: 湖南省鲲鹏生态创新中心
+            email: sundecheng@huawei.com
+            wider: wider
+      - name: 杭州用户组
+        id: HangZhou
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/HangZhou
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zhongqihong.png
+            name: 钟启宏
+            title: Organizer
+            company: 浙江鲲鹏创新中心
+            email: zhongqihong@huawei.com
+          - img: ./images/renzhuangzhuang.png
+            name: 任壮壮
+            title: Member
+            company: 浩鲸智能
+            email: 770750140@QQ.com
+          - img: ./images/lichun.png
+            name: 李春
+            title: Member
+            company: 沃趣科技
+            email: pickup.li@woqutech.com
+          - img: ./images/yangyuhang.png
+            name: 杨禹航
+            title: Member
+            company: 沃趣科技
+            email: yuh17@sina.com
+          - img: ./images/jiangjian.png
+            name: ' 蒋健'
+            title: Member
+            company: 薄冰网络科技
+            email: jiangjian@zjbobingtech.com
+          - img: ./images/zhaojian.png
+            name: 赵建
+            title: Member
+            company: 海量数据
+            email: zhaojian@vastdata.com.cn
+          - img: ./images/tangcheng.png
+            name: 唐成
+            title: Member
+            company: 中乘启数
+            email: tangcheng@csudata.com
+          - img: ./images/fengben.png
+            name: 冯犇
+            title: Ambassador
+            company: 华为
+            email: fengben@huawei.com
+          - img: ./images/queminjian.png
+            name: 阙鸣健
+            title: Ambassador
+            company: 华为
+            email: quemingjian2@huawei.com
+      - name: '兰州用户组 '
+        id: LanZhou
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/LanZhou
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/lihaojun.png
+            name: 李浩钧
+            title: Organizer
+            company: 甘肃鲲鹏生态创新中心
+            email: lihaojun2@huawei.com
+            wider: wider
+          - img: ./images/zhaohong.png
+            name: 赵宏
+            title: Ambassador
+            company: 兰州理工大学
+            email: 594286500@qq.com
+          - img: ./images/tianran.png
+            name: 田冉
+            title: Ambassador
+            company: 西北师范大学
+            email: tianran@nwnu.edu.cn
+          - img: ./images/guoxiao.png
+            name: 郭霄
+            title: Member
+            company: 甘肃环讯信息
+            email: guoxiao@gshxkj.com.cn
+          - img: ./images/anding.png
+            name: 安定
+            title: Member
+            company: 甘肃鲲鹏生态创新中心
+            email: anding3@huawei.com
+          - img: ./images/lilongjie.png
+            name: 李龙杰
+            title: Member
+            company: 兰州大学
+            email: ljli@lzu.edu.cn
+          - img: ./images/sunwenjie.png
+            name: 孙雯杰
+            title: Member
+            company: 云和恩墨
+            email: 13909316725@139.com
+          - img: ./images/zhouruibin.png
+            name: 周瑞斌
+            title: Member
+            company: 云和恩墨
+            email: ruibin.zhou@enmotech.com
+          - img: ./images/renxiaobin.png
+            name: 任小斌
+            title: Member
+            company: 甘肃紫光智能交通与控制技术有限公司
+            email: rxbyes@163.com
+          - img: ./images/yaoting.png
+            name: 姚婷
+            title: Member
+            company: 海量数据
+            email: yaoting@vastbase.com.cn
+          - img: ./images/yangtao.png
+            name: 杨涛
+            title: Member
+            company: 海量数据
+            email: Yangtao@vastdata.com.cn
+            wider: wider
+          - img: ./images/yanghenian.png
+            name: 杨鹤年
+            title: Member
+            company: 金川集团股份有限公司
+            email: yanghenian@jnmc.com
+            wider: wider
+      - name: 重庆用户组
+        id: ChongQing
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ChongQing
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/youxinyi.png
+            name: 游欣易
+            title: Organizer
+            company: 重庆鲲鹏创新中心
+            email: youxinyi@huawei.com
+          - img: ./images/huyi.png
+            name: 胡毅
+            title: Ambassador
+            company: 云和恩墨
+            email: 446464087@qq.com
+          - img: ./images/luobingseng.png
+            name: 罗炳森
+            title: Ambassador
+            company: 云和恩墨
+            email: 692162374@qq.com
+          - img: ./images/liyuanpeng.png
+            name: 李元鹏
+            title: Ambassador
+            company: 云和恩墨
+            email: yuanpeng.li@enmotech.com
+          - img: ./images/zhenquan.png
+            name: ' 郑全'
+            title: Ambassador
+            company: 重庆思庄科技
+            email: zhengquan@cqsztech.com
+          - img: ./images/chenhao.png
+            name: 陈浩
+            title: Ambassador
+            company: 海量数据
+            email: chen31577@126.com
+          - img: ./images/liuhui2.png
+            name: 刘辉
+            title: Ambassador
+            company: 重庆石油天然气交易中心
+            email: liuh@chinacqpgx.com
+          - img: ./images/shengyongpan.png
+            name: 盛泳潘
+            title: Ambassador
+            company: 重庆大学
+            email: shengyp2011@gmail.com
+          - img: ./images/huangjingzhou.png
+            name: 黄经洲
+            title: Member
+            company: 重通服
+            email: 1320336185@qq.com
+          - img: ./images/shiqingdong.png
+            name: 师庆栋
+            title: Member
+            company: 云和恩墨
+            email: qingdong.shi@enmotech.com
+          - img: ./images/yanghongxing.png
+            name: 杨红星
+            title: Member
+            company: 海量数据
+            email: xingxing2066@126.com
+          - img: ./images/pengxiangping.png
+            name: 彭向平
+            title: Member
+            company: 海量数据
+            email: ppsoula@163.com
+          - img: ./images/lihui.png
+            name: 李辉
+            title: Member
+            company: 重庆三峡银行
+            email: 13638388182@139.com
+          - img: ./images/denghui.png
+            name: 邓辉
+            title: Member
+            company: 重庆长安民生物流
+            email: deng.h@139.com
+      - name: 上海用户组
+        id: ShangHai
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ShangHai
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zhangzhongyang.png
+            name: 张中阳
+            title: Organizer
+            company: 上海鲲鹏生态创新中心
+            email: zhangzhongyang3@huawei.com
+          - img: ./images/songshaohua.png
+            name: 宋少华
+            title: Ambassador
+            company: 个人开发者
+            email: 13919682238@139.com
+          - img: ./images/liuchanghao.png
+            name: 刘长浩
+            title: Ambassador
+            company: 民生银行
+          - img: ./images/liutianshun.png
+            name: 刘天顺
+            title: Ambassador
+            company: 润和软件
+            email: Ls9527@126.com
+          - img: ./images/lihua.png
+            name: ' 李华'
+            title: Ambassador
+            company: 云和恩墨
+            email: hua.li@enmotech.com
+          - img: ./images/liou.png
+            name: 李欧
+            title: Member
+            company: 浪潮软件
+            email: leo79@yeah.net
+          - img: ./images/mingzhuximei.png
+            name: 明珠禧梅
+            title: Member
+            company: 海量数据
+            email: Mingzxm@vastdata.com.cn
+          - img: ./images/wangyu.png
+            name: 王钰
+            title: Member
+            company: 海量数据
+            email: wangyu1@vastdata.com.cn
+          - img: ./images/zhouyou.png
+            name: 周游
+            title: Member
+            company: 鹰图软件
+            email: you.zhou@hexagon.com
+          - img: ./images/yaoxin.png
+            name: 姚昕
+            title: Member
+            company: 上交所技术有限责任公司
+            email: xyao@sse.com.cn
+          - img: ./images/tianjie.png
+            name: 田介
+            title: Member
+            company: 信元公司
+            email: job-online@163.com
+          - img: ./images/huzigui.png
+            name: 胡自贵
+            title: Member
+            company: 云和恩墨
+            email: zigui.hu@enmotech.com
+          - img: ./images/huangjing.png
+            name: 黄晶
+            title: Member
+            company: 海量数据
+            email: huangj@vastdata.com.cn
+          - img: ./images/xiejinrong.png
+            name: 谢金融
+            title: Member
+            company: 云和恩墨
+            email: jinrong.xie@enmotech.com
+      - name: 成都用户组
+        id: ChengDu
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ChengDu
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zengqiang.png
+            name: 曾强
+            title: Organizer
+            company: 四川鲲鹏生态创新中心
+            email: zengqiang26@huawei.com
+          - img: ./images/yuxiang2.png
+            name: 俞翔
+            title: Ambassador
+            company: 泰克教育
+            email: yuxiang@tech-lab.cn
+          - img: ./images/huangyuanxia2.png
+            name: 黄元霞
+            title: Ambassador
+            company: 虚谷伟业
+            email: huangyuanxia@xugudb.com
+          - img: ./images/lizhenxu.png
+            name: 李真旭
+            title: Ambassador
+            company: 云和恩墨
+            email: zhenxu.li@enmotech.com
+          - img: ./images/yuxingbin.png
+            name: ' 佘兴彬'
+            title: Member
+            company: 云和恩墨
+            email: xingbin.she@enmotech.com
+          - img: ./images/chenshaoyun.png
+            name: 陈少云
+            title: Member
+            company: 云和恩墨
+            email: shaoyun.chen@enmotech.com
+          - img: ./images/yangminghan.png
+            name: 杨明翰
+            title: Member
+            company: 云和恩墨
+            email: minghan.yang@enmotech.com
+          - img: ./images/wangtao2.png
+            name: 王涛
+            title: Member
+            company: 云和恩墨
+            email: Tao.wang@enmotech.com
+          - img: ./images/suzhengying.png
+            name: 舒正英
+            title: Member
+            company: 海量数据
+            email: 598546998@qq.com
+          - img: ./images/xiongxiaohong.png
+            name: 熊小红
+            title: Member
+            company: 海量数据
+            email: xiongxh@vastdata.com.cn
+          - img: ./images/ganli.png
+            name: 甘丽
+            title: Member
+            company: 云和恩墨
+            email: li.gan@enmotech.com
+          - img: ./images/chenze.png
+            name: 陈泽
+            title: Member
+            company: 云和恩墨
+            email: ze.chen@enmotech.com
+          - img: ./images/douyao.png
+            name: 窦尧
+            title: Member
+            company: 兴业数字金融
+            email: 3397860844@qq.com
+          - img: ./images/hujuan.png
+            name: 胡娟
+            title: Member
+            company: 兴业数字金融
+            email: 836583895@qq.com
+          - img: ./images/liupai.png
+            name: 刘牌
+            title: Member
+            company: 东方通
+            email: 2319492349@qq.com
+          - img: ./images/xiongcancan.png
+            name: 熊灿灿
+            title: Member
+            company: 平安科技
+            email: xiongcc_1994@126.com
+          - img: ./images/xieside.png
+            name: 谢斯德
+            title: Member
+            company: 商鼎科技
+            email: 10980903@qq.com
+          - img: ./images/jianglongtao.png
+            name: 江龙滔
+            title: Member
+            company: 北京思斐软件
+            email: raigor.jiang@gmail.com
+          - img: ./images/chenzhiming.png
+            name: 陈智明
+            title: Member
+            company: 成都海迪鑫华
+            email: 2415252314@qq.com
+      - name: 广州用户组
+        id: GuangZhou
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/GuangZhou
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/shiyangyang.png
+            name: 石阳阳
+            title: Organizer
+            company: 广州鲲鹏生态创新中心
+            email: shiyangyang@huawei.com
+          - img: ./images/yangweixiong.png
+            name: 杨伟雄
+            title: Ambassador
+            company: 广州天维信息技术股份有限公司
+            email: ywx209100@126.com
+          - img: ./images/menglingbin.png
+            name: 孟令彬
+            title: Ambassador
+            company: 海量数据
+            email: m_lingbin@126.com
+          - img: ./images/xiaoshaocong.png
+            name: ' 萧少聪'
+            title: Member
+            company: 巨杉数据库
+            email: xiaoshaocong@sequoiadb.com
+          - img: ./images/xiepingran.png
+            name: 谢平然
+            title: Member
+            company: 粤港澳大湾区(广东)国创中心
+            email: xiepingran@ncti-gba.cn
+          - img: ./images/sunkai.png
+            name: 孙凯
+            title: Member
+            company: 宝兰德
+            email: kai.sun@bessystem.com
+          - img: ./images/baiyue.png
+            name: 白玥
+            title: Member
+            company: 海量数据
+            email: 576314917@qq.com
+          - img: ./images/chenruirong.png
+            name: 陈瑞荣
+            title: Member
+            company: 粤港澳大湾区(广东)国创中心
+            email: chenruirong@ncti-gba.cn
+          - img: ./images/huangzhigang.png
+            name: 黄志刚
+            title: Member
+            company: 梅州客商银行
+            email: kong343536@qq.com
+          - img: ./images/yangziqi.png
+            name: 杨梓棋
+            title: Member
+            company: 云和恩墨
+            email: yangziqi96@163.com
+          - img: ./images/chenjuncong.png
+            name: 陈俊聪
+            title: Member
+            company: 中移信息技术有限公司
+            email: cjc44020@126.com
+          - img: ./images/wangmingyue2.png
+            name: 王铭玥
+            title: Member
+            company: 海量数据
+            email: wangmy@vastdata.com.cn
+          - img: ./images/yangzihao.png
+            name: 杨子浩
+            title: Member
+            company: 粤港澳大湾区(广东)国创中心
+            email: yangzihao@ncti-gba.cn
+      - name: 贵阳用户组
+        id: GuiYang
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/GuiYang
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/qushengnan.png
+            name: 曲胜男
+            title: Organizer
+            company: 贵州省鲲鹏生态创新中心
+            email: qsnqushengnan@163.com
+          - img: ./images/lushuangquan.png
+            name: 陆双全
+            title: Ambassador
+            company: 个人开发者
+            email: 632030286@qq.com
+          - img: ./images/yanshuli.png
+            name: 阎书利
+            title: Ambassador
+            company: 云和恩墨
+            email: shuli.yan@enmotech.com
+          - img: ./images/hanhao.png
+            name: 韩浩
+            title: Ambassador
+            company: 海颐软件
+            email: 2477059816@qq.com
+          - img: ./images/wuzuoxin.png
+            name: ' 吴作鑫'
+            title: Member
+            company: 北京希益丰技术
+            email: 821257771@qq.com
+          - img: ./images/renlinhu.png
+            name: 任林虎
+            title: Member
+            company: 贵州黔源电力股份有限公司
+            email: 138991719@qq.com
+          - img: ./images/zongsifeng.png
+            name: 宗思锋
+            title: Member
+            company: 百色学院
+            email: zongsifeng@qq.com
+          - img: ./images/wangbei.png
+            name: 王贝
+            title: Member
+            company: 云和恩墨
+            email: 2809411090@qq.com
+          - img: ./images/liuhong.png
+            name: 刘洪
+            title: Member
+            company: 云和恩墨
+            email: liuhonggyu@126.com
+      - name: 合肥用户组
+        id: HeFei
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/HeFei
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/daimingming.png
+            name: 戴明明
+            title: Organizer
+            company: 科大讯飞股份有限公司
+            email: databbase@ustc.edu
+          - img: ./images/suchanghe.png
+            name: 苏昌和
+            title: Ambassador
+            company: 个人开发者
+            email: suchanghe@126.com
+          - img: ./images/zhengchonghang.png
+            name: 郑重珩
+            title: Ambassador
+            company: 安徽明生恒卓科技发展有限公司
+            email: zhengzh_1106@163.com
+          - img: ./images/huangdongping.png
+            name: 黄东平
+            title: Member
+            company: 中科美络科技股份有限公司
+            email: hellohdp@qq.com
+          - img: ./images/rongshiyuan.png
+            name: 荣世源
+            title: Member
+            company: 和信科技
+            email: rongshiyuan@163.com
+          - img: ./images/hupeng.png
+            name: 胡鹏
+            title: Member
+            company: 安徽省农村信用社联合社
+            email: bankhp@163.com
+          - img: ./images/lizhi.png
+            name: 李治
+            title: Member
+            company: 科大讯飞股份有限公司
+            email: 719646092@qq.com
+          - img: ./images/fangzheng.png
+            name: 方正
+            title: Member
+            company: 中科美络科技股份有限公司
+            email: 891078458@qq.com
+          - img: ./images/zhanghuamin.png
+            name: 张化敏
+            title: Member
+            company: 卫宁健康科技集团股份有限公司
+            email: chinaitpmp@163.com
+          - img: ./images/wangtong.png
+            name: 王通
+            title: Member
+            company: 安徽交控信息产业有限公司
+            email: wangtongdba@163.com
+          - img: ./images/zengxiangbo.png
+            name: 曾祥波
+            title: Member
+            company: 北京中电普华信息技术有限公司
+            email: zengxiangbo@126.com
+          - img: ./images/maozhaoxin.png
+            name: 毛兆欣
+            title: Member
+            company: 合肥智能语音创新发展有限公司
+            email: zhaoxin_mao@163.com
+          - img: ./images/tiandajun.png
+            name: 田大军
+            title: Member
+            company: 个人开发者
+            email: dajun539@163.com
+          - img: ./images/limengjia.png
+            name: 李梦嘉
+            title: Member
+            company: 科大讯飞股份有限公司
+            email: mjli6@iflytek.com
+          - img: ./images/caihengheng.png
+            name: 蔡恒恒
+            title: Member
+            company: 沃趣科技
+            email: caihengau@163.com
+          - img: ./images/jinguojun.png
+            name: 金国俊
+            title: Member
+            company: 个人开发者
+            email: jgjun@sina.com
+          - img: ./images/sunwei.png
+            name: 孙伟
+            title: Member
+            company: 安徽晶奇网络科技有限公司
+            email: 15201344146@163.com
+          - img: ./images/xiewei.png
+            name: 谢伟
+            title: Member
+            company: 科大国创软件股份有限公司
+            email: 2440124013@qq.com
+          - img: ./images/dongyajun.png
+            name: 董亚军
+            title: Member
+            company: 个人开发者
+            email: 344077676@qq.com
+          - img: ./images/wangmaofa.png
+            name: 汪茂法
+            title: Member
+            company: 个人开发者
+            email: 1055338194@qq.com
+          - img: ./images/xuchengyu.png
+            name: 徐澄宇
+            title: Member
+            company: 中通服和信科技有限公司
+            email: 1135082184@qq.com
+          - img: ./images/chengqiguo.png
+            name: 程起国
+            title: Member
+            company: 个人开发者
+            email: 15395112123@189.cn
+          - img: ./images/hongguangyu.png
+            name: 洪光玉
+            title: Member
+            company: 个人开发者
+            email: 116343798@qq.com
+          - img: ./images/wangfan.png
+            name: 王凡
+            title: Member
+            company: 个人开发者
+            email: 1543307372@qq.com
+          - img: ./images/xushicheng.png
+            name: 许世成
+            title: Member
+            company: 合肥维信诺科技有限公司
+            email: scxu98@qq.com
+          - img: ./images/zhangtao.png
+            name: 张涛
+            title: Member
+            company: 个人开发者
+            email: 815383166@qq.com
+          - img: ./images/zhuli.png
+            name: 朱丽
+            title: Member
+            company: 个人开发者
+            email: zhuli87@foxmail.com
+          - img: ./images/huangpeng.png
+            name: 黄鹏
+            title: Member
+            company: 安徽赛福贝特信息技术有限公司
+            email: 806844529@qq.com
+      - name: 武汉用户组
+        id: WuHan
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/WuHan
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/wangdengyang.png
+            name: 王登阳
+            title: Organizer
+            company: 湖北鲲鹏生态创新中心
+            email: wangdengyang@huawei.com
+          - img: ./images/wangcheng.png
+            name: ' 王成'
+            title: Member
+            company: 海鑫科金
+            email: 792516999@qq.com
+          - img: ./images/yinfengjiao.png
+            name: 殷凤娇
+            title: Member
+            company: 个人开发者
+            email: 820898397@qq.com
+          - img: ./images/duanfang.png
+            name: 段芳
+            title: Member
+            company: 海量数据
+            email: duanfang@vastdata.com.cn
+          - img: ./images/lujunfeng.png
+            name: 卢俊锋
+            title: Member
+            company: 华中科技大学
+            email: 1074289549@qq.com
+          - img: ./images/chengxuefeng.png
+            name: 成雪峰
+            title: Member
+            company: 海量数据
+            email: chengxf@vastdata.com.cn
+          - img: ./images/zhangyuanzhen.png
+            name: 张远真
+            title: Member
+            company: 武汉东方赛思软件
+            email: zhyz@succez.com
+          - img: ./images/quxiuke.png
+            name: 屈秀柯
+            title: Member
+            company: 联友科技
+            email: 823110460@qq.com
+          - img: ./images/yebiao.png
+            name: 叶标
+            title: Member
+            company: 合众人寿
+            email: yekbiao@163.com
+          - img: ./images/zhangshoushuai.png
+            name: 张守帅
+            title: Member
+            company: 个人开发者
+            email: shoushuai2002@163.com
+          - img: ./images/xiejinchi.png
+            name: 谢金赤
+            title: Member
+            company: 个人开发者
+            email: xsw1988@163.com
+          - img: ./images/zhangzhiming.png
+            name: 张智明
+            title: Member
+            company: 海量数据
+            email: zhangzm1@vastdata.com.cn
+          - img: ./images/jiangxiaobing.png
+            name: 江小兵
+            title: Member
+            company: 海量数据
+            email: 384662452@qq.com
+          - img: ./images/xiongqun.png
+            name: 熊群
+            title: Member
+            company: 云和恩墨
+            email: qun.xiong@enmotech.com
+          - img: ./images/zhangyuwen.png
+            name: 章芋文
+            title: Member
+            company: 云和恩墨
+            email: zhangyuwen@modb.pro
+          - img: ./images/luoruping.png
+            name: 罗茹萍
+            title: Member
+            company: 云和恩墨
+            email: 1084559208@qq.com
+          - img: ./images/lijun2.png
+            name: 李俊
+            title: Member
+            company: 云和恩墨
+            email: jun.li@enmotech.com
+      - name: 沈阳用户组
+        id: ShenYang
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ShenYang
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/yuanyuan.png
+            name: 袁园
+            title: Organizer
+            company: 辽宁鲲鹏生态创新中心
+            email: yuanyuan89@huawei-partners.com
+          - img: ./images/dongtao.png
+            name: 董涛
+            title: Ambassador
+            company: 辽宁鲲鹏生态创新中心
+            email: dongtao13@huawei-partners.com
+          - img: ./images/chenzhengyu.png
+            name: 陈政瑀
+            title: Ambassador
+            company: 北方实验室（沈阳）股份有限公司
+            email: chenzhyak@163.com
+          - img: ./images/zhaoqinghui.png
+            name: 赵庆辉
+            title: Ambassador
+            company: 海量数据
+            email: zhaoqh@vastdata.com.cn
+          - img: ./images/huangxu.png
+            name: ' 黄旭'
+            title: Ambassador
+            company: 海量数据
+            email: huangxu@vastdata.com.cn
+          - img: ./images/zhaotinyang.png
+            name: 赵廷阳
+            title: Ambassador
+            company: 海量数据
+            email: zty6989@163.com
+          - img: ./images/luoming.png
+            name: 罗明
+            title: Ambassador
+            company: 东软集团
+            email: luo.m@neusoft.com
+          - img: ./images/xukewei.png
+            name: 徐恪伟
+            title: Member
+            company: 东软集团
+            email: xukw@neusoft.com
+          - img: ./images/yuanzhenzhe.png
+            name: 袁振译
+            title: Member
+            company: 北京岳能科技股份有限公司
+            email: yuanzy@bjyn.com
+          - img: ./images/tiankefeng.png
+            name: 田可风
+            title: Member
+            company: 辽宁荣科智维云科技有限公司
+            email: tiankefeng@bringspring.com
+          - img: ./images/cuitao.png
+            name: 崔涛
+            title: Member
+            company: 北京岳能股份有限公司
+            email: cuit@bjyn.com
+          - img: ./images/libo.png
+            name: 李波
+            title: Member
+            company: 辽宁荣科智维云科技有限公司
+            email: 298046437@qq.com
+          - img: ./images/lihongwei.png
+            name: 李宏伟
+            title: Member
+            company: 东软集团
+            email: lihw.neu@neusoft.com
+          - img: ./images/zhanghao.png
+            name: 张昊
+            title: Member
+            company: 北方实验室（沈阳）股份有限公司
+            email: 409006626@qq.com
+          - img: ./images/jiangyu.png
+            name: 姜宇
+            title: Member
+            company: 个人开发者
+            email: jiangyu731@163.com
+          - img: ./images/gaoran.png
+            name: 高然
+            title: Member
+            company: 双杨信息科技（珠海）有限公司
+            email: gaoranmsn@qq.com
+      - other: 你的城市还没有用户组?
+        other1: '新的用户组等你来发起！ '
+        other2: 欢迎发送申请邮件至：
+        email: usergroup@opengauss.org
+
+# member_list_old: 历届理事会（第一届/第二届）
+member_list_old:
+  - name: 第一届理事会
+    id: board_one
+    git_path: https://atomgit.com/opengauss/board
+    name_text: 第一届理事会成员：
+    list:
+      - img: ./images/jiangdayong.png
+        name: 江大勇
+        title: 理事长
+        company: 华为技术有限公司
+        email: jiangdayong@huawei.com
+      - img: ./images/huzhengce.png
+        name: 胡正策
+        title: 秘书长
+        company: 华为技术有限公司
+        email: huzhengce@huawei.com
+      - img: ./images/wanghaitao.png
+        name: 王海涛
+        title: 理事
+        company: 北京超图软件股份有限公司
+        email: wanghaitao@supermap.com
+      - img: ./images/xiaofeng.png
+        name: 肖枫
+        title: 理事
+        company: 北京海量数据技术股份有限公司
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/gaobo.png
+        name: 高波
+        title: 理事
+        company: 超聚变数字技术有限公司
+        email: gaobo@xfusion.com
+      - img: ./images/mingyz.png
+        name: 明玉琢
+        title: 理事
+        company: 成都虚谷伟业科技有限公司
+        email: mingyz@xugudb.com
+      - img: ./images/hanfeng.png
+        name: 韩锋
+        title: 理事
+        company: 建信金融科技有限责任公司
+        email: hanfeng7766@126.com
+      - img: ./images/guozhijun.png
+        name: 郭志军
+        title: 理事
+        company: 交通银行股份有限公司
+        email: guo.zj@bankcomm.com
+      - img: ./images/liuchen.png
+        name: 刘辰
+        title: 理事
+        company: 京东科技集团
+        email: liuchen12@jd.com
+      - img: ./images/liguoliang.png
+        name: 李国良
+        title: 理事
+        company: 清华大学
+        email: andyli1@huawei.com
+      - img: ./images/zhongchengcheng.png
+        name: 钟承诚
+        title: 理事
+        company: 深信服科技股份有限公司
+        email: zhongchengcheng@sangfor.com.cn
+      - img: ./images/zhangyi.png
+        name: 张益
+        title: 理事
+        company: 天津南大通用数据技术股份有限公司
+        email: zhangyi@gbase.cn
+      - img: ./images/guyunsu.png
+        name: 顾云苏
+        title: 理事
+        company: 天津神舟通用数据技术有限公司
+        email: guyunsu@shentongdata.com
+      - img: ./images/lipeiyuan.png
+        name: 李培源
+        title: 理事
+        company: 天翼云科技有限公司
+        email: lipeiyuan@chinatelecom.cn
+      - img: ./images/zhouweiran.png
+        name: 周伟然
+        title: 理事
+        company: 兴业银行股份有限公司
+        email: zhouwr@cib.com.cn
+      - img: ./images/gaiguoqiang.png
+        name: 盖国强
+        title: 理事
+        company: 云和恩墨(北京)信息技术有限公司
+        email: eygle@enmotech.com
+      - img: ./images/tianyongjiang.png
+        name: 田永江
+        title: 理事
+        company: 招商银行股份有限公司
+        email: tianyongjiang@cmbchina.com
+      - img: ./images/liujing.png
+        name: 刘劲
+        title: 理事
+        company: 中国海洋石油集团有限公司
+        email: liujing6@cnooc.com.cn
+      - img: ./images/xubing.png
+        name: 徐兵
+        title: 理事
+        company: 中国交通信息科技集团有限公司
+        email: xubing@ccccltd.cn
+      - img: ./images/xiejigang.png
+        name: 谢继刚
+        title: 理事
+        company: 中国联合网络通信集团有限公司
+        email: xiejg@chinaunicom.cn
+      - img: ./images/yuanchunguang.png
+        name: 袁春光
+        title: 理事
+        company: 中国民生银行股份有限公司
+        email: yuanchunguang@cmbc.com.cn
+      - img: ./images/zhangchun.png
+        name: 张春
+        title: 理事
+        company: 中国移动通信集团有限公司
+        email: zhangchun@chinamobile.com
+      - img: ./images/hejiajia.png
+        name: 何佳佳
+        title: 理事
+        company: 中国邮政储蓄银行股份有限公司
+        email: hejiajia@psbcoa.com.cn
+  - name: 第二届理事会
+    id: board_two
+    git_path: https://atomgit.com/opengauss/board
+    name_text: 第二届理事会成员：
+    list:
+      - img: ./images/huzhengce.png
+        name: 胡正策
+        title: 理事长
+        company: 华为技术有限公司
+        email: huzhengce@huawei.com
+      - img: ./images/caiyajie.png
+        name: 蔡亚杰
+        title: 秘书长
+        company: 华为技术有限公司
+        email: jikey.cai@huawei.com
+      - img: ./images/wanghaitao.png
+        name: 王海涛
+        title: 理事
+        company: 北京超图软件股份有限公司
+        email: wanghaitao@supermap.com
+      - img: ./images/xiaofeng.png
+        name: 肖枫
+        title: 理事
+        company: 北京海量数据技术股份有限公司
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/hezhenyan.png
+        name: 何振岩
+        title: 理事
+        company: 超聚变数字技术有限公司
+        email: hezhenyan@xfusion.com
+      - img: ./images/mingyz.png
+        name: 明玉琢
+        title: 理事
+        company: 成都虚谷伟业科技有限公司
+        email: mingyz@xugudb.com
+      - img: ./images/sunguorong.png
+        name: 孙国荣
+        title: 理事
+        company: 建信金融科技有限责任公司
+        email: informixer@163.com
+      - img: ./images/guozhijun.png
+        name: 郭志军
+        title: 理事
+        company: 交通银行股份有限公司
+        email: guo.zj@bankcomm.com
+      - img: ./images/liuchen.png
+        name: 刘辰
+        title: 理事
+        company: 京东科技集团
+        email: liuchen12@jd.com
+      - img: ./images/liguoliang.png
+        name: 李国良
+        title: 理事
+        company: 清华大学
+        email: andyli1@huawei.com
+      - img: ./images/zhouzhengde.png
+        name: 周正德
+        title: 理事
+        company: 深信服科技股份有限公司
+        email: zhouzhengde@sangfor.com
+      - img: ./images/zhangyi.png
+        name: 张益
+        title: 理事
+        company: 天津南大通用数据技术股份有限公司
+        email: zhangyi@gbase.cn
+      - img: ./images/guyunsu.png
+        name: 顾云苏
+        title: 理事
+        company: 天津神舟通用数据技术有限公司
+        email: guyunsu@shentongdata.com
+      - img: ./images/lipeiyuan.png
+        name: 李培源
+        title: 理事
+        company: 天翼云科技有限公司
+        email: lipeiyuan@chinatelecom.cn
+      - img: ./images/zhouweiran.png
+        name: 周伟然
+        title: 理事
+        company: 兴业银行股份有限公司
+        email: zhouwr@cib.com.cn
+      - img: ./images/gaiguoqiang.png
+        name: 盖国强
+        title: 理事
+        company: 云和恩墨(北京)信息技术有限公司
+        email: eygle@enmotech.com
+      - img: ./images/tianyongjiang.png
+        name: 田永江
+        title: 理事
+        company: 招商银行股份有限公司
+        email: tianyongjiang@cmbchina.com
+      - img: ./images/liujing.png
+        name: 刘劲
+        title: 理事
+        company: 中国海洋石油集团有限公司
+        email: liujing6@cnooc.com.cn
+      - img: ./images/xubing.png
+        name: 徐兵
+        title: 理事
+        company: 中国交通信息科技集团有限公司
+        email: xubing@ccccltd.cn
+      - img: ./images/zhongxin.png
+        name: 钟忻
+        title: 理事
+        company: 中国联合网络通信集团有限公司
+        email: zhongx59@chinaunicom.cn
+      - img: ./images/yuanchunguang.png
+        name: 袁春光
+        title: 理事
+        company: 中国民生银行股份有限公司
+        email: yuanchunguang@cmbc.com.cn
+      - img: ./images/zhangchun.png
+        name: 张春
+        title: 理事
+        company: 中国移动通信集团有限公司
+        email: zhangchun@chinamobile.com
+      - img: ./images/hejiajia.png
+        name: 何佳佳
+        title: 理事
+        company: 中国邮政储蓄银行股份有限公司
+        email: hejiajia@psbcoa.com.cn
+

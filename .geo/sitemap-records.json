@@ -15,13 +15,165 @@
     "lastmod": 1795438552000,
     "changefreq": "daily"
   },
+  "en/blogs/2022/A-Leap-of-openGauss-from-Standalone-System-to-Distributed-System.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Automatic-Test-Framework-YAT.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Basic-Principles-of-the-Patroni-for-openGauss-HA-Solution.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Basic-Use-of-the-Fully-encrypted-Database.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Compilation-Guide-for-openGauss-Under-Heterogeneous-Conditions.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Core-Technologies-of-openGauss-Database-(I).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Core-Technologies-of-openGauss-Database-(II).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/DB4AI-Enabling-Database-Native-AI-Computing-and-Facilitating-Service-Success-in-the-Data-Lake-Sce.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Discussion-on-openGauss-Memory-Management.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Dynamic-Data-Masking-of-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Everything-You-Want-to-Know-About-the-openGauss-Ledger-Database.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Full-encryption-Upgrade-and-Unaware-Encryption-Decryption-Principle-Analysis.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Guide-to-Adapting-HAProxy-to-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Internal-Mechanism-of-the-openGauss-DB4AI-Framework.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Introduction-to-Multi-Core-Optimization-of-openGauss-on-Kunpeng-Servers.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/New-Feature-of-openGauss-3-0-0-Parallel-Decoding.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/openGauss-AI-Capability-Upgrade-Building-a-New-AI-Native-Database.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/openGauss-AI4DB-and-DB4AI.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/openGauss-Database-Performance-Optimization.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/openGauss-Log-Consensus-Framework.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/openGauss-Supports-SM3-and-SM4-Algorithms.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Permission-Management-Model-of-the-openGauss-Database-(Continued).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Permission-Management-Model-of-the-openGauss-Database.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Segment-Page-Feature-of-openGauss-for-Solving-File-Storage-Problems.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Setting-up-One-Primary-and-Two-Standby-openGauss-Databases-on-Kubernetes.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/SQL-Engine-Source-Parsing.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/The-Combination-of-openGauss-Database-and-AI.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Transaction-Mechanism-Source-Code-Analysis.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Using-DataChecker-to-Ensure-Data-Accuracy-After-Migration.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Using-Ora2Pg-to-Migrate-Data-from-Oracle-to-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Using-pg_chameleon-to-Migrate-Data-from-MySQL-to-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Using-pgloader-to-Migrate-Data-from-MySQL-to-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Using-the-Python-Driver-psycopg2-of-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/2022/Ustore-Rebuilding-the-Soul-of-openGauss-Data-Storage.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "en/blogs/guidance/index.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "en/blogs/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
+  "en/blogs/RDMA/RDMA_Network_Guide.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "en/blogs/weak-modules/Modification_of_the_weak-modules_Script_for_OS_Compatibility.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
   "en/brand/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/certification/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/charter/index.md": {
     "lastmod": 1795438552000,
@@ -36,20 +188,20 @@
     "changefreq": "weekly"
   },
   "en/contribution/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/cookies/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/cve/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/cve/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/data-sharing-with-third-parties/index.md": {
     "lastmod": 1789350182000,
@@ -67,8 +219,28 @@
     "lastmod": 1790759427000,
     "changefreq": "monthly"
   },
+  "en/events/2021-01-15/2021-01-15-PostgreSQL.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/events/2021-03-26/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "en/events/2021-04-17/meetup.md": {
+    "lastmod": 1765502438000,
+    "changefreq": "monthly"
+  },
+  "en/events/bootcamp.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/events/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
   "en/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795576344000,
     "changefreq": "daily"
   },
   "en/legal/index.md": {
@@ -76,20 +248,52 @@
     "changefreq": "monthly"
   },
   "en/member/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1789283457000,
+    "changefreq": "monthly"
   },
   "en/member/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1792979561000,
+    "changefreq": "monthly"
+  },
+  "en/news/2020-06-15/20200615.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/2020-07-01/20200701.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/2020-10-12/20201012.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/2020-12-31/20201231.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/2021-01-07/cloudsbrain.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/2021-04-01/20210401.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/2021-09-30/20210930.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "en/news/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/notifications/index.md": {
     "lastmod": 1795438552000,
     "changefreq": "daily"
   },
   "en/ogsp/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/online-communication/index.md": {
     "lastmod": 1795438552000,
@@ -104,16 +308,16 @@
     "changefreq": "monthly"
   },
   "en/search/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/security-advisories/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/security-advisories/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/sig/AI.md": {
     "lastmod": 1795438552000,
@@ -232,8 +436,8 @@
     "changefreq": "daily"
   },
   "en/tools/index.md": {
-    "lastmod": 1794293070000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/user-practice/bigbusiness/caizhengting/index.md": {
     "lastmod": 1747728901000,
@@ -424,8 +628,8 @@
     "changefreq": "yearly"
   },
   "en/user-practice/index.md": {
-    "lastmod": 1794905301000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/user-practice/internet/dingding/index.md": {
     "lastmod": 1747728901000,
@@ -496,24 +700,24 @@
     "changefreq": "monthly"
   },
   "en/video/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/video/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "en/vulnerability-management/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/about-us/index.md": {
     "lastmod": 1788017833000,
     "changefreq": "monthly"
   },
   "zh/advanced/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1792699934000,
+    "changefreq": "monthly"
   },
   "zh/ai-coding-assistants/index.md": {
     "lastmod": 1786955110000,
@@ -528,40 +732,2856 @@
     "changefreq": "daily"
   },
   "zh/bigshot-voice/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/bigshot-voice/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
+  "zh/blogs/13J43QKKKAA/CentOS7-3安装openGauss1-0-1主备.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/CentOS-7-9-安装-openGauss-2-1-0-之剥茧抽丝.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/centos7-安装openGauss极简版本.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/CentOs虚拟机下opengauss的配置使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/Go语言连接openGauss环境搭建过程（含OG安装）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/MogDB-openGauss-自定义snmptrapd告警信息.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/MogDB-openGauss关于PL-SQL匿名块调用测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/MOGDB-openGauss数据库gs_dump备份脚本及备份清理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/MogDB-opengauss更改数据库目录位置(建议测试环境).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/MOGDB-openGauss的txid_snapshot-数据类型和相关函数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/node_exporter-自定义监控指标.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss-gsql-常用元命令-一.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss-gsql-常用元命令-二.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss-MogDB-TPCH性能测试步骤.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss-MogDB大对象LargeObject存取测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss-MOT存储引擎.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss中的SQL引擎介绍.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss事务机制中MVCC技术的实现分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss内核分析（一）-多线程架构启动过程详解.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss单机部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/openGauss向量化引擎--hash-join.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/opengauss数据库-PITR恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/opengauss数据库-主从搭建.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/opengauss数据库-参数优化.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/opengauss数据库-地理坐标gis安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/opengauss数据库-高可用jdbc使用方法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/opengauss数据库-高可用部署mogha.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/zabbix-监控-MogDB-openGauss-之-采集prometheus数据.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/华为openGauss数据库安装与使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/国产开源数据库openGauss的安装运行.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/基于openGauss学习Docker.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/建议收藏-在openGauss上遇到慢SQL该怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/循序渐进-openGauss-GUC-参数的定义-引导和列表.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2022/配置MogDB-openGauss的grafana-的dashboard.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/2026-06-03/blog.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/20260226_oGRAC/20260226_oGRAC.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/20260318_oG-Memory/20260318_oG-Memory.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/20260325_openGauss AI Pipeline/20260325_openGauss AI Pipeline.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/20260812-openGauss SIG Meeting Guide/openGauss-SIG会议指南.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/adadaadadade/openGauss的锁机制源码分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/adadaadadade/国产开源数据库OpenGauss的安装运行.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/andy_ln/openGauss概述.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/angryart/【我与openGauss的故事】SSM-MySQL替换探索 opengauss3对比postgresql12.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/angryart/【我与openGauss的故事】干货输出【SpringBoot-OpenGauss3开发入门】.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/angryart/【我与openGauss的故事】干货输出【开源Mall4j商城系统-MySQL5.7数据库底座替换探索实践】.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Apricity/2022-09-29-【我和openGauss的故事】初识openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ArsuKron/2022-11-21-openGauss数据库使用分享-01.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/augenstern-su/2023-08-07-一文帮你理解Openguass的高可用方案.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/awei/Centos7.9安装与配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/awei/openGauss安装-连接.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/awei/代码解析：事务管理器.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/baikaishui/openGauss数据库源码解析——慢SQL检测.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/baikaishui/Vmware15-CentOS7.9安装openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/benjieming/openGauss初学者快速入门.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/blog_example/20220901-sample-post.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/bsb/openGauss-UniqueSQLMappingLock-异常等待导致CPU使用率百分百故障分析.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/bububiubiu/从Oracle迁移到openGauss实战分享.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/buter/k8Sinit_guide.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Carl/addr2line解析openGauss日志.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Carl/判断备机是否需要重建.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Carl/资源池化multipath多路径冗余配置.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Carl/资源池化基于DORADO双集群搭建指南（非日志合一）.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/oGRAC_安装基于DSS和磁阵的两节点集群.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/oGRAC_编译安装基于本地盘的单节点环境.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/openGauss_使用gs_initdb时保留旧配置 .md": {
+    "lastmod": 1683624086000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/openGauss_使用gs_initdb时保留旧配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/openGauss_编译安装常见错误.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/openGauss_资源池化开发者入门指南(一).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/openGauss_资源池化开发者入门指南(二).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cchen676/openGauss中使用gs_initdb时保留旧配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chendong/HowToRunSimpleinstall.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chenguang/openGauss动态数据脱敏.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chenxiaobin/如何插件化地为openGauss添加算子.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chenxiaobin/将PostgreSQL插件移植到openGauss指导.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chunyangxu/2024-05-20-从运维视角来解析vacuum机制与相关参数（1）.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chunyangxu/2024-05-23-从运维视角来解析vacuum机制跟相关参数(2).md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/chunyangxu/2024-06-19-opengauss内存分配跟踪.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cym/OpenGauss中的AI技术——慢SQL的检测.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/cym/OpenGauss数据库安装与使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/DarkAthena/【openGauss】在WPS表格里制作连接到openGauss的实时刷新报表.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/DarkAthena/一种可能是目前最快的从ORACLE同步数据到MogDB(openGauss)的方式.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/DarkAthena/两种在openGauss中使用存储过程生成文本文件的方式.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/DarkAthena/在windows中使用容器化的mogeaver.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/datarinpoche/2024-03-04-Oracle到openGauss的SQL语句级调优.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/desgin/content_posts.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/dongxiaojie/openGauss6.0单点企业版部署_Centos7_x86.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/douxin/database-sync_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/douxin/haproxy_for_opengauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/douxin/JDBC_usage_compile.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/douxin/sm3_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duanguoqiang/DataKit数据迁移-1使用说明.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duanguoqiang/DataKit数据迁移-2实例搭建步骤.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duanguoqiang/DataKit数据迁移-3前置校验失败的处理.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/gs-probackup细项使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss1-0-1支持docker主备搭建.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss1-0-1支持oracle-fdw和mysql-fdw.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss1-0-1部分新特性测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss1-1-0支持从库基准备份.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss与PostgreSQL分区策略语法测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss与PostgreSQL对比测试SSL之自签名CA证书单向认证测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss与PostgreSQL对比测试SSL之自签名CA证书双向认证测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss与PostgreSQL对比测试SSL之自签名私有证书测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/openGauss编译支持postgis.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/duomibabi/Oracle数据表搬迁到openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/9个MogDB存储过程示例.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/cm_server迟迟启动不起来的原因分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/Copy 进阶用法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/DBEAVER连接MogDB.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/default_statistics_target参数对PG和MogDB性能影响测试和分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/FATAL Connection to database failed SCRAM authentication requires libpq version 10 or above.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/go语言连接Mogdb.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/Jmeter压测Mogdb使用指南.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/Mogdb - copy报错ERROR missing data for column.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB - WDR报告导致的基库容量过大问题处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB - 外键约束管理删除外键关联的主表数据步骤.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/Mogdb - 安装报错Failed to encrypt the password for databaseError.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 2.0.1补丁升级方案.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 2.1.1 初始化参数概要说明.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 2.1.1手工升级3.0.0实战分享.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 3.0 新特性.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB openGauss 人工智能之趋势预测.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB openGauss 坏块测试-对启动的影响-测试笔记1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB openGauss学习笔记-获取对象DDL.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB Query执行流程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB SQLdiag 使用指南.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 使用向量化执行引擎进行调优.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 使用样本数据集Mogila.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 分区表全操作速查使用脚本实现RANGE分区定时自动删除.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 分析表.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 启动资源负载管理功能.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 常见故障解决 重建索引失败.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 操作系统优化指南.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 日常维护项目.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 系统表和系统视图概述.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB 设置透明加密.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB-BRM工具备份及异机恢复测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB2.1数据库新特性之：CREATE PACKAGE.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDBopenGauss关于PLSQL匿名块调用测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB单实例安装，初始化脚本解析xml文件报错.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB备机处于standby need-repair(WAL)状态.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB实例的删除.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB报错 - ERROR role cannot be dropped because some objects depend on it DETAIL 1 object in database处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB数据库JDBC读写分离测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB数据库入门使用尝鲜.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB数据库用户密码安全策略.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB查询当前历史执行计划.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/MogDB的线程理解.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/mogdb里xlog相关的几个参数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/ODBC驱动连接MogDB openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openEuler20.03操作系统上安装部署MogDB2.1.1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss 3.0.0 docker 安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/opengauss 5.0 CM新特性之 vip配置.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/opengauss 5.0 CM新特性之只读检测能力增强.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss MogDB PostgreSQL数据库易犯的十大错误.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/OpenGauss MogDB TPCH性能测试步骤.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss MogDB WDR报告详解.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss MogDB3.0闪回恢复测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss MogDB小版本升级：从2.0.0 到2.0.1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss MogDB数据库服务启动模式分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss---MOT配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss---Schema.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss--用户.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss-AI未来已来.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss-WDR报告实践.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss-闪回恢复实践操作.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss1.0.0 用户被锁.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/opengauss2.1升级到opengauss3.0简单指南.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGaussMogDB PG全文检索初探.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss之PITR恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss之主备切换.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss之数据库对象简单管理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss之物理备份与恢复实践操作（gs_probackup）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/opengauss双region流式容灾搭建.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss数据库的事务锁.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss数据库维护相关命令.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（全文检索）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（分区表）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（分区表索引）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（定义游标）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（收集统计信息、打印执行计划、垃圾收集和checkpoint）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（普通表索引）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（视图）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练（行存和列存).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练之定义数据类型.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练之导入数据.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练之导出数据.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第一天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第七天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第三天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第二天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第五天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第六天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss每日一练第四天.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/openGauss触发器.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/Psycopg连接Mogdb openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/PTK 一键安装 MogDB.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/使用VMworkstation安装docker版的MogDB.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/关于使用navicat连接mogdb报错.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/兼容模式下导致数值类型发生隐式转换，SQL在生产上无法正常使用案例.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/国产数据库 使用 Docker 安装 MogDB3.0.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/定义存储过程和函数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/循序渐进 MogDB：使用regexp_split_to_table进行行列转换.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/手工安装部署openGauss3.0一主一备（非om工具安装）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/根据openGauss MogDB的lwtid查看线程堆栈.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/enmo/高并发报错too many clients already或无法创建线程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/eygle/MogDB 安装解压错误 cannot run bzip2 No such file or directory.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/eygle/使用openGauss jdbc 3.0测试国密SM3用户认证.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/fanjijie/MogDBopenGauss 坏块测试-对启动的影响.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/fanjijie/openGauss可用动态跟踪工具.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/fanjijie/openGauss存储结构浅析-relation-heappage.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/fanjijie/openGauss数据库Commit Sequence Number(CSN)解析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/fanny0902/使用navicat连接openGauss数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/feihu/Data-studio普通用户采用非SSL的方式连接openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/feihu/openGauss在数据库课程中的应用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/foreverdragon/opengauss安装与使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/foreverdragon/opengauss的事务处理系统源码分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/openGauss 3.0.0 轻量版部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/openGauss MogDB WDR报告详解.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/openGauss MogDB脚本源码浅析（2）—— gs_install_plugin gs_install_plugin_local.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/openGauss MogDB调用C FUNCTION.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/openGauss脚本源码浅析（1）—— simpleInstall.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/openGauss账本数据库，你不知道的那些事儿openGauss账本数据库，你不知道的那些事儿.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Frank/测评报告：文件导入哪家强？.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaiguoqiang/MogDB-openGauss对于生僻字的存储和显示.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaiguoqiang/从Oracle到openGauss字典表DBATABLES到tables对应.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaiguoqiang/如何在MogDB-openGauss中存储注册商标(®)字符.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaiguoqiang/新用户权限和permission-denied-for-schema-public.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ganyang/SQL引擎插件开发指导.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB openGauss wal日志解析工具 mog_xlogdump.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB openGauss 自定义snmptrapd告警信息.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB openGauss 角色切换后sequence为什么不连续.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB openGauss常用查询汇总.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB openGauss故障排查流程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB openGauss数据库扩缩容的几种方式.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/MogDB-openGauss default privileges 使用方法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss 由于RemoveIPC未关闭导致数据库crash.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss与postgresql日常使用差异.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss分区使用样例.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss分区表.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss备库wal-replay与query冲突.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss开机自启动.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss监控之exporter部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/openGauss行存与列存.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/PostgreSQL与MogDB openGauss之数据类型.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/PostgreSQL与MogDB-openGauss之核心进线程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/PostgreSQL与openGauss之关键字.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/PostgreSQL与openGauss之分区性能.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/PostgreSQL与openGauss之数据类型.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/zabbix监控MogDB-openGauss之采集prometheus数据.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/关于集群节点timeline不一致的处理方式.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/适配openGauss的exporter.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/gaoyunlong/配置MogDB openGauss的grafana 的dashboard.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/georgecao/openGauss社区代码托管平台切换.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guidance/index.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/DROP、TRUNCATE、DELETE的异同.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB openGauss如何实现事务的rollback.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB openGauss数据完整性约束简介.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss中的聚集与分组操作.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss中的连接操作-1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss中的连接操作-2.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss中的集合操作.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-openGauss事务处理语句.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss存储过程的修改.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss存储过程的声明.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-openGauss视图与物化视图.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss触发器简介（1）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-opengauss触发器简介（2）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB-openGauss访问控制简介.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/MogDB中表模式定义简介.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/PTK安装MogDB 3.1过程和报错解决方法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/什么是数据字典.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/在MogDB-openGauss中创建索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/在MogDB中插入删除更新数据.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/如何通过PTK安装MogDB.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/怎样声明游标.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/怎样打开游标.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/guohuan/游标的使用和关闭.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/hefang/MogDB openGauss中merge的语法解析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/hefang/MogDB使用Systemd系统服务自启问题.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/hefang/MogDB数据库中使用UUID函数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/hefang/openGauss数据库用copy命令操作文件.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/hefang/openGauss递归语法with recursive.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/hemny/2020-07-11_quickinstall.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/huzhengchao/2021-11-05-how_to_use_zhparser.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/huzhengchao/2021-12-09-HowToAddANewFunc.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/huzhengchao/2021-12-13-HowToUseSqlines.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
+  "zh/blogs/IT烧麦/python开发工具连接openGauss数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jackey-wu/开源数据库OpenGauss的SQL解析源码分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jackey-wu/开源数据库OpenGauss的安装和运行.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/BenchmarkSQL性能测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss Single-inst Deployment.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss Single-inst HA Deployment.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss-KeepAlived.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss-PITR恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss1-1-0主备检查与角色切换.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss1-1-0主备部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss1-1-0主备集群节点的添加和删除.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss2-0-0主备安装部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss2-0-0极简版安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss增量备份恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss数据动态脱敏.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss版本升级.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss的WDR报告详细解读.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss的索引组织表.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/openGauss逻辑解码.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/Single-inst Deployment of openGauss Database.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/一键部署openGauss2-0-0.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/初窥-openGauss-之索引推荐Index-advisor.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/初窥openGauss-之参数自调优X-Tuner.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/浅聊openGauss体系架构.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiajunfeng/浅聊openGauss逻辑架构.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiangdianbin/step-by-step之-install-docker版本opengauss1-0-1主备机群.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiangdianbin/Step-by-Step之-openGauss1-0-1单机安装指南v1-2.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiangdianbin/step-by-step系列之-openGauss1-0-1-Docker版本单机安装指南.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jianghongbo/openGauss进行bugfix热修复指导.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiangyan/CM-GUIDE.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiangyannan/升级元数据问题规则文档.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jingjingwu/01.getting-started-with-python.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jinlixin/openGauss的扩容缩容和问题处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jinlixin/使用BenchmarkSQL压测openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/jiwenke/openGauss-RAG实践.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/johnnyflute/cm-code-read.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/johnnyflute/operator初探.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/JDBC驱动连接MogDB-opengauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/MogDB-openGauss-开机自启动.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/MogDB-openGauss常用查询汇总.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/MOGDB-openGauss索引推荐及虚拟索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/ODBC驱动连接MogDB-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-2-1-0-闪回特性.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-B-tree索引读写并发原理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-B-tree索引读写并发实现.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-Gin-索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-gist-索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-MogDB数据库完美适配Grafana及Prometheus.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-MogDB数据库触发器分两步拆解创建.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-MogDB配置IPv6.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-MogDB零字节问题处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-SQL执行器.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-列存表PSort索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-并发重建索引代码实现.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss-锁机制实现浅析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss2-0-1的安装步骤.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss2-1-0在openEuler-20-03-LTS-SP2-安装后-yum无法使用的问题解决.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss2-1-0新特性-账本数据库实验.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss一主一备一级安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss启动-停止-查看状态-切换主备.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss备份恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss安装与JDBC连接（企业版）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss建立用户及导入sql文本.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss数据与PostgreSQL的差异对比.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss数据库log_hostname参数分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss数据库SQL模块源码分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss数据库xlog目录满问题处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss数据库环境配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss数据库的安装运行.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss物理备份恢复之gsbasebackup.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss的WDR报告（类似于Oracle的awr）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss群集备节点状态修复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/openGauss逻辑备份及恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/VMware下CentOS7.6安装openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/一键部署openGauss2-0-1-CentOS-7-6.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/卸载openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/如何在openGauss-2-1-0中使用Job.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/循序渐进-openGauss-初始化参数的设置-查询和修改.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/梦幻联动-MogDB-openGauss与ShardingSphere在tpcc上的表现.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/纯SQL生成openGauss数据库的html巡检报告.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/July/通用搜索树.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/justbk/2020-10-30_dbeaver_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/justbk/2021-03-03_zabbix_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/justbk/2021-08-31_shardingSphere_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/justbk/2021-12-17_how_to_test_perfermance_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kamus/Flashback Query in MogDB 3.0.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kamus/How to manage jobs in openGauss 2.1.0.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kangyang/opengauss-sql-1-update.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kangyang/openGauss数据库核心技术--SQL引擎（2）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kangyao59/2022-10-01-openGauss一主八备安装过程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/khadger/openGauss训练营学习心得——概述1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/knighthoob2001/openGauss的管理与维护.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue_2_openGauss_Architecture_and_Deployment.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue_3_High_Performance_Features_of_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue_4_openGauss_HA.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue_5_openGauss_Advanced_Security_Features.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue_6_openGauss_Easy_OM.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue_7_openGauss_Future_Planning.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/kuge/Issue-1-openGauss-Overview.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/labixiaoxin/openGauss训练营学习心得.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/labixiaoxin/数据脱敏.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/laishenghao/openGauss基于4路鲲鹏服务器的性能调优.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/li_jianqiu/build卡在create backup label success 问题.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/Debezium-Adapt-openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/MogDB AI 特性系列1_X-Tuner.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/MogDB_openGauss 生态工具-MTK(Migration ToolKit) 数据库迁移.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/MogDB-openGauss 3.0 扩容及缩容.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/MogDB-openGauss-手动部署(非OM工具)单机-主备-主备级联架构.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/openGauss MogDB 迁移适配——存储过程重载.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/openGauss-ClusterManagerRTO-Test.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/openGauss从源码到自动化.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/openGauss修改服务器IP.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/openGauss常用的客户端连接工具.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/优化openGauss官方容器源码.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/奇思妙想——通过Go语言自制安装openGauss二进制程序.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lihongda/正确编译openGauss-CM-OM.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lijun/简化安装指导.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lilongfei/openGauss_AI4DB_探秘.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lin3/浅谈关于openGauss的相关理论.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/linpengfei-gfqh/2024-12-26-openGauss线程池介绍.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/checkpoint-segments默认值过大故障处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB ASH机制浅析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB SQL 类型转换值存储.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB SQL类型转换值存储.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB 全文搜索-分词器.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB 全文检索概述.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB企业应用 之 Rust驱动.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogDB企业应用之Rust驱动.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/MogHA：主备系统时间不同步对RTO的影响.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/openGauss内存优化表最佳实践.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/使用MTK迁移Mysql源库后主键自增列导致数据无法插入问题.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/循序渐进MogDB：通过 copy 加载 CSV 文件到数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuxu/循序渐进MogDB：通过copy加载CSV文件到数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuzhanfeng/gs_probackup全量恢复流程简化脚本.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/liuzhanfeng/资源池化模拟环境部署脚本介绍.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lizhenxu/MogDB学习笔记之 -- 了解pagewriter线程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lizhenxu/MogDB学习笔记系列 -- 使用gs_restore备份恢复工具.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lizhenxu/openGauss中的sequence跟Oracle的sequence有什么区别？.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lizhenxu/关于openGauss中的虚拟索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lmj/openGauss关于PLSQL匿名块调用测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/louie/OpenGauss数据库SQL解析模块源码分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lqkitten/冷备方式建openGauss测试库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/lukeman/2024-12-26-基于openGauss部署openstack实战.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luodongxu/openEuler22.03上安装openGauss7.0.0-RC1企业版一主两备资源池化环境.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luohaixiong/Mogdb中merge语句出现主键冲突的分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luohaixiong/在openGauss MogDB中实现months_between函数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luooofan/20211127.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luooofan/openGauss事务机制-MVCC技术的实现.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luooofan/VMware-CentOS7.6-OpenGauss2.0.1极简版安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luoyuchen/OpenGauss数据库安装与使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/luozihao/A-FOT工具自动反馈优化.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/maxz/初探磐维数据库switchover实现机制.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/mingruifu/openGauss安装并使用DataStudio工具连接使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/minshengyunwei/openGauss的MVCC以及vacuum机制源码解析—CSN LOG.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/mqq/OpenGauss SQL解析源码分析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/mqq/OpenGauss数据库的安装运行（OpenGauss2.0.1）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/muyulinzhong/资源池化开发者DD模拟脚本.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ningyali/openGauss使用gsql进行SSL连接测试.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/opengauss_deploy/ECS上部署openGauss数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/opengauss_deploy/在虚拟机上部署openGauss数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/opengauss_release/3.0.3版本发行说明.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/opengauss-bypass-mmap/opengauss-bypass-mmap.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/opengauss-unifibus/opengauss-unifubus.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/opengaussblog/如何向openGauss社区提交你的第一篇博客.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/optimize/opengauss-optimize1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/optimize/opengauss-tpcc.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/PARKERljc/2021-12-4-CentOs虚拟机下opengauss的配置使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/PARKERljc/2021-12-4-openGauss数据库源码学习-指标采集、预测与异常检测.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/peixk/openGauss一些常用操作命令整理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/gs_dump备份恢复实践.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB 3.0数据库导出Excel.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDBopenGauss数据库package关键字的两种用法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB插件之跨库访问.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB插件之高速灌数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB数据库使用部分表达式索引约束单个null值.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB数据库常见问答.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB数据库支持R2DBC响应式协议访问.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/MogDB数据库更好用的安装部署及管理工具--PTK(Provisioning Toolkit).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGauss MogDB数据库安装部署之xlog目录设置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGaussMogDB-DUMP清单.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGaussMogDB大对象LargeObject存取测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGaussMogDB零字节问题处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGauss与PostgreSQL的几种权限管理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGauss易知易会的几个实用特性.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/openGauss配置IPv6.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/pg_probackup包含新建表空间的备份及恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/PostgreSQL-openGauss数据库易犯的十大错误.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/当JDBC遇上返回Cursor.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pengchong/我眼中的openGauss数据库十大尬点.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/pysql/使用sysbench压测OpenGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/qiu0924/2023-07-16-openGauss-5-partition-table.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/RDMA/RDMA.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/RDMA/RDMA网络指导_2024.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/rentc/opengauss-事务管理和MVVC学习小结.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/rentc/openGauss-高可用学习小结.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/rentc/ssh登录时常出现的几种错误以及解决方法（Linux）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Rentc1/openGauss数据库备份恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/Ricardo/support-python3.x-Version.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/sanwuqiyan/openGauss-SQL基本知识点.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/sanwuqiyan/openGauss部署中遇到的问题.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ShawnYan/如何使用Gitee向openGauss社区提交博客.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shine/openGauss升级指导书.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shoujiyonghu2629/Yat测试工具使用教程.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shuanger5923/openGauss 开发规范.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shujukujiagouzhimei/openGaussPostgreSQL-vacuum-full源码解析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shujukujiagouzhimei/openGauss与PostgreSQL的对比.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shujukujiagouzhimei/openGauss中的最大可用模式为什么PG不做.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shujukujiagouzhimei/openGauss中的并行回放以及和PG的对比.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shujukujiagouzhimei/不使用om工具如何手工部署openGauss主从流复制环境.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shunwah/【第七届openGauss技术文章征集】openGauss 6.0.0新版本安装测评.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/shunwah/【第七届openGauss技术文章征集】一站式安装openGauss 6.0.0企业版.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/songqingyi/resource_views.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/summer/参加openGauss训练营学习感悟.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/szrsu/2022-10-18-Ansible自动化部署安装openGauss3.1企业版单机.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tangzuliang/MogDB OpenGauss数据库中通过参数控制抓取慢sql.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tangzuliang/openGauss中使用自定义数据类型的表导出导入测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tianbin/openGauss告警机制介绍.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/totaj/如何使用pg_chameleon迁移MySQL数据库至openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/totaj/如何使用pgloader迁移MySQL数据库至openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/totaj/如何跑增量代码覆盖率.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/totaj/安全函数解读及使用注意事项.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tracy/MogDB数据库导出指定schema数据并恢复到其他数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tracy/openGauss主备切换之switchover与failover.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tracy/openGauss数据库对象属主变更后会自动调整对象权限吗.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tracy/openGauss数据库将磁盘表转换为MOT.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tracy/使用gs_probackup工具远程备份.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/tracy/使用PGLOADER工具向MogDB数据库导入csv格式数据.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/U/gs-probackup在集群中的备份与恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/user8927/PHP-unixODBC-Apache-openGauss实现数据库的连接.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/vector524/华为OpenGauss数据库安装与使用.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/vector524/华为OpenGauss数据库行存储源代码解析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangfeihuo/openGauss blks_hit实现原理代码走读.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangfeihuo/openGauss CTE Reuse原理代码走读.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangfeihuo/openGauss系统隐藏列实现原理代码走读.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangfeihuo/openGauss谓词下推原理代码走读.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangfeihuo/openGuass查找导致数据库core的sql语句操作指导.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangrui/PowerDesigner_for_openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangshanshan/IndexOnlyScan查询结果异常.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangshanshan/openGauss集群管理组件（CM）浅析.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangtianqing/openGauss-智能优化器之基数估计.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangtianqing/openGauss3.1.0 版本的gs_stack功能解密.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangtianqing/openGauss的SQL引擎在版本中做了哪些优化.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangtianqing/新型选择率模型.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangtianqing/解密openGauss数据库中的函数依赖关系.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangxinjia/openGauss监控场景处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangyuxuan/Flink-cdc-connector.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wangyuxuan/ShardingSphere X openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/weak-modules/OS兼容性weak-modules脚本修改方法.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/weizishuo/2024-10-19-openGauss6.0.0-LTS部署宝典轻松掌握数据库部署的核心技巧.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/whl/2022-09-27-openGauss 与我的第一次见面.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/winter/基于openGauss的五子棋AI项目.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wllove/gs_dumpall.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wujian0402/腾平台编译安装openGauss数据库(一).md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/wzr/wzr.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xi/关于迁移SQL-server到openGauss的问题和解决.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiake/MogDB企业应用 之 Rust驱动.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiake/openGauss MogDB调用C FUNCTION.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiake/使用Python-psycopg访问postgres、openGauss、MogDB.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiaoxiaoliang/openGauss兼容Oracle数据类型和常用表类型.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiaoxuetongxue/数据迁移至openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiaqi/datakit搭建部署.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiaqi/企业版数据库安装.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/2020-05-30-start1.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/2020-06-01-start2.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/boost_compile_failed.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/cluster_on_one_node.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/compile_without_lse.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/gcc_compile.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/illegal_instruction.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/om_support_os.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/OM安装openssl兼容问题.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xingchen/opengauss_compile.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiteming/HowtorunFastcheck.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xiteming/通过Docker安装openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xixingxing/编译安装openGuass 3.0.0.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xuemengen/gs_expansion.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xuemengen/patroniForOpenGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/xuyuchong/20211127.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/yanghaiyan/openGauss使能paxos特性实践.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/yangkai/【openGauss技术文章征集】-openGauss 3.0：闪回恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/yanzongshuai/openguass-NUMA适配之线程绑核.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ying201909/openGauss的WDR报告解读.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MogDB openGauss 生态工具-MTK对glibc版本的解决.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MogDB openGauss3.0.0的dcf测试(非om安装).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MOGDB openGauss数据库gs_dump备份脚本及备份清理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MogDB openGauss数据库xlog目录满问题处理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MOGDB openGauss的dbe_perf.Statement与pgstat.stat文件关系验证.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MogDB openGauss的txid_snapshot 数据类型和相关函数.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MogDB openGauss的WDR报告.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/MogDB stack之mgo-client安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGauss Copy支持容错机制.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGauss MogDB的uncommitted xmin问题解决.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGauss1-1-0测试-全量备份和恢复-增量备份和恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGaussMOGDB Copy支持容错机制.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGaussMOGDB时间消耗相关视图.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGauss数据库执行计划缓存失效机制的测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/ysl/openGauss索引推荐及虚拟索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/yushanXD/2021-12-11-OpenGauss内存引擎中的索引.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/yushanXD/2021-12-11-Opengauss单机部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/openGauss-与我的第一次见面.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/openGauss-循环语句.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/openGauss-数据库核心技术.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/openGauss-服务配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/test.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/test2.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/z-qw/test3.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangao/资源池化支持同城dorado双集群间切换.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/bash与shell的区别.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/Drop 、Delete、Truncate的区别是什么.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/find命令的基本用法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/Linux常用命令介绍.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/MogDB中如何使用collations.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/Mogdb主机启动提示Process exited with status 1怎么处理.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/Mogdb备机处于standby need-repair状态怎么处理.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/MogDB快速构建海量数据方法.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/openGaussMogDB 学习笔记之-PITR恢复.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/openGauss中如何管理表空间.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/ps命令与grep命令简单介绍.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/PTK工具系统检查端口Abnormal怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/SQL语言分为哪几类.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/Wget命令使用介绍.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/为什么会出现段错误.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/为什么使用gs_probackup执行全量备份时，提示无法连接到数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/为什么无法切换到目标数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/为什么连接数据库的端口号与配置文件中的端口号不一致.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/什么是coredump.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/什么是存储过程.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/什么是慢SQL且如何查看慢SQL.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/什么是数据库回表操作.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/什么是栈溢出.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/什么是缓存、内存和闪存.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/使用PTK卸载数据库时删除用户失败怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/使用yum安装unixODBC时报错怎么办.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/关系型数据库架构分类.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/创建表分区时提示ERROR  inserted partition key does not map to any table partition怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/卸载MogDB时提示数据目录不属于数据库用户，无法卸载怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何使用ODBC应用程序接口连接数据库.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何创建范围分区表.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何开启客户端加密特性.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何更改某个文件的只读权限为可编辑权限.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何理解CPU亲和性.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何理解角色与用户的关系.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/如何通过一个小故事解读NUMA技术.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/安装openGauss执行安装操作时提示没有gs_install怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/并发和并行的区别是什么.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/当使用git出现冲突提示时如果解决.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/当使用git出现提示untracked files时怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/当使用git出现错误upstream时怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/当使用gs_probackup备份数据时，提示无法连接到数据库时怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/当遇到磁盘空间已用完，无法创建目录时怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/数据库本机系统检查时提示异常检查项怎么办.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/新手安装PTK工具遇到relocation error怎么办.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/新手小白如何进行简单的数据库操作.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangcuiping/约束介绍.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangfan/JDBC驱动连接MogDB openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangfan/迁移工具MTK和ora2pg迁移BLOB字段数据到MogDB性能对比.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangjie/2023-07-27-在vm中安装openEuler及使用yum安装openGauss.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangkaihan/opengauss体系结构之存储引擎.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangkaihan/openGauss学习笔记-从0开始（单机安装）.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangsir/【我和openGauss的故事】在Docker环境下测试openGauss的MOT特性.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangsir/2022-11-15MySQL到OpenGauss的数据迁移测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangsir/20221115openGauss3.1.0企业版HA环境部署测试.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/gdb_opengauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/openGauss-DSS-Ceph部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/openGauss容灾集群建立好了后修改密码.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/openGauss常用gsql命令集合.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/openGauss的xlog不回收原因和修复方案.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/openGauss连接和认证使用介绍.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangxb/安装单机版openGauss数据库.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangyulong/openGauss1-0-1双机管理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangzhijing/【openGauss运维---内存】.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangzhijing/【openGauss运维---慢SQL】.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangzhijing/3.0.3版本功能介绍.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangzhijing/一套集群实时在线扩容为两套集群方案.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhangzhijing/普罗米修斯监控openGauss.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhaoyanliang/openGauss学习一-centos安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhaoyanliang/openGauss学习二-openGauss数据库安装.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhaoyanliang/openGauss源码学习--SQL解析模块.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengtongyan/openGauss和PostgreSQL的源码结构对比.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengwen2/openGauss 备份恢复gs_probackup.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengwen2/openGauss内存管理初探.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengwen2/openGauss在kubernetes集群环境上的部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengwen2/openGauss快速安装方法(docker).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengwen2/openGauss数据库维护管理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengwen2/OpenGauss索引详解.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/opengauss_compile.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/problem_solution.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/upgrade_primer.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/upgrade_script.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/upgrade_script经验总结.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/资源池化支持同城dorado双集群切换（非日志合一）.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/资源池化支持同城dorado双集群部署(一)之dd模拟.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/资源池化支持同城dorado双集群部署(三)之磁阵搭建.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/资源池化支持同城dorado双集群部署(二)之cm模拟.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhengxue/资源池化支持同城dorado双集群部署(四)之om部署.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhongchengzhi/openGauss 备份恢复流程实现原理.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhou-yuxiang/opengauss环境配置.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhou-yuxiang/opengauss解析器.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoubo/openGauss之定时任务简单管理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoucong/opengauss-jdbc问题整理.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoucong/openlooking-安装指南.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoucong/子事务回滚时清理pgproc流程分析.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoujingbnu/2023-09-01-Mysql协议兼容特性入门.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoujingbnu/2024-03-19-单表代价估计初探.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zhoujingbnu/Mysql与openGauss的性能视图比较.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/zongyi/openGauss学习心得.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/二两烧麦/原来openGauss可以这样维护.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/企鹅圈/【我与openGauss的故事】如何管理数据库安全(第一部分).md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/大数据模型/openGauss的数据处理能力调优实践.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/宥谦/openGauss 6.0.0-RC1新特性：一站式交互安装初体验.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/尼尔福斯/【openGauss技术文档】openGauss极致RTO日志处理流程简介.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/第五届opengauss/基于DAS管理云数据库GaussDB(for openGauss)的一些操作.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/肖小可爱乐乐/观测openGauss的行组、页、数据类型三者的关系.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/金子/记录一次openGauss空间膨胀的故障排查.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/风一样自由/openGauss 6.0.0-RC1 dataVec向量数据库测试.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/风一样自由/openGauss 6.0.0-RC1逻辑复制特性测试.md": {
+    "lastmod": 0,
+    "changefreq": "yearly"
+  },
+  "zh/blogs/鱿年年/2022-10-09-【我和openGauss的故事】—初闻不识，久知细读。-01.md": {
+    "lastmod": 1688627118000,
+    "changefreq": "yearly"
   },
   "zh/brand/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/call-for-meetup/collect/index.md": {
-    "lastmod": 1792699934000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/call-for-meetup/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/certification/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/charter/index.md": {
     "lastmod": 1795438552000,
     "changefreq": "daily"
   },
   "zh/community/meetup-form/index.md": {
-    "lastmod": 1793686596000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/compatibility/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/conduct/index.md": {
     "lastmod": 1786099617000,
@@ -572,20 +3592,20 @@
     "changefreq": "weekly"
   },
   "zh/contribution/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/cookies/index.md": {
     "lastmod": 1789437410000,
     "changefreq": "monthly"
   },
   "zh/cve/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/cve/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/data-sharing-with-third-parties/index.md": {
     "lastmod": 1789350182000,
@@ -596,8 +3616,8 @@
     "changefreq": "daily"
   },
   "zh/download/finance/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/download/index.md": {
     "lastmod": 1795438552000,
@@ -607,20 +3627,292 @@
     "lastmod": 1790759427000,
     "changefreq": "monthly"
   },
+  "zh/events/2020-09-25/bootcamp.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2020-12-19/meetup.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2020-12-25/meetup.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-01-15/2021-01-15-PostgreSQL.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-01-16/postgreSQL.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-01-23/meetup.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-01-28/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-03-26/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-03-30/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-04-17/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-04-18/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-05-28/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-05-29/meetup.md": {
+    "lastmod": 1765502438000,
+    "changefreq": "monthly"
+  },
+  "zh/events/2021-05-31/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-06-21/sigmod.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-06-25/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-06-28/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-07-15/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-07-20/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-08-01/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-08-16/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2021-08-17/findBug.md": {
+    "lastmod": 1788017833000,
+    "changefreq": "monthly"
+  },
+  "zh/events/2022-04-23/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-04-24/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-06-15/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-06-16/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-08-25/Meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-08-26/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-09-05/findBug.md": {
+    "lastmod": 1788017833000,
+    "changefreq": "monthly"
+  },
+  "zh/events/2022-09-10/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-09-13/meetup.md": {
+    "lastmod": 1667440770000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-09-19/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-10-13/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-10-24/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2022-10-28/Meetup.md": {
+    "lastmod": 1688990568000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-03-17/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-03-20/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-06-30/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-07-05/index.md": {
+    "lastmod": 1788017833000,
+    "changefreq": "monthly"
+  },
+  "zh/events/2023-08-25/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-08-26/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-09-11/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-09-18/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-09-21/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-09-26/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-10-13/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-10-17/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-11-04/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2023-11-06/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-03-16/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-03-22/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-04-10/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-04-16/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-05-24/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-05-27/meetup.md": {
+    "lastmod": 1765364687000,
+    "changefreq": "monthly"
+  },
+  "zh/events/2024-07-19/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-09-07/meetup.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-10-15/index.md": {
+    "lastmod": 1729164681000,
+    "changefreq": "yearly"
+  },
+  "zh/events/2024-11-15/meetup.md": {
+    "lastmod": 1774681109000,
+    "changefreq": "monthly"
+  },
+  "zh/events/2026-07-10/meetup.md": {
+    "lastmod": 1783333332000,
+    "changefreq": "monthly"
+  },
+  "zh/events/hdc.2021.developer.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
+  "zh/events/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
+  "zh/events/list/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
+  "zh/events/meetLookBack-chengdu.md": {
+    "lastmod": 1667440770000,
+    "changefreq": "yearly"
+  },
+  "zh/events/meetLookBack.md": {
+    "lastmod": 1667440770000,
+    "changefreq": "yearly"
+  },
+  "zh/events/meetup.md": {
+    "lastmod": 1667440770000,
+    "changefreq": "yearly"
+  },
+  "zh/events/meetupChengdu.md": {
+    "lastmod": 1667440770000,
+    "changefreq": "yearly"
+  },
+  "zh/events/summer2021.md": {
+    "lastmod": 1729763779000,
+    "changefreq": "yearly"
+  },
   "zh/faq/index.md": {
     "lastmod": 1747728901000,
     "changefreq": "yearly"
   },
   "zh/finance/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/honor/index.md": {
-    "lastmod": 1792699934000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795576344000,
     "changefreq": "daily"
   },
   "zh/internship/index.md": {
@@ -632,20 +3924,960 @@
     "changefreq": "monthly"
   },
   "zh/member/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1789283457000,
+    "changefreq": "monthly"
   },
   "zh/member/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1792979561000,
+    "changefreq": "monthly"
   },
   "zh/migration/case/index.md": {
     "lastmod": 1718330743000,
     "changefreq": "yearly"
   },
   "zh/migration/index.md": {
-    "lastmod": 1792699934000,
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
+  },
+  "zh/news/2020-03-20/20200320.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2020-07-01/20200701.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2020-10-12/20201012.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2020-12-31/20201231.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-01-07/cloudsbrain.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-03-01/20210301.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-03-06/20210306.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-03-11/20210311.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-03-23/superMap.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-01/20210401.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-07/20210401.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-09/20210409.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-12/20210412.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-14/20210414.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-16/20210416.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-22/20210422.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-24/20210424.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-27/20210427.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-28/20210301.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-29/20210429.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-04-30/20210430.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-05-08/20210508.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-05-10/20210510.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-05-20/20210520.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-05-21/20210521.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-05-25/20210525.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-05-28/20210528.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-06-03/20210528.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-06-08/20210608.md": {
+    "lastmod": 1788510474000,
     "changefreq": "monthly"
+  },
+  "zh/news/2021-06-10/20210610.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-06-16/20210616.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-06-23/20210623.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-06-24/20210624.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-06-29/20210629.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-06/20210706.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-09/20210709.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-12/20210712.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-15/20210715.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-20/20210720.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-22/20210720.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-23/20210723.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-28/20210728.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-07-30/20210730.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-05/20210805.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-06/20210806.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-10/20210810.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-11/20210811.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-12/20210812.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-13/20210813.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-20/20210820.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-23/20210823.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-08-25/20210825.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-04/20210904.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-06/20210906.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-08/20210908.md": {
+    "lastmod": 1788510474000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2021-09-09/20210909.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-10/20210910.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-25/20210925.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-28/20210928.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-09-30/20210930.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-10-08/20211008.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-10-21/20211021.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-10-27/20211027.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-10-28/20211028.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-02/20211102.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-05/20211105.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-11/2021111.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-17/2021117.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-22/2021122.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-28/2021128.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-11-29/2021129.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-03/20211203.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-06/20211206.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-17/20211217.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-23/20211223.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-28-1/20211228.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-28/20211228.md": {
+    "lastmod": 1669877177000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2021-12-29/20211229.md": {
+    "lastmod": 1765804321000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2021-12-30/20211230.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-01-07/20220107.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-01-10/20220110.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-01-24/20220124.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-02-10/20200210.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-03-01/20220301.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-03-15/20220315.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-03-17/20220317.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-04-01/20220401.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-04-02/20220402.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-04-13/20220413.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-04-26/20220426.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-04-29/20220429.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-05-11/20220511.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-05-18/20220518.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-05-23/20220523.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-05-25/20220525.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-05-30/20220530.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-06-02/20220602.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-06-10/20220610.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-06-15/20220615.md": {
+    "lastmod": 1788510474000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2022-06-27/20220627.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-07-01/20220701.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-07-15/20220715.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-07-18/20220718.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-07-27/20220727.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-04/20220804.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-05/20220805.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-08/20220808.md": {
+    "lastmod": 1667976288000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-16/20220816.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-17/20220817.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-19/20220819.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-23/20220823.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-24/20220824.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-08-29/20220829.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-01/20220901.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-02/20220902.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-07/20220907.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-15/20220915.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-16/20220916.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-21/20220921.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-27/20220927.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-28/20220928.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-09-30/20220930.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-10-08/20221008.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-10-09/20221009.md": {
+    "lastmod": 1667383971000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-10-26/index.md": {
+    "lastmod": 1667896706000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-10-31/index.md": {
+    "lastmod": 1667896706000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-11-02/index.md": {
+    "lastmod": 1667896706000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-11-09/index.md": {
+    "lastmod": 1671177230000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-11-16/index.md": {
+    "lastmod": 1671177230000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-11-29/index.md": {
+    "lastmod": 1671177230000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2022-12-05/index.md": {
+    "lastmod": 1671177230000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-01-04/20230104.md": {
+    "lastmod": 1676624479000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-01-10/index.md": {
+    "lastmod": 1676624479000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-01-12/index.md": {
+    "lastmod": 1676624479000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-01-16/index.md": {
+    "lastmod": 1676624479000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-01-18/index.md": {
+    "lastmod": 1676624479000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-01-20/index.md": {
+    "lastmod": 1676624479000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-02-21/index.md": {
+    "lastmod": 1679632466000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-02-22/index.md": {
+    "lastmod": 1679566741000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-02-24/index.md": {
+    "lastmod": 1679566741000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-02-25/index.md": {
+    "lastmod": 1711416200000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-03-07/index.md": {
+    "lastmod": 1679566741000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-03-08/index.md": {
+    "lastmod": 1679566741000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-03-10/index.md": {
+    "lastmod": 1699954602000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-03-14/index.md": {
+    "lastmod": 1679566741000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-03-31/index.md": {
+    "lastmod": 1699954602000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-04-10/index.md": {
+    "lastmod": 1682394231000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-04-19/index.md": {
+    "lastmod": 1683270587000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-05-26/index.md": {
+    "lastmod": 1690881945000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-06-06/index.md": {
+    "lastmod": 1690881945000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-06-30/index.md": {
+    "lastmod": 1690881945000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-08-18/index.md": {
+    "lastmod": 1692588376000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-09-25/index.md": {
+    "lastmod": 1696921213000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-09-28/index.md": {
+    "lastmod": 1699954602000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-10-20/index.md": {
+    "lastmod": 1700883728000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-11-03/index.md": {
+    "lastmod": 1701050167000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-11-10/index.md": {
+    "lastmod": 1700883728000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-11-15/index.md": {
+    "lastmod": 1700883728000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-11-17/index.md": {
+    "lastmod": 1765364687000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2023-11-21/index.md": {
+    "lastmod": 1700883728000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-12-20/index.md": {
+    "lastmod": 1703038132000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-12-29/index.md": {
+    "lastmod": 1704443836000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2023-12-30/index.md": {
+    "lastmod": 1765364687000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2024-01-02/index.md": {
+    "lastmod": 1708239010000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-01-11/index.md": {
+    "lastmod": 1721615056000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-01-19/index.md": {
+    "lastmod": 1739965295000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-02-01/index.md": {
+    "lastmod": 1711416200000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-02-02/index.md": {
+    "lastmod": 1708241511000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-03-21/index.md": {
+    "lastmod": 1711076989000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-03-30/index.md": {
+    "lastmod": 1711798138000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-04-25/index.md": {
+    "lastmod": 1721032666000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-05-09/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-05-14/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-05-15/index.md": {
+    "lastmod": 1765364687000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2024-05-29/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-06-21/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-06-24/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-06-28/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-07-02/index.md": {
+    "lastmod": 1720757141000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-08-14/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2024-08-15/index.md": {
+    "lastmod": 1739965295000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-09-30/index.md": {
+    "lastmod": 1727662131000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2024-12-25-306/index.md": {
+    "lastmod": 1739965295000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2025-01-16/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-01-22/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-02-05-601/index.md": {
+    "lastmod": 1783497569000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-02-19/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-02-25/index.md": {
+    "lastmod": 1788935772000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-03-31/index.md": {
+    "lastmod": 1743412896000,
+    "changefreq": "yearly"
+  },
+  "zh/news/2025-05-06/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-05-29/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-06-27/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-06-30/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-07-15-602/index.md": {
+    "lastmod": 1765364687000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-07-23/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-09-09/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-09-16/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-09-17/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-09-19/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-09-30/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-12-30-505/index.md": {
+    "lastmod": 1767081498000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-12-30-603/index.md": {
+    "lastmod": 1767493828000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2025-12-31/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-01-16/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-01-27/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-03-18/20260318_Call for Meetup.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-04-01/openGauss 7.0.0-RC3.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-04-14/20260414_CCF.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-04-15/0415_March Monthly Report.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-04-30/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-11/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-12/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-14/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-15-605/index.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-15/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-23/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-05-27/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-06-01/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-06-05/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-06-08/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-06-26/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-06-27/new.md": {
+    "lastmod": 1783569980000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-03/new.md": {
+    "lastmod": 1785415567000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-07/new.md": {
+    "lastmod": 1783675193000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-13/new.md": {
+    "lastmod": 1785415567000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-14/new.md": {
+    "lastmod": 1784170931000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-15/new.md": {
+    "lastmod": 1785415567000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-24/new.md": {
+    "lastmod": 1785415567000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-27/new.md": {
+    "lastmod": 1785415567000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-07-29/new.md": {
+    "lastmod": 1785415567000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-08-30/index.md": {
+    "lastmod": 1787993844000,
+    "changefreq": "monthly"
+  },
+  "zh/news/2026-09-03/index.md": {
+    "lastmod": 1794389863000,
+    "changefreq": "weekly"
+  },
+  "zh/news/2026-10-10/index.md": {
+    "lastmod": 1794389863000,
+    "changefreq": "weekly"
+  },
+  "zh/news/2026-11-10/index.md": {
+    "lastmod": 1794982113000,
+    "changefreq": "weekly"
+  },
+  "zh/news/index.md": {
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/notifications/index.md": {
     "lastmod": 1795438552000,
@@ -656,8 +4888,8 @@
     "changefreq": "weekly"
   },
   "zh/ogsp/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/online-communication/index.md": {
     "lastmod": 1795438552000,
@@ -672,20 +4904,20 @@
     "changefreq": "monthly"
   },
   "zh/quick-start/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/search/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/security-advisories/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/security-advisories/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/sig/AI.md": {
     "lastmod": 1795438552000,
@@ -804,20 +5036,20 @@
     "changefreq": "daily"
   },
   "zh/summit/devday2022/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/devday2023/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/devday2024/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/devday2025/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/devday2025/legal/index.md": {
     "lastmod": 1749538089000,
@@ -828,55 +5060,55 @@
     "changefreq": "yearly"
   },
   "zh/summit/summit2021/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/summit2022/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/summit2023/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/summit2024/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/summit2025/index.md": {
-    "lastmod": 1793686596000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/summit/summit2026/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795576344000,
     "changefreq": "daily"
   },
   "zh/team-up/form/index.md": {
-    "lastmod": 1793686596000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/team-up/index.md": {
     "lastmod": 1792699934000,
     "changefreq": "monthly"
   },
   "zh/tools/index.md": {
-    "lastmod": 1794293070000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/training/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795414850000,
     "changefreq": "daily"
   },
   "zh/training/signup/ogca/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795414850000,
     "changefreq": "daily"
   },
   "zh/training/signup/ogce/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795414850000,
     "changefreq": "daily"
   },
   "zh/training/signup/ogcp/index.md": {
-    "lastmod": 1795438552000,
+    "lastmod": 1795414850000,
     "changefreq": "daily"
   },
   "zh/user-practice/bigbusiness/caizhengting/index.md": {
@@ -1076,8 +5308,8 @@
     "changefreq": "yearly"
   },
   "zh/user-practice/index.md": {
-    "lastmod": 1794905301000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/user-practice/internet/dingding/index.md": {
     "lastmod": 1747728901000,
@@ -1132,15 +5364,15 @@
     "changefreq": "monthly"
   },
   "zh/video/detail/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/video/index.md": {
-    "lastmod": 1793602069000,
-    "changefreq": "weekly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   },
   "zh/vulnerability-management/index.md": {
-    "lastmod": 1790152870000,
-    "changefreq": "monthly"
+    "lastmod": 1795414850000,
+    "changefreq": "daily"
   }
 }

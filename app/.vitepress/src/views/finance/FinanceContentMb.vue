@@ -8,7 +8,7 @@ import IconMessage from '~icons/app/icon-message.svg';
 
 import cardIllustration from '@/assets/illustrations/financial.png';
 
-import financial from '@/data/financial';
+import financial, { financeCaseList } from '~@/data/finance/content-bridge';
 
 import { useI18n } from '@/i18n';
 import { OButton } from '@opensig/opendesign';
@@ -31,23 +31,23 @@ const handleChange = (val: any) => {
 <template>
   <div class="finance">
     <section class="section">
-      <h2 v-for="item in financial.zh.version.title.split('：')" :key="item" class="section-title">
+      <h2 v-for="item in financial.version.title.split('：')" :key="item" class="section-title">
         {{ item }}
       </h2>
 
       <div class="section-content">
-        <p v-for="item in financial.zh.version.descs" :key="item" class="section-desc">
+        <p v-for="item in financial.version.descs" :key="item" class="section-desc">
           {{ item }}
         </p>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">{{ financial.zh.advantages.title }}</h2>
+      <h2 class="section-title">{{ financial.advantages.title }}</h2>
 
       <ul class="advantages">
-        <li v-for="item in financial.zh.advantages.lists" :key="item.feature" class="advantage-item">
-          <img :src="isLight ? item.img : item.img_dark" alt="" />
+        <li v-for="item in financial.advantages.lists" :key="item.feature" class="advantage-item">
+          <img :src="isLight ? item.img_light : item.img_dark" alt="" />
           <p class="feature">{{ item.feature }}</p>
           <p class="feature-desc">{{ item.desc }}</p>
         </li>
@@ -55,58 +55,58 @@ const handleChange = (val: any) => {
     </section>
 
     <section class="section">
-      <h2 class="section-title">{{ financial.zh.technologies.title }}</h2>
+      <h2 class="section-title">{{ financial.technologies.title }}</h2>
 
-      <el-collapse v-for="(item, index) in financial.zh.technologies.tab_lists" :key="item.title" v-model="activeNames" @change="handleChange">
+      <el-collapse v-for="(item, index) in financial.technologies.tab_lists" :key="item.title" v-model="activeNames" @change="handleChange">
         <el-collapse-item v-if="index === 0" :title="item.title" :name="index + ''">
           <div class="tab-content">
             <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
 
-            <img class="storage" :src="isLight ? item.img : item.img_dark" alt="" />
+            <img class="storage" :src="isLight ? item.img_light : item.img_dark" alt="" />
           </div>
         </el-collapse-item>
 
         <el-collapse-item v-if="index === 1" :title="item.title" :name="index + ''">
           <div class="tab-content">
             <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
-            <img class="capability" :src="isLight ? item.img : item.img_dark" alt="" />
+            <img class="capability" :src="isLight ? item.img_light : item.img_dark" alt="" />
           </div>
         </el-collapse-item>
 
         <el-collapse-item v-if="index === 2" :title="item.title" :name="index + ''">
           <div class="tab-content">
             <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
-            <img class="scale-out" :src="isLight ? item.img : item.img_dark" alt="" />
+            <img class="scale-out" :src="isLight ? item.img_light : item.img_dark" alt="" />
           </div>
         </el-collapse-item>
 
         <el-collapse-item v-if="index === 3" :title="item.title" :name="index + ''">
           <div class="tab-content">
             <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
-            <img class="db-mind" :src="isLight ? item.img : item.img_dark" alt="" />
+            <img class="db-mind" :src="isLight ? item.img_light : item.img_dark" alt="" />
           </div>
         </el-collapse-item>
       </el-collapse>
     </section>
 
     <section class="section">
-      <h2 class="section-title">{{ financial.zh.cases.title }}</h2>
+      <h2 class="section-title">{{ financial.cases.title }}</h2>
 
       <div class="card-box">
-        <OCard v-for="card in financial.zh.cases.case_list" :key="card.name">
+        <OCard v-for="card in financeCaseList" :key="card.path">
           <div class="card-left">
-            <p class="card-title">{{ card.name }}</p>
+            <p class="card-title">{{ card.company }}</p>
 
-            <p class="card-desc">{{ card.desc }}</p>
+            <p class="card-desc">{{ card.summary }}</p>
 
             <div class="btn-box">
-              <OButton color="primary" round="0px" variant="solid" size="medium" :href="`/${lang}${card.detailLink}`" target="_blank" class="more-btn">
+              <OButton color="primary" round="0px" variant="solid" size="medium" :href="`/${card.path}`" target="_blank" class="more-btn">
                 {{ i18n.finance.CASE_DETAIL }}
                 <template #suffix>
                   <IconArrowRight class="btn-icon" />
                 </template>
               </OButton>
-              <OButton :href="card.officialLink" round="0px" size="medium" class="website-btn" target="_blank" rel="noopener noreferrer">
+              <OButton v-if="card.officialPath" :href="card.officialPath" round="0px" size="medium" class="website-btn" target="_blank" rel="noopener noreferrer">
                 {{ i18n.finance.OFFICIAL_WEBSITE }}
                 <template #suffix>
                   <IconArrowRight class="btn-icon" />
@@ -118,7 +118,7 @@ const handleChange = (val: any) => {
           <div class="card-right">
             <img :src="cardIllustration" alt="" />
 
-            <p>{{ card.type }}</p>
+            <p>{{ card.industry }}</p>
           </div>
         </OCard>
       </div>
@@ -132,22 +132,22 @@ const handleChange = (val: any) => {
     </section>
 
     <section class="section">
-      <h2 class="section-title">{{ financial.zh.interaction.title }}</h2>
+      <h2 class="section-title">{{ financial.interaction.title }}</h2>
 
       <div class="interaction-card">
         <OIcon><IconMessage /></OIcon>
 
         <div class="card-content">
-          <p>{{ financial.zh.interaction.card_title }}</p>
-          <a :href="financial.zh.interaction.jumpLink" target="_blank" rel="noopener noreferrer">
-            <span>{{ financial.zh.interaction.card_desc }}</span>
+          <p>{{ financial.interaction.card_title }}</p>
+          <a :href="financial.interaction.jump_link" target="_blank" rel="noopener noreferrer">
+            <span>{{ financial.interaction.card_desc }}</span>
           </a>
         </div>
       </div>
     </section>
 
     <section class="section-1">
-      <h2 class="section-title">{{ financial.zh.download.title }}</h2>
+      <h2 class="section-title">{{ financial.download.title }}</h2>
 
       <div class="version-download">
         <p class="experience">{{ i18n.finance.EXPERIENCE }}</p>

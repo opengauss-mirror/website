@@ -1,0 +1,1726 @@
+# Organization page data (shared by /en/member/ list page and member/detail/ former board page)
+#
+# page_title: page title (banner)
+# git_text: "go to repo" link text
+# email_text: mailing list label
+# namel_text: core members label
+# view_board: bottom button text on board section
+# board_text: former board page label
+#
+# member_list: organization groups (page anchor tab order)
+#   name: group name (tab text)
+#   id: anchor id (scroll-spy dependency, do not change)
+#   git_path: repo link (optional)
+#   email: org mailing list (optional)
+#   name_text: member list caption (optional)
+#   list: members (pre-sorted: chair first, then by zh company pinyin; keep zh/en in same order)
+#     img: avatar (relative ./images/ path)
+#     name: display name
+#     title: role (optional)
+#     company: affiliation (\n = line break)
+#     email: email (optional)
+#     wider: style flag for long names (value: wider)
+#   children: sub-groups (mutually exclusive with list); last item is a CTA block:
+#       other/other1/other2: user-group invitation texts
+#       email: application email
+#
+# member_list_old: former boards (member/detail/), same fields as member_list
+
+page_title: Organization
+git_text: Go to AtomGit home page
+email_text: 'Mailing List:'
+namel_text: Core Members
+view_board: View Former Board of Directors
+board_text: Former Board of Directors
+
+# member_list: organization groups (tab order: Advisory Committee/Board/UC/TC/BC/Secretariat/User Group)
+member_list:
+  - name: Advisory Committee
+    id: counselor
+    list:
+      - img: ./images/panyan.png
+        name: Yan Pan
+        company: Director of the Software Institute of the CIC
+      - img: ./images/zhouaoying.png
+        name: Aoying Zhou
+        company: Professor, School of Data, East China Normal University，Executive Director of CCF
+      - img: ./images/zhengweimin.png
+        name: Weimin Zheng
+        company: Academician of Chinese Academy of Engineering
+      - img: ./images/jiangdayong.png
+        name: Dayong Jiang
+        company: Deputy Chief Engineer, Institute of Software, Chinese Academy of Sciences
+      - img: ./images/wangxiaoyun.png
+        name: Xiaoyun Wang
+        company: Academician of Chinese Academy of Sciences
+      - img: ./images/chenguo.png
+        name: Guo Chen
+        company: Dupty Gerneral Manager , China Mobile Information Technology Co., Ltd.
+  - name: Board
+    id: board
+    git_path: https://atomgit.com/opengauss/board
+    email: board@opengauss.org
+    name_text: Board of Directors
+    list:
+      - img: ./images/xiongwei.png
+        name: Wei Xiong
+        title: Chair
+        company: Huawei
+        email: xiongwei888@huawei.com
+      - img: ./images/caiyajie.png
+        name: jikey.cai
+        title: Secretary General
+        company: Huawei
+        email: jikey.cai@huawei.com
+      - img: ./images/wanghaitao.png
+        name: Haitao Wang
+        title: Director
+        company: SuperMap Software Co., Ltd.
+        email: wanghaitao@supermap.com
+      - img: ./images/xiaofeng.png
+        name: Feng Xiao
+        title: Director
+        company: Vastbase
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/hezhenyan.png
+        name: Zhenyan He
+        title: Director
+        company: xFusion
+        email: hezhenyan@xfusion.com
+      - img: ./images/mingyz.png
+        name: Yuzhuo Ming
+        title: Director
+        company: xugu
+        email: mingyz@xugudb.com
+      - img: ./images/sunguorong.png
+        name: Guorong Sun
+        title: Director
+        company: CCB Fintech
+        email: informixer@163.com
+      - img: ./images/guozhijun.png
+        name: Zhijun Guo
+        title: Director
+        company: Bank of Communications Co., Ltd.
+        email: guo.zj@bankcomm.com
+      - img: ./images/liuchen.png
+        name: Chen Liu
+        title: Director
+        company: Jd.Com, Inc
+        email: liuchen12@jd.com
+      - img: ./images/liguoliang.png
+        name: Guoliang Li
+        title: Director
+        company: Tsinghua University
+        email: andyli1@huawei.com
+      - img: ./images/zhouzhengde.png
+        name: Zhengde Zhou
+        title: Director
+        company: Sangfor Technologies Inc
+        email: zhouzhengde@sangfor.com.cn
+      - img: ./images/zhangyi.png
+        name: Yi Zhang
+        title: Director
+        company: General Data Technology Co.,LTD
+        email: zhangyi@gbase.cn
+      - img: ./images/guyunsu.png
+        name: Yunsu Gu
+        title: Director
+        company: shentongdata
+        email: guyunsu@shentongdata.com
+      - img: ./images/lipeiyuan.png
+        name: Peiyuan Li
+        title: Director
+        company: e Cloud
+        email: lipeiyuan@chinatelecom.cn
+      - img: ./images/zhouweiran.png
+        name: Weiran Zhou
+        title: Director
+        company: Industrial Bank CO.,LTD
+        email: zhouwr@cib.com.cn
+      - img: ./images/gaiguoqiang.png
+        name: Guoqiang Gai
+        title: Director
+        company: enmotech
+        email: eygle@enmotech.com
+      - img: ./images/tianyongjiang.png
+        name: Yongjiang Tian
+        title: Director
+        company: China Merchants Bank
+        email: tianyongjiang@cmbchina.com
+      - img: ./images/liujing.png
+        name: Jin Liu
+        title: Director
+        company: China National Offshore Oil Corporation
+        email: liujing6@cnooc.com.cn
+      - img: ./images/xubing.png
+        name: Bing Xu
+        title: Director
+        company: CHINA COMMUNICATIONS CONSTRUCTION
+        email: xubing@ccccltd.cn
+      - img: ./images/zhongxin.png
+        name: Xin Zhong
+        title: Director
+        company: China United Network Communications Limited
+        email: zhongx59@chinaunicom.cn
+      - img: ./images/hejiajia.png
+        name: Jiajia He
+        title: Director
+        company: Postal Savings Bank of China Co., Ltd.
+        email: hejiajia@psbcoa.com.cn
+  - name: User Committee
+    id: uc
+    git_path: https://atomgit.com/opengauss/uc
+    email: uc@opengauss.org
+    name_text: UC Members
+    list:
+      - img: ./images/xiaofeng.png
+        name: Feng Xiao
+        title: Chair
+        company: Vastbase
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/hanzhaoxia.png
+        name: Zhaoxia Han
+        title: Member
+        company: SuperMap Software Co., Ltd.
+        email: hanzhaoxia@supermap.com
+      - img: ./images/zhangquan.png
+        name: Quan Zhang
+        title: Member
+        company: Beijing Tongtech Co.,Ltd.
+        email: zhangquan@tongtech.com
+      - img: ./images/wangxiaotao.png
+        name: Xiaotao Wang
+        title: Member
+        company: xFusion
+        email: wangxiaotao@xfusion.com
+      - img: ./images/yanht.png
+        name: Haiting Yan
+        title: Member
+        company: xugu
+        email: yanHT@xugudb.com
+      - img: ./images/lihongju.png
+        name: Hongju Li
+        title: Member
+        company: FiberHome Telecommunication Technologies Co., Ltd.
+        email: lhjnjnu@sina.com
+      - img: ./images/huangxianru.png
+        name: Xianru Huang
+        title: Member
+        company: Huawei
+        email: huangxianru@huawei.com
+      - img: ./images/yangzhenquan.png
+        name: Zhenquan Yang
+        title: Member
+        company: Sichuan Changhong Electronic Holding Group Co., Ltd.
+        email: zhenquan1.yang@changhong.com
+      - img: ./images/huangnan.png
+        name: Nan Huang
+        title: Member
+        company: General Data Technology Co.,LTD
+        email: huangnan@gbase.cn
+      - img: ./images/gengqiang.png
+        name: Qiang Geng
+        title: Member
+        company: shentongdata
+        email: gengqiang@shentongdata.com
+      - img: ./images/dashimin.png
+        name: Shimin Da
+        title: Member
+        company: Industrial Bank Co., Ltd.
+        email: dashimin@cib.com.cn
+      - img: ./images/raohaoquan.png
+        name: Haoquan Rao
+        title: Member
+        company: Postal Savings Bank of China Co., Ltd.
+        email: rhqjy@126.com
+      - img: ./images/sunpeiyuan.png
+        name: Peiyuan Sun
+        title: Member
+        company: enmotech
+        email: peiyuan.sun@enmotech.com
+      - img: ./images/liutianyu.png
+        name: Tianyu Liu
+        title: Member
+        company: The People's Insurance Company (Group) Of China Limited
+        email: liutianyu01@picc.com.cn
+      - img: ./images/cuikaifeng.png
+        name: Kaifeng Cui
+        title: Member
+        company: China Mobile Communications Group Co.,Ltd
+        email: 13810767894@139.com
+  - name: Technical Committee (TC)
+    id: tc
+    git_path: https://atomgit.com/opengauss/tc
+    email: tc@opengauss.org
+    name_text: TC Members
+    list:
+      - img: ./images/liguoliang.png
+        name: Guoliang Li
+        title: Chair
+        email: andyli1@huawei.com
+      - img: ./images/zhangchengwei.png
+        name: Chengwei Zhang
+        title: Member
+        email: flashspy@hotmail.com
+      - img: ./images/chendong.png
+        name: Dong Chen
+        title: Member
+        email: 1209756284@qq.com
+      - img: ./images/guangang.png
+        name: Gang Guan
+        title: Member
+        email: guangang@vastadata.com.cn
+      - img: ./images/yanghao.png
+        name: Hao Yang
+        title: Member
+        email: yanghao37@huawei.com
+      - img: ./images/zhujinwei.png
+        name: Jinwei Zhu
+        title: Member
+        email: zhujinwei@huawei.com
+      - img: ./images/pengjiong.png
+        name: Jiong Peng
+        title: Member
+        email: pengjiong1@huawei.com
+      - img: ./images/wanglei.png
+        name: Lei Wang
+        title: Member
+        email: wanglei110@huawei.com
+      - img: ./images/quemingjian.png
+        name: Mingjian Que
+        title: Member
+        email: quemingjian2@huawei.com
+      - img: ./images/wumingyuan2.png
+        name: Mingyuan Wu
+        title: Member
+        email: wumingyuan@gbase.cn
+      - img: ./images/chaipeng.png
+        name: Peng Chai
+        title: Member
+        email: chaip3@chinaunicom.cn
+      - img: ./images/xiongqin.png
+        name: Qin Xiong
+        title: Member
+        email: xiongqin3@huawei.com
+      - img: ./images/zhouqin.png
+        name: Qin Zhou
+        title: Member
+        email: zhouqin@supermap.com
+      - img: ./images/herui.png
+        name: Rui He
+        title: Member
+        email: he.rui@139.com
+      - img: ./images/lishifu.png
+        name: Shifu Li
+        title: Member
+        email: lishifu@huawei.com
+      - img: ./images/wangwei.png
+        name: Wei Wang
+        title: Member
+        email: wangwei5@huawei.com
+      - img: ./images/weikewei.png
+        name: Weike Wei
+        title: Member
+        email: weikewei@chinamobile.com
+      - img: ./images/yangweiqiang.png
+        name: Weiqiang Yang
+        title: Member
+        email: wqyang@cmbchina.com
+      - img: ./images/xiongxiaojun.png
+        name: Xiaojun Xiong
+        title: Member
+        email: xiong_xiaojun@yeah.net
+      - img: ./images/liuyongsheng.png
+        name: Yongsheng Liu
+        title: Member
+        email: Liuyongsheng@shentongdata.com
+      - img: ./images/zhouzhaoqi.png
+        name: Zhaoqi Zhou
+        title: Member
+        email: zhouzhaoqi1@huawei.com
+  - name: Brand Committee
+    id: bc
+    git_path: https://atomgit.com/opengauss/bc
+    email: bc@opengauss.org
+    name_text: BC Members
+    list:
+      - img: ./images/liangbing11.png
+        name: Bing Liang
+        title: Chair
+        company: Huawei
+        email: liangbing11@huawei.com
+      - img: ./images/wangdan2.png
+        name: Dan Wang
+        title: Member
+        company: SuperMap Software Co., Ltd.
+        email: wangdan@supermap.com.cn
+      - img: ./images/baiyue.png
+        name: Yue Bai
+        title: Member
+        company: Vastbase
+        email: baiyue@vastdata.com.cn
+      - img: ./images/songxuedong.png
+        name: Xuedong Song
+        title: Member
+        company: xFusion
+        email: xuedong0sox@qq.com
+      - img: ./images/huangyuanxia.png
+        name: Yuanxia Huang
+        title: Member
+        company: xugu
+        email: huangyuanxia@xugudb.com
+      - img: ./images/wangkaihui.png
+        name: Kaihui Wang
+        title: Member
+        company: Huawei
+        email: wangkaihui4@huawei.com
+      - img: ./images/zhangyong05.png
+        name: Yong Zhang
+        title: Member
+        company: Tsinghua University
+        email: zhangyong05@tsinghua.edu.cn
+      - img: ./images/wangwei3.png
+        name: Wei Wang
+        title: Member
+        company: General Data Technology Co.,LTD
+        email: wangwei1@gbase.cn
+      - img: ./images/maoyaming.png
+        name: Yaming Mao
+        title: Member
+        company: shentongdata
+        email: maoyaming@shentongdata.com
+      - img: ./images/wangxiao.png
+        name: Xiao Wang
+        title: Member
+        company: enmotech
+        email: xiao.wang@enmotech.com
+      - img: ./images/zhangwz95.png
+        name: Wenzhao Zhang
+        title: Member
+        company: China United Network Communications Limited
+        email: zhangwz95@chinaunicom.cn
+      - img: ./images/zhaoxiaomin.jpg
+        name: Xiaomin Zhao
+        title: Member
+        company: China Mobile Communications Group Co.,Ltd
+        email: zhaoxiaomin@chinamobile.com
+  - name: Secretariat
+    id: secretariat
+    name_text: Secretariat Members
+    list:
+      - img: ./images/caiyajie.png
+        name: Yajie Cai
+        title: Secretary General
+        email: jikey.cai@huawei.com
+      - img: ./images/wangjiang.png
+        name: Jiang Wang
+        title: Executive Secretary
+        email: wangjiang16@huawei.com
+      - img: ./images/huangxianru.png
+        name: Xianru Huang
+        title: Executive Secretary
+        email: huangxianru@huawei.com
+      - img: ./images/sunshuang.png
+        name: Shuang Sun
+        title: Executive Secretary
+        email: sunshuang18@huawei.com
+      - img: ./images/wangkaihui.png
+        name: Kaihui Wang
+        title: Executive Secretary
+        email: wangkaihui4@huawei.com
+      - img: ./images/zhangwei.png
+        name: Wei Zhang
+        title: Legal Expert
+        email: platform.zhang@huawei.com
+  - name: User Group (oGUG)
+    id: ogug
+    children:
+      - name: ShenZhen User Group
+        id: ShenZhen
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ShenZhen
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/lijine.png
+            name: Jinge Li
+            title: Organizer
+            company: VASTDATA
+            email: lije@vastdata.com.cn
+          - img: ./images/zhubin.png
+            name: Bin Zhu
+            title: Member
+            company: HUAWEI
+            email: zhubin6@huawei.com
+          - img: ./images/wangmingyue.png
+            name: Mingyue Wang
+            title: Member
+            company: VASTDATA
+            email: wangmy@vastdata.com.cn
+          - img: ./images/lingen.png
+            name: Gen Lin
+            title: Ambassador
+            company: VASTDATA
+            email: lingen@vastdata.com.cn
+          - img: ./images/tianwengang.png
+            name: Wengang Tian
+            title: Ambassador
+            company: HUAWEI
+            email: tianwengang@huawei.com
+          - img: ./images/lisihao.png
+            name: Sihao Li
+            title: Ambassador
+            company: HUAWEI
+            email: sean.lisihao@huawei.com
+          - img: ./images/xiongxiaojun.png
+            name: Xiaojun Xiong
+            title: Ambassador
+            company: HUAWEI
+            email: xiongxiaojun2@huawei.com
+          - img: ./images/zhoujun.png
+            name: Jun Zhou
+            title: Ambassador
+            company: CVTE
+            email: zhoujun@cvte.com
+      - name: BeiJing User Group
+        id: BeiJing
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/BeiJing
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zhouzhi.png
+            name: Zhi Zhou
+            title: Organizer
+            company: Beijing Kunpeng Joint Innovation Center
+            email: zhi.zhou@huawei.com
+          - img: ./images/wangxiao.png
+            name: Xiao Wang
+            title: Member
+            company: ENMOTECH
+            email: xiao.wang@enmotech.com
+          - img: ./images/yujiang.png
+            name: Jiang Yu
+            title: Member
+            company: VASTDATA
+            email: yujiang@vastdata.com.cn
+          - img: ./images/jiangdianbin.png
+            name: Dianbin Jiang
+            title: Ambassador
+            company: ENMOTECH
+            email: dianbin.jiang@enmotech.com
+          - img: ./images/zhangwanchuan.png
+            name: ' Wanchuan Zhang'
+            title: Ambassador
+            company: ENMOTECH
+            email: wanchuan.zhang@enmotech.com
+          - img: ./images/zhangmingxing.png
+            name: Mingxing Zhang
+            title: Ambassador
+            company: SANGFOR
+            email: zhangmingxing@sangfor.com.cn
+          - img: ./images/zhangliang.png
+            name: Liang Zhang
+            title: Ambassador
+            company: SphereEx
+            email: zhangliang@sphere-ex.com
+          - img: ./images/zhannianke.png
+            name: Nianke Zhan
+            title: Ambassador
+            company: BESSYSTEM
+            email: nianke.zhan@bessystem.com
+          - img: ./images/yaobin.png
+            name: Yao Bin
+            title: Ambassador
+            company: Primeton
+            email: yaobin@primeton.com
+      - name: NanJing User Group
+        id: NanJing
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/NanJing
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/dongliang.png
+            name: Liang Dong
+            title: Organizer
+            company: Jiangsu Kunpeng + Ascend Eco-Innovation Center
+            email: gavin.dongliang@huawei.com
+            wider: wider
+          - img: ./images/danghongbo.png
+            name: Hongbo Dang
+            title: Member
+            company: Individual
+            email: yafeishiorcl@gmail.com
+          - img: ./images/lizhenfeng.png
+            name: Zhenfeng Li
+            title: Ambassador
+            company: Chinasoft International
+            email: lzfeng2008@aliyun.com
+          - img: ./images/wuruilei.png
+            name: Ruilei Wu
+            title: Ambassador
+            company: WILLBINGO
+            email: wuruilei@willbingo.com
+      - name: XiAn User Group
+        id: XiAn
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/XiAn
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/wangtao.png
+            name: Tao Wang
+            title: Organizer
+            company: Shanxi Kunpeng Eco-Innovation Center
+            email: 545188@qq.com
+            wider: wider
+          - img: ./images/liuhui.png
+            name: Hui Liu
+            title: Member
+            company: ENMOTECH
+            email: hui.liu@enmotech.com
+          - img: ./images/jiyabin.png
+            name: YaBin Ji
+            title: Member
+            company: ENMOTECH
+            email: yabin.ji@enmotech.com
+          - img: ./images/yaoqian.png
+            name: Qian Yao
+            title: Member
+            company: ENMOTECH
+            email: qian.yao@enmotech.com
+          - img: ./images/jingshaofei.png
+            name: Shaofei Jing
+            title: Member
+            company: BESSYSTEM
+            email: shaofei.jing@dev.bessystem.com
+          - img: ./images/kangyang2.png
+            name: Yang Kang
+            title: Member
+            company: Gauss松鼠会
+            email: kangyang@huawei.com
+          - img: ./images/qixiaofeng.png
+            name: Xiaofeng Qi
+            title: Member
+            company: Gauss松鼠会
+            email: 813304690@qq.com
+          - img: ./images/lichun.png
+            name: Chun Li
+            title: Member
+            company: WOQUTECH
+            email: pickup.li@woqutech.com
+          - img: ./images/zhangcuiping.png
+            name: Cuiping Zhang
+            title: Ambassador
+            company: ENMOTECH
+            email: cuiping.zhang@enmotech.com
+          - img: ./images/guohuan.png
+            name: Huan Guo
+            title: Ambassador
+            company: ENMOTECH
+            email: huan.guo@enmotech.com
+          - img: ./images/shiqing.png
+            name: Qing Shi
+            title: Ambassador
+            company: VASTDATA
+            email: shiqing_Elsa@163.com
+          - img: ./images/liyang.png
+            name: Yang Li
+            title: Ambassador
+            company: Chinasoft International
+            email: liyang463@huawei.com
+      - name: ChangSha User Group
+        id: ChangSha
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ChangSha
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/kuangjun.png
+            name: Jun Kuang
+            title: Organizer
+            company: Hunan Kunpeng Eco-Innovation Center
+            email: kuangjun1@huawei.com
+            wider: wider
+          - img: ./images/kuixiaoyan.png
+            name: Xiaoyan Kui
+            title: Member
+            company: Central South University
+            email: xykui@csu.edu.cn
+          - img: ./images/tanguanghua.png
+            name: Guanghua Tan
+            title: Member
+            company: Hunan University
+            email: guanghuatan@hnu.edu.cn
+          - img: ./images/jiangjiujiu.png
+            name: Jiujiu Jiang
+            title: Member
+            company: Trasen
+            email: 77604885@qq.com
+          - img: ./images/liyong.png
+            name: Yong li
+            title: Member
+            company: Zhongnan Engineering
+            email: liyong357@126.com
+          - img: ./images/sundecheng.png
+            name: Decheng Sun
+            title: Ambassador
+            company: Hunan Kunpeng Eco-Innovation Center
+            email: sundecheng@huawei.com
+            wider: wider
+      - name: HangZhou User Group
+        id: HangZhou
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/HangZhou
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zhongqihong.png
+            name: Qihong Zhong
+            title: Organizer
+            company: Zhejiang Kunpeng Eco-Innovation Center
+            email: zhongqihong@huawei.com
+          - img: ./images/renzhuangzhuang.png
+            name: Zhuangzhuang Ren
+            title: Member
+            company: Whale Cloud
+            email: 770750140@QQ.com
+          - img: ./images/lichun.png
+            name: Chun Li
+            title: Member
+            company: WOQUTECH
+            email: pickup.li@woqutech.com
+          - img: ./images/yangyuhang.png
+            name: Yuhang Yang
+            title: Member
+            company: WOQUTECH
+            email: yuh17@sina.com
+          - img: ./images/jiangjian.png
+            name: ' Jian Jiang'
+            title: Member
+            company: Bo Bing Tech
+            email: jiangjian@zjbobingtech.com
+          - img: ./images/zhaojian.png
+            name: Jian Zhao
+            title: Member
+            company: VASTDATA
+            email: zhaojian@vastdata.com.cn
+          - img: ./images/tangcheng.png
+            name: Cheng Tang
+            title: Member
+            company: CSU DATA
+            email: tangcheng@csudata.com
+          - img: ./images/fengben.png
+            name: Ben Feng
+            title: Ambassador
+            company: HUAWEI
+            email: fengben@huawei.com
+          - img: ./images/queminjian.png
+            name: Minjian Que
+            title: Ambassador
+            company: HUAWEI
+            email: quemingjian2@huawei.com
+      - name: 'LanZhou User Group '
+        id: LanZhou
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/LanZhou
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/lihaojun.png
+            name: Haojun Li
+            title: Organizer
+            company: Gansu Kunpeng Eco-Innovation Center
+            email: lihaojun2@huawei.com
+            wider: wider
+          - img: ./images/zhaohong.png
+            name: Hong Zhao
+            title: Ambassador
+            company: Northwest Normal University
+            email: 594286500@qq.com
+          - img: ./images/tianran.png
+            name: Ran Tian
+            title: Ambassador
+            company: Lanzhou University of technology
+            email: tianran@nwnu.edu.cn
+          - img: ./images/guoxiao.png
+            name: Xiao Guo
+            title: Member
+            company: HECENT
+            email: guoxiao@gshxkj.com.cn
+          - img: ./images/anding.png
+            name: Ding An
+            title: Member
+            company: Gansu Kunpeng Eco-Innovation Center
+            email: anding3@huawei.com
+          - img: ./images/lilongjie.png
+            name: Longjie Li
+            title: Member
+            company: Lanzhou University
+            email: ljli@lzu.edu.cn
+          - img: ./images/zhaoyishou.png
+            name: Yishou Zhao
+            title: Member
+            company: CHINA TELECOM WANWEI
+            email: 603444498@qq.com
+          - img: ./images/sushengjun.png
+            name: Shengjun Su
+            title: Member
+            company: CHINA TELECOM WANWEI
+            email: 18919312275@189.cn
+          - img: ./images/sunwenjie.png
+            name: Wenjie Sun
+            title: Member
+            company: ENMOTECH
+            email: 13909316725@139.com
+          - img: ./images/zhouruibin.png
+            name: Ruibin Zhou
+            title: Member
+            company: ENMOTECH
+            email: ruibin.zhou@enmotech.com
+          - img: ./images/renxiaobin.png
+            name: Xiaobin Ren
+            title: Member
+            company: GS-UNIS
+            email: rxbyes@163.com
+          - img: ./images/yaoting.png
+            name: Ting Yao
+            title: Member
+            company: VASTDATA
+            email: yaoting@vastbase.com.cn
+          - img: ./images/yangtao.png
+            name: Tao Yang
+            title: Member
+            company: VASTDATA
+            email: Yangtao@vastdata.com.cn
+            wider: wider
+          - img: ./images/yanghenian.png
+            name: Henian Yang
+            title: Member
+            company: Jinchuan Group Co.,Ltd
+            email: yanghenian@jnmc.com
+            wider: wider
+      - name: ChongQing User Group
+        id: ChongQing
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ChongQing
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/youxinyi.png
+            name: Xinyi You
+            title: Organizer
+            company: Chongqing Kunpeng Eco-Innovation Center
+            email: youxinyi@huawei.com
+          - img: ./images/huyi.png
+            name: Yi Hu
+            title: Ambassador
+            company: ENMOTECH
+            email: 446464087@qq.com
+          - img: ./images/luobingseng.png
+            name: Bingseng Luo
+            title: Ambassador
+            company: ENMOTECH
+            email: 692162374@qq.com
+          - img: ./images/liyuanpeng.png
+            name: Yuanpeng Li
+            title: Ambassador
+            company: ENMOTECH
+            email: yuanpeng.li@enmotech.com
+          - img: ./images/zhenquan.png
+            name: ' Quan Zhen'
+            title: Ambassador
+            company: sztech
+            email: zhengquan@cqsztech.com
+          - img: ./images/chenhao.png
+            name: Hao Chen
+            title: Ambassador
+            company: VASTDATA
+            email: chen31577@126.com
+          - img: ./images/liuhui2.png
+            name: Hui Liu
+            title: Ambassador
+            company: CQ PETROLEUM AND GAS EXCHANGE
+            email: liuh@chinacqpgx.com
+          - img: ./images/shengyongpan.png
+            name: Yongpan Sheng
+            title: Ambassador
+            company: ChongqingUniversity
+            email: shengyp2011@gmail.com
+          - img: ./images/huangjingzhou.png
+            name: Jingzhou Huang
+            title: Member
+            company: Chongtongfu
+            email: 1320336185@qq.com
+          - img: ./images/shiqingdong.png
+            name: Qingdong Shi
+            title: Member
+            company: ENMOTECH
+            email: qingdong.shi@enmotech.com
+          - img: ./images/yanghongxing.png
+            name: Hongxing Yang
+            title: Member
+            company: VASTDATA
+            email: xingxing2066@126.com
+          - img: ./images/pengxiangping.png
+            name: Xiangping Peng
+            title: Member
+            company: VASTDATA
+            email: ppsoula@163.com
+          - img: ./images/lihui.png
+            name: Hui Li
+            title: Member
+            company: CHONGQING THREE GORGES BANK
+            email: 13638388182@139.com
+          - img: ./images/denghui.png
+            name: Hui Deng
+            title: Member
+            company: Changan Minsheng APLL Logistics Co., Ltd
+            email: deng.h@139.com
+      - name: ShangHai User Group
+        id: ShangHai
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ShangHai
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zhangzhongyang.png
+            name: Zhongyang Zhang
+            title: Organizer
+            company: Shanghai Kunpeng Eco-Innovation Center
+            email: mailto:zhangzhongyang3@huawei.com
+          - img: ./images/songshaohua.png
+            name: Shaohua Song
+            title: Ambassador
+            company: individual developer
+            email: mailto:13919682238@139.com
+          - img: ./images/liuchanghao.png
+            name: Changhao Liu
+            title: Ambassador
+            company: China Minsheng Bank Corp., Ltd.
+          - img: ./images/liutianshun.png
+            name: Tianshun Liu
+            title: Ambassador
+            company: Jiangsu HopeRun Software Co.,Ltd.
+            email: mailto:Ls9527@126.com
+          - img: ./images/lihua.png
+            name: ' Hua Li'
+            title: Ambassador
+            company: ENMOTECH
+            email: mailto:hua.li@enmotech.com
+          - img: ./images/liou.png
+            name: Ou Li
+            title: Member
+            company: Inspur Software Co.,Ltd
+            email: mailto:leo79@yeah.net
+          - img: ./images/mingzhuximei.png
+            name: Mingzhuxi Mei
+            title: Member
+            company: VASTDATA
+            email: mailto:Mingzxm@vastdata.com.cn
+          - img: ./images/wangyu.png
+            name: Yu Wang
+            title: Member
+            company: VASTDATA
+            email: mailto:wangyu1@vastdata.com.cn
+          - img: ./images/zhouyou.png
+            name: You Zhou
+            title: Member
+            company: Intergraph Corporation
+            email: mailto:you.zhou@hexagon.com
+          - img: ./images/yaoxin.png
+            name: Xin Yao
+            title: Member
+            company: Shanghai Stock Exchange Technology Co., Ltd.
+            email: mailto:xyao@sse.com.cn
+          - img: ./images/tianjie.png
+            name: Jie Tian
+            title: Member
+            company: xinyuan
+            email: mailto:job-online@163.com
+          - img: ./images/huzigui.png
+            name: Zigui Hu
+            title: Member
+            company: ENMOTECH
+            email: mailto:zigui.hu@enmotech.com
+          - img: ./images/huangjing.png
+            name: Jing Huang
+            title: Member
+            company: VASTDATA
+            email: mailto:huangj@vastdata.com.cn
+          - img: ./images/xiejinrong.png
+            name: Jinrong Xie
+            title: Member
+            company: ENMOTECH
+            email: mailto:jinrong.xie@enmotech.com
+      - name: ChengDu User Group
+        id: ChengDu
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ChengDu
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/zengqiang.png
+            name: Qiang Zeng
+            title: Organizer
+            company: Chengdu Kunpeng Eco-Innovation Center
+            email: mailto:zengqiang26@huawei.com
+          - img: ./images/yuxiang2.png
+            name: Xiang Yu
+            title: Ambassador
+            company: TECH EDUCATION
+            email: mailto:yuxiang@tech-lab.cn
+          - img: ./images/huangyuanxia2.png
+            name: Yuanxia Huang
+            title: Ambassador
+            company: xugu
+            email: mailto:huangyuanxia@xugudb.com
+          - img: ./images/lizhenxu.png
+            name: Xuzhen Li
+            title: Ambassador
+            company: ENMOTECH
+            email: mailto:zhenxu.li@enmotech.com
+          - img: ./images/yuxingbin.png
+            name: ' Xingbin Yu'
+            title: Member
+            company: ENMOTECH
+            email: mailto:xingbin.she@enmotech.com
+          - img: ./images/chenshaoyun.png
+            name: Shaoyun Chen
+            title: Member
+            company: ENMOTECH
+            email: mailto:shaoyun.chen@enmotech.com
+          - img: ./images/yangminghan.png
+            name: Minghan Yang
+            title: Member
+            company: ENMOTECH
+            email: mailto:minghan.yang@enmotech.com
+          - img: ./images/wangtao2.png
+            name: Tao Wang
+            title: Member
+            company: ENMOTECH
+            email: mailto:Tao.wang@enmotech.com
+          - img: ./images/suzhengying.png
+            name: Zhengying Su
+            title: Member
+            company: VASTDATA
+            email: mailto:598546998@qq.com
+          - img: ./images/xiongxiaohong.png
+            name: Xiaohong Xiong
+            title: Member
+            company: VASTDATA
+            email: mailto:xiongxh@vastdata.com.cn
+          - img: ./images/ganli.png
+            name: Li Gan
+            title: Member
+            company: ENMOTECH
+            email: mailto:li.gan@enmotech.com
+          - img: ./images/chenze.png
+            name: Ze Chen
+            title: Member
+            company: ENMOTECH
+            email: mailto:ze.chen@enmotech.com
+          - img: ./images/douyao.png
+            name: Yao Dou
+            title: Member
+            company: CIB FINTECH
+            email: mailto:3397860844@qq.com
+          - img: ./images/hujuan.png
+            name: Juan Hu
+            title: Member
+            company: CIB FINTECH
+            email: mailto:836583895@qq.com
+          - img: ./images/liupai.png
+            name: Pai Liu
+            title: Member
+            company: TongTech
+            email: mailto:2319492349@qq.com
+          - img: ./images/xiongcancan.png
+            name: Cancan Xiong
+            title: Member
+            company: Ping An Technology
+            email: mailto:xiongcc_1994@126.com
+          - img: ./images/xieside.png
+            name: Side Xie
+            title: Member
+            company: Shangding Technology
+            email: mailto:10980903@qq.com
+          - img: ./images/jianglongtao.png
+            name: Longtao Jiang
+            title: Member
+            company: SphereEx
+            email: mailto:raigor.jiang@gmail.com
+          - img: ./images/chenzhiming.png
+            name: Zhiming Chen
+            title: Member
+            company: Chengdu Haidi Xinhua Information Technology
+            email: mailto:2415252314@qq.com
+      - name: GuangZhou User Group
+        id: GuangZhou
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/GuangZhou
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/shiyangyang.png
+            name: Yangyang Shi
+            title: Organizer
+            company: Guangzhou Kunpeng Eco-Innovation Center
+            email: shiyangyang@huawei.com
+          - img: ./images/yangweixiong.png
+            name: Weixiong Yang
+            title: Ambassador
+            company: Guangzhou Tiancom Information Technology Co.,ltd.
+            email: ywx209100@126.com
+          - img: ./images/menglingbin.png
+            name: Lingbin Meng
+            title: Ambassador
+            company: VASTDATA
+            email: m_lingbin@126.com
+          - img: ./images/xiaoshaocong.png
+            name: ' Shaocong Xiao'
+            title: Member
+            company: xiaoshaocong@sequoiadb.com
+            email: xiaoshaocong@sequoiadb.com
+          - img: ./images/xiepingran.png
+            name: Pingran Xie
+            title: Member
+            company: NCTI-ISDC
+            email: xiepingran@ncti-gba.cn
+          - img: ./images/sunkai.png
+            name: Kai Sun
+            title: Member
+            company: Beijing Baolande Software Corporation
+            email: kai.sun@bessystem.com
+          - img: ./images/baiyue.png
+            name: Yue Bai
+            title: Member
+            company: VASTDATA
+            email: 576314917@qq.com
+          - img: ./images/chenruirong.png
+            name: Ruirong Chen
+            title: Member
+            company: NCTI-ISDC
+            email: chenruirong@ncti-gba.cn
+          - img: ./images/huangzhigang.png
+            name: Zhigang Huang
+            title: Member
+            company: Meizhou Hakka Bank Co., Ltd.
+            email: kong343536@qq.com
+          - img: ./images/yangziqi.png
+            name: Ziqi Yang
+            title: Member
+            company: ENMOTECH
+            email: yangziqi96@163.com
+          - img: ./images/chenjuncong.png
+            name: Juncong Chen
+            title: Member
+            company: China Mobile Information Technology Co., Ltd.
+            email: cjc44020@126.com
+          - img: ./images/wangmingyue2.png
+            name: Mingyue Wang
+            title: Member
+            company: VASTDATA
+            email: wangmy@vastdata.com.cn
+          - img: ./images/yangzihao.png
+            name: Zihao Yang
+            title: Member
+            company: NCTI-ISDC
+            email: yangzihao@ncti-gba.cn
+      - name: GuiYang User Group
+        id: GuiYang
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/GuiYang
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/qushengnan.png
+            name: Shengnan Qu
+            title: Organizer
+            company: GuiZhou Kunpeng Eco-Innovation Center
+            email: qsnqushengnan@163.com
+          - img: ./images/lushuangquan.png
+            name: Shuangquan Lu
+            title: Ambassador
+            company: individual developer
+            email: 632030286@qq.com
+          - img: ./images/yanshuli.png
+            name: Shuli Yan
+            title: Ambassador
+            company: ENMOTECH
+            email: shuli.yan@enmotech.com
+          - img: ./images/hanhao.png
+            name: Hao Han
+            title: Ambassador
+            company: HAIYI SOFTWARE
+            email: 2477059816@qq.com
+          - img: ./images/wuzuoxin.png
+            name: ' Zuoxin Wu'
+            title: Member
+            company: SIEFENG
+            email: 821257771@qq.com
+          - img: ./images/renlinhu.png
+            name: Linhu Ren
+            title: Member
+            company: GUIZHOU QIANYUAN POWER CO.LTD
+            email: 138991719@qq.com
+          - img: ./images/zongsifeng.png
+            name: Sifeng Zong
+            title: Member
+            company: Baise University
+            email: zongsifeng@qq.com
+          - img: ./images/wangbei.png
+            name: Bei Wang
+            title: Member
+            company: ENMOTECH
+            email: 2809411090@qq.com
+          - img: ./images/liuhong.png
+            name: Hong Liu
+            title: Member
+            company: ENMOTECH
+            email: liuhonggyu@126.com
+      - name: HeiFei User Group
+        id: HeFei
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/HeFei
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/daimingming.png
+            name: Mingming
+            title: Organizer
+            company: iFLYTEK CO.LTD.
+            email: databbase@ustc.edu
+          - img: ./images/suchanghe.png
+            name: Changhe Su
+            title: Ambassador
+            company: individual developer
+            email: suchanghe@126.com
+          - img: ./images/zhengchonghang.png
+            name: Chonghang Zheng
+            title: Ambassador
+            company: Anhui Mingsheng Hengzhuo Technology Co.LTD.
+            email: zhengzh_1106@163.com
+          - img: ./images/huangdongping.png
+            name: Dongping Huang
+            title: Member
+            company: ZHONG KE MEI LUO
+            email: hellohdp@qq.com
+          - img: ./images/rongshiyuan.png
+            name: Shiyuan Rong
+            title: Member
+            company: Anhui Hexin Technology Development Co., Ltd
+            email: rongshiyuan@163.com
+          - img: ./images/hupeng.png
+            name: Peng Hu
+            title: Member
+            company: ANHUI RURAL CREDIT UNION
+            email: bankhp@163.com
+          - img: ./images/lizhi.png
+            name: Zhi Li
+            title: Member
+            company: iFLYTEK CO.LTD.
+            email: 719646092@qq.com
+          - img: ./images/fangzheng.png
+            name: Zheng Fang
+            title: Member
+            company: ZHONG KE MEI LUO
+            email: 891078458@qq.com
+          - img: ./images/zhanghuamin.png
+            name: Huamin Zhang
+            title: Member
+            company: Winning Health Technology Group Co.,Ltd.
+            email: chinaitpmp@163.com
+          - img: ./images/wangtong.png
+            name: Tong Wang
+            title: Member
+            company: ANHUI JIAOKONG INFORMATION INDUSTRY CO., LTD
+            email: wangtongdba@163.com
+          - img: ./images/zengxiangbo.png
+            name: Xiangbo Zeng
+            title: Member
+            company: BEIJING CHINA POWER INFORMATION TECHNOLOGY CO. Ltd.
+            email: zengxiangbo@126.com
+          - img: ./images/maozhaoxin.png
+            name: Zhaoxin Mao
+            title: Member
+            company: Hefei Intelligent Voice Innovation Development Co., Ltd
+            email: zhaoxin_mao@163.com
+          - img: ./images/tiandajun.png
+            name: Dajun Tian
+            title: Member
+            company: individual developer
+            email: dajun539@163.com
+          - img: ./images/limengjia.png
+            name: Mengjia Li
+            title: Member
+            company: iFLYTEK CO.LTD.
+            email: mjli6@iflytek.com
+          - img: ./images/caihengheng.png
+            name: Hengheng Cai
+            title: Member
+            company: Hangzhou WOQU Technology Co.,Ltd.
+            email: caihengau@163.com
+          - img: ./images/jinguojun.png
+            name: Guojun Jin
+            title: Member
+            company: individual developer
+            email: jgjun@sina.com
+          - img: ./images/sunwei.png
+            name: Wei Sun
+            title: Member
+            company: JINGQI NETWORK
+            email: 15201344146@163.com
+          - img: ./images/xiewei.png
+            name: Wei Xie
+            title: Member
+            company: kdgcsoft
+            email: 2440124013@qq.com
+          - img: ./images/dongyajun.png
+            name: Yajun Dong
+            title: Member
+            company: individual developer
+            email: 344077676@qq.com
+          - img: ./images/wangmaofa.png
+            name: Maofa Wang
+            title: Member
+            company: individual developer
+            email: 1055338194@qq.com
+          - img: ./images/xuchengyu.png
+            name: Chengyu Xu
+            title: Member
+            company: Anhui Hexin Technology Development Co., Ltd
+            email: 1135082184@qq.com
+          - img: ./images/chengqiguo.png
+            name: Qiguo Cheng
+            title: Member
+            company: individual developer
+            email: 15395112123@189.cn
+          - img: ./images/hongguangyu.png
+            name: Guangyu Hong
+            title: Member
+            company: individual developer
+            email: 116343798@qq.com
+          - img: ./images/wangfan.png
+            name: Fan Wang
+            title: Member
+            company: individual developer
+            email: 1543307372@qq.com
+          - img: ./images/xushicheng.png
+            name: Shicheng Xu
+            title: Member
+            company: Hefei Visionox Technology Co., Ltd.
+            email: scxu98@qq.com
+          - img: ./images/zhangtao.png
+            name: Tao Zhang
+            title: Member
+            company: individual developer
+            email: 815383166@qq.com
+          - img: ./images/zhuli.png
+            name: Li Zhu
+            title: Member
+            company: individual developer
+            email: zhuli87@foxmail.com
+          - img: ./images/huangpeng.png
+            name: Peng Huang
+            title: Member
+            company: Anhui safebetter Information Technology Co.,Ltd
+            email: 806844529@qq.com
+      - name: WuHan User Group
+        id: WuHan
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/WuHan
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/wangdengyang.png
+            name: Dengyang Wang
+            title: Organizer
+            company: HuBei Kunpeng Eco-Innovation Center
+            email: wangdengyang@huawei.com
+          - img: ./images/wangcheng.png
+            name: ' Cheng Wang'
+            title: Member
+            company: Beijing Hisign Technology Co., Ltd.
+            email: 792516999@qq.com
+          - img: ./images/yinfengjiao.png
+            name: Fengjiao Yin
+            title: Member
+            company: individual developer
+            email: 820898397@qq.com
+          - img: ./images/duanfang.png
+            name: Fang Duan
+            title: Member
+            company: VASTDATA
+            email: duanfang@vastdata.com.cn
+          - img: ./images/lujunfeng.png
+            name: Junfeng Lu
+            title: Member
+            company: Huazhong University Of Science And Technology
+            email: 1074289549@qq.com
+          - img: ./images/chengxuefeng.png
+            name: Xuefeng Cheng
+            title: Member
+            company: VASTDATA
+            email: chengxf@vastdata.com.cn
+          - img: ./images/zhangyuanzhen.png
+            name: Yuanzhen Zhang
+            title: Member
+            company: Wuhan Succez Software Co.,Ltd.
+            email: zhyz@succez.com
+          - img: ./images/quxiuke.png
+            name: Xiuke Qu
+            title: Member
+            company: LAN-YOU TECHNOLOGY
+            email: 823110460@qq.com
+          - img: ./images/yebiao.png
+            name: Biao Ye
+            title: Member
+            company: Unionlife Insurance Co.,Ltd.
+            email: yekbiao@163.com
+          - img: ./images/zhangshoushuai.png
+            name: Shoushuai Zhang
+            title: Member
+            company: individual developer
+            email: shoushuai2002@163.com
+          - img: ./images/xiejinchi.png
+            name: Jinchi Xie
+            title: Member
+            company: individual developer
+            email: xsw1988@163.com
+          - img: ./images/zhangzhiming.png
+            name: Zhiming Zhang
+            title: Member
+            company: VASTDATA
+            email: zhangzm1@vastdata.com.cn
+          - img: ./images/jiangxiaobing.png
+            name: Xiaobing Jiang
+            title: Member
+            company: VASTDATA
+            email: 384662452@qq.com
+          - img: ./images/xiongqun.png
+            name: Qun Xiong
+            title: Member
+            company: ENMOTECH
+            email: qun.xiong@enmotech.com
+          - img: ./images/zhangyuwen.png
+            name: Yuwen Zhang
+            title: Member
+            company: ENMOTECH
+            email: zhangyuwen@modb.pro
+          - img: ./images/luoruping.png
+            name: Ruping Luo
+            title: Member
+            company: ENMOTECH
+            email: 1084559208@qq.com
+          - img: ./images/lijun2.png
+            name: Jun Li
+            title: Member
+            company: ENMOTECH
+            email: jun.li@enmotech.com
+      - name: ShenYang User Group
+        id: ShenYang
+        git_path: https://atomgit.com/opengauss/openGauss-User-Group/tree/master/ShenYang
+        email: usergroup@opengauss.org
+        list:
+          - img: ./images/yuanyuan.png
+            name: Yuan Yuan
+            title: Organizer
+            company: liaoNing Kunpeng Eco-Innovation Center
+            email: yuanyuan89@huawei-partners.com
+          - img: ./images/dongtao.png
+            name: Tao Dong
+            title: Ambassador
+            company: liaoNing Kunpeng Eco-Innovation Center
+            email: dongtao13@huawei-partners.com
+          - img: ./images/chenzhengyu.png
+            name: Zhengyu Chen
+            title: Ambassador
+            company: Northlab(Shenyang)Inc.,Ltd.
+            email: chenzhyak@163.com
+          - img: ./images/zhaoqinghui.png
+            name: Qinghui Zhao
+            title: Ambassador
+            company: VASTDATA
+            email: zhaoqh@vastdata.com.cn
+          - img: ./images/huangxu.png
+            name: ' Xu Huang'
+            title: Ambassador
+            company: VASTDATA
+            email: huangxu@vastdata.com.cn
+          - img: ./images/zhaotinyang.png
+            name: Tingyang Zhao
+            title: Ambassador
+            company: VASTDATA
+            email: zty6989@163.com
+          - img: ./images/luoming.png
+            name: Ming Luo
+            title: Ambassador
+            company: Neusoft Corporation
+            email: luo.m@neusoft.com
+          - img: ./images/xukewei.png
+            name: Kewei Xu
+            title: Member
+            company: Neusoft Corporation
+            email: xukw@neusoft.com
+          - img: ./images/yuanzhenzhe.png
+            name: Zhenyi Yuan
+            title: Member
+            company: Beijing Yueneng Technology Co.,ltd.
+            email: yuanzy@bjyn.com
+          - img: ./images/tiankefeng.png
+            name: Kefeng Tian
+            title: Member
+            company: Rongke Zhiwei Cloud Technology Co., Ltd
+            email: tiankefeng@bringspring.com
+          - img: ./images/cuitao.png
+            name: Tao Cui
+            title: Member
+            company: Beijing Yueneng Technology Co.,ltd.
+            email: cuit@bjyn.com
+          - img: ./images/libo.png
+            name: Bo Li
+            title: Member
+            company: Rongke Zhiwei Cloud Technology Co., Ltd
+            email: 298046437@qq.com
+          - img: ./images/lihongwei.png
+            name: Hongwei Li
+            title: Member
+            company: Neusoft Corporation
+            email: lihw.neu@neusoft.com
+          - img: ./images/zhanghao.png
+            name: Hao Zhang
+            title: Member
+            company: Northlab(Shenyang)Inc.,Ltd.
+            email: 409006626@qq.com
+          - img: ./images/jiangyu.png
+            name: Yu Jiang
+            title: Member
+            company: individual developer
+            email: jiangyu731@163.com
+          - img: ./images/gaoran.png
+            name: Ran Gao
+            title: Member
+            company: Shuangyang Information Technology (Zhuhai) Co., Ltd
+            email: gaoranmsn@qq.com
+      - other: Want to start a new openGauss User Group?
+        other1: ' '
+        other2: 'Please send your application to: '
+        email: usergroup@opengauss.org
+
+# member_list_old: former boards (First/Second)
+member_list_old:
+  - name: First Board of Directors
+    id: board_one
+    git_path: https://atomgit.com/opengauss/board
+    name_text: First Board of Directors
+    list:
+      - img: ./images/jiangdayong.png
+        name: Dayong Jiang
+        title: Chair
+        company: Huawei
+        email: jiangdayong@huawei.com
+      - img: ./images/huzhengce.png
+        name: Zhengce Hu
+        title: Secretary General
+        company: Huawei
+        email: huzhengce@huawei.com
+      - img: ./images/wanghaitao.png
+        name: Haitao Wang
+        title: Director
+        company: SuperMap Software Co., Ltd.
+        email: wanghaitao@supermap.com
+      - img: ./images/xiaofeng.png
+        name: Feng Xiao
+        title: Director
+        company: Vastbase
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/gaobo.png
+        name: Bo Gao
+        title: Director
+        company: xFusion
+        email: gaobo@xfusion.com
+      - img: ./images/mingyz.png
+        name: Yuzhuo Ming
+        title: Director
+        company: xugu
+        email: mingyz@xugudb.com
+      - img: ./images/hanfeng.png
+        name: Feng Han
+        title: Director
+        company: CCB Fintech
+        email: hanfeng7766@126.com
+      - img: ./images/guozhijun.png
+        name: Zhijun Guo
+        title: Director
+        company: Bank of Communications Co., Ltd.
+        email: guo.zj@bankcomm.com
+      - img: ./images/liuchen.png
+        name: Chen Liu
+        title: Director
+        company: Jd.Com, Inc
+        email: liuchen12@jd.com
+      - img: ./images/liguoliang.png
+        name: Guoliang Li
+        title: Director
+        company: Tsinghua University
+        email: andyli1@huawei.com
+      - img: ./images/zhongchengcheng.png
+        name: Chengcheng Zhong
+        title: Director
+        company: Sangfor Technologies Inc
+        email: zhongchengcheng@sangfor.com.cn
+      - img: ./images/zhangyi.png
+        name: Yi Zhang
+        title: Director
+        company: General Data Technology Co.,LTD
+        email: zhangyi@gbase.cn
+      - img: ./images/guyunsu.png
+        name: Yunsu Gu
+        title: Director
+        company: shentongdata
+        email: guyunsu@shentongdata.com
+      - img: ./images/lipeiyuan.png
+        name: Peiyuan Li
+        title: Director
+        company: e Cloud
+        email: lipeiyuan@chinatelecom.cn
+      - img: ./images/zhouweiran.png
+        name: Weiran Zhou
+        title: Director
+        company: Industrial Bank CO.,LTD
+        email: zhouwr@cib.com.cn
+      - img: ./images/gaiguoqiang.png
+        name: Guoqiang Gai
+        title: Director
+        company: enmotech
+        email: eygle@enmotech.com
+      - img: ./images/tianyongjiang.png
+        name: Yongjiang Tian
+        title: Director
+        company: China Merchants Bank
+        email: tianyongjiang@cmbchina.com
+      - img: ./images/liujing.png
+        name: Jin Liu
+        title: Director
+        company: China National Offshore Oil Corporation
+        email: liujing6@cnooc.com.cn
+      - img: ./images/xubing.png
+        name: Bing Xu
+        title: Director
+        company: CHINA COMMUNICATIONS CONSTRUCTION
+        email: xubing@ccccltd.cn
+      - img: ./images/xiejigang.png
+        name: Jigang Xie
+        title: Director
+        company: China United Network Communications Limited
+        email: xiejg@chinaunicom.cn
+      - img: ./images/yuanchunguang.png
+        name: Chunguang Yuan
+        title: Director
+        company: China Minsheng Bank Corp., Ltd.
+        email: yuanchunguang@cmbc.com.cn
+      - img: ./images/zhangchun.png
+        name: Chun Zhang
+        title: Director
+        company: China Mobile Communications Group Co.,Ltd
+        email: zhangchun@chinamobile.com
+      - img: ./images/hejiajia.png
+        name: Jiajia He
+        title: Director
+        company: Postal Savings Bank of China Co., Ltd.
+        email: hejiajia@psbcoa.com.cn
+  - name: Second Board of Directors
+    id: board_two
+    git_path: https://atomgit.com/opengauss/board
+    name_text: Second Board of Directors
+    list:
+      - img: ./images/huzhengce.png
+        name: Zhengce Hu
+        title: Chair
+        company: Huawei
+        email: huzhengce@huawei.com
+      - img: ./images/caiyajie.png
+        name: jikey.cai
+        title: Secretary General
+        company: Huawei
+        email: jikey.cai@huawei.com
+      - img: ./images/wanghaitao.png
+        name: Haitao Wang
+        title: Director
+        company: SuperMap Software Co., Ltd.
+        email: wanghaitao@supermap.com
+      - img: ./images/xiaofeng.png
+        name: Feng Xiao
+        title: Director
+        company: Vastbase
+        email: xiaofeng@vastdata.com.cn
+      - img: ./images/hezhenyan.png
+        name: Zhenyan He
+        title: Director
+        company: xFusion
+        email: hezhenyan@xfusion.com
+      - img: ./images/mingyz.png
+        name: Yuzhuo Ming
+        title: Director
+        company: xugu
+        email: mingyz@xugudb.com
+      - img: ./images/sunguorong.png
+        name: Guorong Sun
+        title: Director
+        company: CCB Fintech
+        email: informixer@163.com
+      - img: ./images/guozhijun.png
+        name: Zhijun Guo
+        title: Director
+        company: Bank of Communications Co., Ltd.
+        email: guo.zj@bankcomm.com
+      - img: ./images/liuchen.png
+        name: Chen Liu
+        title: Director
+        company: Jd.Com, Inc
+        email: liuchen12@jd.com
+      - img: ./images/liguoliang.png
+        name: Guoliang Li
+        title: Director
+        company: Tsinghua University
+        email: andyli1@huawei.com
+      - img: ./images/zhouzhengde.png
+        name: Zhengde Zhou
+        title: Director
+        company: Sangfor Technologies Inc
+        email: zhouzhengde@sangfor.com.cn
+      - img: ./images/zhangyi.png
+        name: Yi Zhang
+        title: Director
+        company: General Data Technology Co.,LTD
+        email: zhangyi@gbase.cn
+      - img: ./images/guyunsu.png
+        name: Yunsu Gu
+        title: Director
+        company: shentongdata
+        email: guyunsu@shentongdata.com
+      - img: ./images/lipeiyuan.png
+        name: Peiyuan Li
+        title: Director
+        company: e Cloud
+        email: lipeiyuan@chinatelecom.cn
+      - img: ./images/zhouweiran.png
+        name: Weiran Zhou
+        title: Director
+        company: Industrial Bank CO.,LTD
+        email: zhouwr@cib.com.cn
+      - img: ./images/gaiguoqiang.png
+        name: Guoqiang Gai
+        title: Director
+        company: enmotech
+        email: eygle@enmotech.com
+      - img: ./images/tianyongjiang.png
+        name: Yongjiang Tian
+        title: Director
+        company: China Merchants Bank
+        email: tianyongjiang@cmbchina.com
+      - img: ./images/liujing.png
+        name: Jin Liu
+        title: Director
+        company: China National Offshore Oil Corporation
+        email: liujing6@cnooc.com.cn
+      - img: ./images/xubing.png
+        name: Bing Xu
+        title: Director
+        company: CHINA COMMUNICATIONS CONSTRUCTION
+        email: xubing@ccccltd.cn
+      - img: ./images/zhongxin.png
+        name: Xin Zhong
+        title: Director
+        company: China United Network Communications Limited
+        email: zhongx59@chinaunicom.cn
+      - img: ./images/yuanchunguang.png
+        name: Chunguang Yuan
+        title: Director
+        company: China Minsheng Bank Corp., Ltd.
+        email: yuanchunguang@cmbc.com.cn
+      - img: ./images/zhangchun.png
+        name: Chun Zhang
+        title: Director
+        company: China Mobile Communications Group Co.,Ltd
+        email: zhangchun@chinamobile.com
+      - img: ./images/hejiajia.png
+        name: Jiajia He
+        title: Director
+        company: Postal Savings Bank of China Co., Ltd.
+        email: hejiajia@psbcoa.com.cn
+

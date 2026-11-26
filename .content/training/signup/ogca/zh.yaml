@@ -1,0 +1,94 @@
+# OGCA（初级）报名页数据（/zh/training/signup/ogca/，仅 zh）
+#
+# breadcrumb: 移动端面包屑（parent 链回培训认证主页）
+# banner: 标题横幅（title-banner 区）
+# entry: 报名入口卡片
+#   desc/desc2: 说明两段（模板以 <br /> 分隔）
+#   partners: 已授权合作机构（icon_light/icon_dark 亮暗 logo；同机构可多条课程）
+#     name: 机构名（img alt）
+#     course: 课程/考试名称文案
+#     url: 报名外链
+#   btn_text: 报名按钮文案
+# course: 课程大纲（折叠面板，序号由模板 index+1 渲染，不存数据）
+
+breadcrumb:
+  parent_text: 培训认证
+  parent_url: /zh/training/
+  current_text: 初级OGCA
+
+banner:
+  title: 初级OGCA
+  desc: 课程以原理与实践相结合，涵盖数据库概论、openGauss简介、体系结构、运维基础、SQL等内容，由浅入深系统讲解基础技能
+
+entry:
+  title: 报名入口
+  desc: 为了方便学员参加openGauss培训认证，openGauss开源社区优选了多家业界资深的数据库培训认证机构作为培训认证合作伙伴，并为相关合作授权。
+  desc2: 当前已经授权如下合作伙伴，选择任一合作伙伴即可跳转至培训认证报名页面。
+  btn_text: 立即报名
+  partners:
+    - name: 云数互联
+      course: openGauss初级OGCA认证课程
+      icon_light: ./images/yshl.png
+      icon_dark: ./images/yshl_dark.png
+      url: https://www.modb.pro/course/144
+    - name: 海量数据
+      course: 初级OGCA考试
+      icon_light: ./images/vastdata.png
+      icon_dark: ./images/vastdata_dark.png
+      url: https://education.vastdata.com.cn/pc/#/index/examDetails?id=35dcb340785ab1b3546521ef6407b9c8&type=1
+    - name: 神舟通用
+      course: 初级OGCA认证
+      icon_light: ./images/sz.png
+      icon_dark: ./images/sz_dark.png
+      url: http://shentongdata.com/index.php/course/exam-58
+    - name: 青软集团
+      course: 初级OGCA认证
+      icon_light: ./images/qst.png
+      icon_dark: ./images/qst_dark.png
+      url: https://www.eduplus.net/training/openGauss
+    - name: 中国移动
+      course: 初级OGCA认证
+      icon_light: ./images/china_mobile_2.png
+      icon_dark: ./images/china_mobile_2_dark.png
+      url: https://bigdata.10086.cn/honghu/hhweb/#/certify
+
+course:
+  title: 课程大纲
+  guides:
+    - title: 数据库技术发展概述
+      guide:
+        - 数据库系统概述
+        - 数据库技术发展的三个阶段
+        - 数据模型介绍:层次、网状、关系模型
+        - 非关系型数据库:NoSQL、NewSQL、图、时序、文档数据库
+        - 国产数据库的发展概况
+        - 华为云数据库的发展历程与组成
+        - 华为云数据库与openGauss的关系
+    - title: openGauss数据库与新特性
+      guide:
+        - PostgreSQL的发展历程与概述
+        - openGauss应用场景、运行环境和技术指标
+        - openGauss的基本功能和企业级增强特性
+        - 开源产品的未来
+        - openGauss 2.0.0新特性
+    - title: 安装、卸载与客户端工具
+      guide:
+        - openGauss2.0.0标准安装的环境规划、准备、安装以及验证与参数优化
+        - openGauss2.0.0极简安装的环境准备、配置和安装、验证
+        - openGauss2.0.0容器版安装和安装后验证
+        - openGauss2.0.0的卸载
+        - 掌握数据库连接工具GSQL的使用和常用语法
+        - 图形工具DataStudio安装、使用
+    - title: 数据库体系概述
+      guide:
+        - 内存结构
+        - 线程结构
+        - 存储结构
+    - title: openGauss基本管理与SQL
+      guide:
+        - 数据库启动、关闭与状态查看
+        - 数据库监听管理与连接机制
+        - 表空间管理
+        - 数据库管理
+        - 用户管理
+        - DQL语句/DDL语句/DML语/DCL语句

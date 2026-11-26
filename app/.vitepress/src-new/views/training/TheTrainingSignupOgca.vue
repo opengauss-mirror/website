@@ -4,158 +4,47 @@ import { OBreadcrumb, OBreadcrumbItem, OButton, OCard, OCollapse, OCollapseItem,
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
 import AppSection from '~@/components/AppSection.vue';
 import { useScreen } from '~@/composables/useScreen';
-
-import yshl from '@/assets/category/authentication/training/img/talent/yshl.png';
-import vastdata from '@/assets/category/authentication/training/img/talent/vastdata.png';
-import sz from '@/assets/category/authentication/training/img/talent/sz.png';
-import qst from '@/assets/category/authentication/training/img/talent/qst.png';
-import ChinaMobile from '@/assets/category/authentication/training/img/talent/china_mobile_2.png';
-import ChinaMobileDark from '@/assets/category/authentication/training/img/talent/china_mobile_2_dark.png';
-import yshlDark from '@/assets/category/authentication/training/img/talent/yshl_dark.png';
-import vastdataDark from '@/assets/category/authentication/training/img/talent/vastdata_dark.png';
-import szDark from '@/assets/category/authentication/training/img/talent/sz_dark.png';
-import qstDark from '@/assets/category/authentication/training/img/talent/qst_dark.png';
+import ogcaContent from '#content/training/signup/ogca';
 import { computed } from 'vue';
-import { BIGDATA_10086_LINK, EDUPLUS_LINK, MODB_LINK, SHENTONG_DATA_LINK, VASTDATA_LINK } from '~@/data/url-config';
 
 const commonStore = useCommon();
 const { gtPhone } = useScreen();
 const isDark = computed(() => commonStore.theme === 'dark');
-
-const courseGuides = [
-  {
-    title: '数据库技术发展概述',
-    guide: [
-      '数据库系统概述',
-      '数据库技术发展的三个阶段',
-      '数据模型介绍:层次、网状、关系模型',
-      '非关系型数据库:NoSQL、NewSQL、图、时序、文档数据库',
-      '国产数据库的发展概况',
-      '华为云数据库的发展历程与组成',
-      '华为云数据库与openGauss的关系',
-    ],
-  },
-  {
-    title: 'openGauss数据库与新特性',
-    guide: [
-      'PostgreSQL的发展历程与概述',
-      'openGauss应用场景、运行环境和技术指标',
-      'openGauss的基本功能和企业级增强特性',
-      '开源产品的未来',
-      'openGauss 2.0.0新特性',
-    ],
-  },
-  {
-    title: '安装、卸载与客户端工具',
-    guide: [
-      'openGauss2.0.0标准安装的环境规划、准备、安装以及验证与参数优化',
-      'openGauss2.0.0极简安装的环境准备、配置和安装、验证',
-      'openGauss2.0.0容器版安装和安装后验证',
-      'openGauss2.0.0的卸载',
-      '掌握数据库连接工具GSQL的使用和常用语法',
-      '图形工具DataStudio安装、使用',
-    ],
-  },
-  {
-    title: '数据库体系概述',
-    guide: ['内存结构', '线程结构', '存储结构'],
-  },
-  {
-    title: 'openGauss基本管理与SQL',
-    guide: ['数据库启动、关闭与状态查看', '数据库监听管理与连接机制', '表空间管理', '数据库管理', '用户管理', 'DQL语句/DDL语句/DML语/DCL语句'],
-  },
-];
-
+const data = ogcaContent.zh;
 </script>
 
 <template>
   <div style="display: flow-root">
-    <!-- 认证体系介绍 -->
+    <!-- 页头：面包屑 + 标题横幅 -->
     <AppSection class="first-section">
       <OBreadcrumb v-show="gtPhone">
-        <OBreadcrumbItem href="/zh/training/"> 培训认证 </OBreadcrumbItem>
-        <OBreadcrumbItem> 初级OGCA </OBreadcrumbItem>
+        <OBreadcrumbItem :href="data.breadcrumb.parent_url">{{ data.breadcrumb.parent_text }}</OBreadcrumbItem>
+        <OBreadcrumbItem>{{ data.breadcrumb.current_text }}</OBreadcrumbItem>
       </OBreadcrumb>
       <div class="title-banner">
-        <h1 class="title">初级OGCA</h1>
-        <p class="desc">课程以原理与实践相结合，涵盖数据库概论、openGauss简介、体系结构、运维基础、SQL等内容，由浅入深系统讲解基础技能</p>
+        <h1 class="title">{{ data.banner.title }}</h1>
+        <p class="desc">{{ data.banner.desc }}</p>
       </div>
     </AppSection>
 
     <AppSection class="signup-entry">
       <OCard>
         <template #header>
-          <h2 class="entry-title">报名入口</h2>
+          <h2 class="entry-title">{{ data.entry.title }}</h2>
         </template>
         <p class="entry-title-desc">
-          为了方便学员参加openGauss培训认证，openGauss开源社区优选了多家业界资深的数据库培训认证机构作为培训认证合作伙伴，并为相关合作授权。<br />
-          当前已经授权如下合作伙伴，选择任一合作伙伴即可跳转至培训认证报名页面。
+          {{ data.entry.desc }}<br />
+          {{ data.entry.desc2 }}
         </p>
         <ul>
-          <li class="entry-list-item">
+          <li v-for="item in data.entry.partners" :key="item.url" class="entry-list-item">
             <div class="entry-list-item-wrapper">
               <div class="img-container">
-                <img :src="isDark ? yshlDark : yshl" alt="云数互联" />
+                <img :src="isDark ? item.icon_dark : item.icon_light" :alt="item.name" />
               </div>
-              <p class="entry-list-item-desc">openGauss初级OGCA认证课程</p>
-              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="`${MODB_LINK}/course/144`" target="_blank" rel="noopener noreferrer">
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? vastdataDark : vastdata" alt="海量数据" />
-              </div>
-              <p class="entry-list-item-desc">初级OGCA考试</p>
-              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="`${VASTDATA_LINK}/pc/#/index/examDetails?id=35dcb340785ab1b3546521ef6407b9c8&type=1`" target="_blank" rel="noopener noreferrer">
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? szDark : sz" alt="神舟通用" />
-              </div>
-              <p class="entry-list-item-desc">初级OGCA认证</p>
-              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="`${SHENTONG_DATA_LINK}/index.php/course/exam-58`" target="_blank" rel="noopener noreferrer">
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? qstDark : qst" alt="青软集团" />
-              </div>
-              <p class="entry-list-item-desc">初级OGCA认证</p>
-              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="`${EDUPLUS_LINK}/training/openGauss`" target="_blank" rel="noopener noreferrer">
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? ChinaMobileDark : ChinaMobile" alt="中国移动" />
-              </div>
-              <p class="entry-list-item-desc">初级OGCA认证</p>
-              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="`${BIGDATA_10086_LINK}/honghu/hhweb/#/certify`" target="_blank" rel="noopener noreferrer">
-                立即报名
+              <p class="entry-list-item-desc">{{ item.course }}</p>
+              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="item.url" target="_blank" rel="noopener noreferrer">
+                {{ data.entry.btn_text }}
                 <template #suffix
                   ><OIcon><IconOutlink /></OIcon>
                 </template>
@@ -169,11 +58,11 @@ const courseGuides = [
     <AppSection>
       <OCard class="course-guide">
         <template #header>
-          <h2 class="guide-title">课程大纲</h2>
+          <h2 class="guide-title">{{ data.course.title }}</h2>
         </template>
 
         <OCollapse>
-          <OCollapseItem v-for="(item, index) in courseGuides" :value="item.title" :key="item.title">
+          <OCollapseItem v-for="(item, index) in data.course.guides" :value="item.title" :key="item.title">
             <template #title>{{ index + 1 }}、 {{ item.title }}</template>
             <ul>
               <li v-for="subItem in item.guide" :key="subItem">
@@ -263,7 +152,7 @@ const courseGuides = [
 
 @include in-dark {
   .title-banner {
-    background-image: url('/category/training/ogca_signup-dark.png');
+    background-image: url('/category/training/ogca_signup_dark.png');
   }
 }
 

@@ -1,0 +1,67 @@
+# 结队计划页面数据（/zh/team-up/，站点无 en 页面，仅 zh）
+#
+# 板块按页面从上到下视觉顺序排列：
+# title/subtitle: banner 主副标题
+# desc: 页面导语
+# process: “结队”流程区块
+#   steps: 流程步骤（数组顺序即步骤 1-4）
+#     icon: 步骤图标（inline SVG，?raw 后缀，组件经 createSvgIcon 消费，currentColor 适配暗黑）
+#     step_icon: 步骤序号图标（同上）
+#     title: 步骤名称
+#     list: 说明条目数组
+# detail: “结队”详情区块
+#   list: 三张卡片
+#     title: 卡片标题
+#     desc: 卡片文案，字符串或数组（数组按条目渲染前置圆点图标）
+#     href: 跳转链接（空字符串时按钮不渲染）
+#     href_title: 按钮文案
+
+title: 结队计划
+subtitle: 共享能力升级，反哺行业客户
+desc: openGauss社区“结队计划”是一个开放的社区项目，鼓励社区用户积极使用openGauss数据库，社区提供完备的支撑
+
+process:
+  title: “结队”流程
+  steps:
+    - icon: ./images/icon-apply.svg?raw
+      step_icon: ./images/icon-one.svg?raw
+      title: 提交申请
+      list:
+        - 1、用户使用场景
+        - 2、用户部署规模
+        - …
+    - icon: ./images/icon-audit.svg?raw
+      step_icon: ./images/icon-two.svg?raw
+      title: 信息审核
+      list:
+        - 1、用户提交的申请进入业务支撑资源池
+        - 2、业务支撑团队审核用户申请
+    - icon: ./images/icon-team.svg?raw
+      step_icon: ./images/icon-three.svg?raw
+      title: 形成“结队”
+      list:
+        - 按照业务支撑团队答复先后顺序，和用户形成“结队”，专项支撑
+    - icon: ./images/icon-team-up.svg?raw
+      step_icon: ./images/icon-four.svg?raw
+      title: 维护“结队”
+      list:
+        - 与用户形成结队的支撑团队，持续提供支撑解决用户的问题
+
+detail:
+  title: “结队”详情
+  list:
+    - title: 如何申请结队
+      desc: 作为openGauss用户，使用中遇到问题，为了更快更好地解决问题，通过申请可以获得社区的支撑
+      href: /zh/team-up/form/
+      href_title: 点击申请
+    - title: 申办审核
+      desc: 您的申请需求将进入社区支撑池中，需求确认后，社区支持团队将与您联系
+      href: ''
+      href_title: ''
+    - title: 用户收益
+      desc:
+        - 获得社区团队支撑
+        - 社区赋能，用户团队能力升级
+        - 与社区连接，提升产品影响力
+      href: ''
+      href_title: ''

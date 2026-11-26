@@ -1,0 +1,56 @@
+# 贡献攻略页面数据（/zh/contribution/ 与 /en/contribution/，en）
+#
+# look_map / look_desc: 顶部双 Tab 文案（贡献攻略地图 / 查看文字版攻略，detail 页）
+# link_list: 攻略地图上的热点链接（数组顺序与样式 .link:nth-child 定位强相关，勿增删/换序！）
+#   url: 目标链接（外链已展开绝对 URL；detail 锚点保持原样）
+#   alt: 悬停 title 文案（部分条目源数据即以 URL 作文案，保留原样）
+#   blank: 是否新窗口打开（模板据此设 target=_blank）
+
+look_map: Contribution Map
+look_desc: Learn More
+link_list:
+  - url: https://atomgit.com/opengauss/community/blob/master/code-of-conduct.md
+    alt: openGauss Community Code of Conduct
+    blank: true
+  - url: https://atomgit.com/opengauss
+    alt: https://atomgit.com/opengauss
+    blank: true
+  - url: https://docs.atomgit.com/docs/start/quick
+    alt: https://docs.atomgit.com/docs/start/quick
+    blank: true
+  - url: https://atomgit.com/setting/email
+    alt: https://atomgit.comsetting/email
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=en
+    alt: Contributor License Agreement (CLA)
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=en
+    alt: Individual CLA
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=en
+    alt: Corporation CLA
+    blank: true
+  - url: https://clasign.osinfra.cn/sign/gitee_opengauss-1614047760000855378?lang=en
+    alt: Employee CLA
+    blank: true
+  - url: /en/contribution/detail.html#_3-finding-your-interests
+    alt: View SIGs
+    blank: true
+  - url: /en/contribution/detail.html#want-to-start-a-new-sig
+    alt: Start a New SIG
+    blank: true
+  - url: https://atomgit.com/opengauss/community/blob/master/community-membership.md
+    alt: Community Membership introduction
+    blank: true
+  - url: https://atomgit.com/org/opengauss/issues
+    alt: https://atomgit.comorg/opengauss/issues
+    blank: true
+  - url: https://atomgit.com/opengauss/community
+    alt: Community
+    blank: true
+  - url: https://atomgit.com/opengauss/community/blob/master/contributors/issue-submit.md
+    alt: Issue Submit Guide
+    blank: true
+  - url: https://sage.thesharps.us/2014/09/01/the-gentle-art-of-patch-review/
+    alt: The Gentle Art of Patch Review
+    blank: true

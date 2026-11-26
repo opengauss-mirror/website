@@ -3,11 +3,13 @@ import { OBS_JIACAN_LINK } from '@/data/url-config';
 import { onMounted, ref, computed, watch } from 'vue';
 import { useData, useRouter } from 'vitepress';
 import { useI18n } from '@/i18n';
-import BigShotData from '@/data/bigshot';
+import bigshotContent from '#content/bigshot-voice';
 
 import BreadCrumbs from '@/components/BreadCrumbs.vue';
 import AppContent from '@/components/AppContent.vue';
 import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
+
+const BigShotData = bigshotContent.zh;
 
 const i18n = useI18n();
 const router = useRouter();
@@ -44,7 +46,7 @@ const page = () => {
         if (index === paramId.value) {
           getData.value = item;
           paramTotal.value = item.list.length;
-          currentNode.value.video = dataList.value[paramIndex.value].videoUrl;
+          currentNode.value.video = dataList.value[paramIndex.value].video_url;
           currentNode.value.title = dataList.value[paramIndex.value].name;
           currentNode.value.date = dataList.value[paramIndex.value].desc;
 
@@ -91,7 +93,7 @@ watch(
       <div class="video-detail">
         <div class="video-nav">
           <ul>
-            <li v-for="(item, index) in dataList" :key="item.videoUrl" :class="{ active: index === paramIndex }" @click="changeVideo(index)">
+            <li v-for="(item, index) in dataList" :key="item.video_url" :class="{ active: index === paramIndex }" @click="changeVideo(index)">
               {{ item.name }}
             </li>
           </ul>

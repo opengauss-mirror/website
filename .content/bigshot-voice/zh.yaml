@@ -1,0 +1,359 @@
+# 大咖之声页面数据（/zh/bigshot-voice/ 列表页与 detail 详情页共用，站点暂无 en 页面，仅 zh）
+#
+# 顶层为按年份分组的数组，按页面年份筛选 Tab 顺序排列，每个年份分组字段：
+#   id: 年份分组 id（详情页 URL 参数 id=<id>-<分组序号>-<视频序号> 依赖此值，勿改动）
+#   year: 年份筛选标签（如 '2021'）
+#   data: 该年份下的视频专题分组列表（页面从上到下顺序）
+#     title: 专题标题（PC 分组标题 / 移动端折叠面板标题）
+#     poster: 专题封面图（相对本 yaml 的 ./images/ 路径，构建时输出带 hash 的真实 URL）
+#     list: 专题下的视频列表（详情页播放列表顺序）
+#       name: 主讲人/视频名（含换行符时前端渲染为 <br />，用于双人联合视频）
+#       desc: 视频简介（卡片封面叠层文案 / 详情页副标题）
+#       video_url: OBS 视频相对路径（保留 URL 编码，运行时与 OBS_JIACAN_LINK 拼接）
+
+# 2021 年（共 2 个专题 / 14 条视频）
+- id: 1
+  year: '2021'
+  data:
+    - title: openGauss联众创新：打造面向企业核心业务开源数据库
+      poster: ./images/img1.png
+      list:
+        - name: 华为计算产品线研发总裁 熊彦
+          desc: 开源数据库openGauss 2.0 面向企业核心业务场景持续创新
+          video_url: /openGaussHDC%E7%B2%BE%E5%BD%A9%E5%9B%9E%E9%A1%BE%E5%BF%AB%E9%97%AA%E8%A7%86%E9%A2%91%20%281%29.mp4
+    - title: 汇聚数据库创新力量,逐梦数字时代星辰大海
+      poster: ./images/img2.png
+      list:
+        - name: 中国海油信息技术中心云计算部总经理 刘劲
+          desc: 中海油借助openGauss打造新时代海油的“智慧大脑”。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E4%B8%AD%E5%9B%BD%E6%B5%B7%E6%B2%B9-%E5%88%98%E5%8A%B2.mp4
+        - name: 中国电信天翼云首席专家 侯圣文
+          desc: 未来，TeleDB for openGauss将在天翼云规模上架，并作为中国电信首选数据库产品。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E4%B8%AD%E5%9B%BD%E7%94%B5%E4%BF%A1-%E5%80%99%E5%9C%A3%E6%96%87.mp4
+        - name: 中国移动信息技术中心副总经理 陈国
+          desc: 中国移动将持续贡献openGauss社区，共同繁荣数据库生态
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8-%E9%99%88%E5%9B%BD.mp4
+        - name: 中国联通科技创新部副总经理 王志军
+          desc: 未来，中国联通将持续贡献openGauss社区，为中国国产化软件生态贡献自己的力量。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E4%B8%AD%E5%9B%BD%E8%81%94%E9%80%9A-%E7%8E%8B%E5%BF%97%E5%86%9B.mp4
+        - name: 华夏银行股份有限公司信息科技部基础技术研究室经理 胡捷
+          desc: 华夏银行凭借openGauss内核高可用、高性能、高安全、智能化的企业级关键能力，构建坚实数据底座。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E5%8D%8E%E5%A4%8F%E9%93%B6%E8%A1%8C-%E8%83%A1%E6%8D%B7.mp4
+        - name: 招商银行总行数据中心应用与数据库管理室主管 田永江
+          desc: 未来，计划将Gauss DB（for openGauss）数据库打造成金融核心应用系统，具备弹性智能，安全可靠的数据底座。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E6%8B%9B%E5%95%86%E9%93%B6%E8%A1%8C-%E7%94%B0%E6%B0%B8%E6%B1%9F.mp4
+        - name: 民生银行信息科技部系统管理中心处长 袁春光
+          desc: 后续我们将广泛地在民生银行进行推广，使openGauss成为我行关键场景的主力数据库产品。今年6月，我行作为社区理事单位，为社区贡献了第一个基于openGauss的云原生解决方案。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E6%B0%91%E7%94%9F%E9%93%B6%E8%A1%8C-%E8%A2%81%E6%98%A5%E5%85%89.mp4
+        - name: 渤海财产保险股份有限公司信息技术部总经理 那浩
+          desc: 渤海财险选用云和恩墨的MogDB(openGauss商业发行版) 数据库极大满足金融数据的监管要求。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E6%B8%A4%E6%B5%B7%E8%B4%A2%E9%99%A9-%E9%82%A3%E6%B5%A9.mp4
+        - name: 中国邮政储蓄银行金融科技创新部主任工程师 何佳佳
+          desc: 未来，邮储银行将持续基于openGauss构建新的核心竞争力，加速推进金融科技建设。
+          video_url: /%E5%AE%A2%E6%88%B7%E8%AF%81%E8%A8%80/%E9%82%AE%E5%82%A8-%E4%BD%95%E4%BD%B3%E4%BD%B3.mp4
+        - name: 云和恩墨创始人&总经理 盖国强
+          desc: 云和恩墨选择融入openGauss开源社区，通过自身的开源、开放和openGauss开源社区共同发展，汇聚越来越多的产业界力量，让整个生态更加健康、更加蓬勃、更加融入国际。
+          video_url: /%E4%BC%99%E4%BC%B4%E8%AF%81%E8%A8%80%E8%A7%86%E9%A2%91/%E4%BA%91%E5%92%8C%E6%81%A9%E5%A2%A8.m4v
+        - name: 海量数据总裁 肖枫
+          desc: 海量数据将继续代码贡献，回馈社区，让openGauss变得更强！
+          video_url: /%E4%BC%99%E4%BC%B4%E8%AF%81%E8%A8%80%E8%A7%86%E9%A2%91/%E6%B5%B7%E9%87%8F%E6%95%B0%E6%8D%AE%E8%AF%81%E8%A8%80%E6%96%B0.m4v
+        - name: 神舟通用总经理 顾云苏
+          desc: 未来，我们主要的计划是基于openGauss打造一个高可靠、高性能、高安全的企业级数据库。
+          video_url: /%E4%BC%99%E4%BC%B4%E8%AF%81%E8%A8%80%E8%A7%86%E9%A2%91/%E7%A5%9E%E8%88%9F%E9%80%9A%E7%94%A8.m4v
+        - name: 开发者说
+          desc: 开放、包容、 活力、创新！ 听听开发者口中的openGauss开源社区， 加入openGauss ，一起打造最具创新力的开源社区！
+          video_url: /0105%E5%BC%80%E5%8F%91%E8%80%85%E8%AF%B4%E5%B8%A6%E5%AD%97%E5%B9%95%E7%89%88.m4v
+
+# 2022 年（共 3 个专题 / 14 条视频）
+- id: 2
+  year: '2022'
+  data:
+    - title: 聚伙伴、集众智，共建开源数据库根社区
+      poster: ./images/img3.png
+      list:
+        - name: 鲲鹏计算领域副总裁，openGauss社区理事会理事长 江大勇
+          desc: 聚伙伴、集众智，共建开源数据库根社区， openGauss开源2周年来，持续聚焦核心场景与客户联合创新，将创新成果在各个行业中落地应用。与全产业链，共建中国最具创新的开源数据库根社区。
+          video_url: /2022%20HPDC%20openGauss%E7%9B%B4%E6%92%AD%E8%A7%86%E9%A2%91/%E8%81%9A%E4%BC%99%E4%BC%B4%E3%80%81%E9%9B%86%E4%BC%97%E6%99%BA%EF%BC%8C%E5%85%B1%E5%BB%BA%E5%BC%80%E6%BA%90%E6%95%B0%E6%8D%AE%E5%BA%93%E6%A0%B9%E7%A4%BE%E5%8C%BA-%E6%B1%9F%E5%A4%A7%E5%8B%87.mp4
+        - name: 华为 openGauss开源数据库总经理，openGauss社区秘书长 胡正策
+          desc: 经过两年的发展，openGauss已经成为真正具备可独立演进能力的开源数据库根社区，在社区治理、社区运营、社区开发和社区基础设施等方面持续领先，当前已经进入国内数据库流行度第一阵营。
+          video_url: /2022%20HPDC%20openGauss%E7%9B%B4%E6%92%AD%E8%A7%86%E9%A2%91/%E5%90%8C%E5%8F%82%E4%B8%8E%E3%80%81%E9%BD%90%E8%B4%A1%E7%8C%AE%EF%BC%8C%E9%87%8A%E6%94%BE%E5%BC%80%E6%BA%90%E5%88%9B%E6%96%B0%E5%8A%9B%E9%87%8F-%E8%83%A1%E6%AD%A3%E7%AD%96.mp4
+    - title: 创未来 享非凡 openGauss Developer Day 2022
+      poster: ./images/img4.png
+      list:
+        - name: 开发者眼里的openGauss
+          desc: 开发者说
+          video_url: /2022%20openGauss%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A/7.19%E5%BC%80%E5%8F%91%E8%80%85%E6%B7%B7%E5%89%AA%E9%AB%98%E6%B8%85.m4v
+        - name: 程序员小灰
+          desc: 程序员小灰现场深度参与大会，跟随他的视角看看这次干货满满的大会吧。
+          video_url: /2022%20openGauss%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A/KOL-%E5%B0%8F%E7%81%B0%E8%A7%86%E9%A2%91.mp4
+    - title: 汇聚数据库创新力量、加速企业数字化转型
+      poster: ./images/img5.png
+      list:
+        - name: 中国工程院院士 郑纬民
+          desc: 我们欣喜的看到openGauss经过两年发展，通过内核和架构创新，为用户提供稳定可靠的数据库技术底座，通过金融、运营商和能源等行业核心场景的锤炼，并在十几个关键基础设施行业规模应用，已经进入快速发展期。
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E5%BC%80%E5%9C%BA%E8%87%B4%E8%BE%9E.mp4
+        - name: 鲲鹏计算领域副总裁，openGauss社区理事会理事长 江大勇
+          desc: openGauss已走出开源共建的坚实一步：100万下载、4000名贡献者、累计3万套部署，非云集中式新增市场占比超10%。未来的征程更深远，我们期待更多的伙伴和开发者加入社区，共建最具创新力的开源数据库根社区，共创历史！
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E6%B1%87%E8%81%9A%E6%95%B0%E6%8D%AE%E5%BA%93%E5%88%9B%E6%96%B0%E5%8A%9B%E9%87%8F%E3%80%81%E5%8A%A0%E9%80%9F%E4%BC%81%E4%B8%9A%E6%95%B0%E5%AD%97%E5%8C%96%E8%BD%AC%E5%9E%8B.mp4
+        - name: 清华大学计算机系长聘教授、副主任openGauss社区技术委员会主席中国计算机学会数据库专委会副主任李国良
+          desc: openGausss面向国家关键基础行业的核心需求，持续技术创新与突破，围绕高性能、高可用、高智能、高安全打造数据库核心竞争力。
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E5%88%9B%E6%96%B0%E5%BC%95%E9%A2%86%E5%8F%91%E5%B1%95%EF%BC%8C%E5%90%88%E4%BD%9C%E5%85%B1%E5%88%9B%E7%B9%81%E8%8D%A3.mp4
+        - name: 中国移动信息技术中心副总经理 陈国
+          desc: 未来，中国移动将持续与openGauss开源社区合作，共研核心技术、共创应用示范、共推行业标准、共建开源生态，携手推动中国数字经济发展，共创新纪元。
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E6%89%93%E9%80%A0%E6%95%B0%E6%99%BA%E6%A0%B8%E5%BF%83%E5%BC%95%E6%93%8E%EF%BC%8C%E5%85%B1%E7%AD%91%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E6%9C%AA%E6%9D%A5%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E7%A3%90%E7%BB%B4%E6%95%B0%E6%8D%AE%E5%BA%93%E5%8F%91%E5%B8%83.mp4
+        - name: 天津大学智能与计算学部教授天津泰凡科技有限公司首席科学家 王鑫
+          desc: 产研联合创新共建图数据库生态-首个基于openGauss的图数据库OggDB，为企业用户提供更易用、更便捷、更高校的图数据库服务。
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E4%BA%A7%E7%A0%94%E8%81%94%E5%90%88%E5%88%9B%E6%96%B0%E5%85%B1%E5%BB%BA%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%BA%93%E7%94%9F%E6%80%81%E9%A6%96%E4%B8%AA%E5%9F%BA%E4%BA%8EopenGauss%E7%9A%84%E5%9B%BE%E6%95%B0%E6%8D%AE%E5%BA%93OggDB.mp4
+        - name: 南京市卫生信息中心副主任 陈平
+          desc: openGauss的高可用、高性能、高安全、易维护支持南京市医疗影像云全天候不停机服务。本地+远程会诊相结合，避免重复检查，让数据多流动，患者少跑路。真正做到数字医疗便民、惠民、为民！
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/openGauss%E5%9C%A8%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F%E8%A1%8C%E4%B8%9A%E7%9A%84%E5%88%9B%E6%96%B0%E5%AE%9E%E8%B7%B5%E5%8D%97%E4%BA%AC%E5%B8%82%E8%BF%9C%E7%A8%8B%E5%BD%B1%E5%83%8F%E4%B8%AD%E5%BF%83%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9B%BF%E6%8D%A2.mp4
+        - name: |-
+            海量数据总裁 肖枫
+             桂林银行信息技术部副总经理王嘉懿
+          desc: 在过去的一年，openGauss社区和海量数据都取得了长足的进步，海量数据必将全力以赴，做openGauss社区的中坚力量。
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E6%89%93%E9%80%A0%E6%95%B0%E6%99%BA%E6%A0%B8%E5%BF%83%E5%BC%95%E6%93%8E%EF%BC%8C%E5%85%B1%E7%AD%91%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E6%9C%AA%E6%9D%A5%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E7%A3%90%E7%BB%B4%E6%95%B0%E6%8D%AE%E5%BA%93%E5%8F%91%E5%B8%83.mp4
+        - name: |-
+            云和恩墨联合创始人&副总经理 资深数据库架构师 张乐奕
+             哈尔滨银行运维专家条线主管 董立国
+          desc: 稳中求进——哈尔滨银行基础架构自主创新转型的探索与实践
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E7%A8%B3%E4%B8%AD%E6%B1%82%E8%BF%9B%E5%93%88%E5%B0%94%E6%BB%A8%E9%93%B6%E8%A1%8C%E5%9F%BA%E7%A1%80%E6%9E%B6%E6%9E%84%E8%87%AA%E4%B8%BB%E5%88%9B%E6%96%B0%E8%BD%AC%E5%9E%8B%E7%9A%84%E6%8E%A2%E7%B4%A2%E4%B8%8E%E5%AE%9E%E8%B7%B5.mp4
+        - name: |-
+            神舟通用售前总监 张御博
+             陕西电信智慧中台DataT团队负责人 唐天宇
+          desc: 神舟通用数据库在陕西电信智慧中台DataT中的应用实践
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E7%A5%9E%E8%88%9F%E9%80%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%BA%93%E5%9C%A8%E9%99%95%E8%A5%BF%E7%94%B5%E4%BF%A1%E6%99%BA%E6%85%A7%E4%B8%AD%E5%8F%B0DataT%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8%E5%AE%9E%E8%B7%B5.mp4
+        - name: 工信部电子五所信创团队质量测评部部长 张志强
+          desc: 我们通过测评引导数据库产业良性发展，通过科学合理、体系化的测试评估来帮助择优，促进产业良性竞争、加速技术收敛。
+          video_url: /2022%20Summit/%E5%9B%9E%E9%A1%BE%E8%A7%86%E9%A2%91/%E4%B8%AD%E5%9B%BD%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%8C%E4%B8%9A%E5%8F%91%E5%B1%95%E8%B6%8B%E5%8A%BF%E5%88%86%E6%9E%90.mp4
+
+# 2023 年（共 2 个专题 / 42 条视频）
+- id: 3
+  year: '2023'
+  data:
+    - title: 聚数成峰 共赢未来
+      poster: ./images/img6.png
+      list:
+        - name: ReleaseManagement Maintainer冯伟
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/Maintainer%20%E5%86%AF%E4%BC%9F.mp4
+        - name: 海量数据白玥
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E6%B5%B7%E9%87%8F-%E7%99%BD%E7%8E%A5.mp4
+        - name: 南大通用周春妙
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/GBase8c%E5%91%A8%E6%98%A5%E5%A6%99.mp4
+        - name: Eliezer Levy博士
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/Eliezer%20Levy%E5%8D%9A%E5%A3%AB.mp4
+        - name: GBase 8c谷裕
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/GBase%208c%E8%B0%B7%E8%A3%95.mp4
+        - name: 云和恩墨创始人&总经理 盖国强
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E4%BA%91%E5%92%8C%E6%81%A9%E5%A2%A8%20%E7%9B%96%E5%9B%BD%E5%BC%BA.m4v
+        - name: 华为-任朝倩
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E5%8D%8E%E4%B8%BA-%E4%BB%BB%E6%9C%9D%E5%80%A9.m4v
+        - name: 南大通用GBase 8c 产品总经理张益
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E5%8D%97%E5%A4%A7%E9%80%9A%E7%94%A8%20%E5%BC%A0%E7%9B%8A.m4v
+        - name: Apache ShardingSphere PMC 吴伟杰
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E5%90%B4%E4%BC%9F%E6%9D%B0.mp4
+        - name: openGauss Tools SIG Committer周斌
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E5%91%A8%E6%96%8C.mp4
+        - name: 基石数据CTO徐戟
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E5%BE%90%E6%88%9F%EF%BC%88%E7%99%BD%E9%B3%9D%EF%BC%89.mp4
+        - name: 云和恩墨张翠娉
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E6%81%A9%E5%A2%A8-%E5%BC%A0%E7%BF%A0%E5%A8%89.mp4
+        - name: 云和恩墨王修强
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E6%81%A9%E5%A2%A8-%E7%8E%8B%E4%BF%AE%E5%BC%BA.mp4
+        - name: 海量数据总裁 肖枫
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E6%B5%B7%E9%87%8F%E6%95%B0%E6%8D%AE%20%E8%82%96%E6%9E%AB.mp4
+        - name: 西安电子科技大学 王小兵
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E7%8E%8B%E5%B0%8F%E5%85%B5%E6%89%93call.MOV
+        - name: openGauss Tools SIG Committer 窦欣
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E7%AA%A6%E6%AC%A3.mp4
+        - name: openGauss社区理事长 胡正策
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E8%83%A1%E6%AD%A3%E7%AD%96.mp4
+        - name: 海量数据苏章艳
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E8%8B%8F%E7%AB%A0%E8%89%B3.mp4
+        - name: openGauss开发者贺国锋
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E8%B4%BA%E5%9B%BD%E9%94%8B.mp4
+        - name: 超图集团黄宁
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E8%B6%85%E5%9B%BE-%E9%BB%84%E5%AE%81.mp4
+        - name: openGauss首席架构师黄凯耀
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E9%BB%84%E5%87%AF%E8%80%80.mp4
+        - name: openGauss Infra Committer 龚壮邦
+          desc: 为openGauss打call
+          video_url: /2023%20ODD/%E9%BE%9A%E5%A3%AE%E9%82%A6.mp4
+        - name: 开发者说
+          desc: 开发者眼中的openGauss
+          video_url: /2023%20ODD/%E3%80%90%E5%AE%9A%E7%A8%BF%E3%80%91openGauss%E5%BC%80%E5%8F%91%E8%80%85%E8%A1%97%E9%87%87%200607.m4v
+        - name: 20+开发者+社区成员
+          desc: openGauss三周年，祝福openGauss社区繁荣发展！
+          video_url: /2023%20ODD/%E9%AB%98%E6%96%AF3%E5%91%A8%E5%B9%B4%E7%A5%9D%E7%A6%8F%204.mp4
+    - title: 汇聚数据库创新力量，打造千行万业数据基石
+      poster: ./images/img1.png
+      list:
+        - name: 中国工程院院士 郑纬民
+          desc: 致辞
+          video_url: /2023%20Summit/1%E9%83%91%E7%BA%AC%E6%B0%91.mp4
+        - name: 国家工业信息安全发展研究中心软件所 所长 潘妍
+          desc: 致辞
+          video_url: /2023%20Summit/2%E6%BD%98%E5%A6%8D.mp4
+        - name: 中国计算机学会常务理事、华东师范大学数据学院教授 周傲英
+          desc: 致辞
+          video_url: /2023%20Summit/3%E5%91%A8%E5%82%B2%E8%8B%B1.mp4
+        - name: 华为鲲鹏计算业务总裁 李义
+          desc: 致辞
+          video_url: /2023%20Summit/4%E6%9D%8E%E4%B9%89.mp4
+        - name: openGauss社区理事会理事长 胡正策
+          desc: 汇聚数据库创新力量，打造千行万业数据基石
+          video_url: /2023%20Summit/%E8%83%A1%E6%AD%A3%E7%AD%96.mp4
+        - name: 沙利文咨询合伙人兼董事总经理 杨晓骋
+          desc: 《重点行业数据库应用调研报告》出炉
+          video_url: /2023%20Summit/8%E3%80%8A%E9%87%8D%E7%82%B9%E8%A1%8C%E4%B8%9A%E6%95%B0%E6%8D%AE%E5%BA%93%E5%BA%94%E7%94%A8%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A%E3%80%8B%E6%9D%A8%E6%99%93%E9%AA%8B.mp4
+        - name: 中国软件行业协会产业研究部主任 宋贺鹏
+          desc: 数据库产业发展趋势《中国软件根技术发展白皮书（数据库册）》发布
+          video_url: /2023%20Summit/9%E3%80%8A%E4%B8%AD%E5%9B%BD%E8%BD%AF%E4%BB%B6%E6%A0%B9%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B1%95%E7%99%BD%E7%9A%AE%E4%B9%A6%EF%BC%88%E6%95%B0%E6%8D%AE%E5%BA%93%E5%86%8C%EF%BC%89%E3%80%8B%E5%8F%91%E5%B8%83.mp4
+        - name: openGauss社区技术委员会主席、清华计算机系长聘教授 李国良
+          desc: 全方位技术创新，共创数据库新未来
+          video_url: /2023%20Summit/10%E6%9D%8E%E5%9B%BD%E8%89%AF.mp4
+        - name: openGauss社区秘书长 蔡亚杰
+          desc: 全方位技术创新，共创数据库新未来
+          video_url: /2023%20Summit/%E8%94%A1%E4%BA%9A%E6%9D%B0.mp4
+        - name: 中移信息技术中心副总经理 陈国
+          desc: 依托磐维数据基石 共谋自主创新之路
+          video_url: /2023%20Summit/%E9%99%88%E5%9B%BD.mp4
+        - name: 联通云基础技术研发总经理 钟忻
+          desc: 共建openGauss社区生态繁荣，打造联通CUDB云数据库核心能力
+          video_url: /2023%20Summit/%E9%92%9F%E5%BF%BB.mp4
+        - name: 兴业银行金融科技研究院基础研究处处长 周伟然
+          desc: 联合打造openGauss金融版本赋能行业数字化转型
+          video_url: /2023%20Summit/%E5%91%A8%E4%BC%9F%E7%84%B6.mp4
+        - name: 京东方CTIO组织云中心中心长 林华
+          desc: 智创未来-京东方携手海量数据夯实制造产业数据库新基座
+          video_url: /2023%20Summit/%E6%9E%97%E5%8D%8E.mp4
+        - name: 海量数据总裁 肖枫
+          desc: 智创未来-京东方携手海量数据夯实制造产业数据库新基座
+          video_url: /2023%20Summit/%E8%82%96%E6%9E%AB.mp4
+        - name: 哈尔滨银行数据中心总经理 姜岩
+          desc: 银行关键系统的选型考虑和最佳实践
+          video_url: /2023%20Summit/%E5%A7%9C%E5%B2%A9.mp4
+        - name: 云和恩墨创始人&总经理 盖国强
+          desc: 银行关键系统的选型考虑和最佳实践
+          video_url: /2023%20Summit/%E7%9B%96%E5%9B%BD%E5%BC%BA.mp4
+        - name: 南大通用产品总经理 张益
+          desc: 向量加持 一专多能GBase 8c赋能大模型时代政企数字化转型
+          video_url: /2023%20Summit/%E5%BC%A0%E7%9B%8A.mp4
+        - name: 神舟通用售前咨询总监 王天访
+          desc: 神舟通用数据库创新实践
+          video_url: /2023%20Summit/%E7%8E%8B%E5%A4%A9%E8%AE%BF.mp4
+
+# 2024 年（共 2 个专题 / 28 条视频）
+- id: 4
+  year: '2024'
+  data:
+    - title: 万数汇海，同创共赢
+      poster: ./images/img7.jpg
+      list:
+        - name: 中国工程院院士 邬贺铨院士致辞
+          desc: openGauss Developer Day 2024 大会致辞
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/openGauss%20%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A2024%E8%87%B4%E8%BE%9E.mp4
+        - name: 超图软件集团 黄宁
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E8%B6%85%E5%9B%BE%E8%BD%AF%E4%BB%B6%E9%9B%86%E5%9B%A2%20%E9%BB%84%E5%AE%81.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 集体
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E9%9B%86%E4%BD%93.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 李玉祥
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E6%9D%8E%E7%8E%89%E7%A5%A5.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 李振
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E6%9D%8E%E6%8C%AF.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 刘保玉
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E5%88%98%E4%BF%9D%E7%8E%89.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 罗梦
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E7%BD%97%E6%A2%A6.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 彭斐灵
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E5%BD%AD%E6%96%90%E7%81%B5.mp4
+        - name: 大湾区国创中心工业软件产业发展中心 杨子浩
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%A4%A7%E6%B9%BE%E5%8C%BA%E5%9B%BD%E5%88%9B%E4%B8%AD%E5%BF%83%E5%B7%A5%E4%B8%9A%E8%BD%AF%E4%BB%B6%E4%BA%A7%E4%B8%9A%E5%8F%91%E5%B1%95%E4%B8%AD%E5%BF%83%20%E6%9D%A8%E5%AD%90%E6%B5%A9.mp4
+        - name: 海量数据 陈炳达
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E6%B5%B7%E9%87%8F%E6%95%B0%E6%8D%AE%20%E9%99%88%E7%82%B3%E8%BE%BE.mp4
+        - name: 海量数据 孟祥飞
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E6%B5%B7%E9%87%8F%E6%95%B0%E6%8D%AE%20%E5%AD%9F%E7%A5%A5%E9%A3%9E.mp4
+        - name: 海量数据 王皓
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E6%B5%B7%E9%87%8F%E6%95%B0%E6%8D%AE%20%E7%8E%8B%E7%9A%93.mp4
+        - name: 海量数据 谢卫平
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E6%B5%B7%E9%87%8F%E6%95%B0%E6%8D%AE%20%E8%B0%A2%E5%8D%AB%E5%B9%B3.mp4
+        - name: 华为 南洋
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%8D%8E%E4%B8%BA%20%E5%8D%97%E6%B4%8B.mp4
+        - name: 南大通用 薛欣怡
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%8D%97%E5%A4%A7%E9%80%9A%E7%94%A8%20%E8%96%9B%E6%AC%A3%E6%80%A1.mp4
+        - name: 神舟通用 张御博
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E7%A5%9E%E8%88%9F%E9%80%9A%E7%94%A8%20%E5%BC%A0%E5%BE%A1%E5%8D%9A.mp4
+        - name: 开发者采访
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%BC%80%E5%8F%91%E8%80%85%E9%87%87%E8%AE%BF.MP4
+        - name: 四周年 集体
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%9B%9B%E5%91%A8%E5%B9%B4%20%E9%9B%86%E4%BD%93.mp4
+        - name: 四周年 完整版
+          desc: 赠言openGauss开发者大会
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%9B%9B%E5%91%A8%E5%B9%B4%20%E5%AE%8C%E6%95%B4%E7%89%88.mp4
+    - title: LiveDemo
+      poster: ./images/img7.jpg
+      list:
+        - name: AutoHint功能 李坤
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/AutoHint%E5%8A%9F%E8%83%BD%20%E6%9D%8E%E5%9D%A4.mp4
+        - name: DataKit兼容性评估：源码级自动化扫描，快速发现应用中不兼容点 蒋宏博
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/DataKit%E5%85%BC%E5%AE%B9%E6%80%A7%E8%AF%84%E4%BC%B0%EF%BC%9A%E6%BA%90%E7%A0%81%E7%BA%A7%E8%87%AA%E5%8A%A8%E5%8C%96%E6%89%AB%E6%8F%8F%EF%BC%8C%E5%BF%AB%E9%80%9F%E5%8F%91%E7%8E%B0%E5%BA%94%E7%94%A8%E4%B8%AD%E4%B8%8D%E5%85%BC%E5%AE%B9%E7%82%B9%20%E8%92%8B%E5%AE%8F%E5%8D%9A.mp4
+        - name: openGauss小助手 蒋龙
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/openGauss%E5%B0%8F%E5%8A%A9%E6%89%8B%20%E8%92%8B%E9%BE%99.mp4
+        - name: 库内发现、标记、防护，提供端到端数据机密性、隐私保护 徐美婷
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%BA%93%E5%86%85%E5%8F%91%E7%8E%B0%E3%80%81%E6%A0%87%E8%AE%B0%E3%80%81%E9%98%B2%E6%8A%A4%EF%BC%8C%E6%8F%90%E4%BE%9B%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%95%B0%E6%8D%AE%E6%9C%BA%E5%AF%86%E6%80%A7%E3%80%81%E9%9A%90%E7%A7%81%E4%BF%9D%E6%8A%A4%20%E5%BE%90%E7%BE%8E%E5%A9%B7.mp4
+        - name: 流量录制回放：快速镜像源库业务流量，预生产阶段提前识别TOP 慢SQL 王正元
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E6%B5%81%E9%87%8F%E5%BD%95%E5%88%B6%E5%9B%9E%E6%94%BE%EF%BC%9A%E5%BF%AB%E9%80%9F%E9%95%9C%E5%83%8F%E6%BA%90%E5%BA%93%E4%B8%9A%E5%8A%A1%E6%B5%81%E9%87%8F%EF%BC%8C%E9%A2%84%E7%94%9F%E4%BA%A7%E9%98%B6%E6%AE%B5%E6%8F%90%E5%89%8D%E8%AF%86%E5%88%ABTOP%20%E6%85%A2SQL%20%E7%8E%8B%E6%AD%A3%E5%85%83.mp4
+        - name: 行列转换：行列数据混存，高效扫描计算 陈欢
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E8%A1%8C%E5%88%97%E8%BD%AC%E6%8D%A2%EF%BC%9A%E8%A1%8C%E5%88%97%E6%95%B0%E6%8D%AE%E6%B7%B7%E5%AD%98%EF%BC%8C%E9%AB%98%E6%95%88%E6%89%AB%E6%8F%8F%E8%AE%A1%E7%AE%97%20%E9%99%88%E6%AC%A2.mp4
+        - name: 在线DDL 王方
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E5%9C%A8%E7%BA%BFDDL%20%E7%8E%8B%E6%96%B9.mp4
+        - name: 资源池化RTO优化：故障后加速对外提供服务，典型负载RTO-10s 宋世轩
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E8%B5%84%E6%BA%90%E6%B1%A0%E5%8C%96RTO%E4%BC%98%E5%8C%96%EF%BC%9A%E6%95%85%E9%9A%9C%E5%90%8E%E5%8A%A0%E9%80%9F%E5%AF%B9%E5%A4%96%E6%8F%90%E4%BE%9B%E6%9C%8D%E5%8A%A1%EF%BC%8C%E5%85%B8%E5%9E%8B%E8%B4%9F%E8%BD%BDRTO-10s%20%E5%AE%8B%E4%B8%96%E8%BD%A9.mp4
+        - name: 资源池化多机并行：DML与索引构建加速，性能提升2x 吉文克
+          desc: LiveDemo展示
+          video_url: /2024%20%E5%A4%A7%E5%92%96%E4%B9%8B%E5%A3%B0/%E8%B5%84%E6%BA%90%E6%B1%A0%E5%8C%96%E5%A4%9A%E6%9C%BA%E5%B9%B6%E8%A1%8C%EF%BC%9ADML%E4%B8%8E%E7%B4%A2%E5%BC%95%E6%9E%84%E5%BB%BA%E5%8A%A0%E9%80%9F%EF%BC%8C%E6%80%A7%E8%83%BD%E6%8F%90%E5%8D%872x%20%E5%90%89%E6%96%87%E5%85%8B.mp4

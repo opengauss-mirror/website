@@ -1,0 +1,132 @@
+# 培训认证主页面数据（/zh/training/，站点无 en 页面，仅 zh）
+#
+# 板块按页面从上到下视觉顺序排列：
+# banner: 顶部横幅
+#   title/subtitle: 主标题与描述
+# system: 认证体系介绍（OGCA/OGCP/OGCE 三张卡）
+#   list: name 为小写代码（页面渲染 toUpperCase，且作为报名页跳转映射键，勿改大写）
+#     level: 级别前缀（初级/中级/高级）
+#     des: 一句话定位
+#     detail_url: 查看详情跳转的报名页路径
+# advantages: 认证体系优势（两列三行卡片）
+# talent: 认证人才优选
+#   list: 合作机构 logo 卡（icon_light/icon_dark 亮暗主题；url 岗位详情外链）
+# steps: 认证流程（4 步横向流程，移动端第 4 步折叠需「展开」）
+#   arrow_icon: 步骤间箭头图标
+#   list: icon 为 ./images/*.svg?raw 内联图标（createSvgIcon 消费，currentColor 适配暗黑）
+#     index: 步骤序号文本（'01' 补零字符串，必须加引号）
+# qa: 常见问题解答
+#   intro: 区块引导段（含培训伙伴认证外链）
+#   contact/contact_email: 联系提示（行内拼接 mailto，contact 尾部空格保留）
+#   list: answer 为字符串或字符串数组（数组逐段渲染）
+
+banner:
+  title: 培训认证
+  subtitle: openGauss培训认证体系由社区与合作伙伴共同推出，旨在为企业培养专业DBA人才，为从业人员提供认证，并吸引技术爱好者共建生态，以推动openGauss的技术发展与推广。
+
+system:
+  title: 认证体系介绍
+  btn_text: 查看详情
+  list:
+    - name: ogca
+      level: 初级
+      des: 面向openGauss数据库的初级管理员、应用开发人员
+      detail_url: /zh/training/signup/ogca/
+    - name: ogcp
+      level: 中级
+      des: 面向openGauss数据库的中级管理员、架构设计与优化人员
+      detail_url: /zh/training/signup/ogcp/
+    - name: ogce
+      level: 高级
+      des: 面向致力于成为openGauss数据库专家的自身数据库管理员、系统架构师和高级工程师
+      detail_url: /zh/training/signup/ogce/
+
+advantages:
+  title: 认证体系优势
+  list:
+    - title: 权威的认证
+      desc: 社区、软协、合作伙伴三方联手打造
+    - title: 完善的体系
+      desc: CA、CP、CE三级认证，层次清晰构建完善体系
+    - title: 系统的课程
+      desc: 课程内容由浅入深、循序渐进紧跟版本变化
+    - title: 专业的讲师
+      desc: 权威专家结合多年教学实践经验提供专业培训
+    - title: 灵活的参训
+      desc: 线上线下相结合，打破空间约束灵活参与培训
+    - title: 可观的前景
+      desc: 生态运营成熟，产业覆盖全面市场未来可期
+
+talent:
+  title: 认证人才优选
+  subtitle: openGauss培训认证体系致力于为企业、在校大学生和IT从业者提供全方位的支持和帮助，共同推动数据库技术的发展和人才培养。
+  btn_text: 查看岗位详情
+  list:
+    - name: 云数互联
+      icon_light: ./images/yshl.png
+      icon_dark: ./images/yshl_dark.png
+      desc: 云数互联旗下“墨天轮”是专注于数据库的技术社区，月活用户超过150万并覆盖40万专业数据库人才。社区以排行榜、知识库、问答、视频课程、AI 助手、培训认证等方式，促进数据库领域的知识传播和技术创新。
+      url: https://www.modb.pro/job
+    - name: 海量数据
+      icon_light: ./images/vastdata.png
+      icon_dark: ./images/vastdata_dark.png
+      desc: 北京海量数据技术股份有限公司(股票代码:603138.SH)成立于2007年，是国内首家以数据库为主营业务的主板上市企业。公司十余年来秉承“专注做好数据库”的初心，始终致力于数据库产品的研发、销售和服务。
+      url: https://education.vastdata.com.cn/us/jrwm
+    - name: 神舟通用
+      icon_light: ./images/sz.png
+      icon_dark: ./images/sz_dark.png
+      desc: 神舟通用公司是中国航天科技集团有限公司（CASC）下属的一家专业的数据库公司，研发和销售神通数据库产品。公司的主要客户群体为党、政、军、航天、金融、审计、能源、医疗、电信等单位。
+      url: http://shentongdata.com/index.php/about/company-8
+    - name: 青软集团
+      icon_light: ./images/qst.png
+      icon_dark: ./images/qst_dark.png
+      desc: 青软集团创立于2006年，是国内领先的高等教育数字化解决方案、产教融合及人力资源服务提供商，致力于推动教育与产业无缝衔接，把产业的技术、需求和资源转化成支撑高校人才培养的能力，助力新兴产业的人才支撑及服务。
+      url: https://www.eduplus.net/jiuye/company/details?id=c57c107755d44159a3f9bc1c2fb54867
+    - name: 中国移动
+      icon_light: ./images/china_mobile_2.png
+      icon_dark: ./images/china_mobile_2_dark.png
+      desc: 中国移动信息技术有限公司，面向全网IT领域，行使职能管理职责，统筹管理全网IT系统规划、投资、大数据统筹等工作；面向内部业务需求，进行智慧中台、业务支撑、管理支撑、大数据系统、IT云建设及运营，以及研发创新等工作；面向外部能力输出，具备独立的法人实体资质，可对外输出解决方案
+      url: https://job.10086.cn
+
+steps:
+  title: 认证流程介绍
+  expand_text: 展开
+  arrow_icon: ./images/step-arrow.svg?raw
+  list:
+    - icon: ./images/signup.svg?raw
+      index: '01'
+      name: 报名考试
+    - icon: ./images/learning.svg?raw
+      index: '02'
+      name: 课程学习
+    - icon: ./images/exam.svg?raw
+      index: '03'
+      name: 参加考试
+    - icon: ./images/certification.svg?raw
+      index: '04'
+      name: 获取证书
+
+qa:
+  title: 常见问题解答
+  intro: 关于openGauss培训伙伴认证，openGauss提供了完整的评估标准和流程，详见
+  intro_link_text: openGauss培训伙伴认证整体介绍
+  intro_link_url: https://atomgit.com/opengauss/training-partner-certification
+  contact: 若以上仍不能解决您的问题，可发邮件至 
+  contact_email: certificate@public.opengauss.org
+  list:
+    - question: 1、社区颁发的openGauss认证证书是市面上唯一的openGauss认证证书吗？
+      answer: 是的，openGauss是开源数据库，由社区负责数据库的生态推广，社区希望通过规范的组织与专业的培训考试，让openGauss的爱好者能够系统的学习与掌握相关技能，成为企业可信的openGauss数据库技术人才。
+    - question: 2、openGauss认证证书有纸质证书吗？
+      answer: 有，在通过认证考试后，3天内将会收到电子版证书，1个月内将会收到纸质证书。
+    - question: 3、openGauss证书上有国家相关部门协会的资质证明吗？
+      answer:
+        - 2025年4月7日前：所有OGCA（初级），OGCP（中级），OGCE（高级）证书，由中国软件行业协会与openGauss社区联合认证，并加盖中国软件协会资质证明公章。
+        - 2025年4月7日起：
+        - OGCP（中级），OGCE（高级）：维持中国软件行业协会与openGauss社区联合认证，证书包含中国软件行业协会资质证明公章与社区理事长签名。
+        - OGCA（初级）：调整为openGauss社区独立认证，证书保留社区理事长签名。
+    - question: 4、不参加培训是否可以直接参加OGCA与OGCP考试？
+      answer: 可以，但为了确保学员能够体系的掌握openGauss的相关技能，成为真正的技术者而非应试者，建议系统的学习后再进行考试。
+    - question: 5、认证证书有有效期么？
+      answer: 认证证书终身有效。但openGauss认证是跟随 openGauss 软件版本发布的，随着openGauss不断更新发布新的软件版本，社区也将每隔一段时期，同步发布新的openGauss版本的认证，已通过认证的学员可以选择重认证模式快速获取新版本的认证，新版本证书获取可基于旧版本的基础证书，即如果已获得旧版OGCA，可直接参加新版OGCP培训/考试。
+    - question: 6、如何参加培训？
+      answer: openGauss社区优选了业界资深的数据库培训机构，为了保证培训效果，建议学员联系openGauss 授权的培训机构参加培训。

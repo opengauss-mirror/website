@@ -14,7 +14,7 @@ import IconArrowRight from '~icons/app/icon-arrow-right.svg';
 import IconArrow from '~icons/app/icon-chevron-right.svg';
 import IconMessage from '~icons/app/icon-message.svg';
 
-import financial from '@/data/financial';
+import financial, { financeCaseList } from '~@/data/finance/content-bridge';
 
 import { useI18n } from '@/i18n';
 import { OButton } from '@opensig/opendesign';
@@ -37,18 +37,18 @@ const tabShow = ref(0);
 
     <template v-if="!isMobile">
       <section class="section">
-        <h2 class="section-title">{{ financial.zh.version.title }}</h2>
-        <p v-for="item in financial.zh.version.descs" :key="item" class="section-desc">
+        <h2 class="section-title">{{ financial.version.title }}</h2>
+        <p v-for="item in financial.version.descs" :key="item" class="section-desc">
           {{ item }}
         </p>
       </section>
 
       <section class="section">
-        <h2 class="section-title">{{ financial.zh.advantages.title }}</h2>
+        <h2 class="section-title">{{ financial.advantages.title }}</h2>
 
         <ul class="advantages">
-          <li v-for="item in financial.zh.advantages.lists" :key="item.feature" class="advantage-item">
-            <img :src="isLight ? item.img : item.img_dark" alt="" />
+          <li v-for="item in financial.advantages.lists" :key="item.feature" class="advantage-item">
+            <img :src="isLight ? item.img_light : item.img_dark" alt="" />
             <p class="feature">{{ item.feature }}</p>
             <p class="feature-desc">{{ item.desc }}</p>
           </li>
@@ -57,36 +57,36 @@ const tabShow = ref(0);
 
       <section class="section-1">
         <div class="container">
-          <h2 class="section-title">{{ financial.zh.technologies.title }}</h2>
+          <h2 class="section-title">{{ financial.technologies.title }}</h2>
 
           <OTabs v-model="tabShow">
-            <OTabPane v-for="(item, index) in financial.zh.technologies.tab_lists" :key="item.title" :label="item.title" :name="index">
+            <OTabPane v-for="(item, index) in financial.technologies.tab_lists" :key="item.title" :label="item.title" :name="index">
               <div v-if="tabShow === 0" class="tab-content">
                 <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
 
                 <div class="img-box">
-                  <img class="storage" :src="isLight ? item.img : item.img_dark" alt="" />
+                  <img class="storage" :src="isLight ? item.img_light : item.img_dark" alt="" />
                 </div>
               </div>
 
               <div v-if="tabShow === 1" class="tab-content">
                 <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
                 <div class="img-box">
-                  <img class="capability" :src="isLight ? item.img : item.img_dark" alt="" />
+                  <img class="capability" :src="isLight ? item.img_light : item.img_dark" alt="" />
                 </div>
               </div>
 
               <div v-if="tabShow === 2" class="tab-content">
                 <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
                 <div class="img-box">
-                  <img class="scale-out" :src="isLight ? item.img : item.img_dark" alt="" />
+                  <img class="scale-out" :src="isLight ? item.img_light : item.img_dark" alt="" />
                 </div>
               </div>
 
               <div v-if="tabShow === 3" class="tab-content">
                 <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
                 <div class="img-box">
-                  <img class="db-mind" :src="isLight ? item.img : item.img_dark" alt="" />
+                  <img class="db-mind" :src="isLight ? item.img_light : item.img_dark" alt="" />
                 </div>
               </div>
             </OTabPane>
@@ -95,24 +95,24 @@ const tabShow = ref(0);
       </section>
 
       <section class="section">
-        <h2 class="section-title">{{ financial.zh.cases.title }}</h2>
+        <h2 class="section-title">{{ financial.cases.title }}</h2>
 
         <div class="card-box">
-          <OCard v-for="card in financial.zh.cases.case_list" :key="card.name">
+          <OCard v-for="card in financeCaseList" :key="card.path">
             <div>
-              <p class="card-title">{{ card.name }}</p>
+              <p class="card-title">{{ card.company }}</p>
 
-              <p class="card-desc">{{ card.desc }}</p>
+              <p class="card-desc">{{ card.summary }}</p>
             </div>
 
             <div class="btn-box">
-              <OButton color="primary" variant="solid" round="0px" size="small" class="more-btn" animation :href="`/${lang}${card.detailLink}`" target="_blank">
+              <OButton color="primary" variant="solid" round="0px" size="small" class="more-btn" animation :href="`/${card.path}`" target="_blank">
                 {{ i18n.finance.CASE_DETAIL }}
                 <template #suffix>
                   <IconArrowRight class="btn-icon" />
                 </template>
               </OButton>
-              <OButton size="small" round="0px" class="website-btn" animation :href="card.officialLink" target="_blank" rel="noopener noreferrer">
+              <OButton v-if="card.officialPath" size="small" round="0px" class="website-btn" animation :href="card.officialPath" target="_blank" rel="noopener noreferrer">
                 {{ i18n.finance.OFFICIAL_WEBSITE }}
                 <template #suffix>
                   <IconArrowRight class="btn-icon" />
@@ -131,15 +131,15 @@ const tabShow = ref(0);
       </section>
 
       <section class="section">
-        <h2 class="section-title">{{ financial.zh.interaction.title }}</h2>
+        <h2 class="section-title">{{ financial.interaction.title }}</h2>
 
         <div class="interaction-card">
           <OIcon><IconMessage /></OIcon>
 
           <div class="card-content">
-            <p>{{ financial.zh.interaction.card_title }}</p>
-            <a :href="financial.zh.interaction.jumpLink" target="_blank" rel="noopener noreferrer">
-              <span>{{ financial.zh.interaction.card_desc }}</span>
+            <p>{{ financial.interaction.card_title }}</p>
+            <a :href="financial.interaction.jump_link" target="_blank" rel="noopener noreferrer">
+              <span>{{ financial.interaction.card_desc }}</span>
               <OIcon><IconArrow /></OIcon>
             </a>
           </div>
@@ -147,7 +147,7 @@ const tabShow = ref(0);
       </section>
 
       <section class="section-2">
-        <h2 class="section-title">{{ financial.zh.download.title }}</h2>
+        <h2 class="section-title">{{ financial.download.title }}</h2>
 
         <div class="version-download">
           <p class="experience">{{ i18n.finance.EXPERIENCE }}</p>

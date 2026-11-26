@@ -1,0 +1,91 @@
+# OGCP（中级）报名页数据（/zh/training/signup/ogcp/，仅 zh）
+#
+# 板块说明同 signup/ogca/zh.yaml；海量数据有「线上/线下」两条课程记录
+
+breadcrumb:
+  parent_text: 培训认证
+  parent_url: /zh/training/
+  current_text: 中级OGCP
+
+banner:
+  title: 中级OGCP
+  desc: 课程深入原理与实战，覆盖产品架构、SQL进阶、安全管理、对象与迁移管理等领域，系统提升学员的专业运维与能力。
+
+entry:
+  title: 报名入口
+  desc: 为了方便学员参加openGauss培训认证，openGauss开源社区优选了多家业界资深的数据库培训认证机构作为培训认证合作伙伴，并为相关合作授权。
+  desc2: 当前已经授权如下合作伙伴，选择任一合作伙伴即可跳转至培训认证报名页面。
+  btn_text: 立即报名
+  partners:
+    - name: 云数互联
+      course: openGauss中级OGCP认证课程
+      icon_light: ./images/yshl.png
+      icon_dark: ./images/yshl_dark.png
+      url: https://www.modb.pro/course/190
+    - name: 海量数据
+      course: openGauss中级认证（线上）
+      icon_light: ./images/vastdata.png
+      icon_dark: ./images/vastdata_dark.png
+      url: https://education.vastdata.com.cn/pc/#/index/examDetails?id=d390ee1681bee5db4377244753ae35a4&type=1
+    - name: 海量数据
+      course: openGauss中级认证（线下）
+      icon_light: ./images/vastdata.png
+      icon_dark: ./images/vastdata_dark.png
+      url: https://education.vastdata.com.cn/pc/#/index/examDetails?id=481091b9b846d5c506d0f0695215f184&type=1
+    - name: 神舟通用
+      course: openGauss中级认证
+      icon_light: ./images/sz.png
+      icon_dark: ./images/sz_dark.png
+      url: http://shentongdata.com/index.php/course/exam-58
+    - name: 青软集团
+      course: 中级OGCP认证
+      icon_light: ./images/qst.png
+      icon_dark: ./images/qst_dark.png
+      url: https://www.eduplus.net/training/openGauss
+    - name: 中国移动
+      course: 中级OGCP认证
+      icon_light: ./images/china_mobile_2.png
+      icon_dark: ./images/china_mobile_2_dark.png
+      url: https://bigdata.10086.cn/honghu/hhweb/#/certify
+
+course:
+  title: 课程大纲
+  guides:
+    - title: openGauss产品架构
+      guide:
+        - 系统架构
+        - 软件架构
+        - 逻辑架构
+        - 线程架构
+    - title: 数据库对象管理
+      guide:
+        - 系统表和系统视图
+        - 物化视图
+        - 对象权限管理
+        - 定时任务
+    - title: 数据库安全管理
+      guide:
+        - 客户端接入认证
+        - 用户及角色
+        - 数据库审计
+        - 密态等值查询
+        - 账本数据库
+        - 透明数据加密
+    - title: SQL进阶
+      guide:
+        - 存储过程与触发器
+        - 多表连接
+        - 约束
+        - 表清理
+    - title: 数据库系统管理
+      guide:
+        - 日程检查
+        - 操作系统及openGauss健康检查
+        - 备份恢复管理
+        - 容灾管理
+    - title: 数据库迁移管理
+      guide:
+        - 数据迁移概述
+        - openGauss迁移工具
+        - 异构数据库语法差异
+        - MySQL数据库迁移实践
