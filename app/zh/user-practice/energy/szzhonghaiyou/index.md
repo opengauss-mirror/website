@@ -5,7 +5,7 @@ industry: 能源
 company: 深圳中海油能源发展销售服务有限公司
 summary: 智能一体化管理系统升级实践，覆盖多个核心业务系统（非常规业务支持系统SuperModel企业绩效管理系统、油化事业部实验数据采集应用系统、油化EPS作业管理系统、气电城燃系统、终端外输智能一体化平台）。
 officialPath: https://cenertech.cnooc.com.cn/
-detail: false
+detail: true
 id: Energy
 ---
 
