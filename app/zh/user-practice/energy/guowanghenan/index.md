@@ -5,7 +5,7 @@ industry: 能源
 company: 国网河南省电力公司信息通信分公司
 summary: 国网河南省电力公司信息通信分公司国产数据库适配改造项目，满足了在多个关键业务系统（企业门户、短信平台、指标中心系统、检修专区管理系统以及精益化运营平台等）的多个典型场景的系统需求。
 officialPath: https://zhaopin.sgcc.com.cn/sgcchr/static/unitInfo.html?obj_id=10522000
-detail: false
+detail: true
 id: Energy
 ---
 

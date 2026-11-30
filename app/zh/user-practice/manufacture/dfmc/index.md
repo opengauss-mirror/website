@@ -5,7 +5,7 @@ industry: Manufacture
 company: 东风汽车集团有限公司
 summary: 数智化管理创新实践，承载30万用户规模。
 officialPath: https://www.dfmc.com.cn/
-detail: false
+detail: true
 id: Manufacture
 ---
 

@@ -5,7 +5,7 @@ industry: 能源
 company: 国家能源集团信息技术公司（数据中心）
 summary: 基于国能磐石关系型数据库创新实践，承载用户规模30万人，业务满意度高。
 officialPath: https://www.ceic.com/
-detail: false
+detail: true
 id: Energy
 ---
 

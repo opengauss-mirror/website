@@ -5,7 +5,7 @@ industry: Manufacture
 company: 创维集团智能装备有限公司
 summary: 基于国创灵梭数据库（IntarkDB）的智能装备应用实践，基于openGauss创新系统架构，优化运维成本，支持多模态数据库。
 officialPath: https://mould.skyworth.com/home
-detail: false
+detail: true
 id: Manufacture
 ---
 

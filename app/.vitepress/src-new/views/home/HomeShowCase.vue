@@ -33,7 +33,7 @@ const caseData = computed(() => {
   const data = locale.value === 'zh' ? showcaseZhList : showcaseEnList;
   return data.reduce(
     (acc, curr) => {
-      if (!curr.id || curr.detail === false) return acc;
+      if (!curr.id) return acc;
       if (acc[curr.id]) {
         acc[curr.id].push(curr);
       } else {
@@ -46,6 +46,15 @@ const caseData = computed(() => {
 });
 
 const currentUserCases = computed(() => caseData.value[caseCategories[activeTab.value].typeEn]?.slice(0, 4) ?? []);
+
+/**
+ * 案例跳转地址。
+ *
+ * detail 为 true 才有站内详情页；detail 为 false 的案例正文为空，构建时已被
+ * srcExclude（scripts/filter-empty-practice.ts）排除，拼 `/${path}` 会 404，
+ * 因此兜底到企业官网 officialPath。
+ */
+const caseLink = (item: ShowCaseData) => (item.detail ? `/${item.path}` : item.officialPath || `/${item.path}`);
 
 // -------------------- tab切换动效 --------------------
 const init = () => {
@@ -189,9 +198,9 @@ const selectedOverflowTabIndex = computed<number>({
       <ul class="content">
         <li class="case-list">
           <template v-if="currentUserCases.length">
-            <div flex="0 0 100%" v-for="(item, i) in currentUserCases" :key="item.path" class="item-case">
+            <div flex="0 0 100%" v-for="(item, i) in currentUserCases" :key="caseLink(item)" class="item-case">
               <ODivider v-if="i !== 0" />
-              <OLink :href="`/${item.path}`" target="_blank" rel="noopener noreferrer" class="item-link">
+              <OLink :href="caseLink(item)" target="_blank" rel="noopener noreferrer" class="item-link">
                 <div class="item-title">
                   <p class="company">{{ item.company }}</p>
                   <OIcon class="company-icon" v-svg-color><IconChevronRight /></OIcon>

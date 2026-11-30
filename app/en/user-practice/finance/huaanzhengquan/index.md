@@ -5,7 +5,7 @@ industry: 金融
 company: 华安证券
 summary: 华安证券以安徽为总部业务网络辐射全国二十多个省份，拥有151家证券分支机构，13家期货分支机构。华安证券具有统一的数据中心基础设施管理平台。伴随业务发展，平台原有系统逐渐浮现并发瓶颈，系统响应也有所延迟。2023年底，采用openGauss商业发行版—GBase 8c分布式数据库解决方案替换原有数据库，来提升系统的并发能力和及时响应能力。
 officialPath: http://www.hazq.com/main/index/index.shtml
-detail: false
+detail: true
 id: Finance
 ---
 
