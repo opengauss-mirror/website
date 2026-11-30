@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
-import { useI18n } from '@/i18n';
+import { ref, computed } from 'vue';
 import { useData } from 'vitepress';
 import AppContent from '@/components/AppContent.vue';
 import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
+import memberContent from '#content/member';
 
 import emailImg from '@/assets/category/member/toemail.svg';
 
@@ -11,8 +11,8 @@ import IconHome from '~icons/app/icon-home.svg';
 import IconUser from '~icons/app/icon-user.svg';
 import IconChevron from '~icons/app/icon-chevron-right.svg';
 
-const i18n = useI18n();
 const { lang } = useData();
+const memberData = computed(() => (lang.value === 'zh' ? memberContent.zh : memberContent.en));
 
 // 移动端事件
 const activeMobileIndex = ref(0);
@@ -29,15 +29,15 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
     <AppHiddenPageTitle />
     <div class="breadcrumb">
       <a class="last-page" :href="`/${lang}/member/`" rel="noopener noreferrer">
-        {{ i18n.member.PAGE_TITLE }}
+        {{ memberData.page_title }}
       </a>
       <span class="separtor"
         ><o-icon><icon-chevron></icon-chevron></o-icon
       ></span>
-      <p class="current-page">{{ i18n.member.BOARD_TEXT }}</p>
+      <p class="current-page">{{ memberData.board_text }}</p>
     </div>
     <OCollapse v-model="activeMobileIndex" class="member-mobile" accordion @change="handleChangeActiveMobile">
-      <OCollapseItem v-for="(item, index) in i18n.member.MEMBER_LIST_OLD" :key="item.ID" :name="index" class="member-panel">
+      <OCollapseItem v-for="(item, index) in memberData.member_list_old" :key="item.id" :name="index" class="member-panel">
         <template #title>
           <div class="member-mobile-title">
             {{ item.name }}
@@ -47,9 +47,9 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
           <ul class="member-info lable-name">
             <li>
               <IconHome />
-              <a :href="item.gitPath" target="_blank" rel="noopener noreferrer">{{ i18n.member.GIT_TEXT }}</a>
+              <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
             </li>
-            <li><IconUser />{{ item.nameText }}</li>
+            <li><IconUser />{{ item.name_text }}</li>
           </ul>
           <ul v-if="item.list.length > 0" class="member-list">
             <li v-for="(user, i) in item.list" :key="i">
@@ -69,7 +69,7 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
         </div>
       </OCollapseItem>
     </OCollapse>
-    <div v-for="item in i18n.member.MEMBER_LIST_OLD" :key="item.ID" class="member-panel member-pc">
+    <div v-for="item in memberData.member_list_old" :key="item.id" class="member-panel member-pc">
       <h2 :id="item.id" class="member-title">
         {{ item.name }}
       </h2>
@@ -77,9 +77,9 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
         <ul class="member-info">
           <li>
             <IconHome />
-            <a :href="item.gitPath" target="_blank" rel="noopener noreferrer">{{ i18n.member.GIT_TEXT }}</a>
+            <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
           </li>
-          <li><IconUser />{{ item.nameText }}</li>
+          <li><IconUser />{{ item.name_text }}</li>
         </ul>
         <ul v-if="item.list.length > 0" class="member-list">
           <li v-for="(user, i) in item.list" :key="i">

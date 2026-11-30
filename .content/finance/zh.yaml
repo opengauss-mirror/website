@@ -1,0 +1,101 @@
+# 金融专区页面数据（/zh/finance/，站点无 en 页面，仅 zh）
+#
+# 板块按页面从上到下视觉顺序排列：
+# version: 金融版本介绍区
+#   title: 区块标题（移动端按「：」拆成两行显示，勿去掉该字符）
+#   descs: 介绍段落列表
+# advantages: 七大优势区
+#   feature: 优势名
+#   img_light/img_dark: 亮色/暗色主题图（./images/ 相对路径）
+#   desc: 优势说明
+# technologies: 四大“黑科技” Tab 区
+#   tab_lists: Tab 列表（title 为 Tab 标签，desc_lists 为段落，img_light/img_dark 为配图）
+# cases: 成功案例区
+#   case_slugs: 精选案例 slug（按 zh/user-practice md 路径目录名匹配 showcase loader；
+#     案例文案单一来源于 md frontmatter，本文件不复制 company/summary 等内容）
+# interaction: 专区互动卡片
+# download: 版本下载区
+
+version:
+  title: openGauss金融版本：助力金融行业数字化转型
+  descs:
+    - 数据库是金融信息系统的核心基础设施，承载着核心交易和关键业务数据，为此中国人民银行针对金融行业数据库应用场景出台了金融行业标准。
+    - 为构建满足金融行业标准及应用要求的企业级开源数据库，openGauss在企业版本基础上，推出金融版本，着力打造在高安全、高性能、高可用、高智能、易运维等方面的行业领先竞争力。
+
+advantages:
+  title: 全方位满足金融行业需求
+  lists:
+    - feature: 高安全
+      img_light: ./images/safe.png
+      img_dark: ./images/safe_dark.png
+      desc: 全密态计算、国密算法认证和加密、动态数据脱敏，提供全方位端到端数据安全保护
+    - feature: 高可靠
+      img_light: ./images/reliability.png
+      img_dark: ./images/reliability_dark.png
+      desc: 日志并行回放实现RTO<10s，Paxos自治高可用架构，两地三中心流式容灾，满足金融级高可用要求
+    - feature: 高性能
+      img_light: ./images/performance.png
+      img_dark: ./images/performance_dark.png
+      desc: Numa-Aware改造，指令集优化，2P鲲鹏>150W tpmC，4P鲲鹏>230W tpmC，相比同类产品3倍性能优势
+    - feature: 高智能
+      img_light: ./images/intelligence.png
+      img_dark: ./images/intelligence_dark.png
+      desc: AI4DB：智能索引推荐、慢SQL诊断，高效运维诊断DB4AI：20+原生AI库内算子，覆盖主流场景，会SQL就能用AI
+    - feature: 横向扩展
+      img_light: ./images/extend.png
+      img_dark: ./images/extend_dark.png
+      desc: 存储池化、内存池化和计算池化三层池化架构，存储利用率提升50%以上，应用横向扩展
+    - feature: 数据全生命周期管理
+      img_light: ./images/manage.png
+      img_dark: ./images/manage_dark.png
+      desc: 数据全生命周期管理平台DataKit，覆盖安装、建模、开发、监控、运维、迁移、备份恢复7大流程
+    - feature: 全开放
+      img_light: ./images/open.png
+      img_dark: ./images/open_dark.png
+      desc: 木兰宽松许可证协议，允许对代码自由修改，使用，数据库内核能力全开放
+
+technologies:
+  title: openGauss金融版本四大“黑科技”
+  tab_lists:
+    - title: 数据端到端安全计算存储能力
+      desc_lists:
+        - 基于机密虚机+国密存储+openGauss实现全密态方案，构建软硬协同安全能力，数据在传输、计算、存储全链路支持国密算法，满足《中国人民银行业务领域数据安全管理办法》要求，做到“原始数据不出域、数据可用不可见”。
+        - 适用于对数据在传输、使用和存储全链路上需要安全保护且对性能损耗度有较高要求的场景。
+      img_light: ./images/storage.png
+      img_dark: ./images/storage_dark.png
+    - title: 两地三中心高可用容灾能力
+      desc_lists:
+        - 基于物理流复制实现流式容灾特性，通过搭建主备双集群，构建两地三中心方案，满足JR/T 0205-2020中对数据库容灾的要求，做到RPO=0、RTO<10min，一键式failover、switchover。
+        - 适用于对数据有城市级高可用容灾且对RPO和RTO有较高要求的场景。
+      img_light: ./images/capability.png
+      img_dark: ./images/capability_dark.png
+    - title: 资源池化应用横向扩展能力
+      desc_lists:
+        - openGauss实现存储池化、内存池化和计算池化资源池化架构，各节点共用一份数据，存储利用率提升50%以上，节点数据实时一致，支持数据一致性敏感型应用负载从单个节点透明扩展到多个节点。
+        - 同时基于Dorado存储同步复制技术实现资源池化同城双中心容灾能力，性能提升50%， RTO<30s。适用于对数据存储空间、备库数据读一致性和应用横向扩展有较高要求的场景。
+      img_light: ./images/scale-out.png
+      img_dark: ./images/scale-out_dark.png
+    - title: AI-Native高智能数据库能力
+      desc_lists:
+        - AI4DB：参数自调优、索引自推荐和慢SQL自诊断，运维效率提升10倍以上；支持基于负载驱动的基数估计ABO，性能提升1倍以上；
+        - DB4AI：20种原生AI库内算子，数据库内E2E完成数据清洗、特征工程、模型选择和模型训练，安全可靠、简单高效，满足会SQL就会AI。
+        - 适用于对数据开发、监控、故障诊断等流程有较高智能化要求的场景。
+      img_light: ./images/DBmind.png
+      img_dark: ./images/DBmind_dark.png
+
+cases:
+  title: openGauss金融版本成功案例
+  case_slugs:
+    - xingyepaymentsystem
+    - xingyemanagesystem
+    - xingyecollectionsystem
+
+interaction:
+  title: 专区互动
+  card_title: openGauss金融版本互动专区
+  card_desc: 前往金融版本互动专区，参与Issue问答
+  jump_link: https://atomgit.com/opengauss/open-gauss-finance
+
+download:
+  title: 版本下载
+  desc: 体验openGauss金融版本

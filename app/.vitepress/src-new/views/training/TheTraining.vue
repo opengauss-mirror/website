@@ -4,22 +4,17 @@ import bannerImg from '~@/assets/category/training/banner.png';
 import bannerImgDark from '~@/assets/category/training/banner_dark.png';
 import AppSection from '~@/components/AppSection.vue';
 import { OButton, OCollapse, OCollapseItem, OIcon, OIconChevronDown, OLink } from '@opensig/opendesign';
-import { useI18n } from '@/i18n';
 import { computed, ref } from 'vue';
 import { useCommon } from '@/stores/common';
+import { createSvgIcon } from '@opendesign-plus/components';
+import trainingContent from '#content/training';
 
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
-import IconSignup from '~icons/training/signup.svg';
-import IconLearning from '~icons/training/learning.svg';
-import IconExam from '~icons/training/exam.svg';
-import IconCertification from '~icons/training/certification.svg';
-import IconArrow from '~icons/training/step-arrow.svg';
-import { ATOMGIT_LINK } from '~@/data/url-config';
 import { useScreen } from '~@/composables/useScreen';
 
-const i18n = useI18n();
 const commonStore = useCommon();
 const isDark = computed(() => commonStore.theme === 'dark');
+const data = trainingContent.zh;
 
 const { gtPhone, isPhone } = useScreen();
 
@@ -28,80 +23,52 @@ const stepsExpanded = ref(false);
 const onClickStepsExpand = () => {
   stepsExpanded.value = true;
 };
-
-const detailPageUrls = {
-  ogca: '/zh/training/signup/ogca/',
-  ogcp: '/zh/training/signup/ogcp/',
-  ogce: '/zh/training/signup/ogce/',
-} as Record<string, string>;
 </script>
 
 <template>
   <BannerLevel2
-    title="培训认证"
-    subtitle="openGauss培训认证体系由社区与合作伙伴共同推出，旨在为企业培养专业DBA人才，为从业人员提供认证，并吸引技术爱好者共建生态，以推动openGauss的技术发展与推广。"
+    :title="data.banner.title"
+    :subtitle="data.banner.subtitle"
     :background-image="isDark ? bannerImgDark : bannerImg"
     class="training-banner"
   />
 
   <!-- 认证体系介绍 -->
-  <AppSection class="first-section" title="认证体系介绍">
+  <AppSection class="first-section" :title="data.system.title">
     <div class="training-intro">
-      <div class="training-intro-item" v-for="item in i18n.authentication.system" :key="item.name">
+      <div class="training-intro-item" v-for="item in data.system.list" :key="item.name">
         <p class="training-intro-item-title">{{ item.level }}{{ item.name.toUpperCase() }}</p>
         <p class="training-intro-item-content">{{ item.des }}</p>
-        <OButton size="large" class="training-intro-item-btn" color="primary" round="pill" variant="solid" :href="detailPageUrls[item.name]">查看详情</OButton>
+        <OButton size="large" class="training-intro-item-btn" color="primary" round="pill" variant="solid" :href="item.detail_url">{{ data.system.btn_text }}</OButton>
       </div>
     </div>
   </AppSection>
 
   <!-- 认证体系优势 -->
-  <AppSection title="认证体系优势">
+  <AppSection :title="data.advantages.title">
     <div class="training-system-advantages">
-      <div class="advantages-item">
-        <div class="advantages-detail-item">
-          <p class="advantages-detail-title">权威的认证</p>
-          <p class="advantages-detail-desc">社区、软协、合作伙伴三方联手打造</p>
-        </div>
-        <div class="advantages-detail-item">
-          <p class="advantages-detail-title">完善的体系</p>
-          <p class="advantages-detail-desc">CA、CP、CE三级认证，层次清晰构建完善体系</p>
-        </div>
-        <div class="advantages-detail-item">
-          <p class="advantages-detail-title">系统的课程</p>
-          <p class="advantages-detail-desc">课程内容由浅入深、循序渐进紧跟版本变化</p>
-        </div>
-      </div>
-      <div class="advantages-item">
-        <div class="advantages-detail-item">
-          <p class="advantages-detail-title">专业的讲师</p>
-          <p class="advantages-detail-desc">权威专家结合多年教学实践经验提供专业培训</p>
-        </div>
-        <div class="advantages-detail-item">
-          <p class="advantages-detail-title">灵活的参训</p>
-          <p class="advantages-detail-desc">线上线下相结合，打破空间约束灵活参与培训</p>
-        </div>
-        <div class="advantages-detail-item">
-          <p class="advantages-detail-title">可观的前景</p>
-          <p class="advantages-detail-desc">生态运营成熟，产业覆盖全面市场未来可期</p>
+      <div class="advantages-item" v-for="(group, gi) in [data.advantages.list.slice(0, 3), data.advantages.list.slice(3)]" :key="gi">
+        <div class="advantages-detail-item" v-for="item in group" :key="item.title">
+          <p class="advantages-detail-title">{{ item.title }}</p>
+          <p class="advantages-detail-desc">{{ item.desc }}</p>
         </div>
       </div>
     </div>
   </AppSection>
 
   <!-- 认证人才优选 -->
-  <AppSection title="认证人才优选">
+  <AppSection :title="data.talent.title">
     <template #subtitle>
-      <p class="talent-title">openGauss培训认证体系致力于为企业、在校大学生和IT从业者提供全方位的支持和帮助，共同推动数据库技术的发展和人才培养。</p>
+      <p class="talent-title">{{ data.talent.subtitle }}</p>
     </template>
     <div class="training-talent">
-      <div v-for="item in i18n.authentication.talentList" :key="item.url" class="talent-item">
+      <div v-for="item in data.talent.list" :key="item.url" class="talent-item">
         <div class="talent-icon-wrapper">
-          <img class="talent-icon" :src="isDark ? item.iconDark : item.icon" alt="" />
+          <img class="talent-icon" :src="isDark ? item.icon_dark : item.icon_light" :alt="item.name" />
         </div>
         <p class="talent-item-desc" :title="item.desc">{{ item.desc }}</p>
-        <OLink :href="item.url" hover-underline color="primary" target="_blank" rel="noopener noreferrer"
-          >查看岗位详情
+        <OLink :href="item.url" hover-underline color="primary" target="_blank" rel="noopener noreferrer">
+          {{ data.talent.btn_text }}
           <template #suffix
             ><OIcon><IconOutlink /></OIcon>
           </template>
@@ -111,50 +78,25 @@ const detailPageUrls = {
   </AppSection>
 
   <!-- 认证流程介绍 -->
-  <AppSection :title="i18n.authentication.steptitle">
+  <AppSection :title="data.steps.title">
     <ul ref="stepsRef" class="training-steps">
-      <li class="step-item">
-        <OIcon class="step-icon">
-          <IconSignup />
+      <template v-for="(item, i) in data.steps.list" :key="item.index">
+        <li class="step-item" v-show="i < 3 || gtPhone || stepsExpanded">
+          <OIcon class="step-icon">
+            <component :is="createSvgIcon(item.icon)"></component>
+          </OIcon>
+          <div class="step-item-detail">
+            <div class="step-index">{{ item.index }}</div>
+            <div class="step-name">{{ item.name }}</div>
+          </div>
+        </li>
+        <OIcon v-if="i < data.steps.list.length - 1" class="step-arrow-icon">
+          <component :is="createSvgIcon(data.steps.arrow_icon)"></component>
         </OIcon>
-        <div class="step-item-detail">
-          <div class="step-index">01</div>
-          <div class="step-name">报名考试</div>
-        </div>
-      </li>
-      <OIcon class="step-arrow-icon"><IconArrow /></OIcon>
-      <li class="step-item">
-        <OIcon class="step-icon">
-          <IconLearning />
-        </OIcon>
-        <div class="step-item-detail">
-          <div class="step-index">02</div>
-          <div class="step-name">课程学习</div>
-        </div>
-      </li>
-      <OIcon class="step-arrow-icon"><IconArrow /></OIcon>
-      <li class="step-item">
-        <OIcon class="step-icon">
-          <IconExam />
-        </OIcon>
-        <div class="step-item-detail">
-          <div class="step-index">03</div>
-          <div class="step-name">参加考试</div>
-        </div>
-      </li>
-      <OIcon class="step-arrow-icon"><IconArrow /></OIcon>
-      <li class="step-item" v-show="gtPhone || stepsExpanded">
-        <OIcon class="step-icon">
-          <IconCertification />
-        </OIcon>
-        <div class="step-item-detail">
-          <div class="step-index">04</div>
-          <div class="step-name">获取证书</div>
-        </div>
-      </li>
+      </template>
       <li class="step-item" v-show="isPhone && !stepsExpanded">
         <OButton variant="text" @click="onClickStepsExpand">
-          展开
+          {{ data.steps.expand_text }}
           <template #suffix>
             <OIcon><OIconChevronDown /></OIcon>
           </template>
@@ -163,23 +105,23 @@ const detailPageUrls = {
     </ul>
   </AppSection>
 
-  <!-- 认证流程介绍 -->
-  <AppSection :title="i18n.authentication.qatitle">
+  <!-- 常见问题解答 -->
+  <AppSection :title="data.qa.title">
     <template #subtitle>
       <div class="training-qa-subtitle">
         <p>
-          关于openGauss培训伙伴认证，openGauss提供了完整的评估标准和流程，详见
-          <a :href="`${ATOMGIT_LINK}/opengauss/training-partner-certification`" target="_blank" rel="noopener noreferrer"> openGauss培训伙伴认证整体介绍</a>。
+          {{ data.qa.intro }}
+          <a :href="data.qa.intro_link_url" target="_blank" rel="noopener noreferrer">{{ data.qa.intro_link_text }}</a>。
         </p>
         <p>
-          <span>{{ i18n.authentication.contact }}</span>
-          <a :href="'mailto:' + i18n.authentication.contactemail">{{ i18n.authentication.contactemail }}</a>
+          <span>{{ data.qa.contact }}</span>
+          <a :href="'mailto:' + data.qa.contact_email">{{ data.qa.contact_email }}</a>
         </p>
       </div>
     </template>
 
     <OCollapse>
-      <OCollapseItem v-for="(item) in i18n.authentication.qa" :key="item.question" :value="item.question" >
+      <OCollapseItem v-for="item in data.qa.list" :key="item.question" :value="item.question">
         <template #title>{{ item.question }}</template>
         <div class="training-qa-item">
           <template v-if="Array.isArray(item.answer)">
@@ -187,13 +129,10 @@ const detailPageUrls = {
           </template>
           <template v-else> {{ item.answer }} </template>
         </div>
-        <!-- <p class="qa-answer">
-        </p> -->
       </OCollapseItem>
     </OCollapse>
   </AppSection>
 </template>
-
 <style lang="scss" scoped>
 .first-section {
   --o-gap-section: 40px;
@@ -567,7 +506,7 @@ const detailPageUrls = {
       &:not(:first-child) .step-index::before {
         content: "";
         display: block;
-        border-left: 1px dashed rgb(var(--o-mixedgray-6));
+        border-left: 1px dashed rgb(var(--o-grey-6));
         height: 22px;
         width: 1px;
       }

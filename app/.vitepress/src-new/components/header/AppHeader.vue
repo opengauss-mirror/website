@@ -7,7 +7,7 @@ import { data as pageLangMap } from '@/shared/pages-url-list-loader.data';
 import { useScreen } from '~@/composables/useScreen';
 import { useCommon } from '@/stores/common';
 import { useI18n } from '~@/i18n';
-import headerData from '~@/data/header';
+import headerData from '~@/data/header/content-bridge';
 
 import logoLight from '~@/assets/logo.svg';
 import logoDark from '~@/assets/logo_dark.svg';

@@ -15,10 +15,11 @@ import IconArrowRight from '~icons/app/icon-arrow-right.svg';
 import IconStepArrow from '~icons/app/icon-step-arrow.svg';
 
 import useWindowResize from '@/components/hooks/useWindowResize';
-import migration from '@/data/migration';
+import migrationContent from '#content/migration';
+import { createSvgIcon } from '@opendesign-plus/components';
 import { computed, ref } from 'vue';
 
-const data = migration.zh;
+const data = migrationContent.zh;
 const screenWidth = useWindowResize();
 const isMobile = computed(() => (screenWidth.value <= 768 ? true : false));
 const selectedStepIndex = ref(0);
@@ -38,7 +39,7 @@ const closeVideo = () => {
 </script>
 
 <template>
-  <BannerLevel2 class="app-banner" :background-image="banner" :illustration="bannerIcon" title="迁移专区" />
+  <BannerLevel2 class="app-banner" :background-image="banner" :illustration="bannerIcon" :title="data.banner.title" />
 
   <AppContent class="migration">
     <!-- 迁移优势 -->
@@ -47,7 +48,7 @@ const closeVideo = () => {
       <div class="advantage-card-wrap">
         <div v-for="(item, i) in data.advantage.list" :key="i" class="advantage-card">
           <OIcon class="card-icon">
-            <component :is="item.icon"> </component>
+            <component :is="createSvgIcon(item.icon)"></component>
           </OIcon>
           <div>
             <h3 class="card-title">{{ item.title }}</h3>
@@ -60,7 +61,7 @@ const closeVideo = () => {
     <!-- 迁移流程 -->
     <div class="step-panel">
       <h2 class="title">{{ data.step.title }}</h2>
-      <p class="sub-title">{{ data.step.subTitle }}</p>
+      <p class="sub-title">{{ data.step.sub_title }}</p>
 
       <div v-if="!isMobile" class="step-content-container">
         <!-- tab -->
@@ -68,10 +69,10 @@ const closeVideo = () => {
           <li v-for="(item, i) in data.step.list" :key="i" :class="selectedStepIndex === i ? 'selected' : ''" @click="selectedStepIndex = i">
             <div class="step-wrap">
               <OIcon class="step-icon">
-                <component :is="selectedStepIndex === i ? item.iconSelected : item.iconUnselected"> </component>
+                <component :is="createSvgIcon(selectedStepIndex === i ? item.icon_selected : item.icon_unselected)"></component>
               </OIcon>
               <p class="number">0{{ i + 1 }}</p>
-              <p class="name">{{ item.stepName }}</p>
+              <p class="name">{{ item.step_name }}</p>
               <div class="bottom"></div>
             </div>
             <IconStepArrow v-if="i !== data.step.list.length - 1" class="step-arrow" />
@@ -85,7 +86,7 @@ const closeVideo = () => {
             <div v-for="item in step.detail" :key="item.title" class="step-card">
               <div class="step-card-title">{{ item.title }}</div>
               <div class="step-card-desc" v-if="item.desc">{{ item.desc }}</div>
-              <div class="step-card-line" v-if="item.showLine"></div>
+              <div class="step-card-line" v-if="item.show_line"></div>
               <div class="step-card-feature-title" v-if="item.feature">
                 {{ item.feature }}
               </div>
@@ -112,7 +113,7 @@ const closeVideo = () => {
 
           <template v-if="step.id === 'migration-data'">
             <div class="step-migration-data-requirement-block">
-              {{ data.requirementText }}
+              {{ data.step.requirement_text }}
             </div>
             <div class="step-migration-data-requirement">
               <div v-for="item in step.requirement" :key="item.title" class="step-card-feature-wrap">
@@ -134,7 +135,7 @@ const closeVideo = () => {
           <div class="step-view-detail">
             <a :href="step.href" target="_blank" rel="noopener noreferrer">
               <OButton animation type="text">
-                {{ data.viewDetailText }}
+                {{ data.step.view_detail_text }}
                 <template #suffixIcon>
                   <IconArrowRight></IconArrowRight>
                 </template>
@@ -146,7 +147,7 @@ const closeVideo = () => {
 
       <OCollapse v-if="isMobile" v-model="selectedCollapseStepIndex" class="step-collapse" accordion>
         <OCollapseItem v-for="(stepItem, index) in data.step.list" :key="stepItem.id" :name="index">
-          <template #title>{{ stepItem.stepName }}</template>
+          <template #title>{{ stepItem.step_name }}</template>
 
           <div class="step-collapse-panel">
             <div class="step-content">
@@ -182,7 +183,7 @@ const closeVideo = () => {
 
               <template v-if="selectedCollapseStepIndex > 0 && data.step.list[selectedCollapseStepIndex].id === 'migration-data'">
                 <div class="step-card">
-                  <div class="step-card-title">{{ data.requirementText }}</div>
+                  <div class="step-card-title">{{ data.step.requirement_text }}</div>
                   <div v-for="item in data.step.list[selectedCollapseStepIndex].requirement" :key="item.title" class="step-card-feature-wrap">
                     <OIcon class="step-card-feature-img">
                       <component :is="imgRight"> </component>
@@ -216,7 +217,7 @@ const closeVideo = () => {
             <span class="video-card-left-title">{{ item.title }}</span>
           </div>
           <OButton class="play-video-btn" :size="isMobile ? 'mini' : ''" animation @click="showVideo(item.href)">
-            <span class="play-video-btn-text">{{ data.playVideoText }}</span>
+            <span class="play-video-btn-text">{{ data.video.btn_text }}</span>
             <template #suffixIcon>
               <OIcon class="play-video-icon">
                 <component :is="imgPlayVideo"> </component>
@@ -241,14 +242,14 @@ const closeVideo = () => {
           <div class="case-card-box-left">
             <h3 class="case-card-box-left-title">{{ item.title }}</h3>
             <p class="case-card-box-left-detail">{{ item.desc }}</p>
-            <!-- <a :href="item.caseHref" target="_blank" rel="noopener noreferrer">
+            <!-- <a :href="item.case_href" target="_blank" rel="noopener noreferrer">
               <OButton animation size="mini" class="more-btn" type="primary">
-                {{ data.readCaseText }}
+                {{ data.practice.read_case_text }}
               </OButton>
             </a> -->
-            <a :href="item.officalHref" target="_blank" rel="noopener noreferrer"
+            <a :href="item.official_href" target="_blank" rel="noopener noreferrer"
               ><OButton animation size="mini" class="website-btn">
-                {{ data.visitOfficialSiteText }}
+                {{ data.practice.visit_official_site_text }}
                 <template #suffixIcon>
                   <IconArrowRight class="icon-arror" />
                 </template> </OButton
@@ -259,7 +260,7 @@ const closeVideo = () => {
             <OIcon class="case-type-img">
               <component :is="imgMigration"> </component>
             </OIcon>
-            <p class="case-type">{{ data.migrationText }}</p>
+            <p class="case-type">{{ data.practice.type_text }}</p>
           </div>
         </OCard>
       </div>
@@ -278,7 +279,7 @@ const closeVideo = () => {
           </div>
 
           <a :href="item.href" target="_blank" class="interactive-card-right" rel="noopener noreferrer">
-            <OButton v-if="isMobile" size="mini" animation>{{ data.visitAreaText }}</OButton>
+            <OButton v-if="isMobile" size="mini" animation>{{ data.interactive.visit_area_text }}</OButton>
             <template v-else>
               <div class="interactive-card-right-desc">{{ item.desc }}</div>
               <OIcon class="interactive-card-right-arrow">
@@ -293,11 +294,11 @@ const closeVideo = () => {
 
   <!-- 工具下载 -->
   <div class="tool-download">
-    <h2 class="tool-download-title">{{ data.dowload.title }}</h2>
-    <p class="tool-download-desc">{{ data.dowload.desc }}</p>
-    <a :href="data.dowload.href" target="_blank" rel="noopener noreferrer">
+    <h2 class="tool-download-title">{{ data.download.title }}</h2>
+    <p class="tool-download-desc">{{ data.download.desc }}</p>
+    <a :href="data.download.href" target="_blank" rel="noopener noreferrer">
       <OButton type="primary" size="mini" animation class="download-btn">
-        {{ data.dowload.btnText }}
+        {{ data.download.btn_text }}
         <template #suffixIcon>
           <IconArrowRight />
         </template>

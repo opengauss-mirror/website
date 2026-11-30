@@ -4,7 +4,7 @@ import { OHeaderLanguageSwitcher, OHeaderSourceCode, OHeaderTheme, OHeaderUser }
 import { getUserAuth, useLoginStore } from '@opendesign-plus/composables';
 import ItemSearch from './ItemSearch.vue';
 import { useI18n } from '~@/i18n';
-import headerData from '~@/data/header';
+import headerData from '~@/data/header/content-bridge';
 import { useCommon } from '@/stores/common';
 import { useUserInfoStore } from '@/stores/user';
 import { doLogin, doLogout, requestUserInfo } from '@/shared/login';

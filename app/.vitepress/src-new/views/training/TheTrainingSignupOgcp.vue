@@ -4,202 +4,47 @@ import { OBreadcrumb, OBreadcrumbItem, OButton, OCard, OCollapse, OCollapseItem,
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
 import AppSection from '~@/components/AppSection.vue';
 import { useScreen } from '~@/composables/useScreen';
-
-import yshl from '@/assets/category/authentication/training/img/talent/yshl.png';
-import vastdata from '@/assets/category/authentication/training/img/talent/vastdata.png';
-import sz from '@/assets/category/authentication/training/img/talent/sz.png';
-import qst from '@/assets/category/authentication/training/img/talent/qst.png';
-import ChinaMobile from '@/assets/category/authentication/training/img/talent/china_mobile_2.png';
-import ChinaMobileDark from '@/assets/category/authentication/training/img/talent/china_mobile_2_dark.png';
-import yshlDark from '@/assets/category/authentication/training/img/talent/yshl_dark.png';
-import vastdataDark from '@/assets/category/authentication/training/img/talent/vastdata_dark.png';
-import szDark from '@/assets/category/authentication/training/img/talent/sz_dark.png';
-import qstDark from '@/assets/category/authentication/training/img/talent/qst_dark.png';
+import ogcpContent from '#content/training/signup/ogcp';
 import { computed } from 'vue';
-import { BIGDATA_10086_LINK, EDUPLUS_LINK, MODB_LINK, SHENTONG_DATA_LINK, VASTDATA_LINK } from '~@/data/url-config';
 
 const commonStore = useCommon();
 const { gtPhone } = useScreen();
 const isDark = computed(() => commonStore.theme === 'dark');
-
-const courseGuides = [
-  {
-    title: 'openGauss产品架构',
-    guide: ['系统架构', '软件架构', '逻辑架构', '线程架构'],
-  },
-  {
-    title: '数据库对象管理',
-    guide: ['系统表和系统视图', '物化视图', '对象权限管理', '定时任务'],
-  },
-  {
-    title: '数据库安全管理',
-    guide: ['客户端接入认证', '用户及角色', '数据库审计', '密态等值查询', '账本数据库', '透明数据加密'],
-  },
-  {
-    title: 'SQL进阶',
-    guide: ['存储过程与触发器', '多表连接', '约束', '表清理'],
-  },
-  {
-    title: '数据库系统管理',
-    guide: ['日程检查', '操作系统及openGauss健康检查', '备份恢复管理', '容灾管理'],
-  },
-  {
-    title: '数据库迁移管理',
-    guide: ['数据迁移概述', 'openGauss迁移工具', '异构数据库语法差异', 'MySQL数据库迁移实践'],
-  },
-];
+const data = ogcpContent.zh;
 </script>
 
 <template>
   <div style="display: flow-root">
-    <!-- 认证体系介绍 -->
+    <!-- 页头：面包屑 + 标题横幅 -->
     <AppSection class="first-section">
       <OBreadcrumb v-show="gtPhone">
-        <OBreadcrumbItem href="/zh/training/"> 培训认证 </OBreadcrumbItem>
-        <OBreadcrumbItem> 中级OGCP </OBreadcrumbItem>
+        <OBreadcrumbItem :href="data.breadcrumb.parent_url">{{ data.breadcrumb.parent_text }}</OBreadcrumbItem>
+        <OBreadcrumbItem>{{ data.breadcrumb.current_text }}</OBreadcrumbItem>
       </OBreadcrumb>
       <div class="title-banner">
-        <h1 class="title">中级OGCP</h1>
-        <p class="desc">课程深入原理与实战，覆盖产品架构、SQL进阶、安全管理、对象与迁移管理等领域，系统提升学员的专业运维与能力。</p>
+        <h1 class="title">{{ data.banner.title }}</h1>
+        <p class="desc">{{ data.banner.desc }}</p>
       </div>
     </AppSection>
 
     <AppSection class="signup-entry">
       <OCard>
         <template #header>
-          <h2 class="entry-title">报名入口</h2>
+          <h2 class="entry-title">{{ data.entry.title }}</h2>
         </template>
         <p class="entry-title-desc">
-          为了方便学员参加openGauss培训认证，openGauss开源社区优选了多家业界资深的数据库培训认证机构作为培训认证合作伙伴，并为相关合作授权。<br />
-          当前已经授权如下合作伙伴，选择任一合作伙伴即可跳转至培训认证报名页面。
+          {{ data.entry.desc }}<br />
+          {{ data.entry.desc2 }}
         </p>
         <ul>
-          <li class="entry-list-item">
+          <li v-for="item in data.entry.partners" :key="item.url" class="entry-list-item">
             <div class="entry-list-item-wrapper">
               <div class="img-container">
-                <img :src="isDark ? yshlDark : yshl" alt="云数互联" />
+                <img :src="isDark ? item.icon_dark : item.icon_light" :alt="item.name" />
               </div>
-              <p class="entry-list-item-desc">openGauss中级OGCP认证课程</p>
-              <OButton
-                class="signup-btn"
-                color="primary"
-                round="pill"
-                variant="solid"
-                :href="`${MODB_LINK}/course/190`"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? vastdataDark : vastdata" alt="海量数据" />
-              </div>
-              <p class="entry-list-item-desc">openGauss中级认证（线上）</p>
-              <OButton
-                class="signup-btn"
-                color="primary"
-                round="pill"
-                variant="solid"
-                :href="`${VASTDATA_LINK}/pc/#/index/examDetails?id=d390ee1681bee5db4377244753ae35a4&type=1`"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? vastdataDark : vastdata" alt="海量数据" />
-              </div>
-              <p class="entry-list-item-desc">openGauss中级认证（线下）</p>
-              <OButton
-                class="signup-btn"
-                color="primary"
-                round="pill"
-                variant="solid"
-                :href="`${VASTDATA_LINK}/pc/#/index/examDetails?id=481091b9b846d5c506d0f0695215f184&type=1`"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? szDark : sz" alt="神舟通用" />
-              </div>
-              <p class="entry-list-item-desc">openGauss中级认证</p>
-              <OButton
-                class="signup-btn"
-                color="primary"
-                round="pill"
-                variant="solid"
-                :href="`${SHENTONG_DATA_LINK}/index.php/course/exam-58`"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? qstDark : qst" alt="青软集团" />
-              </div>
-              <p class="entry-list-item-desc">中级OGCP认证</p>
-              <OButton
-                class="signup-btn"
-                color="primary"
-                round="pill"
-                variant="solid"
-                :href="`${EDUPLUS_LINK}/training/openGauss`"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                立即报名
-                <template #suffix
-                  ><OIcon><IconOutlink /></OIcon>
-                </template>
-              </OButton>
-            </div>
-          </li>
-          <li class="entry-list-item">
-            <div class="entry-list-item-wrapper">
-              <div class="img-container">
-                <img :src="isDark ? ChinaMobileDark : ChinaMobile" alt="中国移动" />
-              </div>
-              <p class="entry-list-item-desc">中级OGCP认证</p>
-              <OButton
-                class="signup-btn"
-                color="primary"
-                round="pill"
-                variant="solid"
-                :href="`${BIGDATA_10086_LINK}/honghu/hhweb/#/certify`"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                立即报名
+              <p class="entry-list-item-desc">{{ item.course }}</p>
+              <OButton class="signup-btn" color="primary" round="pill" variant="solid" :href="item.url" target="_blank" rel="noopener noreferrer">
+                {{ data.entry.btn_text }}
                 <template #suffix
                   ><OIcon><IconOutlink /></OIcon>
                 </template>
@@ -213,11 +58,11 @@ const courseGuides = [
     <AppSection>
       <OCard class="course-guide">
         <template #header>
-          <h2 class="guide-title">课程大纲</h2>
+          <h2 class="guide-title">{{ data.course.title }}</h2>
         </template>
 
         <OCollapse>
-          <OCollapseItem v-for="(item, index) in courseGuides" :value="item.title" :key="item.title">
+          <OCollapseItem v-for="(item, index) in data.course.guides" :value="item.title" :key="item.title">
             <template #title>{{ index + 1 }}、 {{ item.title }}</template>
             <ul>
               <li v-for="subItem in item.guide" :key="subItem">

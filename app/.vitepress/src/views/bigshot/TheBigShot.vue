@@ -3,7 +3,7 @@ import { ref, computed } from 'vue';
 import { useI18n } from '@/i18n';
 import { useData, useRouter } from 'vitepress';
 
-import BigShotData from '@/data/bigshot';
+import bigshotContent from '#content/bigshot-voice';
 import AppContent from '@/components/AppContent.vue';
 import TagFilter from '@/components/TagFilter.vue';
 import VideoCard from './VideoCard.vue';
@@ -11,6 +11,8 @@ import VideoCard from './VideoCard.vue';
 import BannerLevel2 from '@/components/BannerLevel2.vue';
 import Banner from '@/assets/illustrations/banner-secondary.png';
 import illustration from '@/assets/illustrations/blog.png';
+
+const BigShotData = bigshotContent.zh;
 
 const i18n = useI18n();
 const router = useRouter();

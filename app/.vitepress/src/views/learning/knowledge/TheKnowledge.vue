@@ -1,27 +1,27 @@
 <script lang="ts" setup>
-import { useI18n } from '@/i18n';
 import BannerLevel2 from '@/components/BannerLevel2.vue';
 import AppContent from '@/components/AppContent.vue';
+import quickStartContent from '#content/quick-start';
 
 import useWindowResize from '@/components/hooks/useWindowResize';
 
 import Banner from '@/assets/illustrations/banner-secondary.png';
 import illustration from '@/assets/illustrations/knowledge.png';
-const i18n = useI18n();
+const data = quickStartContent.zh;
 const screenWidth = useWindowResize();
 </script>
 
 <template>
-  <BannerLevel2 :background-image="Banner" :title="i18n.knowledge.title" :illustration="illustration" />
+  <BannerLevel2 :background-image="Banner" :title="data.title" :illustration="illustration" />
   <ClientOnly>
     <AppContent>
       <div v-if="screenWidth > 768" class="knowledge-pc">
-        <div v-for="(item, index) in i18n.knowledge.module" :key="item.name" class="module-item">
+        <div v-for="(item, index) in data.module" :key="item.name" class="module-item">
           <div class="item-left" :class="'left' + (index + 1)">
             {{ item.name }}
           </div>
           <div class="item-right">
-            <div v-for="itemType in item.moduleTypes" :key="itemType.name" class="type-item">
+            <div v-for="itemType in item.module_types" :key="itemType.name" class="type-item">
               <h4>{{ itemType.name }}</h4>
               <p>{{ itemType.desc }}</p>
               <div class="link-box">
@@ -34,12 +34,12 @@ const screenWidth = useWindowResize();
         </div>
       </div>
       <div v-else class="knowledge-mobile">
-        <div v-for="item in i18n.knowledge.module" :key="item.name" class="module-item">
+        <div v-for="item in data.module" :key="item.name" class="module-item">
           <div class="item-head">
             {{ item.name }}
           </div>
           <div class="item-body">
-            <div v-for="(itemType, index) in item.moduleTypes" :key="itemType.name" class="type-item">
+            <div v-for="(itemType, index) in item.module_types" :key="itemType.name" class="type-item">
               <el-collapse>
                 <el-collapse-item :name="index">
                   <template #title>

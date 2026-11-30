@@ -9,9 +9,10 @@ import IconStepArrow from '~icons/app/icon-step-arrow.svg';
 import IconRight from '~icons/teamup/icon-right.svg';
 import IconArrowRight from '~icons/app/icon-arrow-right.svg';
 
-import teamUpData from '@/data/team-up';
+import teamUpContent from '#content/team-up';
+import { createSvgIcon } from '@opendesign-plus/components';
 
-const data = teamUpData.zh;
+const data = teamUpContent.zh;
 </script>
 
 <template>
@@ -31,12 +32,12 @@ const data = teamUpData.zh;
             <div class="process-item">
               <div>
                 <OIcon class="process-icon">
-                  <component :is="item.icon"></component>
+                  <component :is="createSvgIcon(item.icon)"></component>
                 </OIcon>
               </div>
               <div>
                 <OIcon class="process-step-icon">
-                  <component :is="item.stepIcon"></component>
+                  <component :is="createSvgIcon(item.step_icon)"></component>
                 </OIcon>
               </div>
               <div class="process-title">{{ item.title }}</div>
@@ -74,7 +75,7 @@ const data = teamUpData.zh;
 
             <a :href="item.href" target="_blank" rel="noopener noreferrer">
               <OButton v-if="item.href" class="action-btn" animation>
-                <span>{{ item.hrefTitle }}</span>
+                <span>{{ item.href_title }}</span>
                 <template #suffixIcon>
                   <OIcon class="action-btn-icon"><IconArrowRight /></OIcon>
                 </template>

@@ -1,8 +1,8 @@
 ﻿<script lang="ts" setup>
 import { computed } from 'vue';
 import { useData } from 'vitepress';
+import contributionContent from '#content/contribution';
 
-import { useI18n } from '@/i18n';
 import { useCommon } from '@/stores/common';
 
 import contributionMap_light_zh from '@/assets/category/contribution/contribution-map_light_zh.png';
@@ -15,7 +15,6 @@ import contributionMap_dark_zh_mb from '@/assets/category/contribution/contribut
 import contributionMap_dark_en_mb from '@/assets/category/contribution/contribution-map_dark_en_mobile.png';
 import { useScreen } from '@opensig/opendesign';
 
-const i18n = useI18n();
 const { lang } = useData();
 const commonStore = useCommon();
 
@@ -23,6 +22,7 @@ const { gtPhone } = useScreen();
 
 const isDark = computed(() => (commonStore.theme === 'dark' ? true : false));
 const isZh = computed(() => (lang.value === 'zh' ? true : false));
+const linkList = computed(() => (isZh.value ? contributionContent.zh : contributionContent.en).link_list);
 </script>
 <template>
   <div class="contribution-map">
@@ -31,26 +31,26 @@ const isZh = computed(() => (lang.value === 'zh' ? true : false));
       <img v-show="isDark" :src="isZh ? contributionMap_dark_zh : contributionMap_dark_en" alt="contribution map" />
       <!-- 定位的空标签 -->
       <a
-        v-for="(item, index) in i18n.contribution.LINK_LIST"
+        v-for="(item, index) in linkList"
         :key="index"
         :class="isZh ? 'link' : 'link en'"
-        :title="item.ALT"
-        :href="item.URL"
-        :target="item.BLANK ? '_blank' : undefined"
-        :rel="item.BLANK ? 'noopener noreferrer' : undefined"
+        :title="item.alt"
+        :href="item.url"
+        :target="item.blank ? '_blank' : undefined"
+        :rel="item.blank ? 'noopener noreferrer' : undefined"
       ></a>
     </div>
     <div v-else class="contribution-map-mobile-img-wrapper">
       <img v-show="!isDark" :src="isZh ? contributionMap_light_zh_mb : contributionMap_light_en_mb" alt="contribution map" />
       <img v-show="isDark" :src="isZh ? contributionMap_dark_zh_mb : contributionMap_dark_en_mb" alt="contribution map" />
       <a
-        v-for="item in i18n.contribution.LINK_LIST"
-        :key="item.URL"
+        v-for="item in linkList"
+        :key="item.url"
         :class="isZh ? 'mobile-link' : 'mobile-link en'"
-        :title="item.ALT"
-        :href="item.URL"
-        :target="item.BLANK ? '_blank' : undefined"
-        :rel="item.BLANK ? 'noopener noreferrer' : undefined"
+        :title="item.alt"
+        :href="item.url"
+        :target="item.blank ? '_blank' : undefined"
+        :rel="item.blank ? 'noopener noreferrer' : undefined"
       ></a>
     </div>
   </div>

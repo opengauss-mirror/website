@@ -7,26 +7,28 @@ import { useCommon } from '@/stores/common';
 import banner from '@/assets/category/contribution/banner.png';
 import bannerDark from '@/assets/category/contribution/banner-dark.png';
 
-import { useI18n } from '@/i18n';
+import contributionContent from '#content/contribution';
 import BannerTabSticky from '~@/components/BannerTabSticky.vue';
 
-const i18n = useI18n();
 const { lang } = useData();
 const router = useRouter();
 const activeName = ref('');
 
 const themeStore = useCommon();
 
-const tabsData = computed(() => [
-  {
-    value: 'first',
-    label: i18n.value.contribution.LOOK_MAP,
-  },
-  {
-    value: 'second',
-    label: i18n.value.contribution.LOOK_DESC,
-  },
-]);
+const tabsData = computed(() => {
+  const labels = lang.value === 'zh' ? contributionContent.zh : contributionContent.en;
+  return [
+    {
+      value: 'first',
+      label: labels.look_map,
+    },
+    {
+      value: 'second',
+      label: labels.look_desc,
+    },
+  ];
+});
 
 const initTab = () => {
   if (router.route.path.includes('detail')) {

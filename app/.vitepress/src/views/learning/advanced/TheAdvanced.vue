@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { useI18n } from '@/i18n';
+import advancedContent from '#content/advanced';
 
 import BannerLevel2 from '@/components/BannerLevel2.vue';
 import AppContent from '@/components/AppContent.vue';
@@ -12,7 +12,7 @@ import order2 from '@/assets/category/advanced/2.png';
 import order3 from '@/assets/category/advanced/3.png';
 import order4 from '@/assets/category/advanced/4.png';
 import order5 from '@/assets/category/advanced/5.png';
-const i18n = useI18n();
+const data = advancedContent.zh;
 const order = [order1, order2, order3, order4, order5];
 const showIndex = ref(0);
 function changeShowIndex(index: number) {
@@ -21,14 +21,14 @@ function changeShowIndex(index: number) {
 </script>
 
 <template>
-  <BannerLevel2 :background-image="banner" :title="i18n.advanced.title" :illustration="illustration" />
+  <BannerLevel2 :background-image="banner" :title="data.title" :illustration="illustration" />
   <AppContent :mobile-top="24">
     <div class="advanced">
-      <h2>{{ i18n.advanced.subhead }}</h2>
+      <h2>{{ data.subhead }}</h2>
       <div class="step-content-pc">
         <div class="step-nav">
           <div
-            v-for="(item, index) in i18n.advanced.modules"
+            v-for="(item, index) in data.modules"
             :key="item.name"
             class="step-item"
             :class="showIndex === index ? 'step-item-active' : ''"
@@ -39,32 +39,32 @@ function changeShowIndex(index: number) {
           </div>
         </div>
         <div class="step-body">
-          <div v-for="(item, index) in i18n.advanced.modules" :key="index" class="body-item">
+          <div v-for="(item, index) in data.modules" :key="index" class="body-item">
             <div v-if="showIndex === index">
-              <div v-for="itemType in item.itemList" :key="itemType.name" class="item-list">
+              <div v-for="itemType in item.item_list" :key="itemType.name" class="item-list">
                 <h3>{{ itemType.name }}</h3>
                 <p>{{ itemType.desc }}</p>
                 <div class="material lable-name1">
-                  <div v-if="itemType.docsList" class="material-item">
-                    <h4>{{ i18n.advanced.type_docs_label }}</h4>
+                  <div v-if="itemType.docs_list" class="material-item">
+                    <h4>{{ data.type_docs_label }}</h4>
                     <div class="link-box lable-name1">
-                      <a v-for="itemLink in itemType.docsList" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="itemLink in itemType.docs_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
                         itemLink.name
                       }}</a>
                     </div>
                   </div>
-                  <div v-if="itemType.videoList" class="material-item">
-                    <h4>{{ i18n.advanced.type_video_label }}</h4>
+                  <div v-if="itemType.video_list" class="material-item">
+                    <h4>{{ data.type_video_label }}</h4>
                     <div class="link-box lable-name2">
-                      <a v-for="itemLink in itemType.videoList" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="itemLink in itemType.video_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
                         itemLink.name
                       }}</a>
                     </div>
                   </div>
-                  <div v-if="itemType.optionList" class="material-item">
-                    <h4>{{ i18n.advanced.type_practice_label }}</h4>
+                  <div v-if="itemType.option_list" class="material-item">
+                    <h4>{{ data.type_practice_label }}</h4>
                     <div class="link-box lable-name3">
-                      <a v-for="itemLink in itemType.optionList" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="itemLink in itemType.option_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
                         itemLink.name
                       }}</a>
                     </div>
@@ -76,36 +76,36 @@ function changeShowIndex(index: number) {
         </div>
       </div>
       <div class="step-content-mobile">
-        <div v-for="(item, index) in i18n.advanced.modules" :key="item.name" class="step-item">
+        <div v-for="(item, index) in data.modules" :key="item.name" class="step-item">
           <div class="item-head">
             <img :src="order[index]" alt="" />
             <p>{{ item.name }}</p>
           </div>
           <div class="item-body">
             <el-collapse>
-              <el-collapse-item v-for="(itemType, itemIndex) in item.itemList" :key="itemType.desc" :title="itemType.name" :name="itemIndex">
+              <el-collapse-item v-for="(itemType, itemIndex) in item.item_list" :key="itemType.desc" :title="itemType.name" :name="itemIndex">
                 <p class="detail">{{ itemType.desc }}</p>
                 <div class="material">
-                  <div v-if="itemType.docsList" class="material-item">
-                    <h4>{{ i18n.advanced.type_docs_label }}</h4>
+                  <div v-if="itemType.docs_list" class="material-item">
+                    <h4>{{ data.type_docs_label }}</h4>
                     <div class="link-box">
-                      <a v-for="itemLink in itemType.docsList" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="itemLink in itemType.docs_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
                         itemLink.name
                       }}</a>
                     </div>
                   </div>
-                  <div v-if="itemType.videoList" class="material-item">
-                    <h4>{{ i18n.advanced.type_video_label }}</h4>
+                  <div v-if="itemType.video_list" class="material-item">
+                    <h4>{{ data.type_video_label }}</h4>
                     <div class="link-box">
-                      <a v-for="itemLink in itemType.videoList" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="itemLink in itemType.video_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
                         itemLink.name
                       }}</a>
                     </div>
                   </div>
-                  <div v-if="itemType.optionList" class="material-item">
-                    <h4>{{ i18n.advanced.type_practice_label }}</h4>
+                  <div v-if="itemType.option_list" class="material-item">
+                    <h4>{{ data.type_practice_label }}</h4>
                     <div class="link-box">
-                      <a v-for="itemLink in itemType.optionList" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="itemLink in itemType.option_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
                         itemLink.name
                       }}</a>
                     </div>
