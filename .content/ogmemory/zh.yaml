@@ -1,0 +1,89 @@
+# oGMemory 专区页面数据（/zh/ogmemory/，站点无 en 页面，仅 zh）
+#
+# 板块按页面从上到下视觉顺序排列：
+# banner: 顶部横幅（title 标题 / subtitle 副标题 / background 背景图）
+# quickstart: 快速上手（cards 三张卡片：安装配置/架构/最佳实践）
+#   cards[].btn_text: 卡片右上按钮文案
+#   cards[].href: 按钮跳转文档地址（{DOCS_ORIGIN} 为环境变量 VITE_DOCS_ORIGIN 占位符，消费时替换）
+#   cards[].code: 代码块整段文本（yaml literal block，换行/空格缩进即所见即所得；`|-` 无行尾空行、`|` 带行尾空行）
+#   cards[].code_example: 是否用高亮容器包裹 code（仅安装配置卡片）
+#   cards[].desc + cards[].apis: 仅最佳实践卡片有的说明段落与 HTTP API 列表
+# design: 设计哲学（footer_text/footer_href 为区块底部「查看完整文档」链接；list 三条设计理念，icon 为 ?raw 内联 SVG）
+# case: 典型案例（title 区块标题；card_title/desc/link_text/href 为案例卡内容）
+# faq: 常见问题（list 问答列表，question 文本自带序号，勿增删改序号前缀）
+
+banner:
+  title: oGMemory 专区
+  subtitle: 面向AI Agent的长期记忆系统，以AGFS文件为数据源头，openGauss向量索引为加速层，让Agent拥有跨会话的持久记忆能力。
+  background: ./images/banner.png
+
+quickstart:
+  title: 快速上手
+  cards:
+    - title: 安装配置
+      btn_text: 查看文档
+      href: '{DOCS_ORIGIN}/zh/docs/latest/datavec/ogmem_install.html'
+      code_example: true
+      code: |-
+        cd oGMemory
+        pip install -e .
+        ogmem onboard
+    - title: 架构
+      btn_text: 查看文档
+      href: '{DOCS_ORIGIN}/zh/docs/latest/datavec/ogmem_architecture.html'
+      # `|`（clip）保留单个行尾换行，对应原模板最后一行之后的 <br />（行尾空行）
+      code: |
+        Agent + oGMemory
+        -> compose 读取上下文
+          -> after_turn 写入记忆
+          -> compact / dispose 压缩归档
+          -> ContextFs + Vector Index 支撑长期召回
+    - title: 最佳实践
+      btn_text: 查看文档
+      href: '{DOCS_ORIGIN}/zh/docs/latest/datavec/ogmem_api.html#%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8E%A5%E5%8F%A3'
+      desc: 生命周期、记忆检索、会话、观测、管理接口统一通过HTTP API暴露
+      apis:
+        - endpoint: POST /api/v1/compose
+          desc: 读取并组装上下文
+        - endpoint: POST /api/v1/after_turn
+          desc: 写入轮次记忆
+        - endpoint: POST /api/v1/search_memory
+          desc: 搜索长期记忆
+        - endpoint: POST /api/v1/compact
+          desc: 压缩并归档会话
+        - endpoint: POST /api/v1/health
+          desc: 健康检查
+
+design:
+  title: 设计哲学
+  footer_text: 查看完整文档
+  footer_href: '{DOCS_ORIGIN}/zh/docs/latest/datavec/ogmem_introduction.html#%E8%AE%BE%E8%AE%A1%E5%93%B2%E5%AD%A6'
+  list:
+    - icon: ./images/context-lifecycle.svg?raw
+      title: 上下文有生命周期
+      desc: 上下文会经历抽取、结构化、存储、索引、召回、压缩和归档的完整生命周期。
+    - icon: ./images/six-intercept.svg?raw
+      title: 六个拦截点
+      desc: oGMemory在消息到达、推理准备、工具调用、轮次结束、压缩管理和会话关闭这六个边界处理上下文。
+    - icon: ./images/context-type.svg?raw
+      title: 上下文类型不平等
+      desc: 上下文语义不同，写入策略各异，比如用户画像可变，事件追加，偏好、实体、模式按主题归并
+
+case:
+  title: 典型案例
+  card_title: 让学习助手真正记住你：OpenClaw与OGMemory的长期陪伴是学习案例
+  desc: 查看OpenClaw 与 OGMemory 的长期陪伴式学习案例
+  link_text: 查看案例
+  href: '{DOCS_ORIGIN}/zh/docs/latest/datavec/ogmem_case01.html'
+
+faq:
+  title: 常见问题
+  list:
+    - question: 1、支持哪些Agent框架？
+      answer: 原生支持OpenClaw 即插即用集成，同时提供标准HTTP API，可对接任意Agent系统
+    - question: 2、记忆是怎么写入的？
+      answer: 每轮对话结束后，LLM自动从对话中抽取结构化记忆候选，经过置信度过滤和去重后，按策略写入AGFS文件，并异步建立向量索引。
+    - question: 3、检索是怎么工作的？
+      answer: 查询到达后，系统先再向量索引中混合召回 L0/L1/L2 三层命中，再通过层级展开将所有结果递归到 L2 完整内容，最终注入 System Prompt 供 Agent 使用。
+    - question: 4、数据安全吗？
+      answer: 所有记忆以文件形式持久化在 AGFS 上，向量索引仅为派生加速层。索引损坏不影响数据，可随时全量重建。
