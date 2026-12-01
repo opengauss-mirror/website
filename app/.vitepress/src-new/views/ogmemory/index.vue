@@ -1,150 +1,75 @@
 <script setup lang="ts">
 import AppSection from '~@/components/AppSection.vue';
 import BannerLevel2 from '~@/components/BannerLevel2.vue';
-import bannerImg from '~@/assets/category/ogmemory/banner.png';
-import interceptIcon from '~icons/ogmemory/six-intercept';
-import contextLifecycleIcon from '~icons/ogmemory/context-lifecycle';
-import contextTypeIcon from '~icons/ogmemory/context-type';
 import { OButton, ODivider, OIcon, OIconChevronRight, OLink } from '@opensig/opendesign';
+import { createSvgIcon } from '@opendesign-plus/components';
+import ogmemoryContent from '#content/ogmemory';
 
-const DOCS_URL = import.meta.env.VITE_DOCS_ORIGIN;
+const DOCS_ORIGIN = import.meta.env.VITE_DOCS_ORIGIN;
+// 页面仅中文版（站点无 /en/ogmemory/），固定取 zh 数据
+const data = ogmemoryContent.zh;
 
-const designs = [
-  {
-    title: '上下文有生命周期',
-    desc: '上下文会经历抽取、结构化、存储、索引、召回、压缩和归档的完整生命周期。',
-    icon: contextLifecycleIcon,
-  },
-  {
-    title: '六个拦截点',
-    desc: 'oGMemory在消息到达、推理准备、工具调用、轮次结束、压缩管理和会话关闭这六个边界处理上下文。',
-    icon: interceptIcon,
-  },
-  {
-    title: '上下文类型不平等',
-    desc: '上下文语义不同，写入策略各异，比如用户画像可变，事件追加，偏好、实体、模式按主题归并',
-    icon: contextTypeIcon,
-  },
-];
+/** 替换 yaml 中的 {DOCS_ORIGIN} 占位符为文档站点环境变量 */
+const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
 </script>
 
 <template>
-  <BannerLevel2
-    title="oGMemory 专区"
-    subtitle="面向AI Agent的长期记忆系统，以AGFS文件为数据源头，openGauss向量索引为加速层，让Agent拥有跨会话的持久记忆能力。"
-    :background-image="bannerImg"
-    class="ogmemory-banner"
-  />
+  <BannerLevel2 :title="data.banner.title" :subtitle="data.banner.subtitle" :background-image="data.banner.background" class="ogmemory-banner" />
 
-  <AppSection title="快速上手">
+  <AppSection :title="data.quickstart.title">
     <div class="quickstart-grid">
-      <div class="quickstart-item">
+      <div v-for="card in data.quickstart.cards" :key="card.title" class="quickstart-item">
         <div class="quickstart-header">
-          <h3 class="quickstart-title">安装配置</h3>
-          <OButton color="primary" round="pill" variant="outline" :href="`${DOCS_URL}/zh/docs/latest/datavec/ogmem_install.html`" target="_blank"
-            >查看文档</OButton
+          <h3 class="quickstart-title">{{ card.title }}</h3>
+          <OButton
+            color="primary"
+            round="pill"
+            variant="outline"
+            :href="docsUrl(card.href)"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ card.btn_text }}</OButton
           >
         </div>
         <div class="quickstart-body">
-          <div class="code-example">
-            <code>
-              cd oGMemory<br />
-              pip install -e .<br />
-              ogmem onboard
-            </code>
+          <div v-if="card.code" :class="{ 'code-example': card.code_example }">
+            <pre><code>{{ card.code }}</code></pre>
           </div>
-        </div>
-      </div>
-      <div class="quickstart-item">
-        <div class="quickstart-header">
-          <h3 class="quickstart-title">架构</h3>
-          <OButton
-            color="primary"
-            round="pill"
-            variant="outline"
-            :href="`${DOCS_URL}/zh/docs/latest/datavec/ogmem_architecture.html`"
-            target="_blank"
-            rel="noopener noreferrer"
-            >查看文档</OButton
-          >
-        </div>
-        <div class="quickstart-body">
-          <code>
-            Agent + oGMemory<br />
-            -> compose 读取上下文<br />
-            &ensp;&ensp;-> after_turn 写入记忆<br />
-            &ensp;&ensp;-> compact / dispose 压缩归档<br />
-            &ensp;&ensp;-> ContextFs + Vector Index 支撑长期召回<br />
-          </code>
-        </div>
-      </div>
-      <div class="quickstart-item">
-        <div class="quickstart-header">
-          <h3 class="quickstart-title">最佳实践</h3>
-          <OButton
-            color="primary"
-            round="pill"
-            variant="outline"
-            :href="`${DOCS_URL}/zh/docs/latest/datavec/ogmem_api.html#%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8E%A5%E5%8F%A3`"
-            target="_blank"
-            rel="noopener noreferrer"
-            >查看文档</OButton
-          >
-        </div>
-        <div class="quickstart-body">
-          <p class="best-practice-title">生命周期、记忆检索、会话、观测、管理接口统一通过HTTP API暴露</p>
-          <ul class="list-container">
-            <li class="list-item">
-              <span>POST /api/v1/compose</span>
-              <span>读取并组装上下文</span>
-            </li>
-            <li class="list-item">
-              <span>POST /api/v1/after_turn</span>
-              <span>写入轮次记忆</span>
-            </li>
-            <li class="list-item">
-              <span>POST /api/v1/search_memory</span>
-              <span>搜索长期记忆</span>
-            </li>
-            <li class="list-item">
-              <span>POST /api/v1/compact</span>
-              <span>压缩并归档会话</span>
-            </li>
-            <li class="list-item">
-              <span>POST /api/v1/health</span>
-              <span>健康检查</span>
-            </li>
-          </ul>
+          <template v-if="card.desc">
+            <p class="best-practice-title">{{ card.desc }}</p>
+            <ul class="list-container">
+              <li v-for="api in card.apis" :key="api.endpoint" class="list-item">
+                <span>{{ api.endpoint }}</span>
+                <span>{{ api.desc }}</span>
+              </li>
+            </ul>
+          </template>
         </div>
       </div>
     </div>
   </AppSection>
 
-  <AppSection
-    title="设计哲学"
-    footer="查看完整文档"
-    :footer-href="`${DOCS_URL}/zh/docs/latest/datavec/ogmem_introduction.html#%E8%AE%BE%E8%AE%A1%E5%93%B2%E5%AD%A6`"
-  >
+  <AppSection :title="data.design.title" :footer="data.design.footer_text" :footer-href="docsUrl(data.design.footer_href)">
     <div class="design-content">
       <div class="design-content-main">
-        <template v-for="(item, index) in designs" :key="item.title">
+        <template v-for="(item, index) in data.design.list" :key="item.title">
           <div class="design-content-main-item">
-            <OIcon class="design-item-icon"><component :is="item.icon" /></OIcon>
+            <OIcon class="design-item-icon"><component :is="createSvgIcon(item.icon)" /></OIcon>
             <p class="design-item-title">{{ item.title }}</p>
             <p class="design-item-desc">{{ item.desc }}</p>
           </div>
-          <ODivider style="height: unset; align-self: stretch" v-if="index < designs.length - 1" direction="v" />
+          <ODivider style="height: unset; align-self: stretch" v-if="index < data.design.list.length - 1" direction="v" />
         </template>
       </div>
     </div>
   </AppSection>
 
-  <AppSection title="典型案例">
+  <AppSection :title="data.case.title">
     <div class="typical-case">
-      <p class="typical-case-title">让学习助手真正记住你：OpenClaw与OGMemory的长期陪伴是学习案例</p>
-      <p class="typical-case-desc">查看OpenClaw 与 OGMemory 的长期陪伴式学习案例</p>
-      <OLink class="typical-case-link" :href="`${DOCS_URL}/zh/docs/latest/datavec/ogmem_case01.html`" target="_blank">
-        查看案例
+      <p class="typical-case-title">{{ data.case.card_title }}</p>
+      <p class="typical-case-desc">{{ data.case.desc }}</p>
+      <OLink class="typical-case-link" :href="docsUrl(data.case.href)" target="_blank">
+        {{ data.case.link_text }}
         <template #suffix>
           <OIcon><OIconChevronRight /> </OIcon>
         </template>
@@ -152,25 +77,11 @@ const designs = [
     </div>
   </AppSection>
 
-  <AppSection title="常见问题">
+  <AppSection :title="data.faq.title">
     <ol class="ogmemory-faq list-container">
-      <li class="list-item">
-        <p class="faq-question">1、支持哪些Agent框架？</p>
-        <p class="faq-answer">原生支持OpenClaw 即插即用集成，同时提供标准HTTP API，可对接任意Agent系统</p>
-      </li>
-      <li class="list-item">
-        <p class="faq-question">2、记忆是怎么写入的？</p>
-        <p class="faq-answer">每轮对话结束后，LLM自动从对话中抽取结构化记忆候选，经过置信度过滤和去重后，按策略写入AGFS文件，并异步建立向量索引。</p>
-      </li>
-      <li class="list-item">
-        <p class="faq-question">3、检索是怎么工作的？</p>
-        <p class="faq-answer">
-          查询到达后，系统先再向量索引中混合召回 L0/L1/L2 三层命中，再通过层级展开将所有结果递归到 L2 完整内容，最终注入 System Prompt 供 Agent 使用。
-        </p>
-      </li>
-      <li class="list-item">
-        <p class="faq-question">4、数据安全吗？</p>
-        <p class="faq-answer">所有记忆以文件形式持久化在 AGFS 上，向量索引仅为派生加速层。索引损坏不影响数据，可随时全量重建。</p>
+      <li v-for="item in data.faq.list" :key="item.question" class="list-item">
+        <p class="faq-question">{{ item.question }}</p>
+        <p class="faq-answer">{{ item.answer }}</p>
       </li>
     </ol>
   </AppSection>
@@ -275,6 +186,11 @@ const designs = [
   }
   color: var(--o-color-info2);
   line-height: 1.6;
+  pre {
+    margin: 0;
+    line-height: inherit;
+    white-space: pre-wrap;
+  }
   code {
     font-family:
       'SF Mono',
