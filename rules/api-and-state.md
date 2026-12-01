@@ -42,7 +42,8 @@ axios 实例已内置：
 
 ### API 函数编写规范
 
-`get` 请求使用 `params` 传参，禁止直接拼接 URL。
+- 接口方法与公共 utils 方法按 [JSDoc 注释规范](https://www.shouce.ren/api/view/a/13232)给出注释，接口方法集中在 `api/api-*.ts`、按业务模块分文件（见上方「文件组织」）
+- `get` 请求使用 `params` 传参，禁止直接拼接 URL。
 
 ```typescript
 // api/api-news.ts

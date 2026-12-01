@@ -23,6 +23,8 @@ import SomeComp from '@/components/OldComp.vue';
 
 ## 文件命名
 
+文件夹与文件命名（除 Vue SFC）统一采用短横线小写（kebab-case）。
+
 | 文件类型 | 规范 | 示例 |
 |---------|------|------|
 | Vue 组件 | PascalCase + `.vue` | `AppSection.vue`, `CveFilter.vue` |
@@ -31,6 +33,7 @@ import SomeComp from '@/components/OldComp.vue';
 | Store | 模块名（小写）+ `.ts` | `common.ts`, `download.ts` |
 | 类型文件 | 模块名 + `.ts` | `sig.ts`, `search.ts` |
 | SCSS | 短横线小写 | `screen.scss`, `font.scss` |
+| 目录与其他文件 | 短横线小写（kebab-case） | `data-bridge/`, `site-header.ts` |
 
 ---
 
@@ -40,6 +43,16 @@ import SomeComp from '@/components/OldComp.vue';
 - 通用基础组件以 `App` 开头：`AppSection.vue`、`AppLink.vue`
 - 页面级大组件以 `The` 开头：`TheHeader.vue`、`TheFooter.vue`
 - 业务组件以功能模块命名：`CveFilter.vue`、`BlogCard.vue`
+- Vue 组件中 `emit` 事件名用短横线小写（kebab-case）
+- Icon 组件引入时增加 `Icon` 前缀，eg：`import IconDownload from '~icons/app/download'`
+
+---
+
+## 变量与资源文件命名
+
+- 变量与方法命名用小驼峰（camelCase），变量命名做到见名知义，方法命名用动词或动宾结构，eg：`import warningImg from '~@/assets/icons/warning.png'`、`const getUserEmail = () => {}`
+- 静态资源文件（图片等）用下划线连接式（Snake），并在文件名中标注风格与语言（light/dark、zh/en/ru），风格在前、语言在后，eg：`homeBanner_light_zh`
+- CSS 类名用短横线小写（kebab-case），类名规范见下方「CSS 类名命名」
 
 ---
 

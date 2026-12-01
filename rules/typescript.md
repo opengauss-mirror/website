@@ -5,6 +5,8 @@
 - 所有文件使用 `.ts` / `.vue` 扩展名，不使用 `.js`
 - `tsconfig.json` 已启用 `"strict": true`，不得降低
 - 尽量避免使用 `any`（ESLint 对 `any` 为 warn 级别，特殊情况需注释说明原因）
+- 约束 `for...in` 的使用，可用 `Object.keys().forEach` 替代
+- 格式化统一使用 Prettier 插件（配置见 `.prettierrc.json`）
 
 ---
 
