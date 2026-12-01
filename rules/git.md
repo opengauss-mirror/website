@@ -58,10 +58,10 @@ feat(blog): !3096 新增4篇博客，1篇新闻
 ## 分支策略
 
 ```plaintext
-master          # 主分支，与生产环境一致（通过 PR/MR 合并）
-feature/xxx     # 功能开发分支（从 master 分出）
+v2              # 主分支（与生产环境一致，通过 PR/MR 合并）
+feature/xxx     # 功能开发分支（从 v2 分出）
 fix/xxx         # Bug 修复分支
-hotfix/xxx      # 紧急修复（从 master 分出，修复后合回 master）
+hotfix/xxx      # 紧急修复（从 v2 分出，修复后合回 v2）
 ```
 
 ### 分支命名规范
@@ -84,10 +84,7 @@ git add app/.vitepress/src-new/views/sig/SigDetail.vue
 # 2. ESLint 检查
 pnpm lint
 
-# 3. StyleLint 检查
-pnpm lint:style
-
-# 4. 确认无报错后提交
+# 3. 确认无报错后提交
 git commit -m "feat(sig): 新增 SIG 详情页会议列表"
 ```
 
@@ -136,7 +133,7 @@ Closes #xxx
 
 ## 禁止事项
 
-- 禁止直接向 `master` 分支推送（通过 MR 合并）
+- 禁止直接向 `v2` 分支推送（通过 MR 合并）
 - 禁止 `git push --force`（紧急情况需团队审批）
 - 禁止在 commit 中包含 `console.log` / `debugger`
 - 禁止提交构建产物（`app/.vitepress/dist/`、`node_modules/`）
