@@ -7,12 +7,11 @@
 | `~@/` | `app/.vitepress/src-new/` | 新版代码（推荐，所有新功能使用此路径） |
 | `@/` | `app/.vitepress/src/` | 旧版代码（兼容，禁止在新功能中引入） |
 | `opendesign` | `./opendesign` | 本地 OpenDesign 组件库 |
-| `#cms` | `./.cms/export/index.client.ts` | CMS 导出数据 |
 
 ```typescript
 // ✅ 新版路径（推荐）
 import { useLocale } from '~@/composables/useLocale';
-import { getNewsData } from '~@/api/api-news';
+import { getSigList } from '~@/api/api-sig';
 import AppSection from '~@/components/AppSection.vue';
 
 // ❌ 旧版路径（禁止在新功能中新增引用）
@@ -29,7 +28,7 @@ import SomeComp from '@/components/OldComp.vue';
 |---------|------|------|
 | Vue 组件 | PascalCase + `.vue` | `AppSection.vue`, `CveFilter.vue` |
 | Composable | `use` + PascalCase + `.ts` | `useLocale.ts`, `useScreen.ts` |
-| API 模块 | `api-` + 模块名 + `.ts` | `api-news.ts`, `api-sig.ts` |
+| API 模块 | `api-` + 模块名 + `.ts` | `api-search.ts`, `api-sig.ts` |
 | Store | 模块名（小写）+ `.ts` | `common.ts`, `download.ts` |
 | 类型文件 | 模块名 + `.ts` | `sig.ts`, `search.ts` |
 | SCSS | 短横线小写 | `screen.scss`, `font.scss` |
@@ -76,7 +75,7 @@ export const useLocale = () => {
 ## API 函数命名
 
 - 函数名用动词 + 名词：`getNewsData`、`getSigList`、`postComment`
-- 文件按业务模块分割：`api-news.ts`、`api-sig.ts`、`api-security.ts`
+- 文件按业务模块分割：`api-search.ts`、`api-sig.ts`、`api-security.ts`
 
 ---
 
