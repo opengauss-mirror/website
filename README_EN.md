@@ -1,68 +1,90 @@
 # openGauss-website
 
-Source code repository of the [openGauss community official website](https://opengauss.org/en/)
+Source code repository of the [openGauss community official website](https://opengauss.org/en/), built with VitePress (Vue 3 + TypeScript). Most of its pages are rendered with static files, while a few function modules (calendar, CVE, search, and filtering) require backend deployment.
+
+> **Scope of this English edition**: coding conventions and other specification texts live in the [rules/](rules/) directory (in Chinese) and are not translated here. This page covers the operational basics: quick start, commands, structure, contribution workflow, and where to find documents. See [README.md](README.md) for the Chinese edition.
+
+## Quick Start
+
+Prerequisites:
+
+- pnpm as the package manager
+
+Install dependencies (`pnpm install` triggers `postinstall`, which syncs SEO/GEO specifications and companion skills from an upstream repository into `rules/seo-geo/` and `.agents/skills/`; offline / CI environments can skip this via environment variables, see Section 3.1 of [AGENTS.md](AGENTS.md)):
+
+```shell
+pnpm install
+```
+
+Start the development server:
+
+```shell
+pnpm dev
+```
+
+Production build (blog data is synced from an external source before building; on a full clone the first step of this command fails on `git fetch --unshallow` — run the remaining two steps directly instead, see Section 1 of [AGENTS.md](AGENTS.md)):
+
+```shell
+pnpm build
+```
+
+## Common Commands
+
+| Command | Purpose |
+|------|------|
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Production build (blogs synced first) |
+| `pnpm build:geo` | Production build (excludes blogs/events/news pages) |
+| `pnpm preview` | Preview the build output |
+| `pnpm lint` / `pnpm fix` | ESLint check / auto-fix (`fix` only covers the legacy `src/` directory; for `src-new`, run `pnpm lint --fix` or fix manually) |
+| `pnpm lint:components` | ESLint on the local `opendesign/` component library |
+| `pnpm test:unit` / `pnpm test:cov` | Unit tests / coverage |
+| `pnpm test:contract` | Contract tests on the build output (build first) |
+| `pnpm test:e2e` | Playwright end-to-end tests |
+| `pnpm sync:blogs` | Sync blog data from the external blog source |
+| `pnpm geo-specs:sync` | Sync SEO/GEO specifications and skills (runs automatically on `pnpm install`) |
+
+Commands are defined in the `scripts` field of `package.json`; prerequisites and behavior notes for the test commands are in Section 5 of [AGENTS.md](AGENTS.md).
 
 ## Directory Structure
 
-The website is built with `Vue 3` and `TypeScript` on top of the  `VitePress` framework. Most of its functions are rendered with static files, while only a few function modules (calendar, CVE, search, and filtering) require backend deployment.
-
 ```text
-  app
-    ├─ .vitepress
-      ├─ public // Static resource file, not packaged or compiled
-      ├─ src // Services
-        ├─ api // APIs
-        ├─ assets // Resource files
-        ├─ components // Components
-        ├─ i18 // Internationalization
-        ├─ shared // Public methods/styles
-        ├─ stores // Status management
-        ├─ views // Service Vue files
-    ├─ en // English page
-    ├─ zh // Chinese page
+app
+  ├─ zh / en            # Markdown pages in Chinese / English (mirrored)
+  ├─ vite.config.ts     # Vite configuration
+  └─ .vitepress
+    ├─ config.ts        # Entry config + SEO/TDK injection hooks
+    ├─ public           # Static assets, not involved in bundling
+    ├─ src              # Legacy source (alias @/, maintenance only, no new references)
+    │   └─ api/ assets/ components/ data/ i18n/ layouts/ shared/ stores/ views/ ...
+    └─ src-new          # New source (alias ~@/, all new features go here)
+        └─ api/ @types/ assets/ components/ composables/ data/ i18n/ layouts/ shared/ stores/ tokens/ utils/ views/
+tests                   # Unit tests (unit/), contract tests (contract/), e2e specs (e2e/) and helpers (helpers/)
+scripts                 # Blog sync, SEO/GEO spec sync, llms.txt generation
+.content                # Static page data source (YAML, 11 module directories; see rules/architecture.md)
+.geo                    # TDK / JSON-LD / sitemap records (injected at build time)
+opendesign              # Local OpenDesign component library (path alias opendesign)
+rules                   # Coding conventions (indexed in the section below)
 ```
 
 ## Contributions
 
 1. Fork this repository.
-2. Create a `Feat_xxx` branch.
-3. Commit code.
-4. Create a pull request (PR).
+2. Create a branch from `v2` (naming: `feature/xxx` / `fix/xxx`; see the branch strategy in [rules/git.md](rules/git.md)).
+3. Commit code (message format: `type(scope): description`, see [rules/git.md](rules/git.md)).
+4. Create a pull request targeting the `v2` branch.
 
-Note: Merge commit with `git rebase -i` to ensure there is only one commit for a PR. For detailed operations, see [Related Documents](https://zhuanlan.zhihu.com/p/429214913).
+Note: Merge commits with `git rebase -i` so that each PR contains a single commit. The repository does not configure git hooks, so `git commit` is not automatically intercepted; run the ESLint check (`pnpm lint`) before committing. For the full checklist, see "Pre-commit checks" in [AGENTS.md](AGENTS.md).
 
-## Instructions
+## Specifications
 
-### Naming
+Naming, components, TypeScript, API and state management, styling, architecture, and Git workflow conventions live in the [rules/](rules/) directory (in Chinese). That directory is the single source of these conventions; this README does not restate them.
 
-#### Naming Pattern
+## More Documents
 
-1. `camelCase`
-2. `kebab-case`
-3. `PascalCase`
-4. `Snake`
-
-#### Description
-
-1. Use `kebab-case` for all file and file folder names (except Vue SFC).
-2. Use `PascalCase` for Vue SFC file names and Vue components used by the files.
-3. Use `kebab-case` for `emit` events of the Vue components.
-4. Use `camelCase` for variable and method names and `Snake` for resource files, with the style (light/dark) and language (zh/en/ru) specified in the style_language sequence (e.g. `homeBanner_light_zh`).
-5. Use `kebab-case` for CSS names.
-6. Add the `Icon` prefix for Icon components to be imported (e.g. `import IconDownload from '~icons/app/download'`).
-
-### Development Specifications
-
-1. Specify all API class methods in `app/.vitepress/src/api` and comment them according to the [JSDoc comment rules](https://www.shouce.ren/api/view/a/13232). Distinguish the APIs by file between modules (e.g. `api-cve.ts`).
-2. Comment public utils methods according to [JSDoc comment rules](https://www.shouce.ren/api/view/a/13232).
-3. Name variables with self-explanatory description and name methods with verbs or verb-object structures (e.g. `import warningImg from '@/assets/icons/warning.png`, `const getUserEmail=()=>{}`).
-4. Use `try {} catch(error) {}` for verification when calling an API to obtain data.
-5. Use `Object.keys().forEach` to replace `for...in` whenever possible.
-6. Use the `prettier` plug-in as the formatting tool.
-7. Before commits, run `pnpm lint` to perform an ESLint check. Do not commit until all errors are cleared. If `git commit` fails the checks configured in the project's git hooks, resolve the issues based on the error messages.
-8. Follow [related specifications](https://zhuanlan.zhihu.com/p/182553920) whenever possible when using `git commit`.
-9. For other specifications, consult prevailing [development specifications](https://github.com/airbnb/javascript) in the industry.
-
+- Working guide for AI coding tools: [AGENTS.md](AGENTS.md) (project overview, common commands, SEO/GEO mechanisms, branches and environment, pre-commit checks)
+- Data format notes for each content module: `.content/<module>/README.md`
+- Testing conventions: [.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md)
 
 ### Get Help
 
