@@ -18,6 +18,14 @@ function foldBanner(raw: any, langCode: string) {
   const s = (field: string) => raw[`${field}_${langCode}`] ?? raw[field];
   // bg / bg_dark 为 { default, pad_h, pad_v, phone } 图映射，未配置的尺寸 key 回退到 default
   const bgProxy = (map: Record<string, string>) => new Proxy(map, { get: (t, p) => (p in t ? Reflect.get(t, p) : t.default) });
+  // 按钮当前最多支持 2 个：第 1 个为 solid 主按钮，第 2 个为 outline 次要按钮
+  const buttons = ((s('buttons') ?? []) as any[]).slice(0, 2).map((btn) => ({
+    text: btn.text ?? '',
+    link: btn.href ?? '',
+    target: btn.blank ? '_blank' : '_self',
+  }));
+  // 整图链接：无按钮项用 href 配置；有按钮时回退到第 1 个按钮的链接
+  const link = s('href') ?? buttons[0]?.link ?? '';
   return {
     bg: raw.bg ? bgProxy(raw.bg) : null,
     bgDark: raw.bg_dark ? bgProxy(raw.bg_dark) : null,
@@ -26,9 +34,9 @@ function foldBanner(raw: any, langCode: string) {
     titleMb: raw[`title_mb_${langCode}`] ?? [],
     subtitle: s('subtitle') ?? '',
     desc: s('desc') ?? [],
-    btn: s('btn') ?? '',
-    link: s('href') ?? '',
-    target: raw.is_blank ? '_blank' : '_self',
+    buttons,
+    link,
+    target: raw.is_blank ? '_blank' : (buttons[0]?.target ?? '_self'),
     imgAlt: s('alt') ?? '',
     textImg: raw[`text_image_${langCode}`] ?? '',
     textImgPad: raw[`text_image_pad_${langCode}`] ?? '',
@@ -60,7 +68,7 @@ function figureAlt(item: any) {
 }
 
 const figureAttrs = (item: any) => {
-  const clickable = (!item.btn || lePadV.value) && !!item.link;
+  const clickable = (!item.buttons.length || lePadV.value) && !!item.link;
   if (!clickable) return {};
   return {
     href: item.link,
@@ -69,12 +77,12 @@ const figureAttrs = (item: any) => {
   };
 };
 
-const buttonAttrs = (item: any) => {
-  if (!item.link || lePadV.value) return {};
+const buttonAttrs = (btn: any) => {
+  if (!btn.link || lePadV.value) return {};
   return {
-    href: item.link,
-    target: item.target,
-    rel: item.target === '_blank' ? 'noopener noreferrer' : undefined,
+    href: btn.link,
+    target: btn.target,
+    rel: btn.target === '_blank' ? 'noopener noreferrer' : undefined,
   };
 };
 
@@ -132,9 +140,19 @@ const currentBgTheme = computed(() => {
                   alt=""
                 />
               </div>
-              <div v-if="item.btn" class="btn-box">
-                <OButton class="home-banner-btn" round="pill" variant="solid" color="primary" :size="lePadV ? 'medium' : 'large'" v-bind="buttonAttrs(item)">
-                  {{ item.btn }}
+              <div v-if="item.buttons.length" class="btn-box">
+                <OButton
+                  v-for="(btn, i) in item.buttons"
+                  :key="btn.text"
+                  class="home-banner-btn"
+                  :class="{ secondary: (i as number) > 0 }"
+                  round="pill"
+                  :variant="i === 0 ? 'solid' : 'outline'"
+                  color="primary"
+                  :size="lePadV ? 'medium' : 'large'"
+                  v-bind="buttonAttrs(btn)"
+                >
+                  {{ btn.text }}
                   <template #suffixIcon
                     ><OIcon><OIconArrowRight /></OIcon
                   ></template>
@@ -320,11 +338,16 @@ const currentBgTheme = computed(() => {
         .btn-box {
           margin-top: var(--e-spacing-h3);
           --d: 20px;
+          display: flex;
+          align-items: center;
+          gap: var(--o-r-gap-4);
           @include respond('<=pad_v') {
             display: none;
           }
           .home-banner-btn {
-            color: var(--e-color-white);
+            &:not(.secondary) {
+              color: var(--e-color-white);
+            }
           }
         }
         @include respond('phone') {
