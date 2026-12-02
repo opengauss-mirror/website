@@ -8,7 +8,7 @@ import { useGuideStore } from '@/stores/common';
 import useWindowResize from '@/components/hooks/useWindowResize';
 import { GAUSS_EMAIL, QUESTIONNAIRE_SURVEY } from '@/data/url-config';
 import { useThrottleFn } from '@vueuse/core';
-import { OPopup } from '@opensig/opendesign';
+import { OButton, OPopup } from '@opensig/opendesign';
 
 import IconTop from '~icons/float/icon-top.svg';
 import IconSmile from '~icons/float/icon-smile.svg';
@@ -325,119 +325,117 @@ watch(
           <h4 class="tip-title">{{ infoData.feedbackTitle }}</h4>
           <div class="tip-detail">{{ infoData.welcome }}</div>
           <div class="btn-box">
-            <OButton size="mini" @click="closeFloatTip">{{ infoData.know }}</OButton>
+            <OButton size="small" @click="closeFloatTip">{{ infoData.know }}</OButton>
           </div>
         </div>
-        <div class="nav-box">
-          <div class="nav-box1">
-            <template v-if="!frontmatter.hideNss">
-              <div v-if="isPc" id="nss" class="nav-item" @mouseenter="onMouseEnter" @mouseleave="useThrottleFn(onMouseLeave, 300)">
-                <OIcon ref="nssRef" class="icon-box">
-                  <component :is="IconSmile" />
-                </OIcon>
-                <OPopup
-                  :visible="isShow"
-                  position="right"
-                  :target="nssRef"
-                  :auto-hide="isShow ? false : true"
-                  wrapper="#nss"
-                  body-class="popup-nss"
-                  :offset="20"
-                  trigger="hover"
-                >
-                  <OIcon class="icon-cancel" @click="cancelPopup">
+        <div class="feedback-box1">
+          <template v-if="!frontmatter.hideNss">
+            <div v-if="isPc" id="nss" class="feedback-item" @mouseenter="onMouseEnter" @mouseleave="useThrottleFn(onMouseLeave, 300)">
+              <OIcon ref="nssRef" class="icon-box">
+                <component :is="IconSmile" />
+              </OIcon>
+              <OPopup
+                :visible="isShow"
+                position="right"
+                :target="nssRef"
+                :auto-hide="isShow ? false : true"
+                wrapper="#nss"
+                body-class="popup-nss"
+                :offset="20"
+                trigger="hover"
+              >
+                <OIcon class="icon-cancel" @click="cancelPopup">
                     <IconCancel />
-                  </OIcon>
-                  <div class="slider">
-                    <p class="slider-title">
-                      {{ title1 }}
-                      <span class="title-name">{{ title2 }}</span>
-                      {{ title3 }}
+                </OIcon>
+                <div class="slider">
+                  <p class="slider-title">
+                    {{ title1 }}
+                    <span class="title-name">{{ title2 }}</span>
+                    {{ title3 }}
+                  </p>
+                  <div class="slider-body">
+                    <div class="slider-tip">
+                      <div v-show="isReasonShow" class="slide-btn-tip">
+                        {{ scoreTip }}
+                      </div>
+                    </div>
+                    <el-slider v-model="score" show-stops :step="10" :marks="marks" :show-tooltip="false" @input="handleInput" />
+                    <div class="grade-info">
+                      <span>{{ title2 === TITLES2[0] ? infoData.grade1 : infoData.grade1_1 }}</span>
+                      <span>{{ title2 === TITLES2[0] ? infoData.grade2 : infoData.grade2_1 }}</span>
+                    </div>
+                  </div>
+                  <div v-show="isReasonShow" class="reason">
+                    <el-input
+                      v-model="inputText"
+                      :rows="3"
+                      type="textarea"
+                      :placeholder="placeholder"
+                      maxlength="500"
+                      resize="none"
+                      show-word-limit
+                      @focus="toggleIsFocuse(true)"
+                      @blur="toggleIsFocuse(false)"
+                    />
+                    <p class="more-info">
+                      {{ infoData.more }}
+                      <a :href="'mailto:' + infoData.emile">
+                        {{ infoData.emile }}
+                      </a>
                     </p>
-                    <div class="slider-body">
-                      <div class="slider-tip">
-                        <div v-show="isReasonShow" class="slide-btn-tip">
-                          {{ scoreTip }}
-                        </div>
-                      </div>
-                      <el-slider v-model="score" show-stops :step="10" :marks="marks" :show-tooltip="false" @input="handleInput" />
-                      <div class="grade-info">
-                        <span>{{ title2 === TITLES2[0] ? infoData.grade1 : infoData.grade1_1 }}</span>
-                        <span>{{ title2 === TITLES2[0] ? infoData.grade2 : infoData.grade2_1 }}</span>
-                      </div>
-                    </div>
-                    <div v-show="isReasonShow" class="reason">
-                      <el-input
-                        v-model="inputText"
-                        :rows="3"
-                        type="textarea"
-                        :placeholder="placeholder"
-                        maxlength="500"
-                        resize="none"
-                        show-word-limit
-                        @focus="toggleIsFocuse(true)"
-                        @blur="toggleIsFocuse(false)"
-                      />
-                      <p class="more-info">
-                        {{ infoData.more }}
-                        <a :href="'mailto:' + infoData.emile">
-                          {{ infoData.emile }}
-                        </a>
-                      </p>
-                      <div class="submit-btn">
-                        <OButton type="outline" size="mini" @click="handleClickSubmit">
-                          {{ infoData.submit }}
-                        </OButton>
-                      </div>
+                    <div class="submit-btn">
+                      <OButton color="primary" variant="outline" round="pill" @click="handleClickSubmit">
+                        {{ infoData.submit }}
+                      </OButton>
                     </div>
                   </div>
-                </OPopup>
-              </div>
-              <div v-else class="nav-item">
-                <OIcon ref="serverRef" class="icon-box"><component :is="IconSmile"></component> </OIcon>
-                <el-popover
-                  placement="left-start"
-                  :virtual-ref="serverRef"
-                  popper-class="service-body"
-                  :width="isPc ? 260 : 90"
-                  :offset="20"
-                  trigger="hover"
-                  v-if="!dialogVisible"
-                >
-                  <div v-for="item in floatServiceData" :key="item.id" class="pop-item" @click="jumpTo(item.id)">
-                    <OIcon><component :is="item.img"></component></OIcon>
-                    <div class="text">
-                      <p class="text-name">
-                        {{ item.text }}
-                      </p>
-                    </div>
-                  </div>
-                </el-popover>
-              </div>
-            </template>
-            <div class="nav-item">
-              <OIcon ref="askRef" class="icon-box"><component :is="IconAsk"></component> </OIcon>
-              <el-popover placement="left-start" :virtual-ref="askRef" popper-class="service-body" :width="isPc ? 260 : 90" :offset="20" trigger="hover">
-                <a :href="'mailto:' + item.emile" v-for="item in floatData" :key="item.emile" class="pop-item" rel="noopener noreferrer">
+                </div>
+              </OPopup>
+            </div>
+            <div v-else class="feedback-item">
+              <OIcon ref="serverRef" class="icon-box"><component :is="IconSmile"></component> </OIcon>
+              <el-popover
+                placement="left-start"
+                :virtual-ref="serverRef"
+                popper-class="service-body"
+                :width="isPc ? 260 : 90"
+                :offset="20"
+                trigger="hover"
+                v-if="!dialogVisible"
+              >
+                <div v-for="item in floatServiceData" :key="item.id" class="pop-item" @click="jumpTo(item.id)">
                   <OIcon><component :is="item.img"></component></OIcon>
                   <div class="text">
                     <p class="text-name">
                       {{ item.text }}
                     </p>
-                    <p class="text-tip">
-                      {{ item.emile }}
-                    </p>
                   </div>
-                </a>
+                </div>
               </el-popover>
             </div>
-          </div>
-          <div class="nav-item nav-box2" @click="handleClickTop">
-            <OIcon><component :is="IconTop"></component> </OIcon>
+          </template>
+          <div class="feedback-item">
+            <OIcon ref="askRef" class="icon-box"><component :is="IconAsk"></component> </OIcon>
+            <el-popover placement="left-start" :virtual-ref="askRef" popper-class="service-body" :width="isPc ? 260 : 90" :offset="20" trigger="hover">
+              <a :href="'mailto:' + item.emile" v-for="item in floatData" :key="item.emile" class="pop-item" rel="noopener noreferrer">
+                <OIcon><component :is="item.img"></component></OIcon>
+                <div class="text">
+                  <p class="text-name">
+                    {{ item.text }}
+                  </p>
+                  <p class="text-tip">
+                    {{ item.emile }}
+                  </p>
+                </div>
+              </a>
+            </el-popover>
           </div>
         </div>
+        <div class="feedback-item feedback-box2" @click="handleClickTop">
+          <OIcon><component :is="IconTop"></component> </OIcon>
+        </div>
       </div>
-      <template v-if="screenWidth < 1100 && !frontmatter.hideNss">
+      <template v-if="screenWidth <= 1100 && !frontmatter.hideNss">
         <div v-if="isMobileFloatShow && !isSummit" class="float-mobile" :class="{ 'mobile-margin': isMargin }">
           <div class="float-head">
             <div class="head-title" @click="toggleDialogVisible">
@@ -497,8 +495,8 @@ watch(
                 </p>
               </div>
               <div class="btn-box">
-                <OButton type="outline" size="middle" @click="cancelDialog">{{ infoData.cancel }}</OButton>
-                <OButton type="outline" size="middle" :class="{ forbidden: !isReasonShow }" @click="postScore">{{ infoData.confirm }}</OButton>
+                <OButton variant="text" @click="cancelDialog">{{ infoData.cancel }}</OButton>
+                <OButton variant="text" :class="{ forbidden: !isReasonShow }" @click="postScore">{{ infoData.confirm }}</OButton>
               </div>
             </div>
           </el-dialog>
@@ -591,23 +589,72 @@ watch(
     left: 16px;
     z-index: 9;
   }
-  :deep(.o-popup) {
-    .popup-nss {
-      background-color: var(--o-color-fill2);
-      padding: 16px 24px;
-      box-shadow: var(--o-shadow-2);
-      --popup-min-width: 360px;
 
-      .icon-cancel {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        cursor: pointer;
-        font-size: 20px;
-        color: var(--o-color-info2);
+  .feedback-box1 {
+    margin-top: 12px;
+    box-shadow: var(--e-shadow-l1);
+  }
+  .feedback-box2 {
+    margin-top: 12px;
+    box-shadow: var(--e-shadow-l1);
+    &.feedback-item {
+      background-color: var(--e-color-bg2);
+      opacity: 0.6;
+      &:hover {
+        opacity: 1;
       }
     }
+  }
 
+  .feedback-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    background-color: var(--e-color-bg2);
+    background-size: cover;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--e-color-text1);
+    position: relative;
+    &:hover {
+      .icon-box {
+        color: var(--e-color-brand1);
+      }
+    }
+    &:nth-of-type(1) + .feedback-item::before {
+      display: block;
+      content: '';
+      height: 1px;
+      width: 16px;
+      background-color: var(--e-color-bg4);
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translate(-50%);
+    }
+    .o-icon {
+      font-size: 24px;
+    }
+  }
+
+  :deep(.popup-nss) {
+    background-color: var(--o-color-fill2);
+    padding: 16px 32px !important;
+    box-shadow: var(--o-shadow-2);
+    --popup-min-width: 360px;
+
+    .icon-cancel {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      cursor: pointer;
+      font-size: 20px !important;
+      color: var(--o-color-info2);
+    }
     .slider {
       min-width: var(--popup-min-width);
       .slider-title {
@@ -703,6 +750,7 @@ watch(
   :deep(.el-slider) {
     height: auto;
     height: 8px;
+    --el-slider-height: 8px;
     .el-slider__runway {
       background-color: var(--e-color-bg-secondary);
     }
@@ -711,12 +759,12 @@ watch(
     }
     .el-slider__button-wrapper + div {
       position: relative;
-      transform: translateY(2px);
+      transform: translateY(3px);
       z-index: 2;
       & + div {
-        transform: translateY(2px);
+        transform: translateY(3px);
         & > .el-slider__stop:nth-of-type(1) {
-          transform: translatex(2px);
+          transform: translatex(3px);
         }
       }
     }
@@ -725,7 +773,7 @@ watch(
       height: 2px;
       background-color: var(--e-color-bg6);
     }
-
+  
     .el-slider__marks-stop {
       background-color: var(--e-color-bg2);
       &:nth-last-of-type(1) {
@@ -752,34 +800,6 @@ watch(
     }
   }
 
-  .questionnaire-tips {
-    width: 48px;
-    height: 112px;
-    background-image: url('@/assets/category/questionnaire/2023/float-bg.png');
-    background-size: 100%;
-    margin-bottom: 12px;
-    position: relative;
-    &:hover {
-      .close-img {
-        display: inline-block;
-      }
-    }
-    a {
-      display: inline-block;
-      color: var(--e-color-white);
-      font-size: var(--e-font-size-text);
-      line-height: 16px;
-      padding: 20px 17px;
-    }
-    .close-img {
-      display: none;
-      position: absolute;
-      cursor: pointer;
-      right: 0;
-      top: 0;
-      transform: translate(50%, -50%);
-    }
-  }
   .float-wrap {
     display: flex;
     flex-direction: column;
@@ -812,7 +832,7 @@ watch(
         margin-top: 8px;
         display: flex;
         justify-content: end;
-        .o-button {
+        .o-btn {
           font-size: 14px;
           border: none;
           padding: 0;
@@ -832,75 +852,6 @@ watch(
         left: 50%;
         @media (max-width: 1700px) {
           left: 84%;
-        }
-      }
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      width: 48px;
-      height: 48px;
-      padding: 12px;
-      background-color: var(--e-color-bg2);
-      background-size: cover;
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--e-color-text1);
-      position: relative;
-      cursor: pointer;
-      &:hover {
-        .icon-box {
-          color: var(--e-color-brand1);
-        }
-      }
-      &:nth-of-type(1) + .nav-item::before {
-        display: block;
-        content: '';
-        height: 1px;
-        width: 16px;
-        background-color: var(--e-color-bg4);
-        position: absolute;
-        left: 50%;
-        top: 0;
-        transform: translate(-50%);
-      }
-      .o-icon {
-        font-size: 24px;
-      }
-    }
-    .nav-box-question {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 48px;
-      height: 134px;
-      background-image: url('@/assets/category/float/float-question.png');
-      text-align: center;
-      color: var(--e-color-white);
-      writing-mode: vertical-lr;
-      letter-spacing: 5px;
-      font-size: 16px;
-      cursor: pointer;
-      box-shadow: var(--e-shadow-l1);
-
-      &:hover {
-        background-image: url('@/assets/category/float/float-question-hover.png');
-      }
-    }
-    .nav-box1 {
-      margin-top: 12px;
-      box-shadow: var(--e-shadow-l1);
-    }
-    .nav-box2 {
-      margin-top: 12px;
-      box-shadow: var(--e-shadow-l1);
-      &.nav-item {
-        background-color: var(--e-color-bg2);
-        opacity: 0.6;
-        &:hover {
-          opacity: 1;
         }
       }
     }
@@ -1018,7 +969,9 @@ watch(
           }
         }
         .slider-body {
+          padding-top: 0;
           margin-top: 10px;
+          width: 100%;
           .slider-tip {
             position: relative;
             .slide-btn-tip {
@@ -1142,7 +1095,7 @@ watch(
         margin-top: 20px;
         display: flex;
         justify-content: center;
-        .o-button {
+        .o-btn {
           flex-grow: 1;
           justify-content: center;
           border: none;
@@ -1167,8 +1120,8 @@ watch(
     }
   }
 }
+
 @include in-dark {
-  .questionnaire-tips,
   .float-head {
     @include img-in-dark;
   }
