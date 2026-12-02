@@ -17,10 +17,13 @@
 #   title_mb_zh           移动端标题数组（可选）
 #   subtitle_zh/en        中英文副标题（可选）
 #   desc_zh/en            中英文描述数组（可选）
-#   btn_zh/en             中英文按钮文案（可选）
-#   href_zh/en            中英文跳转链接
+#   buttons_zh/en         中英文按钮配置数组（可选，当前最多渲染 2 个：第 1 个为 solid 主按钮，第 2 个为 outline 次要按钮）
+#     text                  按钮文案
+#     href                  跳转链接
+#     blank                 是否新窗口打开（可选，默认同窗口）
+#   href_zh/en            中英文整图跳转链接（无按钮时整图可点击跳转用；有按钮时回退到第 1 个按钮的链接）
+#   is_blank              整图链接是否新窗口打开（可选）
 #   alt_zh/en             背景图 alt 文案（可选，仅当轮播项没有任何文案描述、且图片内含文字时填写）
-#   is_blank              是否新窗口打开（可选）
 #   class_name            CSS 类名（可选）
 #   attach                右侧装饰图（可选）
 #   attach_href           装饰图链接（可选）
@@ -42,9 +45,12 @@
   alt_zh: 汇聚产业创新力量，共筑AI时代数据库新范式 openGauss Summit 2026，时间：2026年12月16日，地点：中国北京
   title_zh: ''
   title_en: ''
-  btn_zh: 立即报名
-  href_zh: https://events01.huawei.com/t/bu6zim
-  is_blank: true
+  buttons_zh:
+    - text: 查看详情
+      href: /zh/summit/summit2026/
+    - text: 立即报名
+      href: https://events01.huawei.com/t/bu6zim
+      blank: true
 
 - locale: zh,en
   bg:
@@ -54,11 +60,14 @@
   bg_theme: light
   title_zh: openGauss 7.0.0-LTS 版本正式发布
   title_en: openGauss Officially Releases Version 7.0.0 LTS
-  btn_zh: 立即查看
-  btn_en: Learn More
-  href_zh: /zh/download/?version=lts
-  href_en: /en/download/?version=lts
-  is_blank: true
+  buttons_zh:
+    - text: 立即查看
+      href: /zh/download/?version=lts
+      blank: true
+  buttons_en:
+    - text: Learn More
+      href: /en/download/?version=lts
+      blank: true
   class_name: banner-version
 
 - locale: zh
@@ -74,7 +83,6 @@
   banner_img_position: 55% 50%
   subtitle_zh: 了解openGauss社区贡献者的角色及其职责
   hide_subtitle_le_pad: true
-  btn_zh: 
   href_zh: /zh/sig/sig-list/
   is_blank: false
 
@@ -86,9 +94,9 @@
   bg_theme: light
   title_zh: 欢迎参加 openGauss 开源实习
   subtitle_zh: 项目实战 | 远程参与 | 导师带教 | 实习薪资 | 实习证明
-  btn_zh: 了解更多
-  href_zh: /zh/internship/
-  is_blank: false
+  buttons_zh:
+    - text: 了解更多
+      href: /zh/internship/
 
 - locale: zh,en
   bg:
@@ -111,11 +119,14 @@
   bg_theme: light
   title_zh: openGauss 6.0.6 版本正式发布
   title_en: openGauss Officially Releases Version 6.0.6
-  btn_zh: 立即查看
-  btn_en: Learn More
-  href_zh: /zh/download/?version=lts
-  href_en: /en/download/?version=lts
-  is_blank: true
+  buttons_zh:
+    - text: 立即查看
+      href: /zh/download/?version=lts
+      blank: true
+  buttons_en:
+    - text: Learn More
+      href: /en/download/?version=lts
+      blank: true
   class_name: banner-version
 
 - locale: zh
@@ -127,9 +138,10 @@
   bg_theme: light
   title_zh: openGauss 开源社区2025年度报告
   title_mb_zh: " "
-  btn_zh: 前往查看
-  href_zh: /zh/news/2026-01-16/
-  is_blank: true
+  buttons_zh:
+    - text: 前往查看
+      href: /zh/news/2026-01-16/
+      blank: true
 
 - locale: zh
   bg:
@@ -144,9 +156,10 @@
   title_zh: openGauss OGCE专家认证正式发布
   title_mb_zh:
     - openGauss OGCE专家认证正式发布
-  btn_zh: 了解更多
-  href_zh: /zh/training/
-  is_blank: true
+  buttons_zh:
+    - text: 了解更多
+      href: /zh/training/
+      blank: true
 
 - locale: zh
   bg:
@@ -157,9 +170,10 @@
   title_mb_zh:
     - 【论坛上线】
   subtitle_zh: 提问·分享·成长，尽在社区openGauss社区论坛！
-  btn_zh: 进入论坛
-  href_zh: https://discuss.opengauss.org
-  is_blank: true
+  buttons_zh:
+    - text: 进入论坛
+      href: https://discuss.opengauss.org
+      blank: true
 
 - locale: zh
   bg:
@@ -168,9 +182,10 @@
     phone: ./images/banner/banner20250408_mo.jpg
   title_zh: openGauss 向量引擎
   subtitle_zh: openGauss向量数据库实战案例集
-  btn_zh: 立即查看
-  href_zh: https://docs.opengauss.org/zh/docs/latest/datavec/datavec_overview.html
-  is_blank: true
+  buttons_zh:
+    - text: 立即查看
+      href: https://docs.opengauss.org/zh/docs/latest/datavec/datavec_overview.html
+      blank: true
 
 - locale: zh
   bg:
@@ -189,9 +204,10 @@
   title_zh: 欢迎加入openGauss社区
   desc_zh:
     - openGauss是一款高性能、高安全、高可靠的企业级开源关系型数据库
-  btn_zh: 了解更多
-  href_zh: https://docs.opengauss.org/zh/docs/3.1.1/docs/BriefTutorial/BriefTutorial.html
-  is_blank: true
+  buttons_zh:
+    - text: 了解更多
+      href: https://docs.opengauss.org/zh/docs/3.1.1/docs/BriefTutorial/BriefTutorial.html
+      blank: true
   class_name: banner-video
   attach: ./images/banner/video-player.gif
   attach_href: https://learningvideo.obs.ap-southeast-1.myhuaweicloud.com/openGauss%E5%AE%A3%E4%BC%A0%E6%B4%BB%E5%8A%A8/openGauss%2BHC%E5%AE%A3%E4%BC%A0%E8%A7%86%E9%A2%91.mp4
@@ -204,9 +220,10 @@
   title_en: Welcome to openGauss Community
   desc_en:
     - openGauss is an enterprise-grade open source relational database with high-performance, high-security, high-reliability
-  btn_en: Learn More
-  href_en: https://docs.opengauss.org/en/docs/3.1.0/docs/BriefTutorial/BriefTutorial.html
-  is_blank: true
+  buttons_en:
+    - text: Learn More
+      href: https://docs.opengauss.org/en/docs/3.1.0/docs/BriefTutorial/BriefTutorial.html
+      blank: true
   class_name: banner-video
   attach: ./images/banner/video-player.gif
   attach_href: https://learningvideo.obs.ap-southeast-1.myhuaweicloud.com/openGauss%E5%AE%A3%E4%BC%A0%E6%B4%BB%E5%8A%A8/openGauss%2BHC%E5%AE%A3%E4%BC%A0%E8%A7%86%E9%A2%91.mp4
