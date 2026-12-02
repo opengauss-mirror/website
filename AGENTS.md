@@ -19,7 +19,10 @@
 | 做 SEO/GEO 相关任务（TDK / JSON-LD / sitemap / robots / llms.txt / img-alt / 内链） | `rules/seo-geo/` 对应维度（同步产物，先看本文 §3.1 的同步机制） |
 | 将组件里的硬编码静态数据提取为 yaml | [.agents/skills/frontmatter-data-extractor/SKILL.md](.agents/skills/frontmatter-data-extractor/SKILL.md) |
 | 写或跑测试、改测试配置 | [.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md) |
-| 提交代码、开分支、提 PR | [rules/git.md](rules/git.md) 与本文「分支与环境」「提交前检查」两节 |
+| 提交代码、开分支、推送、提 PR | 纪律技能 `version-control-discipline`（必读；恢复方式见第 4 节「Skills」）＋ [rules/git.md](rules/git.md)（本仓特有：分支模型、MR 模板与禁止事项） |
+| 写留存文字（文档、注释、提交信息、交付正文） | 纪律技能 `writing-discipline`（必读；恢复方式见第 4 节「Skills」） |
+| 写对外正文（PR / issue 评论与描述、界面文案、给用户的说明） | 纪律技能 `plain-output`（必读；恢复方式见第 4 节「Skills」） |
+| 给概念起名 / 改名、写协议串与工具名 | 纪律技能 `term-hygiene`（必读；恢复方式见第 4 节「Skills」） |
 
 ---
 
@@ -48,6 +51,7 @@
 | 命令 | 用途 |
 |------|------|
 | `pnpm install` | 安装依赖（会触发 `postinstall` 跑 `geo-specs:sync`，副作用与跳过方式见 §3.1；pnpm 版本现状见上方注） |
+| `pnpm skills:install` | 按 [skills-lock.json](skills-lock.json) 恢复 skills-lock.json 里的技能到 `.agents/skills/`（需网络；来源与通道见第 4 节「Skills」） |
 | `pnpm dev` | 启动开发服务器（VitePress） |
 | `pnpm build` | 生产构建（先 `sync:blogs` 同步博客数据） |
 | `pnpm build:geo` | 生产构建（排除博客/活动/新闻页） |
@@ -92,11 +96,11 @@ openGauss-website/
 │           ├── api/ assets/ components/ composables/ data/ i18n/ layouts/ shared/ stores/ utils/ views/
 │           ├── @types/              # 类型定义
 │           └── tokens/              # 设计 token 包
-├── .agents/                         # AI 技能（Skills，按需 Read）
+├── .agents/                         # AI 技能（Skills，按需 Read；本仓唯一技能目录）
 │   └── skills/
 │       ├── frontmatter-data-extractor/  # 将硬编码静态配置数据提取为 .content/ 下的 yaml（入 git）
 │       ├── testing/                     # 测试规范全文（入 git）
-│       └── fix-tdk/ img-alt-fix/ internal-link-analyzer/ llms-txt-deploy/  # geo-specs:sync 同步产物（不入 git，见 §3.1）
+│       └── <skills-lock.json 登记的技能>/  # 外部技能，pnpm skills:install 恢复（不入 git）
 ├── tests/
 │   ├── unit/                        # Vitest 单元测试（vitest.config.ts 只收集 tests/unit/**）
 │   ├── contract/                    # Vitest 产物契约测试（vitest.contract.config.ts，先 pnpm build）
@@ -104,7 +108,7 @@ openGauss-website/
 │   └── e2e/                         # Playwright e2e 用例
 ├── scripts/                         # sync:blogs 博客同步 / geo 规范同步 / llms.txt 生成
 ├── rules/                           # 代码规范（工具无关，本文件索引）
-│   └── seo-geo/                     # SEO/GEO 各维度规范（同步生成物，不入 git、克隆后不存在；先跑 pnpm geo-specs:sync 生成，见 §3.1）
+│   └── seo-geo/                     # SEO/GEO 各维度规范与配套 skills（同步生成物，不入 git、克隆后不存在；skills 落 seo-geo/skills/，先跑 pnpm geo-specs:sync 生成，见 §3.1）
 └── AGENTS.md                        # 本文件
 ```
 
@@ -134,7 +138,7 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 落点规则：
 
 - **规范文档**：各 `{NN-name}/specification.md`（规范）与 `{NN-name}/implementation.md`（构建时落地实现方式）→ 复制到 `rules/seo-geo/{NN-name}/`（目录不存在则新建）
-- **skills**：各维度 `skills/`（兼容单数 `skill/`）下含 `SKILL.md` 的目录 → 复制到本项目的 skills 目标目录；脚本按 `.claude/skills → .opencode/skills → .agents/skills` 顺序取**第一个已存在**的目录（本仓无 `.claude/` 与 `.opencode/`，实际命中 `.agents/skills/`），三者都不存在时新建 `.agents/skills/`；skill 目录名取 `SKILL.md` frontmatter 的 `name`
+- **skills**：各维度 `skills/`（兼容单数 `skill/`）下含 `SKILL.md` 的目录 → 复制到 `rules/seo-geo/skills/`（固定落点，与规范文档同根，随 `rules/seo-geo/` 整目录不入 git）；skill 目录名取 `SKILL.md` frontmatter 的 `name`。不落 `.agents/skills/`：该目录由 skills-lock.json 与 `pnpm skills:install`（skills CLI）管理，本脚本的覆盖式同步混入后会冲掉 CLI 管理的内容
 - **html-tools**：上游规范仓根目录的 `html-tools/`（`to-md-snapshot` / `calc-content-fit` 脚本包，fix-tdk 等 skill 的运行时工具）→ 复制到用户级全局目录 `~/.seo-geo/html-tools`（跨项目共享，保留已装 node_modules），随后 `pnpm install` 并 `pnpm add -g` 注册全局命令；各步失败仅 warn
 
 环境变量：
@@ -148,7 +152,7 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 
 ### 3.2 维度目录索引（`rules/seo-geo/`）
 
-> 本目录是同步生成物，不入 git、克隆后不存在——先跑 `pnpm geo-specs:sync` 再按维度执行（同步机制见 3.1）。
+> 本目录是同步生成物，不入 git、克隆后不存在——先跑 `pnpm geo-specs:sync` 再按维度执行（同步机制见 3.1）。各维度配套 skill 落在本目录的 `skills/` 下（如 `rules/seo-geo/skills/fix-tdk/`），同样不入 git。
 
 | 维度 | 内容 |
 |------|------|
@@ -191,6 +195,18 @@ llms-full.txt由脚本 `app/.vitepress/config.ts` 的 `buildEnd` 钩子调用 `g
 | Git 工作流 | [rules/git.md](rules/git.md) |
 
 ### Skills（AI 技能，按需 Read）
+
+技能目录只有一个 `.agents/skills/`；技能分三类，各走各的通道：
+
+| 类别 | 内容 | 来源 | 入 git | 获取方式 |
+|------|------|------|--------|----------|
+| 自建技能 | 仓内维护的技能文档 | 本仓维护 | ✅ | 克隆即得，直接维护 |
+| 外部技能 | skills CLI 管理的技能（来源与 hash 见 [skills-lock.json](skills-lock.json)） | 各自的源仓（见 lock） | ❌ | 克隆后跑一次 `pnpm skills:install` 恢复（需网络） |
+| SEO/GEO 维度技能 | SEO/GEO 维度配套技能 | 规范仓库 daily-check-workflow 的 `specifications` 分支 | ❌ | `pnpm geo-specs:sync` 带入 `rules/seo-geo/skills/`（见 §3.1） |
+
+**外部技能**：由 [skills-lock.json](skills-lock.json) 逐条登记源仓与 commit，用 skills CLI 管理——新增外部技能用 `npx -y skills@latest add <源>`，已登记的更新用 `npx -y skills@latest update -p -y`；两者都写回 lock，变更随提交入库。克隆后跑一次 `pnpm skills:install` 按 lock 校验内容 hash 后恢复到 `.agents/skills/`（需网络）。未恢复时技能不在场——恢复不了就如实说明判据未在场，不凭记忆代替判据（git 写动作本就须用户授权）。
+
+**自建技能明细**：
 
 | 技能 | 文件 | 触发场景 |
 |------|------|---------|
@@ -243,5 +259,5 @@ llms-full.txt由脚本 `app/.vitepress/config.ts` 的 `buildEnd` 钩子调用 `g
 - [ ] `pnpm build` 构建无报错
 - [ ] zh / en 双语页面均已验证（涉及 i18n 时）
 - [ ] 无 `console.log` / `debugger` 残留
-- [ ] commit 信息符合 `type(scope): 描述`；每个 PR 用 `git rebase -i` 压成单 commit
+- [ ] commit 信息过纪律技能 `version-control-discipline` 判据（格式与正确性，恢复方式见第 4 节「Skills」）；每个 PR 用 `git rebase -i` 压成单 commit
 - [ ] PR 目标分支为 `v2`（分支约定见「分支与环境」）

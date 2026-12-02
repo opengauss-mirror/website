@@ -21,6 +21,7 @@
     "lint:components": "eslint \"opendesign/**/*.{js,ts,vue,jsx,tsx}\"",
     "prepare": "husky install",
     "sync:blogs": "node scripts/index.js blogs",
+    "skills:install": "npx -y skills@latest experimental_install",
     "geo-specs:sync": "node scripts/sync-seo-geo-specs.js"
   },
   "keywords": [],

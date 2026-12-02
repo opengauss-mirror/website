@@ -10,10 +10,16 @@
 
 - 包管理器 pnpm
 
-安装依赖（`pnpm install` 会触发 `postinstall`，从上游规范仓同步 SEO/GEO 规范与配套技能到 `rules/seo-geo/` 与 `.agents/skills/`；离线 / CI 环境可用环境变量跳过，详见 [AGENTS.md](AGENTS.md) 第 3.1 节）：
+安装依赖（`pnpm install` 会触发 `postinstall`，从上游规范仓同步 SEO/GEO 规范与各维度配套 skills 到 `rules/seo-geo/`（skills 落 `rules/seo-geo/skills/`）；离线 / CI 环境可用环境变量跳过，详见 [AGENTS.md](AGENTS.md) 第 3.1 节）：
 
 ```shell
 pnpm install
+```
+
+外部技能不入 git，克隆后另跑一次 `pnpm skills:install` 恢复（来源与通道见 [AGENTS.md](AGENTS.md) 第 4 节「Skills」）：
+
+```shell
+pnpm skills:install
 ```
 
 启动开发服务器：
@@ -42,7 +48,8 @@ pnpm build
 | `pnpm test:contract` | 产物契约测试（先构建再检查产物） |
 | `pnpm test:e2e` | Playwright 端到端测试 |
 | `pnpm sync:blogs` | 从外部博客源同步博客首页数据 |
-| `pnpm geo-specs:sync` | 同步 SEO/GEO 规范与技能（`pnpm install` 时自动运行） |
+| `pnpm skills:install` | 按 skills-lock.json 恢复 skills-lock.json 里的技能到 `.agents/skills/` |
+| `pnpm geo-specs:sync` | 同步 SEO/GEO 规范与配套 skills（`pnpm install` 时自动运行） |
 
 命令以 `package.json` 的 `scripts` 为准；测试命令的前置条件与行为提示见 [AGENTS.md](AGENTS.md) 第 5 节。
 

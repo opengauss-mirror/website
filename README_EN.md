@@ -10,10 +10,16 @@ Prerequisites:
 
 - pnpm as the package manager
 
-Install dependencies (`pnpm install` triggers `postinstall`, which syncs SEO/GEO specifications and companion skills from an upstream repository into `rules/seo-geo/` and `.agents/skills/`; offline / CI environments can skip this via environment variables, see Section 3.1 of [AGENTS.md](AGENTS.md)):
+Install dependencies (`pnpm install` triggers `postinstall`, which syncs SEO/GEO specifications and per-dimension companion skills from an upstream repository into `rules/seo-geo/` (skills land in `rules/seo-geo/skills/`); offline / CI environments can skip this via environment variables, see Section 3.1 of [AGENTS.md](AGENTS.md)):
 
 ```shell
 pnpm install
+```
+
+The discipline skills (organising rules for writing, terminology and git actions) are not tracked in git; run `pnpm skills:install` once after cloning to restore them (sources and channels: Section 4 “Skills” of [AGENTS.md](AGENTS.md)):
+
+```shell
+pnpm skills:install
 ```
 
 Start the development server:
@@ -42,7 +48,8 @@ pnpm build
 | `pnpm test:contract` | Contract tests on the build output (build first) |
 | `pnpm test:e2e` | Playwright end-to-end tests |
 | `pnpm sync:blogs` | Sync blog data from the external blog source |
-| `pnpm geo-specs:sync` | Sync SEO/GEO specifications and skills (runs automatically on `pnpm install`) |
+| `pnpm skills:install` | Restore the four discipline skills into `.agents/skills/` per skills-lock.json |
+| `pnpm geo-specs:sync` | Sync SEO/GEO specifications and companion skills (runs automatically on `pnpm install`) |
 
 Commands are defined in the `scripts` field of `package.json`; prerequisites and behavior notes for the test commands are in Section 5 of [AGENTS.md](AGENTS.md).
 
