@@ -1,0 +1,46 @@
+# ==========================================================================
+# FE Pipeline·阶段 0（hello probe only）
+# 目标：验证 runner 池可用（看 hostname）、触发链、事件上下文——零依赖，秒级出结果
+# 用法：测试 PR 触发或 PR 评论 /retest；全绿 → 换用 stage1
+# 阶段说明：gate_check 仓 docs/pipeline-guide.md §九；最终形态：fe-pipeline.template.yml
+# ==========================================================================
+name: FE Pipeline (stage 0 - hello probe)
+
+on:
+
+  pull_request_target:
+    types: [open, update, reopen]
+    branches:
+      - master
+      - v2
+  pull_request_comment:
+    types: [created]
+    comments: ['/retest']
+    branches:
+      - master
+      - v2
+
+permissions:
+  repository: read
+  pr: read
+  issue: read
+  note: read
+
+concurrency:
+  enable: true
+  max: 1
+  exceed-action: QUEUE
+  preemption:
+    enable: true
+    events: [mr_id]
+
+jobs:
+  hello:
+    name: hello-action
+    runs-on: default
+    timeout-minutes: 5
+    steps:
+      - name: Print hello message
+        run: |
+          echo "Hello GitCode Action"
+          echo "runner: $(hostname) | event: ${ATOMGIT_EVENT_NAME:-?} | sha: ${ATOMGIT_SHA:-?}"
