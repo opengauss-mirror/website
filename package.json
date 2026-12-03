@@ -6,6 +6,7 @@
   "scripts": {
     "postinstall": "pnpm geo-specs:sync",
     "dev": "vitepress dev app",
+    "dev:edit": "VITE_EDIT_MODE=true vitepress dev app --port 9998",
     "build": "git fetch --unshallow && pnpm sync:blogs && vitepress build app",
     "postbuild": "node scripts/generate-llms-txt.js",
     "build:geo": "vitepress build app --exclude=**/blogs/**/*,**/events/**/*,**/news/**/*",
@@ -41,6 +42,7 @@
     "highlight.js": "11.11.1",
     "js-cookie": "3.0.8",
     "opendesign": "./opendesign",
+    "portal-cms": "0.1.0-rc.15",
     "pinia": "2.3.1",
     "uuid": "14.0.0",
     "vue": "3.5.35",

@@ -17,6 +17,14 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
 import Icons from 'unplugin-icons/vite';
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
 import { OPlusYamlContentVitePlugin } from '@opendesign-plus/vite-plugins';
+// 注意子路径:contentYamlPlugin 走 'portal-cms/vitepress/plugin'(Node 侧
+// dist bundle)。SDK 新版已把该 value re-export 从 'portal-cms/vitepress'
+// 移除 —— 那个入口仅剩类型,防止插件把 node:fs 拖进浏览器模块图。
+import { contentYamlPlugin } from 'portal-cms/vitepress/plugin';
+
+// 编辑模式开关:与 pnpm dev:edit(VITE_EDIT_MODE=true)配套。
+// 普通模式不注册 SDK 插件、不打包编辑器模块图,主站行为与接入前一致。
+const isEditMode = process.env.VITE_EDIT_MODE === 'true';
 
 export default {
   build: {},
@@ -31,16 +39,30 @@ export default {
     preprocessorOptions: {
       scss: {
         charset: false,
-        additionalData: `
+        // 函数形式:返回值会【整体替换】编译源,必须拼回原 content!
+        // SDK(portal-cms)的 SCSS 跳过注入,否则 opendesign mixin 会注入
+        // SDK 的 element-plus(el-cms)样式导致编译失败
+        additionalData: (
+          content: string,
+          filename?: string | { file?: string }
+        ) => {
+          const file =
+            typeof filename === 'string' ? filename : filename?.file ?? '';
+          if (file.includes('portal-cms')) return content;
+          return `
         @use "@opensig/opendesign/es/_styles/mixin.scss" as *;
         @use "~@/assets/style/mixin/font.scss" as *;
         @use "~@/assets/style/mixin/common.scss" as *;
         
-      `,
+      ${content}`;
+        },
       },
     },
   },
   plugins: [
+    // SDK 插件(enforce:pre 抢先 reactive 化 .content yaml,对上游插件透明):
+    // 仅编辑模式注册,普通模式与 build 零侵入
+    ...(isEditMode ? [contentYamlPlugin({ editMode: true })] : []),
     OPlusYamlContentVitePlugin({
       root: path.resolve(__dirname, '../.content'),
     }),

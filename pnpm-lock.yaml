@@ -15,10 +15,10 @@ importers:
     dependencies:
       '@opendesign-plus/components':
         specifier: 0.0.1-rc.101
-        version: 0.0.1-rc.101(9db810a3699ed6a1e9c5de3d36bb2ac1)
+        version: 0.0.1-rc.101(a4cc2e00e218ba06fddadad2fd2e13eb)
       '@opendesign-plus/composables':
         specifier: 0.0.1-rc.10
-        version: 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(js-cookie@3.0.8)(markdown-it-anchor@9.2.1(@types/markdown-it@14.1.2)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4)))(shiki@3.23.0)(vue-i18n@11.4.14(vue@3.5.35(typescript@5.5.4)))
+        version: 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(js-cookie@3.0.8)(markdown-it-anchor@9.2.1(@types/markdown-it@14.2.0)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4)))(shiki@3.23.0)(vue-i18n@11.4.14(vue@3.5.35(typescript@5.5.4)))
       '@opendesign-plus/geo-scripts':
         specifier: 0.0.1-rc.1
         version: 0.0.1-rc.1(supports-color@7.1.0)
@@ -64,6 +64,9 @@ importers:
       pinia:
         specifier: 2.3.1
         version: 2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4))
+      portal-cms:
+        specifier: 0.1.0-rc.15
+        version: 0.1.0-rc.15(element-plus@2.13.1(vue@3.5.35(typescript@5.5.4)))(sass@1.85.0)(vitepress@1.6.4(@algolia/client-search@5.56.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.1.0))(supports-color@7.1.0))(postcss@8.5.26)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4))(vue@3.5.35(typescript@5.5.4))
       uuid:
         specifier: 14.0.0
         version: 14.0.0
@@ -310,6 +313,10 @@ packages:
     resolution: {integrity: sha512-brcMGQaVzIeUb+6/bs1Av0f8YuNNjKY2JyvfRCsFuFsdKccEQ5Ges2y74D74NZ1Rz8lKJ9ksJkfqwQFJ/iNEyQ==}
     engines: {node: '>=6.9.0'}
 
+  '@babel/helper-string-parser@7.29.15':
+    resolution: {integrity: sha512-C2FuapQ2Kh1OnVHAoLi5rD3GBJ8COb9Q609T6HEpLqaBAo560PDP5OxBE5dCI/h951MBO/+bCUYU5SZ+8ZlV+w==}
+    engines: {node: '>=6.9.0'}
+
   '@babel/helper-string-parser@7.29.7':
     resolution: {integrity: sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw==}
     engines: {node: '>=6.9.0'}
@@ -325,6 +332,11 @@ packages:
   '@babel/helpers@7.29.7':
     resolution: {integrity: sha512-1k2lAGRMfHTcwuNYcCNUmaUffmQv8KWMfh2iJUUeRlwlwH4FdNG7mfPI10NPfLHJFThE4Tyr4mv7kTNZOiPuBg==}
     engines: {node: '>=6.9.0'}
+
+  '@babel/parser@7.29.15':
+    resolution: {integrity: sha512-RpKWyisHoP81twtSCgmE02iU0RnPcq1DN5bBEbpUePrjA9Q3wXhufnCJrrayPpoZieqFh3zyZQqwtSK0gGccRA==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
 
   '@babel/parser@7.29.8':
     resolution: {integrity: sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA==}
@@ -359,6 +371,10 @@ packages:
 
   '@babel/traverse@7.29.8':
     resolution: {integrity: sha512-I5z7H3bf/41ktsNVLtpN0wAa336HkqIHQ5BuPLEhTkt1jVSyZpeNKIzTgEWmlxjdg81R0IgUCcaE+Ok3NvrfZg==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/types@7.29.15':
+    resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/types@7.29.8':
@@ -1450,14 +1466,26 @@ packages:
   '@vue/compiler-core@3.5.35':
     resolution: {integrity: sha512-BUmHaR1J+O+CKZ9uJucdVTEr1LHsdyvv7vG3eNRhK3CczEHeMd/LtsHAuD7PbrxvI2envCY2v7HI1vC1aBRzKw==}
 
+  '@vue/compiler-core@3.5.46':
+    resolution: {integrity: sha512-yb+N8/mgBcoeqCJPVyJI/D3OphLrSMXnB3ZQUNmRLU/1fsMW4bFfdJWNi9oIj7+EA3ULKKkP7b/VCpcYQYeiuQ==}
+
   '@vue/compiler-dom@3.5.35':
     resolution: {integrity: sha512-k+bprkXxuqhVajgTx5mUHuir7TwQzUKOWR40ng1ncAqQRPnrLngGGgqVEEhOnTMlc8btHYVKmrP8s5Qyg0hvYA==}
+
+  '@vue/compiler-dom@3.5.46':
+    resolution: {integrity: sha512-Bj3lCSw3DQnDRDxw115XqdLDd0+18Nftlgd8OXSGG+ud74hxJIE17eYrM+VWgQrTMsvJbLh9Hzf2MkwAzru36Q==}
 
   '@vue/compiler-sfc@3.5.35':
     resolution: {integrity: sha512-G5VPMcXTSywXBgtFOZOnHKBxKSrwXUcvY1iaF5/hRcy7t0J6CH/d8ha9F4nzi00Fax1eLV0QHM7v4mQu68jydw==}
 
+  '@vue/compiler-sfc@3.5.46':
+    resolution: {integrity: sha512-hjUvMxGh+QIgegwksfp6BRBYleE/a8veZHvTR6sa+o+bM4HU+WnrUZlhN0X+pDcsl8Lhwmbu72xPvLMk3XUwog==}
+
   '@vue/compiler-ssr@3.5.35':
     resolution: {integrity: sha512-rGhAeXgdM7/ffTJGXT69rCCdTmjDewnFuUZfBQQHTdcEBeWdT5HCGY60y2ytLJr9/Dsu7IntUi5z/w0h6Rjnzw==}
+
+  '@vue/compiler-ssr@3.5.46':
+    resolution: {integrity: sha512-qebChL3aP0m1k+TlSf+fZWvOwAf3flBCi5o+n01ykR3DX4mTIWheFltmoiQ12+z66/4cGeXqbB2P7sPWkGhQNQ==}
 
   '@vue/devtools-api@6.6.3':
     resolution: {integrity: sha512-0MiMsFma/HqA6g3KLKn+AGpL1kgKhFWszC9U29NfpWK5LE7bjeXxySWJrOJ77hBz+TBrBQ7o4QJqbPbqbs8rJw==}
@@ -1468,8 +1496,14 @@ packages:
   '@vue/devtools-kit@7.7.10':
     resolution: {integrity: sha512-3WNi2Kq4tbpVbmhml7RiphmAt0279oh3fKNeWMQIrltfX8Q91b4i5PL8DtyNKdwmcsGrV4fg+erwWOmD05CLIw==}
 
+  '@vue/devtools-kit@8.2.1':
+    resolution: {integrity: sha512-FIGIuq3AWReEpbAHY/cRGeHDfI0qOb8OCQ3YjbEAX04uaxIDbGc9rhkbVcG7rnfHPXE3RsU5KrWOu9V/okd8AQ==}
+
   '@vue/devtools-shared@7.7.10':
     resolution: {integrity: sha512-wOPslzB8vTvpxwdaOcR2qAbwmuSP0L+rhpoC6Cf56V3Jip+HWb7PQQXOUPgBNQARpXsbQX/+mvi8kKucmBGRwQ==}
+
+  '@vue/devtools-shared@8.2.1':
+    resolution: {integrity: sha512-Fkac7lUdGReh6pVOi3AYPRGe82LQqRmAfThW7RRligOAP0ZA/Z1z9XLHDM9dv34pV2HRc79DK8uKPeG2fLnA/g==}
 
   '@vue/eslint-config-prettier@10.2.0':
     resolution: {integrity: sha512-GL3YBLwv/+b86yHcNNfPJxOTtVFJ4Mbc9UU3zR+KVoG7SwGTjPT+32fXamscNumElhcpXW3mT0DgzS9w32S7Bw==}
@@ -1507,6 +1541,9 @@ packages:
 
   '@vue/shared@3.5.41':
     resolution: {integrity: sha512-IOnwSCma8j+9xJT6b8H0dEYidC80NsYmNMlZxRsukYcSoGaDBohog5hDxzeUXdFeGWFA++vWvxqOmrr96VlqMA==}
+
+  '@vue/shared@3.5.46':
+    resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
 
   '@vueuse/core@10.11.0':
     resolution: {integrity: sha512-x3sD4Mkm7PJ+pcq3HX8PLPBadXCAlSDR/waK87dz0gQE+qJnaaFhc/dZVfJz+IUYzTMVGum2QlR7ImiJQN4s6g==}
@@ -1676,6 +1713,9 @@ packages:
 
   birpc@2.3.0:
     resolution: {integrity: sha512-ijbtkn/F3Pvzb6jHypHRyve2QApOCZDR25D/VnkY2G/lBNcXCTsnsCxgY4k4PkVB7zfwzYbY3O9Lcqe3xufS5g==}
+
+  birpc@2.9.0:
+    resolution: {integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==}
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
@@ -2588,6 +2628,11 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
+  nanoid@3.3.20:
+    resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
+    engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
+    hasBin: true
+
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
@@ -2702,6 +2747,9 @@ packages:
   perfect-debounce@1.0.0:
     resolution: {integrity: sha512-xCy9V055GLEqoFaHoC1SoLIaLmWctgCUaBaWxDZ7/Zx4CTyX7cJQLJOok/orfjZAh9kEYpjJa4d0KcJmCbctZA==}
 
+  perfect-debounce@2.1.0:
+    resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -2737,8 +2785,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright-core@1.64.1:
-    resolution: {integrity: sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2747,12 +2795,34 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  portal-cms@0.1.0-rc.15:
+    resolution: {integrity: sha512-3eAH15uqVoGtYQ5DGCwXqIC2n8UJwIefemigMJViASYIe3wOm/ZLRKv9p+CI08eash0Nkoq0KZLuwMMhfIijyg==}
+    engines: {node: '>=22.6'}
+    peerDependencies:
+      '@nuxt/kit': '*'
+      element-plus: ^2.2.0
+      nuxt: '*'
+      sass: ^1.50.0
+      vitepress: ^1.0.0
+      vue: ^3.5.0
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      nuxt:
+        optional: true
+      vitepress:
+        optional: true
+
   postcss-selector-parser@6.1.4:
     resolution: {integrity: sha512-bIoJLOmjCO1S9XdY/DcnR5hJxvrDir1PbGChrzXG3vw0/FOliy/fA3dmdhQ441kah4gKv+TwckGzex6wNS5cnQ==}
     engines: {node: '>=4'}
 
   postcss@8.5.26:
     resolution: {integrity: sha512-u82N74LFzG8ca+dD8puPnplTXoGH4fTPpVGuIbt36G3qvNlkvfD0lEAZSxaly3KX8TS/L1A1gsCEmvKmBcVbkQ==}
+    engines: {node: ^10 || ^12 || >=14}
+
+  postcss@8.5.34:
+    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
   preact@10.29.8:
@@ -2922,6 +2992,10 @@ packages:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
 
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
+
   source-map@0.6.1:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
@@ -3059,8 +3133,8 @@ packages:
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
-  turndown@7.2.4:
-    resolution: {integrity: sha512-I8yFsfRzmzK0WV1pNNOA4A7y4RDfFxPRxb3t+e3ui14qSGOxGtiSP6GjeX+Y6CHb7HYaFj7ECUD7VE5kQMZWGQ==}
+  turndown@7.2.5:
+    resolution: {integrity: sha512-EKZvCCFHh8sWttpAMs10U6niZFJ2cpz8LkCPlylxoG4JcHF50J7EHnnBW3AY1qXtUMu7kDjCp7dnggB1sIbqEQ==}
     engines: {node: '>=18', npm: '>=9'}
 
   type-check@0.4.0:
@@ -3671,6 +3745,8 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@babel/helper-string-parser@7.29.15': {}
+
   '@babel/helper-string-parser@7.29.7': {}
 
   '@babel/helper-validator-identifier@7.29.7': {}
@@ -3681,6 +3757,10 @@ snapshots:
     dependencies:
       '@babel/template': 7.29.7
       '@babel/types': 7.29.8
+
+  '@babel/parser@7.29.15':
+    dependencies:
+      '@babel/types': 7.29.15
 
   '@babel/parser@7.29.8':
     dependencies:
@@ -3726,6 +3806,11 @@ snapshots:
       debug: 4.4.3(supports-color@7.1.0)
     transitivePeerDependencies:
       - supports-color
+
+  '@babel/types@7.29.15':
+    dependencies:
+      '@babel/helper-string-parser': 7.29.15
+      '@babel/helper-validator-identifier': 7.29.7
 
   '@babel/types@7.29.8':
     dependencies:
@@ -4115,9 +4200,9 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.1
 
-  '@opendesign-plus/components@0.0.1-rc.101(9db810a3699ed6a1e9c5de3d36bb2ac1)':
+  '@opendesign-plus/components@0.0.1-rc.101(a4cc2e00e218ba06fddadad2fd2e13eb)':
     dependencies:
-      '@opendesign-plus/composables': 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(js-cookie@3.0.8)(markdown-it-anchor@9.2.1(@types/markdown-it@14.1.2)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4)))(shiki@3.23.0)(vue-i18n@11.4.14(vue@3.5.35(typescript@5.5.4)))
+      '@opendesign-plus/composables': 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(js-cookie@3.0.8)(markdown-it-anchor@9.2.1(@types/markdown-it@14.2.0)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4)))(shiki@3.23.0)(vue-i18n@11.4.14(vue@3.5.35(typescript@5.5.4)))
       '@opendesign-plus/styles': 0.0.1-rc.4(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))
       '@opensig/opendesign': 1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4))
       '@types/crypto-js': 4.2.2
@@ -4133,12 +4218,12 @@ snapshots:
       vue: 3.5.35(typescript@5.5.4)
       vue-dompurify-html: 5.2.0(vue@3.5.35(typescript@5.5.4))
 
-  '@opendesign-plus/composables@0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(js-cookie@3.0.8)(markdown-it-anchor@9.2.1(@types/markdown-it@14.1.2)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4)))(shiki@3.23.0)(vue-i18n@11.4.14(vue@3.5.35(typescript@5.5.4)))':
+  '@opendesign-plus/composables@0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4)))(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(js-cookie@3.0.8)(markdown-it-anchor@9.2.1(@types/markdown-it@14.2.0)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4)))(shiki@3.23.0)(vue-i18n@11.4.14(vue@3.5.35(typescript@5.5.4)))':
     dependencies:
       '@opensig/opendesign': 1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4))
       '@vueuse/core': 14.3.0(vue@3.5.35(typescript@5.5.4))
       js-cookie: 3.0.8
-      markdown-it-anchor: 9.2.1(@types/markdown-it@14.1.2)(markdown-it@14.3.3)
+      markdown-it-anchor: 9.2.1(@types/markdown-it@14.2.0)(markdown-it@14.3.3)
       markdown-it-async: 2.2.0
       pinia: 2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4))
       shiki: 3.23.0
@@ -4149,8 +4234,8 @@ snapshots:
       commander: 13.1.0
       jsdom: 24.0.0(supports-color@7.1.0)
       p-limit: 7.3.1
-      playwright-core: 1.64.1
-      turndown: 7.2.4
+      playwright-core: 1.65.2
+      turndown: 7.2.5
     transitivePeerDependencies:
       - bufferutil
       - canvas
@@ -4731,10 +4816,23 @@ snapshots:
       estree-walker: 2.0.2
       source-map-js: 1.2.1
 
+  '@vue/compiler-core@3.5.46':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/shared': 3.5.46
+      entities: 7.0.1
+      estree-walker: 2.0.2
+      source-map-js: 1.3.0
+
   '@vue/compiler-dom@3.5.35':
     dependencies:
       '@vue/compiler-core': 3.5.35
       '@vue/shared': 3.5.35
+
+  '@vue/compiler-dom@3.5.46':
+    dependencies:
+      '@vue/compiler-core': 3.5.46
+      '@vue/shared': 3.5.46
 
   '@vue/compiler-sfc@3.5.35':
     dependencies:
@@ -4748,10 +4846,27 @@ snapshots:
       postcss: 8.5.26
       source-map-js: 1.2.1
 
+  '@vue/compiler-sfc@3.5.46':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/compiler-core': 3.5.46
+      '@vue/compiler-dom': 3.5.46
+      '@vue/compiler-ssr': 3.5.46
+      '@vue/shared': 3.5.46
+      estree-walker: 2.0.2
+      magic-string: 0.30.21
+      postcss: 8.5.34
+      source-map-js: 1.3.0
+
   '@vue/compiler-ssr@3.5.35':
     dependencies:
       '@vue/compiler-dom': 3.5.35
       '@vue/shared': 3.5.35
+
+  '@vue/compiler-ssr@3.5.46':
+    dependencies:
+      '@vue/compiler-dom': 3.5.46
+      '@vue/shared': 3.5.46
 
   '@vue/devtools-api@6.6.3': {}
 
@@ -4769,9 +4884,18 @@ snapshots:
       speakingurl: 14.0.1
       superjson: 2.2.6
 
+  '@vue/devtools-kit@8.2.1':
+    dependencies:
+      '@vue/devtools-shared': 8.2.1
+      birpc: 2.9.0
+      hookable: 5.5.3
+      perfect-debounce: 2.1.0
+
   '@vue/devtools-shared@7.7.10':
     dependencies:
       rfdc: 1.4.1
+
+  '@vue/devtools-shared@8.2.1': {}
 
   '@vue/eslint-config-prettier@10.2.0(eslint@9.39.2(supports-color@7.1.0))(prettier@3.5.2)':
     dependencies:
@@ -4819,6 +4943,8 @@ snapshots:
   '@vue/shared@3.5.35': {}
 
   '@vue/shared@3.5.41': {}
+
+  '@vue/shared@3.5.46': {}
 
   '@vueuse/core@10.11.0(vue@3.5.35(typescript@5.5.4))':
     dependencies:
@@ -4990,6 +5116,8 @@ snapshots:
   binary-extensions@2.3.0: {}
 
   birpc@2.3.0: {}
+
+  birpc@2.9.0: {}
 
   boolbase@1.0.0: {}
 
@@ -5896,9 +6024,9 @@ snapshots:
 
   mark.js@8.11.1: {}
 
-  markdown-it-anchor@9.2.1(@types/markdown-it@14.1.2)(markdown-it@14.3.3):
+  markdown-it-anchor@9.2.1(@types/markdown-it@14.2.0)(markdown-it@14.3.3):
     dependencies:
-      '@types/markdown-it': 14.1.2
+      '@types/markdown-it': 14.2.0
       markdown-it: 14.3.3
 
   markdown-it-async@2.2.0:
@@ -6012,6 +6140,8 @@ snapshots:
 
   nanoid@3.3.18: {}
 
+  nanoid@3.3.20: {}
+
   natural-compare@1.4.0: {}
 
   node-addon-api@7.0.0:
@@ -6114,6 +6244,8 @@ snapshots:
 
   perfect-debounce@1.0.0: {}
 
+  perfect-debounce@2.1.0: {}
+
   picocolors@1.1.1: {}
 
   picomatch@2.3.2: {}
@@ -6148,13 +6280,24 @@ snapshots:
 
   playwright-core@1.62.1: {}
 
-  playwright-core@1.64.1: {}
+  playwright-core@1.65.2: {}
 
   playwright@1.62.1:
     dependencies:
       playwright-core: 1.62.1
     optionalDependencies:
       fsevents: 2.3.2
+
+  portal-cms@0.1.0-rc.15(element-plus@2.13.1(vue@3.5.35(typescript@5.5.4)))(sass@1.85.0)(vitepress@1.6.4(@algolia/client-search@5.56.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.1.0))(supports-color@7.1.0))(postcss@8.5.26)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4))(vue@3.5.35(typescript@5.5.4)):
+    dependencies:
+      '@vue/compiler-sfc': 3.5.46
+      '@vue/devtools-kit': 8.2.1
+      element-plus: 2.13.1(vue@3.5.35(typescript@5.5.4))
+      sass: 1.85.0
+      vue: 3.5.35(typescript@5.5.4)
+      yaml: 2.9.0
+    optionalDependencies:
+      vitepress: 1.6.4(@algolia/client-search@5.56.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.1.0))(supports-color@7.1.0))(postcss@8.5.26)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4)
 
   postcss-selector-parser@6.1.4:
     dependencies:
@@ -6166,6 +6309,12 @@ snapshots:
       nanoid: 3.3.18
       picocolors: 1.1.1
       source-map-js: 1.2.1
+
+  postcss@8.5.34:
+    dependencies:
+      nanoid: 3.3.20
+      picocolors: 1.1.1
+      source-map-js: 1.3.0
 
   preact@10.29.8: {}
 
@@ -6339,6 +6488,8 @@ snapshots:
 
   source-map-js@1.2.1: {}
 
+  source-map-js@1.3.0: {}
+
   source-map@0.6.1:
     optional: true
 
@@ -6459,7 +6610,7 @@ snapshots:
 
   tslib@2.8.1: {}
 
-  turndown@7.2.4:
+  turndown@7.2.5:
     dependencies:
       '@mixmark-io/domino': 2.2.0
 
