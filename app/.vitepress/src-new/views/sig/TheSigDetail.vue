@@ -167,7 +167,7 @@ const getContributeData = async (params: any) => {
       <OBreadcrumbItem>{{ sigName }}</OBreadcrumbItem>
     </OBreadcrumb>
     <OPlusConfigProvider :locale="lang" :theme="theme">
-      <OSigDetail :sig-name="sigName" :sig-detail="sigDetail" :repositories="sigRepos" :getContributeData="getContributeData" :headerBg="isDark ? bgDark : bg">
+      <OSigDetail :sig-name="sigName" :sig-detail="sigDetail" :repositories="sigRepos" :getContributeData="getContributeData" :headerBg="isDark ? bgDark : bg" data-cms="sig:list">
         <template #meeting>
           <OMeetingSigCalendar
             :sigName="sigName"

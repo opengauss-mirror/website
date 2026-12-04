@@ -165,7 +165,7 @@ const handleConfirm = () => {
 </script>
 
 <template>
-  <AppSection :title="t('events.list.list')" class="event-latest">
+  <AppSection :title="t('events.list.list')" class="event-latest" data-cms="list">
     <div v-if="!lePadV" class="filter-card">
       <div class="filter">
         <p class="filter-title">{{ t('events.list.state') }}</p>

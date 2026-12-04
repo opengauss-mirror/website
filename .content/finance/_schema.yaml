@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: 金融专区
+locales: [zh]
+sections:
+  version:
+    label: 版本介绍
+    fields:
+      title: { label: 区块标题, help: 移动端按「：」拆成两行显示，勿去掉该字符 }
+      descs: 介绍段落
+  advantages:
+    label: 行业优势
+    fields:
+      title: 区块标题
+      lists: 优势卡片
+      lists[].feature: 优势名
+      lists[].img_light: { label: 优势图, type: image, help: 亮色主题 }
+      lists[].img_dark: { label: 暗色优势图, type: image }
+      lists[].desc: { label: 优势说明, type: textarea }
+  technologies:
+    label: 核心技术
+    fields:
+      title: 区块标题
+      tab_lists: 技术标签页
+      tab_lists[].title: 标签标题
+      tab_lists[].desc_lists: { label: 说明段落, type: textarea }
+      tab_lists[].img_light: { label: 配图, type: image, help: 亮色主题 }
+      tab_lists[].img_dark: { label: 暗色配图, type: image }
+  cases:
+    label: 成功案例
+    fields:
+      title: 区块标题
+      case_slugs: { label: 案例 slug, help: 对应 zh/user-practice 下 md 路径目录名；案例文案来源于 md frontmatter，此处不重复 }
+  interaction:
+    label: 专区互动
+    fields:
+      title: 区块标题
+      card_title: 卡片标题
+      card_desc: 卡片描述
+      jump_link: { label: 跳转链接, type: link }
+  download:
+    label: 版本下载
+    fields:
+      title: 区块标题
+      desc: 下载说明

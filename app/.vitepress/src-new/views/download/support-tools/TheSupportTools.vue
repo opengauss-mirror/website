@@ -50,7 +50,7 @@ const onClickTool = (item: any) => {
 </script>
 
 <template>
-  <section>
+  <section data-cms="list">
     <h2>{{ $t('common.COMMON_CONFIG.SUPPORTTOOLS') }}</h2>
     <div class="tools-type">
       <p class="label">{{ $t('tools.TOOL_TYPE') }}</p>

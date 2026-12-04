@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: 组织成员
+sections:
+  page_title: { label: 页面标题 }
+  git_text: { label: 仓库链接文案 }
+  email_text: { label: 邮件列表标签 }
+  namel_text: { label: 成员标签文案 }
+  view_board: { label: 历届理事会按钮 }
+  board_text: { label: 历届理事会标签 }
+  member_list:
+    label: 组织成员分组
+    fields:
+      name: 分组名称
+      git_path: { label: 仓库链接, type: link }
+      email: 邮件列表
+      name_text: 成员列表说明
+      list: 成员列表
+      list[].img: { label: 头像, type: image }
+      list[].name: 姓名
+      list[].title: 职务
+      list[].company: { label: 单位, type: textarea, help: 支持换行分行显示 }
+      list[].email: 邮箱
+      children: 子分组
+      children[].name: 子分组名称
+      children[].git_path: { label: 仓库链接, type: link }
+      children[].email: 申请邮箱
+      children[].list: 成员列表
+      children[].list[].img: { label: 头像, type: image }
+      children[].list[].name: 姓名
+      children[].list[].title: 职务
+      children[].list[].company: { label: 单位, type: textarea, help: 支持换行分行显示 }
+      children[].list[].email: 邮箱
+      children[].list[].wider: { label: 长名字收窄, help: 样式标记，值为 wider }
+      children[].other: { label: 引导文案一, help: 最后一项为发起用户组引导块 }
+      children[].other1: 引导文案二
+      children[].other2: 引导文案三
+  member_list_old:
+    label: 历届理事会
+    fields:
+      name: 届次名称
+      git_path: { label: 仓库链接, type: link }
+      name_text: 成员列表说明
+      list: 成员列表
+      list[].img: { label: 头像, type: image }
+      list[].name: 姓名
+      list[].title: 职务
+      list[].company: { label: 单位, type: textarea, help: 支持换行分行显示 }
+      list[].email: 邮箱

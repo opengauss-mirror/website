@@ -1,4 +1,4 @@
-# RAG 专区 / RAG Zone
+# 检索增强生成专区（RAG Zone）
 
 本目录存放 `/zh/ai/rag/` 和 `/en/ai/rag/` 页面的数据源，由 `OPlusYamlContentVitePlugin` 自动接入 Vite 资源管线。banner / tabs 等专区共享数据见 `../common/`。
 

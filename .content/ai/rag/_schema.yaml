@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: RAG 专区
+sections:
+  what_is_rag:
+    label: RAG 是什么
+    fields:
+      title: 板块标题
+      description: { label: 板块描述, type: textarea }
+  software_ecosystem:
+    label: 软件生态
+    fields:
+      title: 板块标题
+      image_light: { label: 生态总览图, type: image, help: 移动端展示图，亮色主题 }
+      image_dark: { label: 暗色生态总览图, type: image, help: 移动端展示图，暗色主题 }
+      pc_only_tip: { label: 移动端提示 }
+      legend_supported: 图例已支持
+      legend_coming_soon: 图例待支持
+      categories.applications: 应用
+      categories.applications.name: 分类名称
+      categories.applications.items: 生态条目
+      categories.applications.items[].name: 条目名称
+      categories.applications.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.applications.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.evaluation: 评估
+      categories.evaluation.name: 分类名称
+      categories.evaluation.items: 生态条目
+      categories.evaluation.items[].name: 条目名称
+      categories.om_tools: 维测工具
+      categories.om_tools.name: 分类名称
+      categories.om_tools.items: 生态条目
+      categories.om_tools.items[].name: 条目名称
+      categories.knowledge_engineering: 知识工程
+      categories.knowledge_engineering.name: 分类名称
+      categories.knowledge_engineering.items: 生态条目
+      categories.knowledge_engineering.items[].name: 条目名称
+      categories.knowledge_engineering.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.knowledge_engineering.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.data_sources: 数据源
+      categories.data_sources.name: 分类名称
+      categories.data_sources.items: 生态条目
+      categories.data_sources.items[].name: 条目名称
+      categories.data_sources.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.data_sources.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.orchestration_frameworks: 编排框架
+      categories.orchestration_frameworks.name: 分类名称
+      categories.orchestration_frameworks.items: 生态条目
+      categories.orchestration_frameworks.items[].name: 条目名称
+      categories.orchestration_frameworks.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.orchestration_frameworks.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.llms: 大语言模型
+      categories.llms.name: 分类名称
+      categories.llms.items: 生态条目
+      categories.llms.items[].name: 条目名称
+      categories.llms.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.llms.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.compute_architecture: 计算架构
+      categories.compute_architecture.name: 分类名称
+      categories.compute_architecture.items: 生态条目
+      categories.compute_architecture.items[].name: 条目名称
+      categories.compute_architecture.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.cloud_native: 云原生底座
+      categories.cloud_native.name: 分类名称
+      categories.cloud_native.items: 生态条目
+      categories.cloud_native.items[].name: 条目名称
+      categories.cloud_native.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.cloud_native.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.os: 操作系统
+      categories.os.name: 分类名称
+      categories.os.items: 生态条目
+      categories.os.items[].name: 条目名称
+      categories.os.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories.os.items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories.hardware: 硬件
+      categories.hardware.name: 分类名称
+      categories.hardware.items: 生态条目
+      categories.hardware.items[].name: 条目名称
+      categories.hardware.items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+  use_cases:
+    label: 典型案例
+    fields:
+      title: 板块标题
+      cases: 案例列表
+      cases[].label: 案例名称
+      cases[].href: { label: 案例链接, type: link }

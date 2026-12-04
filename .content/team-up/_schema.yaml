@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: 结队计划
+locales: [zh]
+sections:
+  title: { label: 主标题 }
+  subtitle: { label: 副标题 }
+  desc: { label: 页面导语 }
+  process:
+    label: 结队流程
+    fields:
+      title: 区块标题
+      steps: 流程步骤
+      steps[].icon: { label: 步骤图标, type: image, help: 内联 SVG，路径带 ?raw 后缀 }
+      steps[].step_icon: { label: 步骤序号图标, type: image, help: 内联 SVG，路径带 ?raw 后缀 }
+      steps[].title: 步骤名称
+      steps[].list: { label: 说明条目, type: textarea }
+  detail:
+    label: 结队详情
+    fields:
+      title: 区块标题
+      list: 详情卡片
+      list[].title: 卡片标题
+      list[].desc: { label: 卡片文案, type: textarea, help: 字符串或数组；数组按条目渲染圆点 }
+      list[].href: { label: 跳转链接, type: link, help: 空字符串时不渲染按钮 }
+      list[].href_title: 按钮文案

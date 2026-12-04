@@ -1,4 +1,4 @@
-# sig
+# 特别兴趣组列表（SIG）
 
 SIG 列表页（`/zh/sig/`）数据源。按语言拆分 `zh.yaml` / `en.yaml`，共用同一目录。
 

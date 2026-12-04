@@ -56,7 +56,7 @@ const pagedData = computed(() => {
       </ORow>
     </div>
   </AppSection>
-  <AppSection :title="i18n.maillist.maillist">
+  <AppSection :title="i18n.maillist.maillist" data-cms="list">
     <OTable v-if="!isPhone" :data="pagedData" :columns="columns">
       <template #td_archive_link="{ row }">
         <OLink color="primary" :href="row.archive_link" target="_blank" rel="noopener noreferrer">{{ i18n.maillist.viewArchive }}</OLink>

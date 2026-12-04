@@ -1,4 +1,4 @@
-# AI 专区共享数据 / AI Zone Shared Data
+# 专区公共数据（AI 专区共享数据）
 
 本目录存放 AI 专区下 `/zh|en/ai/agent/` 与 `/zh|en/ai/rag/` 两个页面**共用**的数据源（banner 文案、专区切换 tabs），由 `OPlusYamlContentVitePlugin` 自动接入 Vite 资源管线。
 

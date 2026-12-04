@@ -32,10 +32,11 @@ const videoList = computed(() => {
 </script>
 
 <template>
-  <AppSection :title="t('home.VIDEO_TITLE')">
+  <!-- 首页引用视频模块(跨模块):video 数据根为数组,虚拟 section 为 list -->
+  <AppSection :title="t('home.VIDEO_TITLE')" data-cms="video:list">
     <OScroller style="white-space: nowrap;">
       <div class="home-videos">
-        <a v-for="(item, index) in videoList" class="home-videos-item" :key="item.id" :href="item.videoUrl" target="_blank" rel="noopener noreferrer">
+        <a v-for="(item, index) in videoList" class="home-videos-item" :key="item.id" :href="item.videoUrl" target="_blank" rel="noopener noreferrer" :data-cms="`video:list[${index}]`">
           <OCard>
             <div class="item-img">
               <div class="mask" v-if="theme === 'dark'"></div>

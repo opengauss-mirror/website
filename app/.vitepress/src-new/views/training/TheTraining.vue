@@ -31,12 +31,13 @@ const onClickStepsExpand = () => {
     :subtitle="data.banner.subtitle"
     :background-image="isDark ? bannerImgDark : bannerImg"
     class="training-banner"
+    data-cms="banner"
   />
 
   <!-- 认证体系介绍 -->
-  <AppSection class="first-section" :title="data.system.title">
+  <AppSection class="first-section" :title="data.system.title" data-cms="system">
     <div class="training-intro">
-      <div class="training-intro-item" v-for="item in data.system.list" :key="item.name">
+      <div class="training-intro-item" v-for="(item, i) in data.system.list" :key="item.name" :data-cms="`system.list[${i}]`">
         <p class="training-intro-item-title">{{ item.level }}{{ item.name.toUpperCase() }}</p>
         <p class="training-intro-item-content">{{ item.des }}</p>
         <OButton size="large" class="training-intro-item-btn" color="primary" round="pill" variant="solid" :href="item.detail_url">{{ data.system.btn_text }}</OButton>
@@ -44,8 +45,8 @@ const onClickStepsExpand = () => {
     </div>
   </AppSection>
 
-  <!-- 认证体系优势 -->
-  <AppSection :title="data.advantages.title">
+  <!-- 认证体系优势:list 被切片分组(丢失原始下标),仅标区块级 -->
+  <AppSection :title="data.advantages.title" data-cms="advantages">
     <div class="training-system-advantages">
       <div class="advantages-item" v-for="(group, gi) in [data.advantages.list.slice(0, 3), data.advantages.list.slice(3)]" :key="gi">
         <div class="advantages-detail-item" v-for="item in group" :key="item.title">
@@ -57,12 +58,12 @@ const onClickStepsExpand = () => {
   </AppSection>
 
   <!-- 认证人才优选 -->
-  <AppSection :title="data.talent.title">
+  <AppSection :title="data.talent.title" data-cms="talent">
     <template #subtitle>
       <p class="talent-title">{{ data.talent.subtitle }}</p>
     </template>
     <div class="training-talent">
-      <div v-for="item in data.talent.list" :key="item.url" class="talent-item">
+      <div v-for="(item, i) in data.talent.list" :key="item.url" class="talent-item" :data-cms="`talent.list[${i}]`">
         <div class="talent-icon-wrapper">
           <img class="talent-icon" :src="isDark ? item.icon_dark : item.icon_light" :alt="item.name" />
         </div>
@@ -78,10 +79,10 @@ const onClickStepsExpand = () => {
   </AppSection>
 
   <!-- 认证流程介绍 -->
-  <AppSection :title="data.steps.title">
+  <AppSection :title="data.steps.title" data-cms="steps">
     <ul ref="stepsRef" class="training-steps">
       <template v-for="(item, i) in data.steps.list" :key="item.index">
-        <li class="step-item" v-show="i < 3 || gtPhone || stepsExpanded">
+        <li class="step-item" v-show="i < 3 || gtPhone || stepsExpanded" :data-cms="`steps.list[${i}]`">
           <OIcon class="step-icon">
             <component :is="createSvgIcon(item.icon)"></component>
           </OIcon>
@@ -106,7 +107,7 @@ const onClickStepsExpand = () => {
   </AppSection>
 
   <!-- 常见问题解答 -->
-  <AppSection :title="data.qa.title">
+  <AppSection :title="data.qa.title" data-cms="qa">
     <template #subtitle>
       <div class="training-qa-subtitle">
         <p>
@@ -121,7 +122,7 @@ const onClickStepsExpand = () => {
     </template>
 
     <OCollapse>
-      <OCollapseItem v-for="item in data.qa.list" :key="item.question" :value="item.question">
+      <OCollapseItem v-for="(item, i) in data.qa.list" :key="item.question" :value="item.question" :data-cms="`qa.list[${i}]`">
         <template #title>{{ item.question }}</template>
         <div class="training-qa-item">
           <template v-if="Array.isArray(item.answer)">

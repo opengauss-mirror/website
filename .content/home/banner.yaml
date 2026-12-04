@@ -126,7 +126,8 @@
     phone: ./images/banner/annual2025_mo.png
   bg_theme: light
   title_zh: openGauss 开源社区2025年度报告
-  title_mb_zh: " "
+  title_mb_zh:
+    - ' '
   btn_zh: 前往查看
   href_zh: /zh/news/2026-01-16/
   is_blank: true

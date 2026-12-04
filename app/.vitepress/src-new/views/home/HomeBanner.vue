@@ -89,7 +89,8 @@ const currentBgTheme = computed(() => {
 </script>
 
 <template>
-  <div class="home-banner-wrap">
+  <!-- banner 按 locale 过滤(丢失原始下标),仅标区块级 -->
+  <div class="home-banner-wrap" data-cms="banner">
     <OCarousel
       v-model:active-index="index"
       ref="slidesRef"

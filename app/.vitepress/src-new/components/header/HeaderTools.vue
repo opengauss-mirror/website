@@ -75,9 +75,9 @@ watch(
     <ItemSearch />
     <template v-if="gtPadV">
       <!-- 源码 -->
-      <OHeaderSourceCode :title="i18n.header.CODE" :options="headerData.sourceCode" justify="flex-start" />
+      <OHeaderSourceCode :title="i18n.header.CODE" :options="headerData.sourceCode" justify="flex-start" data-cms="header:source_code" />
       <!-- 语言 -->
-      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="common" @change="changeLanguage" />
+      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="common" @change="changeLanguage" data-cms="header:lang_options" />
       <!-- 皮肤 -->
       <OHeaderTheme type="common" :theme="commonStore.theme" @change="changeTheme" />
     </template>
@@ -93,6 +93,7 @@ watch(
         :simple="!gtPadV"
         @login="doLogin()"
         @logout="doLogout()"
+        data-cms="header:user_options"
       />
     </div>
   </div>

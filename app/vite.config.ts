@@ -59,6 +59,12 @@ export default {
       },
     },
   },
+  optimizeDeps: {
+    // SDK 源码分发(含 .vue/.scss),交由 vite transform 而非 esbuild 预打包。
+    // 否则预打包产物内的 registry 与 .vue 外置源码各自持有一份模块实例,
+    // 壳注册的模块在大纲/属性面板里读不到(工作台显示"未选择页面")。
+    exclude: ['portal-cms'],
+  },
   plugins: [
     // SDK 插件(enforce:pre 抢先 reactive 化 .content yaml,对上游插件透明):
     // 仅编辑模式注册,普通模式与 build 零侵入

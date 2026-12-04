@@ -42,7 +42,7 @@ const nonActiveColor = computed(() => {
 
     <div class="eco-table">
       <!-- 应用 -->
-      <div class="eco-row">
+      <div class="eco-row" data-cms="ai/rag:software_ecosystem.categories.applications">
         <div class="eco-category">{{ categories.applications.name }}</div>
         <div class="eco-items">
           <ComponentsGrid :cols="4" :data="categories.applications.items" />
@@ -51,32 +51,32 @@ const nonActiveColor = computed(() => {
 
       <!-- 中间分栏：左侧4行 + 右侧编排框架 -->
       <div class="eco-row" style="flex-direction: column;">
-        <div class="eco-row--inner">
+        <div class="eco-row--inner" data-cms="ai/rag:software_ecosystem.categories.evaluation">
           <div class="eco-category">{{ categories.evaluation.name }}</div>
           <div class="eco-items">
             <ComponentsGrid :data="categories.evaluation.items" />
           </div>
         </div>
-        <div class="eco-row--inner">
+        <div class="eco-row--inner" data-cms="ai/rag:software_ecosystem.categories.om_tools">
           <div class="eco-category">{{ categories.om_tools.name }}</div>
           <div class="eco-items">
             <ComponentsGrid :data="categories.om_tools.items" />
           </div>
         </div>
-        <div class="eco-row--inner">
+        <div class="eco-row--inner" data-cms="ai/rag:software_ecosystem.categories.knowledge_engineering">
           <div class="eco-category">{{ categories.knowledge_engineering.name }}</div>
           <div class="eco-items">
             <ComponentsGrid :data="categories.knowledge_engineering.items" />
           </div>
         </div>
-        <div class="eco-row--inner eco-row--no-border">
+        <div class="eco-row--inner eco-row--no-border" data-cms="ai/rag:software_ecosystem.categories.data_sources">
           <div class="eco-category">{{ categories.data_sources.name }}</div>
           <div class="eco-items">
             <ComponentsGrid :data="categories.data_sources.items" />
           </div>
         </div>
       </div>
-      <div class="eco-row">
+      <div class="eco-row" data-cms="ai/rag:software_ecosystem.categories.orchestration_frameworks">
         <div class="eco-category">{{ categories.orchestration_frameworks.name }}</div>
         <div class="eco-items">
           <ComponentsGrid style="height: 100%" :cols="3" :data="categories.orchestration_frameworks.items" />
@@ -84,7 +84,7 @@ const nonActiveColor = computed(() => {
       </div>
 
       <!-- LLMs -->
-      <div class="eco-row">
+      <div class="eco-row" data-cms="ai/rag:software_ecosystem.categories.llms">
         <div class="eco-category">{{ categories.llms.name }}</div>
         <div class="eco-items">
           <ComponentsGrid :cols="3" :data="categories.llms.items" />
@@ -92,7 +92,7 @@ const nonActiveColor = computed(() => {
       </div>
 
       <!-- 计算架构 -->
-      <div class="eco-row">
+      <div class="eco-row" data-cms="ai/rag:software_ecosystem.categories.compute_architecture">
         <div class="eco-category">{{ categories.compute_architecture.name }}</div>
         <div class="eco-items">
             <ComponentsGrid :data="categories.compute_architecture.items" />
@@ -100,7 +100,7 @@ const nonActiveColor = computed(() => {
       </div>
 
       <!-- 云原生底座 -->
-      <div class="eco-row">
+      <div class="eco-row" data-cms="ai/rag:software_ecosystem.categories.cloud_native">
         <div class="eco-category">{{ categories.cloud_native.name }}</div>
         <div class="eco-items">
             <ComponentsGrid :data="categories.cloud_native.items" />
@@ -108,7 +108,7 @@ const nonActiveColor = computed(() => {
       </div>
 
       <!-- 操作系统 -->
-      <div class="eco-row">
+      <div class="eco-row" data-cms="ai/rag:software_ecosystem.categories.os">
         <div class="eco-category">{{ categories.os.name }}</div>
         <div class="eco-items">
             <ComponentsGrid :data="categories.os.items" />
@@ -116,7 +116,7 @@ const nonActiveColor = computed(() => {
       </div>
 
       <!-- 硬件 -->
-      <div class="eco-row eco-row--no-border">
+      <div class="eco-row eco-row--no-border" data-cms="ai/rag:software_ecosystem.categories.hardware">
         <div class="eco-category">{{ categories.hardware.name }}</div>
         <div class="eco-items">
             <ComponentsGrid :data="categories.hardware.items" />
