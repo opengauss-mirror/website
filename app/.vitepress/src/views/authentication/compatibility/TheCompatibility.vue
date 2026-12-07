@@ -87,7 +87,7 @@ function jumpPageMb(page: number) {
 </script>
 <template>
   <div class="compatibility">
-    <BannerLevel2 :background-image="compatData.banner.background" :title="compatData.banner.title" :illustration="compatData.banner.illustration" class="compatibility-banner" />
+    <BannerLevel2 :background-image="compatData.banner.background" :title="compatData.banner.title" :illustration="compatData.banner.illustration" class="compatibility-banner" data-cms="banner" />
     <AppContent :mobile-top="16" class="compatibility-content">
       <div class="o-search">
         <OSelect
@@ -97,12 +97,14 @@ function jumpPageMb(page: number) {
           filterable
           :placeholder="compatData.type_search_placeholder"
           @change="queryCompatibilityData"
+          data-cms="type_search_placeholder"
         >
           <OOption v-for="item in typeOptionData" :key="item.value" :label="item.label" :value="item.value" />
         </OSelect>
-        <OSearch v-model="searchInput" clearable :placeholder="compatData.search_placeholder" @change="queryCompatibilityData"></OSearch>
+        <OSearch v-model="searchInput" clearable :placeholder="compatData.search_placeholder" @change="queryCompatibilityData" data-cms="search_placeholder"></OSearch>
       </div>
-      <OTable class="pc-list" :data="randerData" style="width: 100%">
+      <!-- compatibilities 经 filter、分页 slice,且表格行由 :data 渲染(无行元素),原始下标不可得 → 仅标区块级 -->
+      <OTable class="pc-list" :data="randerData" style="width: 100%" data-cms="compatibilities">
         <el-table-column :label="compatData.table_headers.name">
           <template #default="scope">
             <span>
@@ -116,12 +118,12 @@ function jumpPageMb(page: number) {
         <OTableColumn :label="compatData.table_headers.database" width="200" prop="database"></OTableColumn>
         <el-table-column :label="compatData.table_headers.certificate" width="150">
           <template #default="scope">
-            <a v-if="scope.row.download" :href="scope.row.download" download target="_blank" rel="noopener noreferrer">{{ certifyLabel }}</a>
+            <a v-if="scope.row.download" :href="scope.row.download" download target="_blank" rel="noopener noreferrer" data-cms="certification:certify">{{ certifyLabel }}</a>
           </template>
         </el-table-column>
       </OTable>
 
-      <ul class="mobile-list">
+      <ul class="mobile-list" data-cms="compatibilities">
         <li v-for="item in randerData" :key="item.name" class="item">
           <ul>
             <li>
@@ -145,7 +147,7 @@ function jumpPageMb(page: number) {
             </li>
             <li v-if="item.download">
               <span>{{ compatData.table_headers.certificate }}:</span>
-              <a :href="item.download" download target="_blank" rel="noopener noreferrer">{{ certifyLabel }}</a>
+              <a :href="item.download" download target="_blank" rel="noopener noreferrer" data-cms="certification:certify">{{ certifyLabel }}</a>
             </li>
           </ul>
         </li>
@@ -167,7 +169,7 @@ function jumpPageMb(page: number) {
         </OPagination>
         <AppPaginationMo :current-page="currentPage" :total-page="totalPage" @turn-page="changeCurrentMb" @jump-page="jumpPageMb" />
       </ClientOnly>
-      <p class="introduce">
+      <p class="introduce" data-cms="tips">
         {{ compatData.tips.text }}<a
           :href="compatData.tips.link_href"
           target="_blank"

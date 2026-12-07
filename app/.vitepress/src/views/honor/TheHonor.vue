@@ -46,21 +46,22 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
 </script>
 
 <template>
-  <BannerLevel2 :background-image="banner" :title="honorData.title" :illustration="illustration" />
+  <BannerLevel2 :background-image="banner" :title="honorData.title" :illustration="illustration" data-cms="title" />
   <ul class="h5-time">
-    <li v-for="item in honorData.honor_list" :key="item.id" :class="activeYear === item.id ? 'active' : ''" @click="useClickTab(item.id)">
+    <li v-for="(item, yearIdx) in honorData.honor_list" :key="item.id" :class="activeYear === item.id ? 'active' : ''" @click="useClickTab(item.id)" :data-cms="`honor_list[${yearIdx}]`">
       {{ item.id }}
     </li>
   </ul>
-  <AppContent>
+  <AppContent data-cms="honor_list">
     <div class="honor-time">
       <ul class="o-timeline-list pc-time">
         <li
-          v-for="item in honorData.honor_list"
+          v-for="(item, yearIdx) in honorData.honor_list"
           :key="item.id"
           class="o-timeline-item"
           :class="activeYear === item.id ? 'active' : ''"
           @click="useClickTab(item.id)"
+          :data-cms="`honor_list[${yearIdx}]`"
         >
           <p class="o-timeline-day">{{ item.id }}</p>
           <IconChecked v-if="activeYear === item.id" class="o-timeline-icon" />
@@ -69,15 +70,16 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
       </ul>
     </div>
     <div class="content">
-        <template v-for="item in honorData.honor_list" :key="item.id">
+        <template v-for="(item, yearIdx) in honorData.honor_list" :key="item.id">
         <div
           v-show="activeYear === item.id"
           class="certificate-box"
           :style="`grid-template-columns: ${getCertificateBoxGridTemplateColumns(item.data.length, isMobile)}`"
+          :data-cms="`honor_list[${yearIdx}]`"
         >
-          <OCard v-for="(subItem, index) in item.data" :key="subItem.name" class="certificate-item">
+          <OCard v-for="(subItem, index) in item.data" :key="subItem.name" class="certificate-item" :data-cms="`honor_list[${yearIdx}].data[${index}]`">
             <p>{{ subItem.name }}</p>
-            <OButton v-if="subItem.href" class="detail-btn" type="text" animation size="nomral" @click="clickBtn(subItem.href)">
+            <OButton v-if="subItem.href" class="detail-btn" type="text" animation size="nomral" @click="clickBtn(subItem.href)" data-cms="read_news">
               {{ honorData.read_news }}
               <template #suffixIcon>
                 <OIcon class="detail-icon">
@@ -85,7 +87,7 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
                 </OIcon>
               </template>
             </OButton>
-            <OButton v-if="subItem.img" class="detail-btn" type="text" animation size="nomral" @click="clickDetail(index)">
+            <OButton v-if="subItem.img" class="detail-btn" type="text" animation size="nomral" @click="clickDetail(index)" data-cms="view_certificate">
               {{ honorData.view_certificate }}
               <template #suffixIcon>
                 <OIcon class="detail-icon">
@@ -99,20 +101,20 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
       </template>
 
       <div class="excellent-panel">
-      <template v-for="item in honorData.honor_list" :key="item.id">
+      <template v-for="(item, yearIdx) in honorData.honor_list" :key="item.id">
           <template v-if="activeYear === item.id">
             <!-- openGauss 年度优秀开发者 -->
-            <div v-if="item.developer_data">
-              <h2 class="honor-title">
+            <div v-if="item.developer_data" :data-cms="`honor_list[${yearIdx}]`">
+              <h2 class="honor-title" data-cms="excellent_developer_title">
                 {{ honorData.excellent_developer_title }}
               </h2>
               <div class="developer-wrap">
-                <div class="developer-card" v-for="(devItem, idx) in item.developer_data" :key="idx">
+                <div class="developer-card" v-for="(devItem, idx) in item.developer_data" :key="idx" :data-cms="`honor_list[${yearIdx}].developer_data[${idx}]`">
                   <h3 v-if="devItem.name" class="developer-title">
                     {{ devItem.name }}
                   </h3>
                   <ul class="member-list">
-                    <li v-for="(user, i) in devItem.members" :key="i">
+                    <li v-for="(user, i) in devItem.members" :key="i" :data-cms="`honor_list[${yearIdx}].developer_data[${idx}].members[${i}]`">
                       <img class="avatar" :src="user.avatar" :alt="user.name" />
                       <p class="m-name" :title="user.name">{{ user.name }}</p>
                       <p class="m-company m-company-multi-line" :title="user.company">
@@ -127,19 +129,19 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
               </div>
 
               <div class="rules">
-                <div v-for="(rule, i) in item.devoloper_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''">
+                <div v-for="(rule, i) in item.devoloper_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''" :data-cms="`honor_list[${yearIdx}].devoloper_rules[${i}]`">
                   {{ rule.value }}
                 </div>
               </div>
             </div>
 
             <!-- openGauss 年度优秀SIG -->
-            <div v-if="item.sig_data">
-              <h2 class="honor-title" :class="item.id === '2022' ? 'common-title-2022' : 'common-title'">
+            <div v-if="item.sig_data" :data-cms="`honor_list[${yearIdx}]`">
+              <h2 class="honor-title" :class="item.id === '2022' ? 'common-title-2022' : 'common-title'" data-cms="excellent_sig_title">
                 {{ honorData.excellent_sig_title }}
               </h2>
               <div class="sig-wrap">
-                <div v-for="sig in item.sig_data" :key="sig.name" class="sig-card">
+                <div v-for="(sig, i) in item.sig_data" :key="sig.name" class="sig-card" :data-cms="`honor_list[${yearIdx}].sig_data[${i}]`">
                   <p class="sig-title" :title="sig.name">{{ sig.name }}</p>
                   <OButton class="repo-detail-btn" type="text" animation size="nomral" @click="clickBtn(sig.href)">
                     项目地址
@@ -153,19 +155,19 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
               </div>
 
               <div class="rules">
-                <div v-for="(rule, i) in item.sig_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''">
+                <div v-for="(rule, i) in item.sig_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''" :data-cms="`honor_list[${yearIdx}].sig_rules[${i}]`">
                   {{ rule.value }}
                 </div>
               </div>
             </div>
 
             <!-- openGauss 优秀企业贡献奖 -->
-            <div v-if="item.enterprise_data">
+            <div v-if="item.enterprise_data" :data-cms="`honor_list[${yearIdx}]`">
               <h2 class="honor-title common-title">
                 {{ item.excellent_enterprise_title }}
               </h2>
               <div class="enterprise-wrap">
-                <div v-for="enterprise in item.enterprise_data" :key="enterprise.first_name + enterprise.second_name" class="enterprise-card">
+                <div v-for="(enterprise, i) in item.enterprise_data" :key="enterprise.first_name + enterprise.second_name" class="enterprise-card" :data-cms="`honor_list[${yearIdx}].enterprise_data[${i}]`">
                   <img class="gauss-icon" :src="opengaussIcon" alt="" />
                   <p class="enterprise-title">荣誉证书</p>
                   <div class="enterprise-title-wrap" :title="enterprise.first_name + enterprise.second_name">
@@ -188,19 +190,19 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
               </div>
 
               <div class="rules">
-                <div v-for="(rule, i) in item.enterprise_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''">
+                <div v-for="(rule, i) in item.enterprise_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''" :data-cms="`honor_list[${yearIdx}].enterprise_rules[${i}]`">
                   {{ rule.value }}
                 </div>
               </div>
             </div>
 
             <!-- openGauss 优秀个人贡献奖 -->
-            <div v-if="item.person_data">
+            <div v-if="item.person_data" :data-cms="`honor_list[${yearIdx}]`">
               <h2 class="honor-title common-title">
                 {{ item.excellent_person_title }}
               </h2>
               <div class="person-wrap">
-                <div v-for="(person, i) in item.person_data" :key="i" class="person-card" @mouseenter="showPersonCard(i)" @mouseleave="showPersonCard(-1)">
+                <div v-for="(person, i) in item.person_data" :key="i" class="person-card" @mouseenter="showPersonCard(i)" @mouseleave="showPersonCard(-1)" :data-cms="`honor_list[${yearIdx}].person_data[${i}]`">
                   <div>
                     <img class="avatar" :src="person.avatar" :alt="person.name" />
                   </div>
@@ -209,10 +211,10 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
                   <Transition name="bounce">
                     <div v-if="showedCommentKey === i" class="comment">
                       <template v-for="(c, index) in person.comment" :key="index">
-                        <a v-if="typeof c === 'string' && c.startsWith('link: ')" :href="c.replace('link: ', '')" class="link" target="_blank" rel="noopener noreferrer" @click.stop>
+                        <a v-if="typeof c === 'string' && c.startsWith('link: ')" :href="c.replace('link: ', '')" class="link" target="_blank" rel="noopener noreferrer" @click.stop :data-cms="`honor_list[${yearIdx}].person_data[${i}].comment[${index}]`">
                           {{ c.replace('link: ', '') }}
                         </a>
-                        <p v-else @click.stop>{{ c }}</p>
+                        <p v-else @click.stop :data-cms="`honor_list[${yearIdx}].person_data[${i}].comment[${index}]`">{{ c }}</p>
                       </template>
                     </div>
                   </Transition>
@@ -220,7 +222,7 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
               </div>
 
               <div class="rules">
-                <div v-for="(rule, i) in item.person_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''">
+                <div v-for="(rule, i) in item.person_rules" :key="i" :class="rule.type === 'tip' ? 'tip' : ''" :data-cms="`honor_list[${yearIdx}].person_rules[${i}]`">
                   {{ rule.value }}
                 </div>
               </div>

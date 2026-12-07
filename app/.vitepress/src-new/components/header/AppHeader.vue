@@ -152,7 +152,7 @@ defineExpose({
     </template>
     <template #tool>
       <!-- 语言 -->
-      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="mobile" @change="changeLanguage" data-cms="header:lang_options" />
+      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="mobile" @change="changeLanguage" :data-cms="lang === 'zh' ? 'header:lang_options' : undefined" />
       <!-- 皮肤 -->
       <OHeaderTheme type="mobile" :theme="commonStore.theme" @change="changeTheme" />
     </template>

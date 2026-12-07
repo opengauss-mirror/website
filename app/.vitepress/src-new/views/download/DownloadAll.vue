@@ -50,7 +50,7 @@ const tableColumns = [
 </script>
 
 <template>
-  <div class="all-versions">
+  <div class="all-versions" data-cms="versions">
     <div class="tag-filter">
       <p class="label">{{ $t('download.VERSION_TYPE') }}</p>
       <ORadioGroup v-if="gtPadV" v-model="selectedFilter" style="--radio-group-gap: 8px">

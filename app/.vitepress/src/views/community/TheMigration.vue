@@ -39,14 +39,14 @@ const closeVideo = () => {
 </script>
 
 <template>
-  <BannerLevel2 class="app-banner" :background-image="banner" :illustration="bannerIcon" :title="data.banner.title" />
+  <BannerLevel2 class="app-banner" :background-image="banner" :illustration="bannerIcon" :title="data.banner.title" data-cms="banner" />
 
   <AppContent class="migration">
     <!-- 迁移优势 -->
-    <div class="advantage-panel">
+    <div class="advantage-panel" data-cms="advantage">
       <h2 class="title">{{ data.advantage.title }}</h2>
       <div class="advantage-card-wrap">
-        <div v-for="(item, i) in data.advantage.list" :key="i" class="advantage-card">
+        <div v-for="(item, i) in data.advantage.list" :key="i" class="advantage-card" :data-cms="`advantage.list[${i}]`">
           <OIcon class="card-icon">
             <component :is="createSvgIcon(item.icon)"></component>
           </OIcon>
@@ -59,14 +59,14 @@ const closeVideo = () => {
     </div>
 
     <!-- 迁移流程 -->
-    <div class="step-panel">
+    <div class="step-panel" data-cms="step">
       <h2 class="title">{{ data.step.title }}</h2>
       <p class="sub-title">{{ data.step.sub_title }}</p>
 
       <div v-if="!isMobile" class="step-content-container">
         <!-- tab -->
         <ul class="step-list">
-          <li v-for="(item, i) in data.step.list" :key="i" :class="selectedStepIndex === i ? 'selected' : ''" @click="selectedStepIndex = i">
+          <li v-for="(item, i) in data.step.list" :key="i" :class="selectedStepIndex === i ? 'selected' : ''" @click="selectedStepIndex = i" :data-cms="`step.list[${i}]`">
             <div class="step-wrap">
               <OIcon class="step-icon">
                 <component :is="createSvgIcon(selectedStepIndex === i ? item.icon_selected : item.icon_unselected)"></component>
@@ -80,10 +80,10 @@ const closeVideo = () => {
         </ul>
 
         <!-- content -->
-        <div class="step-content">
+        <div class="step-content" :data-cms="`step.list[${selectedStepIndex}]`">
           <p class="step-desc">{{ step.desc }}</p>
           <div :class="`step-${step.id}`">
-            <div v-for="item in step.detail" :key="item.title" class="step-card">
+            <div v-for="(item, j) in step.detail" :key="item.title" class="step-card" :data-cms="`step.list[${selectedStepIndex}].detail[${j}]`">
               <div class="step-card-title">{{ item.title }}</div>
               <div class="step-card-desc" v-if="item.desc">{{ item.desc }}</div>
               <div class="step-card-line" v-if="item.show_line"></div>
@@ -91,7 +91,7 @@ const closeVideo = () => {
                 {{ item.feature }}
               </div>
               <template v-if="Array.isArray(item.features)">
-                <div v-for="subItem in item.features" :key="subItem.title" class="step-card-feature-wrap">
+                <div v-for="(subItem, k) in item.features" :key="subItem.title" class="step-card-feature-wrap" :data-cms="`step.list[${selectedStepIndex}].detail[${j}].features[${k}]`">
                   <OIcon class="step-card-feature-img" v-if="subItem.icon === 'right'">
                     <component :is="imgRight"> </component>
                   </OIcon>
@@ -116,7 +116,7 @@ const closeVideo = () => {
               {{ data.step.requirement_text }}
             </div>
             <div class="step-migration-data-requirement">
-              <div v-for="item in step.requirement" :key="item.title" class="step-card-feature-wrap">
+              <div v-for="(item, j) in step.requirement" :key="item.title" class="step-card-feature-wrap" :data-cms="`step.list[${selectedStepIndex}].requirement[${j}]`">
                 <OIcon class="step-card-feature-img">
                   <component :is="imgRight"> </component>
                 </OIcon>
@@ -146,14 +146,14 @@ const closeVideo = () => {
       </div>
 
       <OCollapse v-if="isMobile" v-model="selectedCollapseStepIndex" class="step-collapse" accordion>
-        <OCollapseItem v-for="(stepItem, index) in data.step.list" :key="stepItem.id" :name="index">
+        <OCollapseItem v-for="(stepItem, index) in data.step.list" :key="stepItem.id" :name="index" :data-cms="`step.list[${index}]`">
           <template #title>{{ stepItem.step_name }}</template>
 
           <div class="step-collapse-panel">
             <div class="step-content">
               <p class="step-desc">{{ stepItem.desc }}</p>
 
-              <div v-for="item in stepItem.detail" :key="item.title" class="step-card">
+              <div v-for="(item, j) in stepItem.detail" :key="item.title" class="step-card" :data-cms="`step.list[${index}].detail[${j}]`">
                 <div class="step-card-title">{{ item.title }}</div>
                 <div class="step-card-desc" v-if="item.desc">
                   {{ item.desc }}
@@ -162,7 +162,7 @@ const closeVideo = () => {
                   {{ item.feature }}
                 </div>
                 <template v-if="Array.isArray(item.features)">
-                  <div v-for="subItem in item.features" :key="subItem.title" class="step-card-feature-wrap">
+                  <div v-for="(subItem, k) in item.features" :key="subItem.title" class="step-card-feature-wrap" :data-cms="`step.list[${index}].detail[${j}].features[${k}]`">
                     <OIcon v-if="subItem.icon === 'right'" class="step-card-feature-img">
                       <component :is="imgRight"> </component>
                     </OIcon>
@@ -184,7 +184,7 @@ const closeVideo = () => {
               <template v-if="selectedCollapseStepIndex > 0 && data.step.list[selectedCollapseStepIndex].id === 'migration-data'">
                 <div class="step-card">
                   <div class="step-card-title">{{ data.step.requirement_text }}</div>
-                  <div v-for="item in data.step.list[selectedCollapseStepIndex].requirement" :key="item.title" class="step-card-feature-wrap">
+                  <div v-for="(item, j) in data.step.list[selectedCollapseStepIndex].requirement" :key="item.title" class="step-card-feature-wrap" :data-cms="`step.list[${selectedCollapseStepIndex}].requirement[${j}]`">
                     <OIcon class="step-card-feature-img">
                       <component :is="imgRight"> </component>
                     </OIcon>
@@ -206,10 +206,10 @@ const closeVideo = () => {
     </div>
 
     <!-- 视频演示 -->
-    <div class="video-panel">
+    <div class="video-panel" data-cms="video">
       <h2 class="title">{{ data.video.title }}</h2>
       <div class="video-card-wrap">
-        <div v-for="item in data.video.list" :key="item.title" class="video-card">
+        <div v-for="(item, i) in data.video.list" :key="item.title" class="video-card" :data-cms="`video.list[${i}]`">
           <div class="video-card-left">
             <OIcon class="video-card-icon">
               <component :is="imgVideo"> </component>
@@ -229,15 +229,16 @@ const closeVideo = () => {
     </div>
 
     <!-- 最佳实践 -->
-    <div class="practice-panel">
+    <div class="practice-panel" data-cms="practice">
       <h2 class="title">{{ data.practice.title }}</h2>
       <div class="practice-card-wrap">
         <OCard
-          v-for="item in data.practice.list"
+          v-for="(item, i) in data.practice.list"
           :key="item.title"
           shadow="hover"
           class="case-card"
           :style="`background:url(${imgPracticeCardBg}) no-repeat center/cover`"
+          :data-cms="`practice.list[${i}]`"
         >
           <div class="case-card-box-left">
             <h3 class="case-card-box-left-title">{{ item.title }}</h3>
@@ -267,10 +268,10 @@ const closeVideo = () => {
     </div>
 
     <!-- 专区互动 -->
-    <div class="interactive-panel">
+    <div class="interactive-panel" data-cms="interactive">
       <h2 class="title">{{ data.interactive.title }}</h2>
       <div class="interactive-card-wrap">
-        <div v-for="item in data.interactive.list" :key="item.title" class="interactive-card">
+        <div v-for="(item, i) in data.interactive.list" :key="item.title" class="interactive-card" :data-cms="`interactive.list[${i}]`">
           <div class="interactive-card-left">
             <OIcon class="interactive-card-icon">
               <component :is="imgInteractive"> </component>
@@ -293,7 +294,7 @@ const closeVideo = () => {
   </AppContent>
 
   <!-- 工具下载 -->
-  <div class="tool-download">
+  <div class="tool-download" data-cms="download">
     <h2 class="tool-download-title">{{ data.download.title }}</h2>
     <p class="tool-download-desc">{{ data.download.desc }}</p>
     <a :href="data.download.href" target="_blank" rel="noopener noreferrer">

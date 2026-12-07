@@ -78,7 +78,8 @@ watch(
 </script>
 
 <template>
-  <AppContent>
+  <!-- 详情页不在 bigshot-voice 路由下 → 跨模块标注;年份分组按 id 查找而非数组下标,仅标区块级 -->
+  <AppContent data-cms="bigshot-voice:list">
     <BreadCrumbs :bread1="i18n.bigshot.title" :bread2="chapterInfo.name" :link1="`/${lang}/bigshot-voice/`" />
     <div class="page-tile">
       <h1 v-if="chapterInfo.name">{{ chapterInfo.name }}</h1>

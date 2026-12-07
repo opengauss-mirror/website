@@ -21,10 +21,10 @@ function changeShowIndex(index: number) {
 </script>
 
 <template>
-  <BannerLevel2 :background-image="banner" :title="data.title" :illustration="illustration" />
+  <BannerLevel2 :background-image="banner" :title="data.title" :illustration="illustration" data-cms="title" />
   <AppContent :mobile-top="24">
-    <div class="advanced">
-      <h2>{{ data.subhead }}</h2>
+    <div class="advanced" data-cms="modules">
+      <h2 data-cms="subhead">{{ data.subhead }}</h2>
       <div class="step-content-pc">
         <div class="step-nav">
           <div
@@ -33,22 +33,23 @@ function changeShowIndex(index: number) {
             class="step-item"
             :class="showIndex === index ? 'step-item-active' : ''"
             @click="changeShowIndex(index)"
+            :data-cms="`modules[${index}]`"
           >
             <img :src="order[index]" alt="" />
             <p>{{ item.name }}</p>
           </div>
         </div>
         <div class="step-body">
-          <div v-for="(item, index) in data.modules" :key="index" class="body-item">
+          <div v-for="(item, index) in data.modules" :key="index" class="body-item" :data-cms="`modules[${index}]`">
             <div v-if="showIndex === index">
-              <div v-for="itemType in item.item_list" :key="itemType.name" class="item-list">
+              <div v-for="(itemType, j) in item.item_list" :key="itemType.name" class="item-list" :data-cms="`modules[${index}].item_list[${j}]`">
                 <h3>{{ itemType.name }}</h3>
                 <p>{{ itemType.desc }}</p>
                 <div class="material lable-name1">
                   <div v-if="itemType.docs_list" class="material-item">
                     <h4>{{ data.type_docs_label }}</h4>
                     <div class="link-box lable-name1">
-                      <a v-for="itemLink in itemType.docs_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="(itemLink, k) in itemType.docs_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer" :data-cms="`modules[${index}].item_list[${j}].docs_list[${k}]`">{{
                         itemLink.name
                       }}</a>
                     </div>
@@ -56,7 +57,7 @@ function changeShowIndex(index: number) {
                   <div v-if="itemType.video_list" class="material-item">
                     <h4>{{ data.type_video_label }}</h4>
                     <div class="link-box lable-name2">
-                      <a v-for="itemLink in itemType.video_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="(itemLink, k) in itemType.video_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer" :data-cms="`modules[${index}].item_list[${j}].video_list[${k}]`">{{
                         itemLink.name
                       }}</a>
                     </div>
@@ -64,7 +65,7 @@ function changeShowIndex(index: number) {
                   <div v-if="itemType.option_list" class="material-item">
                     <h4>{{ data.type_practice_label }}</h4>
                     <div class="link-box lable-name3">
-                      <a v-for="itemLink in itemType.option_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="(itemLink, k) in itemType.option_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer" :data-cms="`modules[${index}].item_list[${j}].option_list[${k}]`">{{
                         itemLink.name
                       }}</a>
                     </div>
@@ -76,36 +77,36 @@ function changeShowIndex(index: number) {
         </div>
       </div>
       <div class="step-content-mobile">
-        <div v-for="(item, index) in data.modules" :key="item.name" class="step-item">
+        <div v-for="(item, index) in data.modules" :key="item.name" class="step-item" :data-cms="`modules[${index}]`">
           <div class="item-head">
             <img :src="order[index]" alt="" />
             <p>{{ item.name }}</p>
           </div>
           <div class="item-body">
             <el-collapse>
-              <el-collapse-item v-for="(itemType, itemIndex) in item.item_list" :key="itemType.desc" :title="itemType.name" :name="itemIndex">
+              <el-collapse-item v-for="(itemType, itemIndex) in item.item_list" :key="itemType.desc" :title="itemType.name" :name="itemIndex" :data-cms="`modules[${index}].item_list[${itemIndex}]`">
                 <p class="detail">{{ itemType.desc }}</p>
                 <div class="material">
                   <div v-if="itemType.docs_list" class="material-item">
-                    <h4>{{ data.type_docs_label }}</h4>
+                    <h4 data-cms="type_docs_label">{{ data.type_docs_label }}</h4>
                     <div class="link-box">
-                      <a v-for="itemLink in itemType.docs_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="(itemLink, k) in itemType.docs_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer" :data-cms="`modules[${index}].item_list[${itemIndex}].docs_list[${k}]`">{{
                         itemLink.name
                       }}</a>
                     </div>
                   </div>
                   <div v-if="itemType.video_list" class="material-item">
-                    <h4>{{ data.type_video_label }}</h4>
+                    <h4 data-cms="type_video_label">{{ data.type_video_label }}</h4>
                     <div class="link-box">
-                      <a v-for="itemLink in itemType.video_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="(itemLink, k) in itemType.video_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer" :data-cms="`modules[${index}].item_list[${itemIndex}].video_list[${k}]`">{{
                         itemLink.name
                       }}</a>
                     </div>
                   </div>
                   <div v-if="itemType.option_list" class="material-item">
-                    <h4>{{ data.type_practice_label }}</h4>
+                    <h4 data-cms="type_practice_label">{{ data.type_practice_label }}</h4>
                     <div class="link-box">
-                      <a v-for="itemLink in itemType.option_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer">{{
+                      <a v-for="(itemLink, k) in itemType.option_list" :key="itemLink.link" :href="itemLink.link" target="_blank" rel="noopener noreferrer" :data-cms="`modules[${index}].item_list[${itemIndex}].option_list[${k}]`">{{
                         itemLink.name
                       }}</a>
                     </div>

@@ -36,18 +36,18 @@ const tabShow = ref(0);
     <BannerLevel2 :background-image="isMobile ? bannerMb : banner" :title="i18n.finance.FINANCIAL_ZONE" />
 
     <template v-if="!isMobile">
-      <section class="section">
+      <section class="section" data-cms="version">
         <h2 class="section-title">{{ financial.version.title }}</h2>
-        <p v-for="item in financial.version.descs" :key="item" class="section-desc">
+        <p v-for="(item, i) in financial.version.descs" :key="item" class="section-desc" :data-cms="`version.descs[${i}]`">
           {{ item }}
         </p>
       </section>
 
-      <section class="section">
+      <section class="section" data-cms="advantages">
         <h2 class="section-title">{{ financial.advantages.title }}</h2>
 
         <ul class="advantages">
-          <li v-for="item in financial.advantages.lists" :key="item.feature" class="advantage-item">
+          <li v-for="(item, i) in financial.advantages.lists" :key="item.feature" class="advantage-item" :data-cms="`advantages.lists[${i}]`">
             <img :src="isLight ? item.img_light : item.img_dark" alt="" />
             <p class="feature">{{ item.feature }}</p>
             <p class="feature-desc">{{ item.desc }}</p>
@@ -55,12 +55,12 @@ const tabShow = ref(0);
         </ul>
       </section>
 
-      <section class="section-1">
+      <section class="section-1" data-cms="technologies">
         <div class="container">
           <h2 class="section-title">{{ financial.technologies.title }}</h2>
 
           <OTabs v-model="tabShow">
-            <OTabPane v-for="(item, index) in financial.technologies.tab_lists" :key="item.title" :label="item.title" :name="index">
+            <OTabPane v-for="(item, index) in financial.technologies.tab_lists" :key="item.title" :label="item.title" :name="index" :data-cms="`technologies.tab_lists[${index}]`">
               <div v-if="tabShow === 0" class="tab-content">
                 <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
 
@@ -94,7 +94,7 @@ const tabShow = ref(0);
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" data-cms="cases">
         <h2 class="section-title">{{ financial.cases.title }}</h2>
 
         <div class="card-box">
@@ -130,7 +130,7 @@ const tabShow = ref(0);
         </OButton>
       </section>
 
-      <section class="section">
+      <section class="section" data-cms="interaction">
         <h2 class="section-title">{{ financial.interaction.title }}</h2>
 
         <div class="interaction-card">
@@ -146,7 +146,7 @@ const tabShow = ref(0);
         </div>
       </section>
 
-      <section class="section-2">
+      <section class="section-2" data-cms="download">
         <h2 class="section-title">{{ financial.download.title }}</h2>
 
         <div class="version-download">

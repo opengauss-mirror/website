@@ -12,20 +12,20 @@ const screenWidth = useWindowResize();
 </script>
 
 <template>
-  <BannerLevel2 :background-image="Banner" :title="data.title" :illustration="illustration" />
+  <BannerLevel2 :background-image="Banner" :title="data.title" :illustration="illustration" data-cms="title" />
   <ClientOnly>
-    <AppContent>
+    <AppContent data-cms="module">
       <div v-if="screenWidth > 768" class="knowledge-pc">
-        <div v-for="(item, index) in data.module" :key="item.name" class="module-item">
+        <div v-for="(item, index) in data.module" :key="item.name" class="module-item" :data-cms="`module[${index}]`">
           <div class="item-left" :class="'left' + (index + 1)">
             {{ item.name }}
           </div>
           <div class="item-right">
-            <div v-for="itemType in item.module_types" :key="itemType.name" class="type-item">
+            <div v-for="(itemType, j) in item.module_types" :key="itemType.name" class="type-item" :data-cms="`module[${index}].module_types[${j}]`">
               <h4>{{ itemType.name }}</h4>
               <p>{{ itemType.desc }}</p>
               <div class="link-box">
-                <a v-for="itemList in itemType.list" :key="itemList.name" :href="itemList.link" target="_blank" rel="noopener noreferrer">{{
+                <a v-for="(itemList, k) in itemType.list" :key="itemList.name" :href="itemList.link" target="_blank" rel="noopener noreferrer" :data-cms="`module[${index}].module_types[${j}].list[${k}]`">{{
                   itemList.name
                 }}</a>
               </div>
@@ -34,12 +34,12 @@ const screenWidth = useWindowResize();
         </div>
       </div>
       <div v-else class="knowledge-mobile">
-        <div v-for="item in data.module" :key="item.name" class="module-item">
+        <div v-for="(item, mi) in data.module" :key="item.name" class="module-item" :data-cms="`module[${mi}]`">
           <div class="item-head">
             {{ item.name }}
           </div>
           <div class="item-body">
-            <div v-for="(itemType, index) in item.module_types" :key="itemType.name" class="type-item">
+            <div v-for="(itemType, index) in item.module_types" :key="itemType.name" class="type-item" :data-cms="`module[${mi}].module_types[${index}]`">
               <el-collapse>
                 <el-collapse-item :name="index">
                   <template #title>
@@ -49,7 +49,7 @@ const screenWidth = useWindowResize();
                     </div>
                   </template>
                   <div class="link-box">
-                    <a v-for="itemList in itemType.list" :key="itemList.name" :href="itemList.link" rel="noopener noreferrer">{{ itemList.name }}</a>
+                    <a v-for="(itemList, k) in itemType.list" :key="itemList.name" :href="itemList.link" rel="noopener noreferrer" :data-cms="`module[${mi}].module_types[${index}].list[${k}]`">{{ itemList.name }}</a>
                   </div>
                 </el-collapse-item>
               </el-collapse>
