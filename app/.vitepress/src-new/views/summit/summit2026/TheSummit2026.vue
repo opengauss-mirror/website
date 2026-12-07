@@ -4,6 +4,7 @@ import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
 import SummitBanner from './components/SummitBanner.vue';
 import SummitIntro from './components/SummitIntro.vue';
 import SummitAgenda from './components/SummitAgenda.vue';
+import SummitGuests from './components/SummitGuests.vue';
 import SummitReview from './components/SummitReview.vue';
 import SummitLive from './components/SummitLive.vue';
 import SummitPartner from './components/SummitPartner.vue';
@@ -48,7 +49,8 @@ onMounted(() => {
   <AppContent>
     <SummitIntro :intro-data="summitData.intro" />
     <!-- <SummitLive id="live" :live-data="summitData.live" /> -->
-    <!-- <SummitAgenda :agenda-data="summitData.agenda" /> -->
+    <SummitAgenda :agenda-data="summitData.agenda" />
+    <SummitGuests :guest-data="summitData.guests" />
     <SummitPartner :partner-data="summitData.partner" />
     <SummitReview :review-data="summitData.review" />
   </AppContent>

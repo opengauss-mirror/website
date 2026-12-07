@@ -4,6 +4,8 @@ import bannerBgMo from '../img/banner_mo.png';
 import bannerText from '../img/banner_text_pc.png';
 
 import agenda from './agenda';
+import agendaMain from './agenda-main';
+import guests from './guests';
 
 export default {
   banner: {
@@ -59,7 +61,17 @@ export default {
   agenda: {
     title: '会议日程',
     titleBg: 'AGENDA',
+    // 议程头部日期（峰会 2026 为 12 月 16 日单天）
+    date: '12月16日',
+    dateEn: 'DEC 16',
+    // 主论坛议程，按上午 / 下午分时段
+    mainForum: agendaMain,
     list: agenda,
+  },
+  guests: {
+    title: '活动嘉宾',
+    titleBg: 'EVENT GUESTS',
+    list: guests,
   },
   partner: {
     title: '共建单位',
