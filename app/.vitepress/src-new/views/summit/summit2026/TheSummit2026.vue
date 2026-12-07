@@ -4,13 +4,17 @@ import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
 import SummitBanner from './components/SummitBanner.vue';
 import SummitIntro from './components/SummitIntro.vue';
 import SummitAgenda from './components/SummitAgenda.vue';
+import SummitGuests from './components/SummitGuests.vue';
 import SummitReview from './components/SummitReview.vue';
 import SummitLive from './components/SummitLive.vue';
 import SummitPartner from './components/SummitPartner.vue';
 
-import summitData from './data';
+import summitContent from '#content/summit/summit2026';
 import { useCommon } from '@/stores/common';
 import { computed, provide, onMounted } from 'vue';
+
+// 站点无 en 页面（app/en/summit/ 不存在），数据只取 zh
+const summitData = summitContent.zh;
 
 import { getUrlParams } from '@/shared/utils';
 import { oaReport } from '@opendesign-plus/plugins/analytics';
@@ -48,7 +52,8 @@ onMounted(() => {
   <AppContent>
     <SummitIntro :intro-data="summitData.intro" />
     <!-- <SummitLive id="live" :live-data="summitData.live" /> -->
-    <!-- <SummitAgenda :agenda-data="summitData.agenda" /> -->
+    <SummitAgenda :agenda-data="summitData.agenda" />
+    <SummitGuests :guest-data="summitData.guests" />
     <SummitPartner :partner-data="summitData.partner" />
     <SummitReview :review-data="summitData.review" />
   </AppContent>

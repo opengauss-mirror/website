@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+
+import { ODivider, OIcon, OIconTime, OTab, OTabPane } from '@opensig/opendesign';
+
 import { useCommon } from '@/stores/common';
 
-import SummitSchedule from './SummitSchedule.vue';
+import IconAddress from '~icons/app/icon-address.svg';
+
 import floorImg from '../img/floor-img.png';
 
 const props = defineProps({
@@ -16,87 +20,101 @@ const props = defineProps({
 const commonStore = useCommon();
 const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 
-// 议程日期切换
-const dateList = [
-  { day: 25, month: 'DEC' },
-  { day: 26, month: 'DEC' },
-];
-const showIndex = ref(0);
-function setShowIndex(index: number) {
-  showIndex.value = index;
-  tabType.value = 0;
-}
-
-const getData = computed<any>(() => props.agendaData.list[showIndex.value]);
-// 控制上下午切换
+// 主论坛 / 分论坛切换，页签文案来自数据 agendaData.forum_list
 const tabType = ref(0);
-const renderData = computed(() => {
-  if (tabType.value === 1) {
-    return getData.value.content.content.slice(1);
-  } else if (getData.value) {
-    return getData.value.content.content.slice(0, 1);
-  }
-  return [];
-});
+
+// 当前展示的分论坛
+const subForumIndex = ref(0);
+const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumIndex.value]);
 </script>
 <template>
   <div class="summit-agenda">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ agendaData.titleBg }}</p>
+      <p class="title-bg">{{ agendaData.title_bg }}</p>
       <p class="title">{{ agendaData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
-    <div class="date">
-      <div v-for="(item, index) in dateList" :key="item.day" class="date-item" :class="{ active: showIndex === index }" @click="setShowIndex(index)">
-        <p class="date-day">{{ item.day }}</p>
-        <p class="date-month">{{ item.month }}</p>
-      </div>
-    </div>
     <div>
-      <el-tabs v-if="showIndex === 1" v-model.number="tabType" class="schedule-tabs">
-        <el-tab-pane :name="0">
-          <template #label>
-            <div class="time-tabs">主论坛</div>
-          </template>
-        </el-tab-pane>
-        <el-tab-pane :name="1">
-          <template #label>
-            <div class="time-tabs">分论坛</div>
-          </template>
-        </el-tab-pane>
-      </el-tabs>
-      <!-- <div class="time-schedule">
-        <div class="time">
-          <span class="time-title">12月{{ dateList[showIndex].day }}</span>
+      <div class="agenda-header">
+        <OTab v-model="tabType" :line="false" variant="solid" class="forum-tabs">
+          <OTabPane v-for="(item, index) in agendaData.forum_list" :key="item" :value="index">
+            <template #nav>{{ item }}</template>
+          </OTabPane>
+        </OTab>
+        <div class="forum-date">
+          <span class="date-cn">{{ agendaData.date }}</span>
+          <span class="date-en">{{ agendaData.date_latin }}</span>
         </div>
-        <span class="time-en">{{ dateList[showIndex].month }} {{ dateList[showIndex].day }}</span>
-      </div> -->
-      <div v-if="showIndex === 1" class="type">{{ tabType === 1 ? '下午' : '上午' }}</div>
-
-      <!-- NEW -->
-      <div v-if="showIndex === 0" style="margin-top: var(--o-r-gap-7); display: grid; grid-template-columns: 1fr 12fr 12fr 2fr; grid-template-rows: 1fr 1fr">
-        <div class="grid-item">上午</div>
-        <div class="grid-item">上午1</div>
-        <div class="grid-item">
-          <div class="grid-item-item">aaaaaaaaa</div>
-          <div class="grid-item-item">aaaaaaaaa</div>
-        </div>
-        <div>下午</div>
-        <div class="grid-item">
-          <div class="grid-item-item">aaaaaaaaa</div>
-          <div class="grid-item-item">aaaaaaaaa</div>
-          <div class="grid-item-item">aaaaaaaaa</div>
-          <div class="grid-item-item">aaaaaaaaa</div>
-        </div>
-        <div class="grid-item">下午2</div>
-        <div class="grid-item" style="grid-column-start: 4; grid-column-end: 5; grid-row-start: 1; grid-row-end: 3">
-          <div class="grid-item-item">aaaaaaaaa</div>
-        </div>
+        <div class="date-divider"></div>
       </div>
 
-      <template v-for="item in renderData" :key="item.lable">
-        <SummitSchedule :agenda-data="item" />
+      <!-- 主论坛议程 -->
+      <template v-if="tabType === 0">
+        <div v-for="period in agendaData.main_forum" :key="period.label" class="agenda-period">
+          <span class="period-label">{{ period.label }}</span>
+          <div class="period-card">
+            <div class="card-list">
+              <template v-for="(session, index) in period.sessions" :key="session.time">
+                <div class="agenda-row">
+                  <div class="row-time">
+                    <OIcon class="row-icon"><OIconTime /></OIcon>
+                    <span>{{ session.time }}</span>
+                  </div>
+                  <div class="row-body">
+                    <p class="row-title">
+                      <span v-for="line in session.title.split('\n')" :key="line">{{ line }}</span>
+                    </p>
+                    <div class="row-persons">
+                      <div v-for="person in session.persons" :key="person.name" class="person">
+                        <span class="person-name">{{ person.name }}</span>
+                        <span v-if="person.post" class="person-post">{{ person.post }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <ODivider v-if="index as number < period.sessions.length - 1" class="row-divider" />
+              </template>
+            </div>
+          </div>
+        </div>
       </template>
+
+      <!-- 分论坛议程 -->
+      <div v-else class="agenda-period">
+        <span class="period-label">{{ agendaData.sub_forum.label }}</span>
+        <div class="period-card sub-forum-card">
+          <OTab v-model="subForumIndex" variant="text" :line="false" class="sub-forum-tabs">
+            <OTabPane v-for="(item, index) in agendaData.sub_forum.list" :key="item.tab_title" :value="index">
+              <template #nav>{{ item.tab_title }}</template>
+            </OTabPane>
+          </OTab>
+          <div class="sub-forum-body">
+            <p class="sub-forum-location">
+              <OIcon class="location-icon"><IconAddress /></OIcon>
+              <span>{{ currentSubForum.location }}</span>
+            </p>
+            <ODivider class="row-divider" />
+            <template v-for="(item, index) in currentSubForum.items" :key="item.time">
+              <div class="agenda-row">
+                <div class="row-time">
+                  <OIcon class="row-icon"><OIconTime /></OIcon>
+                  <span>{{ item.time }}</span>
+                </div>
+                <div class="row-body">
+                  <p class="row-title">{{ item.title }}</p>
+                  <div class="row-persons">
+                    <div class="person">
+                      <span class="person-name">{{ item.host.name }}</span>
+                      <span v-if="item.host.post" class="person-post">{{ item.host.post }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ODivider v-if="index < currentSubForum.items.length - 1" class="row-divider" />
+            </template>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -108,205 +126,437 @@ const renderData = computed(() => {
     margin-top: 31px;
   }
 }
-.date {
+.agenda-header {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: var(--o-r-gap-4);
   margin-top: 24px;
-  .date-item {
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #cbcbcb;
-    border-radius: 8px;
-    border: 1px solid #cbcbcb;
-    transition: all 0.3s ease-out;
-
-    & ~ div {
-      margin-left: 40px;
-    }
-    &.active {
-      color: #fff;
-      background-color: var(--o-color-primary1);
-      border: 1px solid #fff;
-    }
-    .date-day {
-      padding: 13px 17px 3px 15px;
-      line-height: 48px;
-      font-size: 48px;
-      font-weight: 700;
-      border-bottom: 1px solid #cbcbcb;
-      @media screen and (max-width: 1120px) {
-        padding: 6px 16px;
-        font-size: 32px;
-        line-height: 32px;
-      }
-    }
-    .date-month {
-      padding: 6px 0;
-      font-size: 24px;
-      font-weight: 100;
-      line-height: 24px;
-      @media screen and (max-width: 1120px) {
-        padding: 4px 0;
-        font-size: 16px;
-      }
-    }
-  }
-}
-.schedule-tabs {
-  position: relative;
-  margin-top: 24px;
-  display: flex;
-  align-items: center;
-  :deep(.el-tabs__content) {
-    overflow: visible;
-    .el-button {
-      position: absolute;
-      left: 0;
-      top: -75px;
-      z-index: 1;
-    }
-  }
-  :deep(.el-tabs__nav) {
-    float: none;
-    .el-tabs__active-bar {
-      display: none;
-    }
-    .el-tabs__item {
-      padding: 0;
-    }
-  }
-  :deep(.el-tabs__header) {
-    margin: 0;
-  }
-  :deep(.el-tabs__nav-wrap) {
-    &::after {
-      display: none;
-    }
-  }
-  .time-tabs {
-    display: inline-block;
-    cursor: pointer;
-    border: 1px solid var(--e-color-border2);
-    color: var(--e-color-text1);
-    text-align: center;
-    background: var(--e-color-bg2);
-    font-size: 14px;
-    line-height: 38px;
-    padding: 0 16px;
-    min-width: 172px;
-    @media (max-width: 1100px) {
-      line-height: 28px;
-      font-size: 12px;
-      padding: 0 12px;
-      min-width: 100px;
-    }
-  }
-
-  .is-active .time-tabs {
-    color: #fff;
-    background: var(--o-color-primary1);
-    border-color: var(--o-color-primary1);
-  }
 }
 
-.grid-item {
-  padding: var(--o-r-gap-2);
-  .grid-item-item {
-    padding: var(--o-r-gap-5) 0;
-    display: flex;
-    justify-content: center;
-    background: linear-gradient(var(--o-color-primary4-light), white);
+.forum-tabs {
+  align-self: center;
 
-    &:last-child {
-      margin-top: var(--o-r-gap-3);
-    }
+  :deep(.o-tab-head) {
+    --tab-nav-gap: 0;
+    --tab-solid-nav-gap: 0;
+    // 设计稿描边内收，12px 24px 减去 1px 边框后为 11px 23px，使页签为 114 x 54
+    --tab-solid-nav-padding: 11px 23px;
+    --tab-nav-text-size: var(--o-r-font_size-h3);
+    --tab-nav-text-height: var(--o-r-line_height-h3);
+    --tab-nav-bd-color: var(--o-color-control1);
+    --tab-nav-bd-color-hover: var(--o-color-primary1);
+    --tab-nav-bd-color-active: var(--o-color-primary1);
+    --tab-nav-bg-color: var(--o-color-white);
+    --tab-nav-bg-color-hover: var(--o-color-white);
+    --tab-nav-bg-color-active: var(--o-color-primary1);
+    --tab-nav-color: var(--o-color-control1);
+    --tab-nav-color-hover: var(--o-color-primary1);
+    --tab-nav-color-active: var(--o-color-white);
+    // 页签文字色取自 --tab-icon-color，需一并覆盖
+    --tab-icon-color: var(--o-color-control1);
   }
 
-  &:nth-child(2) {
-    border-top: 2px dashed var(--o-color-primary1-light);
-    border-right: 2px dashed var(--o-color-primary1-light);
-  }
-  &:nth-child(3) {
-    border-top: 2px dashed var(--o-color-primary1-light);
-  }
-  &:nth-child(5) {
-    border-top: 2px dashed var(--o-color-primary1-light);
-    border-right: 2px dashed var(--o-color-primary1-light);
-    display: flex;
-    flex-wrap: wrap;
-
-    .grid-item-item {
-      flex: 1 1 calc(33.33% - var(--o-r-gap-3));
-      &:not(:first-child) {
-        margin-left: var(--o-r-gap-3);
-      }
-      &:last-child {
-        margin-left: 0;
-        flex: 1;
-      }
-    }
-  }
-  &:nth-child(6) {
-    border-top: 2px dashed var(--o-color-primary1-light);
-  }
-}
-
-.time-schedule {
-  position: relative;
-  margin-top: 16px;
-  .time {
-    padding: 11px 0 16px;
-    border-bottom: 1px solid rgba(125, 50, 234, 0.25);
-    @media (max-width: 767px) {
-      padding: 0 0 3px;
-      margin-top: var(--e-spacing-h4);
-    }
-  }
-  .time-title {
-    font-size: 22px;
-    line-height: 30px;
+  // 两个页签首尾相接，需补回被组件去掉的底部边框
+  :deep(.o-tab-nav) {
+    font-size: var(--o-r-font_size-h3);
+    line-height: var(--o-r-line_height-h3);
     font-weight: 500;
-    color: var(--e-color-brand1);
-    padding: 13px 0 17px;
-    border-bottom: 2px solid var(--e-color-brand1);
-    @media (max-width: 767px) {
-      font-size: var(--e-font-size-h8);
-      line-height: var(--e-line-height-h8);
-      padding: 0 0 4px;
-    }
+    border-bottom-width: 1px;
   }
-  .time-en {
+
+  :deep(.o-tab-nav:first-child) {
+    border-radius: var(--o-radius-s) 0 0 var(--o-radius-s);
+  }
+
+  // 页签列表末尾常驻省略号节点，:last-child 会落空，两个页签固定取第二个
+  :deep(.o-tab-nav:nth-child(2)) {
+    border-radius: 0 var(--o-radius-xs) var(--o-radius-xs) 0;
+  }
+
+  :deep(.o-tab-nav-ellipsis) {
+    display: none;
+  }
+
+  :deep(.o-tab-nav-active) {
+    font-weight: 500;
+  }
+
+  // 页签内容由下方议程单独渲染，空面板不占位
+  :deep(.o-tab-content) {
+    display: none;
+  }
+}
+
+.forum-date {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  .date-cn {
+    font-size: var(--o-r-font_size-h3);
+    line-height: var(--o-r-line_height-h3);
+    font-weight: 500;
+    color: var(--o-color-primary1);
+  }
+
+  .date-en {
+    font-size: var(--o-r-font_size-h1);
+    line-height: var(--o-r-line_height-h1);
+    font-weight: 500;
+    color: var(--o-color-primary1);
+    text-align: right;
     opacity: 0.25;
-    font-size: 32px;
-    color: var(--e-color-brand1);
-    font-weight: 500;
+  }
+}
+
+// 整条浅色分割线 + 左侧 95px 高亮段
+.date-divider {
+  position: relative;
+  height: 2px;
+
+  &::before {
     position: absolute;
     top: 0;
-    right: 0;
-    @media (max-width: 767px) {
-      font-size: var(--e-font-size-h8);
+    left: 0;
+    width: 100%;
+    height: 1px;
+    content: '';
+    background-color: var(--o-color-primary1);
+    opacity: 0.2;
+  }
+
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 95px;
+    height: 2px;
+    content: '';
+    background-color: var(--o-color-primary1);
+  }
+}
+
+.agenda-period {
+  display: flex;
+  flex-direction: column;
+  gap: var(--o-r-gap-7);
+  margin-top: var(--o-r-gap-7);
+}
+
+// 时段标签：左侧品牌色向右淡出的渐变条
+.period-label {
+  display: flex;
+  box-sizing: border-box;
+  width: 184px;
+  align-items: center;
+  padding: 4px var(--o-r-gap-5);
+  font-size: var(--o-r-font_size-h4);
+  line-height: var(--o-r-line_height-h4);
+  font-weight: 500;
+  color: var(--o-color-white);
+  background-image: linear-gradient(90deg, var(--o-color-primary1) 0%, rgba(var(--o-brand-6), 0) 100%);
+  border-radius: var(--o-radius-xs);
+}
+
+.period-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--o-color-white);
+  border-radius: var(--o-radius-xs);
+
+  // 装饰蒙版：切图已内嵌设计稿 0.22 透明度，按 cover 保持比例并贴右上角裁切
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: '';
+    background: url('../img/agenda-bg-pc.png') no-repeat right top;
+    background-size: cover;
+    pointer-events: none;
+  }
+}
+
+// 相对定位使议程内容绘制在蒙版之上
+.card-list {
+  position: relative;
+  // 38px 为设计稿顶部占位画板高度，1px 为首条（不可见）分隔线
+  padding: 39px var(--o-r-gap-6) var(--o-r-gap-7);
+}
+
+.agenda-row {
+  display: flex;
+  // 与时间列加宽等量互抵：140 + 16 = 124 + 32 = 156，议题列仍起于 x=212
+  gap: var(--o-r-gap-4);
+  align-items: center;
+  padding: var(--o-r-gap-5);
+
+  .row-time {
+    display: flex;
+    flex: none;
+    gap: var(--o-r-gap-3);
+    align-items: flex-start;
+    // 站点字体栈（PingFang SC / Microsoft YaHei，无设计稿的 HarmonyHeiTi）下
+    // 11 位时间串实测 84px，原 124px 列扣除图标与间距只剩 88px，Windows 上会挤到换行
+    width: 140px;
+    white-space: nowrap;
+    font-size: var(--o-r-font_size-text1);
+    line-height: var(--o-r-line_height-text1);
+    color: var(--o-color-info1);
+
+    .row-icon {
+      font-size: var(--o-icon_size-m);
+    }
+  }
+
+  .row-body {
+    display: flex;
+    flex: 1;
+    gap: 131px; // 设计稿议题列与嘉宾列的固定间距
+    align-items: center;
+    min-width: 0;
+  }
+
+  .row-title {
+    // 1488 画板下剩余空间充足，列宽即为设计稿的 500px；窗口变窄时允许收缩换行，避免嘉宾列溢出
+    flex: 0 1 500px;
+    min-width: 0;
+    font-size: var(--o-r-font_size-text1);
+    line-height: var(--o-r-line_height-text1);
+    font-weight: 500;
+    color: var(--o-color-info1);
+
+    span {
+      display: block;
+
+      // 同一时段多条议题（如年度颁奖）之间留 12px
+      & + span {
+        margin-top: var(--o-r-gap-3);
+      }
+    }
+  }
+
+  .row-persons {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    min-width: 265px;
+
+    .person {
+      display: flex;
+      gap: var(--o-gap-2);
+      font-size: var(--o-r-font_size-text1);
+      line-height: var(--o-r-line_height-text1);
+      // 宽屏保持姓名与职务同行；窄屏改为行内流式换行
+      white-space: nowrap;
+    }
+
+    .person-name {
+      // 姓名列不固定宽度，仅与职务之间留 8px 间距；
+      // 固定宽度会让「李中华、吴家佑」这类长姓名溢出并与职务重叠
+      flex: none;
+      color: var(--o-color-info1);
+    }
+
+    .person-post {
+      color: var(--o-color-info3);
     }
   }
 }
-.type {
-  width: 160px;
-  font-size: var(--e-font-size-h6);
-  line-height: var(--e-line-height-h6);
-  background-image: linear-gradient(90deg, rgba(125, 50, 234, 1) 0%, rgba(125, 50, 234, 0) 100%);
-  padding: var(--e-spacing-h10) var(--e-spacing-h4);
-  color: #fff;
-  font-weight: 500;
-  border-radius: 4px;
-  margin-top: 40px;
-  @media (max-width: 767px) {
-    width: 128px;
-    font-size: var(--e-font-size-text);
-    line-height: var(--e-line-height-text);
-    padding: var(--e-spacing-h10) var(--e-spacing-h6);
-    margin-top: 16px;
+
+// 分论坛卡片：页签栏与正文同处一张白卡，卡片自身承担内边距
+.sub-forum-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--o-r-gap-7) var(--o-r-gap-6);
+
+  // 议题列 460px：短议题单行、长议题（医疗信创 / 政务云两条）两行，与设计稿逐行一致；
+  // 460 + 170 = 630，使嘉宾列起始 x=842，与主论坛 843 对齐
+  .row-title {
+    flex-basis: 460px;
+  }
+
+  .row-body {
+    gap: 170px;
+  }
+}
+
+// 分论坛文字型页签：22px/30px，选中态加粗变色并带 2px 下划线（组件默认即为 2px 品牌色）
+.sub-forum-tabs {
+  // 页签与正文间距：设计稿 16px + 1px 占位分割线 + 卡片 4px gap
+  margin-bottom: 21px;
+
+  // 页签栏占满卡片宽度、由组件自身的 --tab-nav-justify 居中；
+  // 若收缩为 fit-content，OTab 会把省略号宽度一并计入而误判溢出、折叠掉最后一个页签
+  :deep(.o-tab-head) {
+    --tab-nav-justify: center;
+    --tab-nav-text-size: var(--o-r-font_size-h3);
+    --tab-nav-text-height: var(--o-r-line_height-h3);
+    --tab-nav-color: var(--o-color-info1);
+    // 页签文字色取自 --tab-icon-color，需一并覆盖
+    --tab-icon-color: var(--o-color-info1);
+  }
+
+  :deep(.o-tab-nav) {
+    font-size: var(--o-r-font_size-h3);
+    line-height: var(--o-r-line_height-h3);
+  }
+
+  :deep(.o-tab-nav-active) {
+    font-weight: 500;
+  }
+
+  // 页签内容由下方正文单独渲染，空面板不占位
+  :deep(.o-tab-content) {
+    display: none;
+  }
+}
+
+.sub-forum-body {
+  display: flex;
+  flex-direction: column;
+}
+
+// 会场位置
+.sub-forum-location {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: var(--o-gap-2);
+  font-size: var(--o-r-font_size-h3);
+  line-height: var(--o-r-line_height-h3);
+  font-weight: 400;
+  color: var(--o-color-info1);
+
+  .location-icon {
+    // 设计稿地址图标为 27 x 27，比议程行的 24px 时间图标略大
+    font-size: 27px;
+  }
+}
+
+// 行分隔线去掉组件默认上下间距
+.row-divider {
+  --o-divider-gap: 0;
+  --o-divider-bd-color: var(--o-color-control1);
+}
+
+// 601–1200px 无对应设计稿，但 PC 三列固定宽合计 1052px 会溢出卡片（620px 时还会撑出横向滚动），
+// 故与手机一致改为「时间 / 议题 / 嘉宾」纵向堆叠。
+// 议题与嘉宾字号沿用 --o-r-font_size-text1，其在 <=1200px 即为设计稿的 14px/22px
+@include respond('<=pad_v') {
+  // 卡片内改为弹性列，行与分隔线之间统一 8px
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--o-gap-2);
+    padding: var(--o-gap-4);
+  }
+
+  // 分论坛正文不走 .card-list，内边距由卡片自身承担
+  .sub-forum-card {
+    padding: var(--o-gap-4);
+  }
+
+  // 正文自身补行与分隔线之间的间距：窄屏下 .agenda-row 的 padding 归零，
+  // 不补则议程行与分隔线紧贴
+  .sub-forum-body {
+    gap: var(--o-r-gap-4);
+  }
+
+  // 窄屏卡片较窄，会场信息靠左
+  .sub-forum-location {
+    justify-content: flex-start;
+  }
+
+  // 三个分论坛名称较长（12–16px 下合计 291–383px），窄屏容器只有 280–310px，
+  // 会被 .o-tab-navs-container 的 overflow 裁掉且 OTab 折叠判定不触发；
+  // 故改为等宽三列居中，字号取 12px 保证 360px 下也不溢出
+  .sub-forum-tabs {
+    // 页签自带下内边距，窄屏不再叠加 PC 的 21px
+    margin-bottom: var(--o-gap-2);
+
+    :deep(.o-tab-nav-list) {
+      width: 100%;
+    }
+
+    :deep(.o-tab-nav) {
+      flex: 1;
+      min-width: 0;
+      justify-content: center;
+      margin-right: 0;
+      font-size: var(--o-r-font_size-tip1);
+      line-height: var(--o-r-line_height-tip1);
+    }
+
+    :deep(.o-tab-nav + .o-tab-nav) {
+      margin-left: 0;
+    }
+  }
+
+  // 移动端切图 900x1431 竖幅、透明底，立方体在右上：
+  // 按卡片宽度等比缩放并贴右上角，保证整个立方体不被裁掉
+  .period-card::before {
+    background-image: url('../img/agenda-bg-mb.png');
+    background-position: right top;
+    background-size: 100% auto;
+  }
+
+  .agenda-row {
+    flex-direction: column;
+    gap: var(--o-gap-4);
+    align-items: flex-start;
+    padding: 0;
+
+    .row-time {
+      gap: var(--o-gap-1);
+      align-items: center;
+      width: auto;
+      font-size: var(--o-r-font_size-tip1);
+      line-height: var(--o-r-line_height-tip1);
+
+      .row-icon {
+        font-size: var(--o-icon_size-xs);
+      }
+    }
+
+    .row-body {
+      flex-direction: column;
+      gap: var(--o-gap-2);
+      align-items: flex-start;
+    }
+
+    .row-title {
+      // 纵向布局下需撤销 PC 的 flex-basis: 500px，否则它会变成行高
+      flex: none;
+      width: auto;
+      min-width: 0;
+
+      span + span {
+        margin-top: var(--o-gap-2);
+      }
+    }
+
+    .row-persons {
+      gap: var(--o-gap-3);
+      min-width: 0;
+
+      // 姓名与职务改为行内连排，随容器宽度自然换行
+      .person {
+        display: block;
+        white-space: normal;
+      }
+
+      .person-name {
+        display: inline;
+        margin-right: var(--o-gap-2);
+      }
+
+      .person-post {
+        display: inline;
+      }
+    }
   }
 }
 </style>
