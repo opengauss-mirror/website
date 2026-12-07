@@ -9,9 +9,12 @@ import SummitReview from './components/SummitReview.vue';
 import SummitLive from './components/SummitLive.vue';
 import SummitPartner from './components/SummitPartner.vue';
 
-import summitData from './data';
+import summitContent from '#content/summit/summit2026';
 import { useCommon } from '@/stores/common';
 import { computed, provide, onMounted } from 'vue';
+
+// 站点无 en 页面（app/en/summit/ 不存在），数据只取 zh
+const summitData = summitContent.zh;
 
 import { getUrlParams } from '@/shared/utils';
 import { oaReport } from '@opendesign-plus/plugins/analytics';

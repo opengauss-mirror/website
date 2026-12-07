@@ -20,7 +20,7 @@ const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 <template>
   <div class="summit-guests">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ guestData.titleBg }}</p>
+      <p class="title-bg">{{ guestData.title_bg }}</p>
       <p class="title">{{ guestData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>

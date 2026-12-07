@@ -9,7 +9,7 @@ import IconAddress from '~icons/app/icon-address.svg';
 
 import floorImg from '../img/floor-img.png';
 
-defineProps({
+const props = defineProps({
   agendaData: {
     type: Object,
     required: true,
@@ -20,83 +20,37 @@ defineProps({
 const commonStore = useCommon();
 const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 
-// 主论坛 / 分论坛切换
-const forumList = ['主论坛', '分论坛'];
+// 主论坛 / 分论坛切换，页签文案来自数据 agendaData.forum_list
 const tabType = ref(0);
-
-const subForumData = [
-  {
-    tabTitle: '南大通用分论坛',
-    location: '侯爵厅1',
-    items: [
-      {time:'14:00-14:05',title:'领导致辞',host:{name:'刘林超',title:'华为'}},
-      {time:'14:05-14:10',title:'南大通用领导致辞',host:{name:'张益',title:'南大通用'}},
-      {time:'14:10-14:30',title:'GBase 8c 介绍',host:{name:'王薇',title:'南大通用'}},
-      {time:'14:30-14:50',title:'基于 GBase 8c 的金融级高可用架构设计与落地经验分享',host:{name:'待定',title:'惠每科技高级工程师'}},
-      {time:'14:50-15:10',title:'高并发写入与实时查询: GBase 8c 赋能电信计费系统数字化转型',host:{name:'待定',title:'华为技术专家'}},
-      {time:'15:10-15:30',title:'医疗信创落地实战：基于 GBase 8c 的核心HIS系统迁移与高可用保障',host:{name:'待定',title:''}},
-      {time:'15:30-15:50',title:'政务云分布式数据库架构演进: GBase 8c 的多租户与高安全隔离实战',host:{name:'待定',title:'华为技术专家'}},
-    ]
-  },
-  {
-    tabTitle: '海量数据分论坛',
-    location: '侯爵厅3',
-    items: [
-      {time:'14:00-14:05',title:'领导致辞',host:{name:'熊伟',title:'华为'}},
-      {time:'14:25-14:45',title:'海量数据2026年成就回顾',host:{name:'王艺昕',title:'海量数据市场总监伙伴'}},
-      {time:'14:25-14:45',title:'多模原生，融算一体海量数据库多模多态最新能力介绍',host:{name:'黄薇',title:'海量数据产品经理'}},
-      {time:'14:45-15:05',title:'船舶制造行业案例分享',host:{name:'待定',title:'黄埔文冲'}},
-      {time:'15:05-15:25',title:'金融行业核心系统替换案例分享',host:{name:'待定',title:'中信证券/长城人寿'}},
-      {time:'15:25-15:45',title:'宣武医院核心系统升级联合方案分享',host:{name:'待定',title:'科大讯飞'}},
-      {time:'15:45-16:05',title:'新开普校园一卡通联合AI方案分享',host:{name:'待定',title:'新开普'}},
-    ]
-  },
-  {
-    tabTitle: 'AI原生分论坛',
-    location: '宴会厅1',
-    items: [
-      {time:'14:00-14:05',title:'开场致辞',host:{name:'赵章淳',title:'华为/九问部部长'}},
-      {time:'14:05-14:25',title:'【Agent】openJiuwen X openGauss协同实践',host:{name:'李中华、吴家佑',title:'华为/OpenJiuwen社区专家'}},
-      {time:'14:25-14:45',title:'【海外AI】openGauss 在海外智能 AI 与大数据场景应用实践',host:{name:'张会昌',title:'瞻言科技'}},
-      {time:'14:45-15:05',title:'【AI运维】关于智能体平台的openGauss运维的实践应用',host:{name:'杨廷琨',title:'云和恩墨/数据库资深技术专家'}},
-      {time:'15:05-15:25',title:'【边端AI】基于IntarkDB的边端侧AI应用解析',host:{name:'吕政',title:'粤港澳大湾区国家技术创新中心/嵌入式数据库产品CTO'}},
-      {time:'15:25-15:45',title:'【推理平台】新大陆基于openGauss的智能体方案实践',host:{name:'待定',title:'科大讯飞'}},
-      {time:'15:45-16:00',title:'自由研讨：Agent对数据库有哪些需求，给数据库带来哪些机遇',host:{name:'待定',title:'新开普'}},
-    ]
-  },
-]
-
-// 分论坛对应下午时段
-const subForumLabel = '下午';
 
 // 当前展示的分论坛
 const subForumIndex = ref(0);
-const currentSubForum = computed(() => subForumData[subForumIndex.value]);
+const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumIndex.value]);
 </script>
 <template>
   <div class="summit-agenda">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ agendaData.titleBg }}</p>
+      <p class="title-bg">{{ agendaData.title_bg }}</p>
       <p class="title">{{ agendaData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
     <div>
       <div class="agenda-header">
         <OTab v-model="tabType" :line="false" variant="solid" class="forum-tabs">
-          <OTabPane v-for="(item, index) in forumList" :key="item" :value="index">
+          <OTabPane v-for="(item, index) in agendaData.forum_list" :key="item" :value="index">
             <template #nav>{{ item }}</template>
           </OTabPane>
         </OTab>
         <div class="forum-date">
           <span class="date-cn">{{ agendaData.date }}</span>
-          <span class="date-en">{{ agendaData.dateEn }}</span>
+          <span class="date-en">{{ agendaData.date_latin }}</span>
         </div>
         <div class="date-divider"></div>
       </div>
 
       <!-- 主论坛议程 -->
       <template v-if="tabType === 0">
-        <div v-for="period in agendaData.mainForum" :key="period.label" class="agenda-period">
+        <div v-for="period in agendaData.main_forum" :key="period.label" class="agenda-period">
           <span class="period-label">{{ period.label }}</span>
           <div class="period-card">
             <div class="card-list">
@@ -127,11 +81,11 @@ const currentSubForum = computed(() => subForumData[subForumIndex.value]);
 
       <!-- 分论坛议程 -->
       <div v-else class="agenda-period">
-        <span class="period-label">{{ subForumLabel }}</span>
+        <span class="period-label">{{ agendaData.sub_forum.label }}</span>
         <div class="period-card sub-forum-card">
           <OTab v-model="subForumIndex" variant="text" :line="false" class="sub-forum-tabs">
-            <OTabPane v-for="(item, index) in subForumData" :key="item.tabTitle" :value="index">
-              <template #nav>{{ item.tabTitle }}</template>
+            <OTabPane v-for="(item, index) in agendaData.sub_forum.list" :key="item.tab_title" :value="index">
+              <template #nav>{{ item.tab_title }}</template>
             </OTabPane>
           </OTab>
           <div class="sub-forum-body">
@@ -151,7 +105,7 @@ const currentSubForum = computed(() => subForumData[subForumIndex.value]);
                   <div class="row-persons">
                     <div class="person">
                       <span class="person-name">{{ item.host.name }}</span>
-                      <span v-if="item.host.title" class="person-post">{{ item.host.title }}</span>
+                      <span v-if="item.host.post" class="person-post">{{ item.host.post }}</span>
                     </div>
                   </div>
                 </div>

@@ -4,11 +4,11 @@ import { EVENTS01_LINK } from '~@/data/url-config';
 
 defineProps<{
   bg: string;
-  bgPad: string;
-  bgMo: string;
-  textAlt?: string;
-  textImg?: string;
-  linkTitle?: string;
+  bg_pad: string;
+  bg_mo: string;
+  text_alt?: string;
+  text_img?: string;
+  link_title?: string;
 }>();
 
 // const reviewLive = () => {
@@ -21,12 +21,12 @@ defineProps<{
 <template>
   <div class="summit-banner">
     <img class="banner-img pc" :src="bg" alt="" />
-    <img class="banner-img pad" :src="bgPad" alt="" />
-    <img class="banner-img mo" :src="bgMo" alt="" />
+    <img class="banner-img pad" :src="bg_pad" alt="" />
+    <img class="banner-img mo" :src="bg_mo" alt="" />
     <div class="inner" data-o-theme="dark">
       <div>
-        <img v-if="textImg" class="cover" :src="textImg" :alt="textAlt ?? ''" />
-        <OButton size="large" round="pill" color="primary" variant="solid" :href="`${EVENTS01_LINK}t/bu6zim`" target="_blank">{{ linkTitle! }}</OButton>
+        <img v-if="text_img" class="cover" :src="text_img" :alt="text_alt ?? ''" />
+        <OButton size="large" round="pill" color="primary" variant="solid" :href="`${EVENTS01_LINK}t/bu6zim`" target="_blank">{{ link_title! }}</OButton>
       </div>
     </div>
   </div>
