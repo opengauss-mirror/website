@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: AI 专区共享数据
+sections:
+  banner:
+    label: 页面横幅
+    fields:
+      subtitle: { label: 副标题, type: textarea }
+  tabs:
+    label: 专区切换标签
+    fields:
+      title: 标签标题
+      name: { label: 标签标识, help: 对应页面 slug，用于高亮当前标签 }
+      href: { label: 标签链接, type: link }

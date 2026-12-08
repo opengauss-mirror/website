@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: Agent 专区
+sections:
+  ecosystem_map:
+    label: 生态全景图
+    fields:
+      title: 板块标题
+      legend_supported: 图例已支持
+      legend_coming_soon: 图例待支持
+      categories: 生态分类
+      categories[].name: 分类名称
+      categories[].items: { label: 分类条目, help: 与子分类二选一 }
+      categories[].items[].name: 条目名称
+      categories[].items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories[].items[].link: { label: 条目链接, type: link, help: 可选 }
+      categories[].children: 子分类
+      categories[].children[].name: 子分类名称
+      categories[].children[].items: 子分类条目
+      categories[].children[].items[].name: 条目名称
+      categories[].children[].items[].active: { label: 是否已支持, type: switch, help: 可选，缺省为待支持 }
+      categories[].children[].items[].link: { label: 条目链接, type: link, help: 可选 }
