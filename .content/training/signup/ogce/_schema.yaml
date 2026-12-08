@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: 高级 OGCE 报名
+locales: [zh]
+sections:
+  breadcrumb:
+    label: 面包屑
+    fields:
+      parent_text: 父级文案
+      parent_url: { label: 父级链接, type: link }
+      current_text: 当前页文案
+  banner:
+    label: 页面横幅
+    fields:
+      title: 标题
+      desc: { label: 课程简介, type: textarea }
+  entry:
+    label: 报名入口
+    fields:
+      title: 区块标题
+      desc: { label: 说明第一段, type: textarea }
+      desc2: { label: 说明第二段, type: textarea }
+      btn_text: 按钮文案
+      partners: 合作机构
+      partners[].name: 机构名称
+      partners[].course: 课程名称
+      partners[].icon_light: { label: 机构标志, type: image, help: 亮色主题 }
+      partners[].icon_dark: { label: 暗色机构标志, type: image }
+      partners[].url: { label: 报名链接, type: link }
+  course:
+    label: 课程大纲
+    fields:
+      title: 区块标题
+      guides: 章节列表
+      guides[].title: 章节标题
+      guides[].guide: { label: 章节条目, type: textarea }

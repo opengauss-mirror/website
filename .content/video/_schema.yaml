@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: 视频中心
+sections:
+  list:
+    label: 视频分类
+    fields:
+      name: 分类名称
+      tag: 分类标识
+      poster: { label: 分类封面, type: image }
+      nav_list: 锚点导航
+      nav_list[].name: 锚点名称
+      groups: 视频分组
+      groups[].name: 分组名称
+      groups[].poster: { label: 分组封面, type: image }
+      groups[].display_count: { label: 默认显示数量, type: number, help: 超出则折叠，999999 表示全部展示 }
+      groups[].videos: 视频列表
+      groups[].videos[].title: 视频标题
+      groups[].videos[].author: 作者
+      groups[].videos[].video_url: { label: 视频链接, type: link }

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3):默认开放、只声明例外。label 用简短中文名词(≤12 字),技术说明写 help。
+label: 知识进阶
+locales: [zh]
+sections:
+  title: { label: 页面标题 }
+  subhead: { label: 区块标题 }
+  type_docs_label: { label: 文档栏目标签 }
+  type_video_label: { label: 视频栏目标签 }
+  type_practice_label: { label: 实践栏目标签 }
+  modules:
+    label: 进阶步骤
+    fields:
+      name: 步骤名
+      item_list: 知识条目
+      item_list[].name: 条目标题
+      item_list[].desc: { label: 条目说明, type: textarea }
+      item_list[].docs_list: { label: 文档资料, help: 可选，无则整栏不渲染 }
+      item_list[].docs_list[].name: 链接文案
+      item_list[].docs_list[].link: { label: 链接地址, type: link }
+      item_list[].video_list: { label: 视频学习, help: 可选，无则整栏不渲染 }
+      item_list[].video_list[].name: 链接文案
+      item_list[].video_list[].link: { label: 链接地址, type: link }
+      item_list[].option_list: { label: 实践操作, help: 可选，无则整栏不渲染 }
+      item_list[].option_list[].name: 链接文案
+      item_list[].option_list[].link: { label: 链接地址, type: link }
