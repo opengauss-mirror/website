@@ -21,16 +21,16 @@ const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 </script>
 
 <template>
-  <div class="summit-partner">
+  <div class="summit-partner" data-cms="partner">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ partnerData.title_bg }}</p>
-      <p class="title">{{ partnerData.title }}</p>
+      <p class="title-bg" data-cms="partner.title_bg">{{ partnerData.title_bg }}</p>
+      <p class="title" data-cms="partner.title">{{ partnerData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
-    <div class="partner">
-      <div v-for="item in partnerData.content" :key="item.title" class="content-item">
-        <h3 class="item-title">{{ item.title }}</h3>
-        <div class="item-name">
+    <div class="partner" data-cms="partner.content">
+      <div v-for="(item, index) in partnerData.content" :key="item.title" class="content-item" :data-cms="`partner.content[${index}]`">
+        <h3 class="item-title" :data-cms="`partner.content[${index}].title`">{{ item.title }}</h3>
+        <div class="item-name" :data-cms="`partner.content[${index}].name`">
           <p class="item-name-text" v-for="itemName in item.name.split('\n')" :key="itemName">
             {{ itemName }}
           </p>

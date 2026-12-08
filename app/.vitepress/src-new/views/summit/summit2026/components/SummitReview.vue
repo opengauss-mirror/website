@@ -16,15 +16,15 @@ const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 </script>
 
 <template>
-  <div class="summit-review">
+  <div class="summit-review" data-cms="review">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ reviewData.title_bg }}</p>
-      <p class="title">{{ reviewData.title }}</p>
+      <p class="title-bg" data-cms="review.title_bg">{{ reviewData.title_bg }}</p>
+      <p class="title" data-cms="review.title">{{ reviewData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
-    <div class="link-box">
-      <p v-for="item in reviewData.list" :key="item.link">
-        <a :href="item.link" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+    <div class="link-box" data-cms="review.list">
+      <p v-for="(item, index) in reviewData.list" :key="item.link" :data-cms="`review.list[${index}]`">
+        <a :href="item.link" target="_blank" rel="noopener noreferrer" :data-cms="`review.list[${index}].title`">{{ item.title }}</a>
       </p>
     </div>
   </div>

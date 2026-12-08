@@ -28,46 +28,46 @@ const subForumIndex = ref(0);
 const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumIndex.value]);
 </script>
 <template>
-  <div class="summit-agenda">
+  <div class="summit-agenda" data-cms="agenda">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ agendaData.title_bg }}</p>
-      <p class="title">{{ agendaData.title }}</p>
+      <p class="title-bg" data-cms="agenda.title_bg">{{ agendaData.title_bg }}</p>
+      <p class="title" data-cms="agenda.title">{{ agendaData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
     <div>
       <div class="agenda-header">
         <OTab v-model="tabType" :line="false" variant="solid" class="forum-tabs">
           <OTabPane v-for="(item, index) in agendaData.forum_list" :key="item" :value="index">
-            <template #nav>{{ item }}</template>
+            <template #nav><span :data-cms="`agenda.forum_list[${index}]`">{{ item }}</span></template>
           </OTabPane>
         </OTab>
         <div class="forum-date">
-          <span class="date-cn">{{ agendaData.date }}</span>
-          <span class="date-en">{{ agendaData.date_latin }}</span>
+          <span class="date-cn" data-cms="agenda.date">{{ agendaData.date }}</span>
+          <span class="date-en" data-cms="agenda.date_latin">{{ agendaData.date_latin }}</span>
         </div>
         <div class="date-divider"></div>
       </div>
 
       <!-- 主论坛议程 -->
       <template v-if="tabType === 0">
-        <div v-for="period in agendaData.main_forum" :key="period.label" class="agenda-period">
-          <span class="period-label">{{ period.label }}</span>
+        <div v-for="(period, pIdx) in agendaData.main_forum" :key="period.label" class="agenda-period" :data-cms="`agenda.main_forum[${pIdx}]`">
+          <span class="period-label" :data-cms="`agenda.main_forum[${pIdx}].label`">{{ period.label }}</span>
           <div class="period-card">
             <div class="card-list">
               <template v-for="(session, index) in period.sessions" :key="session.time">
-                <div class="agenda-row">
+                <div class="agenda-row" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}]`">
                   <div class="row-time">
                     <OIcon class="row-icon"><OIconTime /></OIcon>
-                    <span>{{ session.time }}</span>
+                    <span :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].time`">{{ session.time }}</span>
                   </div>
                   <div class="row-body">
-                    <p class="row-title">
+                    <p class="row-title" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].title`">
                       <span v-for="line in session.title.split('\n')" :key="line">{{ line }}</span>
                     </p>
                     <div class="row-persons">
-                      <div v-for="person in session.persons" :key="person.name" class="person">
-                        <span class="person-name">{{ person.name }}</span>
-                        <span v-if="person.post" class="person-post">{{ person.post }}</span>
+                      <div v-for="(person, hIdx) in session.persons" :key="person.name" class="person" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].persons[${hIdx}]`">
+                        <span class="person-name" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].persons[${hIdx}].name`">{{ person.name }}</span>
+                        <span v-if="person.post" class="person-post" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].persons[${hIdx}].post`">{{ person.post }}</span>
                       </div>
                     </div>
                   </div>
@@ -81,31 +81,31 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 
       <!-- 分论坛议程 -->
       <div v-else class="agenda-period">
-        <span class="period-label">{{ agendaData.sub_forum.label }}</span>
+        <span class="period-label" data-cms="agenda.sub_forum.label">{{ agendaData.sub_forum.label }}</span>
         <div class="period-card sub-forum-card">
           <OTab v-model="subForumIndex" variant="text" :line="false" class="sub-forum-tabs">
             <OTabPane v-for="(item, index) in agendaData.sub_forum.list" :key="item.tab_title" :value="index">
-              <template #nav>{{ item.tab_title }}</template>
+              <template #nav><span :data-cms="`agenda.sub_forum.list[${index}].tab_title`">{{ item.tab_title }}</span></template>
             </OTabPane>
           </OTab>
           <div class="sub-forum-body">
-            <p class="sub-forum-location">
+            <p class="sub-forum-location" :data-cms="`agenda.sub_forum.list[${subForumIndex}].location`">
               <OIcon class="location-icon"><IconAddress /></OIcon>
               <span>{{ currentSubForum.location }}</span>
             </p>
             <ODivider class="row-divider" />
             <template v-for="(item, index) in currentSubForum.items" :key="item.time">
-              <div class="agenda-row">
+              <div class="agenda-row" :data-cms="`agenda.sub_forum.list[${subForumIndex}].items[${index}]`">
                 <div class="row-time">
                   <OIcon class="row-icon"><OIconTime /></OIcon>
-                  <span>{{ item.time }}</span>
+                  <span :data-cms="`agenda.sub_forum.list[${subForumIndex}].items[${index}].time`">{{ item.time }}</span>
                 </div>
                 <div class="row-body">
-                  <p class="row-title">{{ item.title }}</p>
+                  <p class="row-title" :data-cms="`agenda.sub_forum.list[${subForumIndex}].items[${index}].title`">{{ item.title }}</p>
                   <div class="row-persons">
-                    <div class="person">
-                      <span class="person-name">{{ item.host.name }}</span>
-                      <span v-if="item.host.post" class="person-post">{{ item.host.post }}</span>
+                    <div class="person" :data-cms="`agenda.sub_forum.list[${subForumIndex}].items[${index}].host`">
+                      <span class="person-name" :data-cms="`agenda.sub_forum.list[${subForumIndex}].items[${index}].host.name`">{{ item.host.name }}</span>
+                      <span v-if="item.host.post" class="person-post" :data-cms="`agenda.sub_forum.list[${subForumIndex}].items[${index}].host.post`">{{ item.host.post }}</span>
                     </div>
                   </div>
                 </div>

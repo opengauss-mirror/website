@@ -15,14 +15,14 @@ const commonStore = useCommon();
 const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 </script>
 <template>
-  <div class="summit-intro">
+  <div class="summit-intro" data-cms="intro">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ introData.title_bg }}</p>
-      <p class="title">{{ introData.title }}</p>
+      <p class="title-bg" data-cms="intro.title_bg">{{ introData.title_bg }}</p>
+      <p class="title" data-cms="intro.title">{{ introData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
-    <ul class="list">
-      <li v-for="(item, i) in introData.desc" :key="i" class="item">
+    <ul class="list" data-cms="intro.desc">
+      <li v-for="(item, i) in introData.desc" :key="i" class="item" :data-cms="`intro.desc[${i}]`">
         {{ item }}
       </li>
     </ul>
