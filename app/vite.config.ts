@@ -28,9 +28,25 @@ const isEditMode = process.env.VITE_EDIT_MODE === 'true';
 
 export default {
   build: {},
+  // 编译期折叠(SDK pitfalls #11):把 import.meta.env.VITE_EDIT_MODE 定成常量,
+  // 普通构建折叠为 'false' → Rollup DCE 掉 theme 里动态 import 的 portal-cms
+  // 整个模块图(含 #content-manifest 虚拟模块引用,主站产物零编辑器代码,C2);
+  // 编辑站构建折叠为 'true' 完整保留。缺这条时普通 build 因 #content-manifest
+  // 无人解析而失败:Rollup failed to resolve import "#content-manifest"。
+  define: {
+    'import.meta.env.VITE_EDIT_MODE': JSON.stringify(isEditMode),
+  },
   publicDir: path.resolve(__dirname, './.vitepress/public'),
   resolve: {
     alias: {
+      // 普通构建把 theme 动态 import 的 'portal-cms/vitepress' 解析到空替身:
+      // rollup 对动态 import 的解析发生在 DCE 之前,且 vitepress/vite5 的
+      // import.meta.env 整体替换使编译期折叠不可行(SDK pitfalls #11 的
+      // define 方案在本栈无效)→ 不加别名则普通 build 在
+      // "#content-manifest 无法解析"处失败。见 .vitepress/cms-editor-stub.ts。
+      ...(isEditMode
+        ? {}
+        : { 'portal-cms/vitepress': path.resolve(__dirname, './.vitepress/cms-editor-stub.ts') }),
       '@/': `${path.resolve(__dirname, './.vitepress/src')}/`,
       '~@/': `${path.resolve(__dirname, './.vitepress/src-new')}/`,
     },
