@@ -18,17 +18,17 @@ const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 </script>
 
 <template>
-  <div class="summit-guests">
+  <div class="summit-guests" data-cms="guests">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg">{{ guestData.title_bg }}</p>
-      <p class="title">{{ guestData.title }}</p>
+      <p class="title-bg" data-cms="guests.title_bg">{{ guestData.title_bg }}</p>
+      <p class="title" data-cms="guests.title">{{ guestData.title }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
-    <ul class="guest-list">
-      <li v-for="item in guestData.list" :key="item.name" class="guest-item">
-        <img class="guest-avatar" :src="item.avatar" :alt="item.name" />
-        <p class="guest-name">{{ item.name }}</p>
-        <p class="guest-post">{{ item.post }}</p>
+    <ul class="guest-list" data-cms="guests.list">
+      <li v-for="(item, index) in guestData.list" :key="item.name" class="guest-item" :data-cms="`guests.list[${index}]`">
+        <img class="guest-avatar" :src="item.avatar" :alt="item.name" :data-cms="`guests.list[${index}].avatar`" />
+        <p class="guest-name" :data-cms="`guests.list[${index}].name`">{{ item.name }}</p>
+        <p class="guest-post" :data-cms="`guests.list[${index}].post`">{{ item.post }}</p>
       </li>
     </ul>
   </div>

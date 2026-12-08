@@ -49,12 +49,13 @@ const activeMobile = ref(activeName.value);
 
 <template>
   <BannerLevel2 :background-image="Banner" :title="i18n.bigshot.title" :illustration="illustration" />
-  <AppContent>
+  <!-- 列表仅标区块级:getData 经 filter 过滤,且 PC 端 VideoCard 为多根组件(data-cms 透传会被丢弃),原始下标不可得 -->
+  <AppContent data-cms="list">
     <div class="video-pc">
       <OCard class="tag-box">
         <TagFilter label="时间">
           <OTag :type="activeIndex === 0 ? 'primary' : 'text'" checkable @click="selectTag(0)">{{ i18n.common.ALL }}</OTag>
-          <OTag v-for="item in BigShotData" :key="item.id" checkable :type="activeIndex === item.id ? 'primary' : 'text'" @click="selectTag(item.id)">
+          <OTag v-for="(item, i) in BigShotData" :key="item.id" checkable :type="activeIndex === item.id ? 'primary' : 'text'" @click="selectTag(item.id)" :data-cms="`list[${i}]`">
             {{ item.year }}
           </OTag>
         </TagFilter>

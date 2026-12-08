@@ -60,9 +60,10 @@ const pcContainer = ref<HTMLDivElement>();
 <template>
   <BannerLevel2 :background-image="Banner" :title="i18n.connect.VIDEO_TITLE" :illustration="illustration" />
   <!-- Tab -->
-  <VideoTab v-model="activeTab" :tab-data="videoConfig" />
+  <VideoTab v-model="activeTab" :tab-data="videoConfig" data-cms="list" />
   <!-- Content -->
-  <AppContent :pcTop="0">
+  <!-- 当前 tab 数据由 find 按 id 命中,根数组下标不可得 → 仅标区块级 list -->
+  <AppContent :pcTop="0" data-cms="list">
     <!-- PC端 -->
     <div class="video-pc">
       <div ref="pcContainer" class="pc">

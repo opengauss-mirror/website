@@ -1,4 +1,4 @@
-# tools
+# 支持工具（Tools）
 
 支持工具页（`/zh/tools/`）数据源。按语言拆分 `zh.yaml` / `en.yaml`，共用同一目录。
 

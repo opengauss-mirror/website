@@ -25,13 +25,13 @@ const bannerData = computed(() => ({ subtitle: i18n.value.ai.description, img: i
 <template>
   <BannerTabHeader :banner-data="bannerData" :tabs-data="aiCommonData.tabs"></BannerTabHeader>
 
-  <AppSection :title="ragData.what_is_rag.title">
+  <AppSection :title="ragData.what_is_rag.title" data-cms="ai/rag:what_is_rag">
     <div class="rag-introduce">
       {{ ragData.what_is_rag.description }}
     </div>
   </AppSection>
 
-  <AppSection :title="ragData.software_ecosystem.title">
+  <AppSection :title="ragData.software_ecosystem.title" data-cms="ai/rag:software_ecosystem">
     <ClientOnly>
       <template v-if="lePadV">
         <div class="rag-eco-phone">
@@ -43,9 +43,9 @@ const bannerData = computed(() => ({ subtitle: i18n.value.ai.description, img: i
     </ClientOnly>
   </AppSection>
 
-  <AppSection :title="ragData.use_cases.title">
+  <AppSection :title="ragData.use_cases.title" data-cms="ai/rag:use_cases">
     <div class="rag-cases-wrapper">
-      <a v-for="rag in ragData.use_cases.cases" :key="rag.label" class="rag-case-item" :href="rag.href" target="_blank" rel="noopener noreferrer">
+      <a v-for="(rag, i) in ragData.use_cases.cases" :key="rag.label" class="rag-case-item" :href="rag.href" target="_blank" rel="noopener noreferrer" :data-cms="`ai/rag:use_cases.cases[${i}]`">
         {{ rag.label }}
       </a>
     </div>

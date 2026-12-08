@@ -44,7 +44,7 @@ const categoryLayout = (id: string): number | undefined => categoryLayouts[id];
 <template>
   <BannerTabHeader :banner-data="bannerData" :tabs-data="aiCommonData.tabs"></BannerTabHeader>
 
-  <AppSection :title="agentData.ecosystem_map.title">
+  <AppSection :title="agentData.ecosystem_map.title" data-cms="ecosystem_map">
     <OCard>
       <div class="legend">
         <span class="legend-item">
@@ -56,11 +56,11 @@ const categoryLayout = (id: string): number | undefined => categoryLayouts[id];
           {{ agentData.ecosystem_map.legend_coming_soon }}
         </span>
       </div>
-      <section v-for="item in agentData.ecosystem_map.categories" :key="item.id" class="graph-section">
+      <section v-for="(item, i) in agentData.ecosystem_map.categories" :key="item.id" class="graph-section" :data-cms="`ecosystem_map.categories[${i}]`">
         <header class="section-category">{{ item.name }}</header>
         <ComponentsGrid v-if="item.items" :cols="categoryLayout(item.id)" :data="item.items!"></ComponentsGrid>
         <div v-else-if="item.children" style="width: 100%">
-          <div v-for="child in item.children" :key="child.id" class="child-items">
+          <div v-for="(child, c) in item.children" :key="child.id" class="child-items" :data-cms="`ecosystem_map.categories[${i}].children[${c}]`">
             <p class="child-item-title">{{ child.name }}</p>
             <ComponentsGrid :data="child.items!"></ComponentsGrid>
           </div>

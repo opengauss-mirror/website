@@ -30,23 +30,23 @@ const handleChange = (val: any) => {
 </script>
 <template>
   <div class="finance">
-    <section class="section">
+    <section class="section" data-cms="version">
       <h2 v-for="item in financial.version.title.split('：')" :key="item" class="section-title">
         {{ item }}
       </h2>
 
       <div class="section-content">
-        <p v-for="item in financial.version.descs" :key="item" class="section-desc">
+        <p v-for="(item, i) in financial.version.descs" :key="item" class="section-desc" :data-cms="`version.descs[${i}]`">
           {{ item }}
         </p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-cms="advantages">
       <h2 class="section-title">{{ financial.advantages.title }}</h2>
 
       <ul class="advantages">
-        <li v-for="item in financial.advantages.lists" :key="item.feature" class="advantage-item">
+        <li v-for="(item, i) in financial.advantages.lists" :key="item.feature" class="advantage-item" :data-cms="`advantages.lists[${i}]`">
           <img :src="isLight ? item.img_light : item.img_dark" alt="" />
           <p class="feature">{{ item.feature }}</p>
           <p class="feature-desc">{{ item.desc }}</p>
@@ -54,10 +54,10 @@ const handleChange = (val: any) => {
       </ul>
     </section>
 
-    <section class="section">
+    <section class="section" data-cms="technologies">
       <h2 class="section-title">{{ financial.technologies.title }}</h2>
 
-      <el-collapse v-for="(item, index) in financial.technologies.tab_lists" :key="item.title" v-model="activeNames" @change="handleChange">
+      <el-collapse v-for="(item, index) in financial.technologies.tab_lists" :key="item.title" v-model="activeNames" @change="handleChange" :data-cms="`technologies.tab_lists[${index}]`">
         <el-collapse-item v-if="index === 0" :title="item.title" :name="index + ''">
           <div class="tab-content">
             <p v-for="child in item.desc_lists" :key="child">{{ child }}</p>
@@ -89,7 +89,7 @@ const handleChange = (val: any) => {
       </el-collapse>
     </section>
 
-    <section class="section">
+    <section class="section" data-cms="cases">
       <h2 class="section-title">{{ financial.cases.title }}</h2>
 
       <div class="card-box">
@@ -131,7 +131,7 @@ const handleChange = (val: any) => {
       </OButton>
     </section>
 
-    <section class="section">
+    <section class="section" data-cms="interaction">
       <h2 class="section-title">{{ financial.interaction.title }}</h2>
 
       <div class="interaction-card">
@@ -146,7 +146,7 @@ const handleChange = (val: any) => {
       </div>
     </section>
 
-    <section class="section-1">
+    <section class="section-1" data-cms="download">
       <h2 class="section-title">{{ financial.download.title }}</h2>
 
       <div class="version-download">

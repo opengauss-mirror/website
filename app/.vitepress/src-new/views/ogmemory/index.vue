@@ -17,10 +17,10 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
   <BannerLevel2 :title="data.banner.title" :subtitle="data.banner.subtitle" :background-image="data.banner.background" class="ogmemory-banner" />
 
   <AppSection :title="data.quickstart.title">
-    <div class="quickstart-grid">
-      <div v-for="card in data.quickstart.cards" :key="card.title" class="quickstart-item">
+    <div class="quickstart-grid" data-cms="quickstart.cards">
+      <div v-for="(card, index) in data.quickstart.cards" :key="card.title" class="quickstart-item" :data-cms="`quickstart.cards[${index}]`">
         <div class="quickstart-header">
-          <h3 class="quickstart-title">{{ card.title }}</h3>
+          <h3 class="quickstart-title" :data-cms="`quickstart.cards[${index}].title`">{{ card.title }}</h3>
           <OButton
             color="primary"
             round="pill"
@@ -28,19 +28,20 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
             :href="docsUrl(card.href)"
             target="_blank"
             rel="noopener noreferrer"
+            :data-cms="`quickstart.cards[${index}].btn_text`"
             >{{ card.btn_text }}</OButton
           >
         </div>
         <div class="quickstart-body">
-          <div v-if="card.code" :class="{ 'code-example': card.code_example }">
+          <div v-if="card.code" :class="{ 'code-example': card.code_example }" :data-cms="`quickstart.cards[${index}].code`">
             <pre><code>{{ card.code }}</code></pre>
           </div>
           <template v-if="card.desc">
-            <p class="best-practice-title">{{ card.desc }}</p>
-            <ul class="list-container">
-              <li v-for="api in card.apis" :key="api.endpoint" class="list-item">
-                <span>{{ api.endpoint }}</span>
-                <span>{{ api.desc }}</span>
+            <p class="best-practice-title" :data-cms="`quickstart.cards[${index}].desc`">{{ card.desc }}</p>
+            <ul class="list-container" :data-cms="`quickstart.cards[${index}].apis`">
+              <li v-for="(api, apiIdx) in card.apis" :key="api.endpoint" class="list-item" :data-cms="`quickstart.cards[${index}].apis[${apiIdx}]`">
+                <span :data-cms="`quickstart.cards[${index}].apis[${apiIdx}].endpoint`">{{ api.endpoint }}</span>
+                <span :data-cms="`quickstart.cards[${index}].apis[${apiIdx}].desc`">{{ api.desc }}</span>
               </li>
             </ul>
           </template>
@@ -51,12 +52,12 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
 
   <AppSection :title="data.design.title" :footer="data.design.footer_text" :footer-href="docsUrl(data.design.footer_href)">
     <div class="design-content">
-      <div class="design-content-main">
+      <div class="design-content-main" data-cms="design.list">
         <template v-for="(item, index) in data.design.list" :key="item.title">
-          <div class="design-content-main-item">
-            <OIcon class="design-item-icon"><component :is="createSvgIcon(item.icon)" /></OIcon>
-            <p class="design-item-title">{{ item.title }}</p>
-            <p class="design-item-desc">{{ item.desc }}</p>
+          <div class="design-content-main-item" :data-cms="`design.list[${index}]`">
+            <OIcon class="design-item-icon" :data-cms="`design.list[${index}].icon`"><component :is="createSvgIcon(item.icon)" /></OIcon>
+            <p class="design-item-title" :data-cms="`design.list[${index}].title`">{{ item.title }}</p>
+            <p class="design-item-desc" :data-cms="`design.list[${index}].desc`">{{ item.desc }}</p>
           </div>
           <ODivider style="height: unset; align-self: stretch" v-if="index < data.design.list.length - 1" direction="v" />
         </template>
@@ -65,10 +66,10 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
   </AppSection>
 
   <AppSection :title="data.case.title">
-    <div class="typical-case">
-      <p class="typical-case-title">{{ data.case.card_title }}</p>
-      <p class="typical-case-desc">{{ data.case.desc }}</p>
-      <OLink class="typical-case-link" :href="docsUrl(data.case.href)" target="_blank">
+    <div class="typical-case" data-cms="case">
+      <p class="typical-case-title" data-cms="case.card_title">{{ data.case.card_title }}</p>
+      <p class="typical-case-desc" data-cms="case.desc">{{ data.case.desc }}</p>
+      <OLink class="typical-case-link" :href="docsUrl(data.case.href)" target="_blank" data-cms="case.link_text">
         {{ data.case.link_text }}
         <template #suffix>
           <OIcon><OIconChevronRight /> </OIcon>
@@ -78,10 +79,10 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
   </AppSection>
 
   <AppSection :title="data.faq.title">
-    <ol class="ogmemory-faq list-container">
-      <li v-for="item in data.faq.list" :key="item.question" class="list-item">
-        <p class="faq-question">{{ item.question }}</p>
-        <p class="faq-answer">{{ item.answer }}</p>
+    <ol class="ogmemory-faq list-container" data-cms="faq.list">
+      <li v-for="(item, index) in data.faq.list" :key="item.question" class="list-item" :data-cms="`faq.list[${index}]`">
+        <p class="faq-question" :data-cms="`faq.list[${index}].question`">{{ item.question }}</p>
+        <p class="faq-answer" :data-cms="`faq.list[${index}].answer`">{{ item.answer }}</p>
       </li>
     </ol>
   </AppSection>

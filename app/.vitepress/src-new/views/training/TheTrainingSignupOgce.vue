@@ -17,17 +17,17 @@ const data = ogceContent.zh;
   <div style="display: flow-root">
     <!-- 页头：面包屑 + 标题横幅 -->
     <AppSection class="first-section">
-      <OBreadcrumb v-show="gtPhone">
+      <OBreadcrumb v-show="gtPhone" data-cms="breadcrumb">
         <OBreadcrumbItem :href="data.breadcrumb.parent_url">{{ data.breadcrumb.parent_text }}</OBreadcrumbItem>
         <OBreadcrumbItem>{{ data.breadcrumb.current_text }}</OBreadcrumbItem>
       </OBreadcrumb>
-      <div class="title-banner">
+      <div class="title-banner" data-cms="banner">
         <h1 class="title">{{ data.banner.title }}</h1>
         <p class="desc">{{ data.banner.desc }}</p>
       </div>
     </AppSection>
 
-    <AppSection class="signup-entry">
+    <AppSection class="signup-entry" data-cms="entry">
       <OCard>
         <template #header>
           <h2 class="entry-title">{{ data.entry.title }}</h2>
@@ -37,7 +37,7 @@ const data = ogceContent.zh;
           {{ data.entry.desc2 }}
         </p>
         <ul>
-          <li v-for="item in data.entry.partners" :key="item.url" class="entry-list-item">
+          <li v-for="(item, i) in data.entry.partners" :key="item.url" class="entry-list-item" :data-cms="`entry.partners[${i}]`">
             <div class="entry-list-item-wrapper">
               <div class="img-container">
                 <img :src="isDark ? item.icon_dark : item.icon_light" :alt="item.name" />
@@ -55,14 +55,14 @@ const data = ogceContent.zh;
       </OCard>
     </AppSection>
 
-    <AppSection>
+    <AppSection data-cms="course">
       <OCard class="course-guide">
         <template #header>
           <h2 class="guide-title">{{ data.course.title }}</h2>
         </template>
 
         <OCollapse>
-          <OCollapseItem v-for="(item, index) in data.course.guides" :value="item.title" :key="item.title">
+          <OCollapseItem v-for="(item, index) in data.course.guides" :value="item.title" :key="item.title" :data-cms="`course.guides[${index}]`">
             <template #title>{{ index + 1 }}、 {{ item.title }}</template>
             <ul>
               <li v-for="subItem in item.guide" :key="subItem">

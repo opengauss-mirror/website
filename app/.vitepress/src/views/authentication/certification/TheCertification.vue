@@ -74,23 +74,24 @@ onMounted(() => {
 });
 </script>
 <template>
-  <BannerLevel2 :background-image="certData.banner.background" :title="certData.banner.title" :illustration="certData.banner.illustration" />
+  <BannerLevel2 :background-image="certData.banner.background" :title="certData.banner.title" :illustration="certData.banner.illustration" data-cms="banner" />
   <AppContent :mobile-top="16">
     <div class="o-search">
-      <OSearch v-model="searchContent" clearable :placeholder="certData.search_placeholder" @change="changeSearchVal"></OSearch>
+      <OSearch v-model="searchContent" clearable :placeholder="certData.search_placeholder" @change="changeSearchVal" data-cms="search_placeholder"></OSearch>
     </div>
-    <OTable class="pc-list" :data="randerData" style="width: 100%">
+    <!-- certifications 经排序、分页 slice,且表格行由 :data 渲染(无行元素),原始下标不可得 → 仅标区块级 -->
+    <OTable class="pc-list" :data="randerData" style="width: 100%" data-cms="certifications">
       <OTableColumn width="300" :label="certData.table_headers.pro" prop="pro" show-overflow-tooltip></OTableColumn>
       <OTableColumn :label="certData.table_headers.name" prop="name" show-overflow-tooltip></OTableColumn>
       <OTableColumn width="300" :label="certData.table_headers.version" prop="version"></OTableColumn>
       <OTableColumn width="180" :label="certData.table_headers.award" prop="award"></OTableColumn>
       <el-table-column :label="certData.table_headers.certificate" width="200">
         <template #default="scope">
-          <a :href="scope.row.certificate" download target="_blank" rel="noopener noreferrer">{{ certData.certify }}</a>
+          <a :href="scope.row.certificate" download target="_blank" rel="noopener noreferrer" data-cms="certify">{{ certData.certify }}</a>
         </template>
       </el-table-column>
     </OTable>
-    <ul class="mobile-list">
+    <ul class="mobile-list" data-cms="certifications">
       <li v-for="(item, index) in tableData" :key="index" class="item">
         <ul>
           <li>
@@ -107,7 +108,7 @@ onMounted(() => {
           </li>
           <li>
             <span>{{ certData.table_headers.certificate }}:</span>
-            <a :href="item.certificate" rel="noopener noreferrer">{{ certData.certify }}</a>
+            <a :href="item.certificate" rel="noopener noreferrer" data-cms="certify">{{ certData.certify }}</a>
           </li>
           <li></li>
         </ul>
@@ -130,7 +131,7 @@ onMounted(() => {
       </OPagination>
       <AppPaginationMo :current-page="currentPage" :total-page="totalPage" @turn-page="changeCurrentMb" @jump-page="jumpPageMb" />
     </ClientOnly>
-    <p class="introduce">
+    <p class="introduce" data-cms="introduce">
       {{ certData.introduce.text
       }}<a :href="certData.introduce.link_href" target="_blank" rel="noopener noreferrer">{{ certData.introduce.link_text }}</a>
     </p>

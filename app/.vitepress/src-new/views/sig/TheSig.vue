@@ -51,7 +51,7 @@ const list = computed(() => {
   <TheSigIntro />
   <TheSigDesc />
   <OPlusConfigProvider :locale="lang">
-    <AppSection title="openGauss SIGs">
+    <AppSection title="openGauss SIGs" data-cms="list">
       <OSigList :sigList="list" :searchFn="sigSearch" @to-sig-detail="toSigDetail" />
     </AppSection>
   </OPlusConfigProvider>

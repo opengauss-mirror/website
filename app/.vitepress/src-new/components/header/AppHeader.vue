@@ -146,18 +146,18 @@ defineExpose({
 </script>
 
 <template>
-  <OHeaderMobile v-if="lePadV" ref="headerMobileRef" :active-index="activeIndex" :is-simple-header="isSimpleHeader" :header-title="headerTitle" :logo="logo" :nav-data="navData" @go-back="goBack">
+  <OHeaderMobile v-if="lePadV" ref="headerMobileRef" :active-index="activeIndex" :is-simple-header="isSimpleHeader" :header-title="headerTitle" :logo="logo" :nav-data="navData" data-cms="header:nav" @go-back="goBack">
     <template #toolbar>
       <HeaderTools />
     </template>
     <template #tool>
       <!-- 语言 -->
-      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="mobile" @change="changeLanguage" />
+      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="mobile" @change="changeLanguage" :data-cms="lang === 'zh' ? 'header:lang_options' : undefined" />
       <!-- 皮肤 -->
       <OHeaderTheme type="mobile" :theme="commonStore.theme" @change="changeTheme" />
     </template>
   </OHeaderMobile>
-  <OHeader v-else ref="headerRef" community="openGauss" :logo="logo" :nav-data="navData" :active-index="activeIndex" @go-home="goHome">
+  <OHeader v-else ref="headerRef" community="openGauss" :logo="logo" :nav-data="navData" :active-index="activeIndex" @go-home="goHome" data-cms="header:nav">
     <template #toolbar>
       <HeaderTools />
     </template>

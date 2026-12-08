@@ -25,19 +25,19 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
 </script>
 
 <template>
-  <AppContent>
+  <AppContent data-cms="member:member_list_old">
     <AppHiddenPageTitle />
     <div class="breadcrumb">
-      <a class="last-page" :href="`/${lang}/member/`" rel="noopener noreferrer">
+      <a class="last-page" :href="`/${lang}/member/`" rel="noopener noreferrer" data-cms="member:page_title">
         {{ memberData.page_title }}
       </a>
       <span class="separtor"
         ><o-icon><icon-chevron></icon-chevron></o-icon
       ></span>
-      <p class="current-page">{{ memberData.board_text }}</p>
+      <p class="current-page" data-cms="member:board_text">{{ memberData.board_text }}</p>
     </div>
     <OCollapse v-model="activeMobileIndex" class="member-mobile" accordion @change="handleChangeActiveMobile">
-      <OCollapseItem v-for="(item, index) in memberData.member_list_old" :key="item.id" :name="index" class="member-panel">
+      <OCollapseItem v-for="(item, index) in memberData.member_list_old" :key="item.id" :name="index" class="member-panel" :data-cms="`member:member_list_old[${index}]`">
         <template #title>
           <div class="member-mobile-title">
             {{ item.name }}
@@ -47,12 +47,12 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
           <ul class="member-info lable-name">
             <li>
               <IconHome />
-              <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
+              <a :href="item.git_path" target="_blank" rel="noopener noreferrer" data-cms="member:git_text">{{ memberData.git_text }}</a>
             </li>
             <li><IconUser />{{ item.name_text }}</li>
           </ul>
           <ul v-if="item.list.length > 0" class="member-list">
-            <li v-for="(user, i) in item.list" :key="i">
+            <li v-for="(user, i) in item.list" :key="i" :data-cms="`member:member_list_old[${index}].list[${i}]`">
               <img class="avatar" :src="user.img" :alt="user.name" />
               <p class="m-name lable-name">{{ user.name }}</p>
               <p class="m-title">{{ user.title }}</p>
@@ -69,7 +69,7 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
         </div>
       </OCollapseItem>
     </OCollapse>
-    <div v-for="item in memberData.member_list_old" :key="item.id" class="member-panel member-pc">
+    <div v-for="(item, gi) in memberData.member_list_old" :key="item.id" class="member-panel member-pc" :data-cms="`member:member_list_old[${gi}]`">
       <h2 :id="item.id" class="member-title">
         {{ item.name }}
       </h2>
@@ -77,12 +77,12 @@ const handleChangeActiveMobile = (activeNames: number | '') => {
         <ul class="member-info">
           <li>
             <IconHome />
-            <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
+            <a :href="item.git_path" target="_blank" rel="noopener noreferrer" data-cms="member:git_text">{{ memberData.git_text }}</a>
           </li>
           <li><IconUser />{{ item.name_text }}</li>
         </ul>
         <ul v-if="item.list.length > 0" class="member-list">
-          <li v-for="(user, i) in item.list" :key="i">
+          <li v-for="(user, i) in item.list" :key="i" :data-cms="`member:member_list_old[${gi}].list[${i}]`">
             <img class="avatar" :src="user.img" :alt="user.name" />
             <p class="m-name" :title="user.name">{{ user.name }}</p>
             <p class="m-title">{{ user.title }}</p>

@@ -70,17 +70,17 @@ const handleChangeActiveMobile = (activeNames: any) => {
 </script>
 
 <template>
-  <BannerLevel2 :background-image="banner" :title="memberData.page_title" :illustration="illustration" />
+  <BannerLevel2 :background-image="banner" :title="memberData.page_title" :illustration="illustration" data-cms="page_title" />
 
   <div id="tab" class="tab-box">
     <OTabs v-model="tabShow" @tab-click="selectTab">
       <OTabPane v-for="(item, index) in memberData.member_list" :key="item.name" :label="item.name" :name="index"></OTabPane>
     </OTabs>
   </div>
-  <AppContent>
+  <AppContent data-cms="member_list">
     <!-- 手机端 -->
     <OCollapse v-model="activeMobile" class="member-mobile" accordion @change="handleChangeActiveMobile">
-      <OCollapseItem v-for="(item, index) in memberData.member_list" :key="item.id" :name="index" class="member-panel">
+      <OCollapseItem v-for="(item, index) in memberData.member_list" :key="item.id" :name="index" class="member-panel" :data-cms="`member_list[${index}]`">
         <template #title>
           <div class="member-mobile-title">
             {{ item.name }}
@@ -91,9 +91,9 @@ const handleChangeActiveMobile = (activeNames: any) => {
             <ul class="member-info lable-name">
               <li v-if="item.git_path">
                 <IconHome />
-                <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
+                <a :href="item.git_path" target="_blank" rel="noopener noreferrer" data-cms="git_text">{{ memberData.git_text }}</a>
               </li>
-              <li v-if="item.email">
+              <li v-if="item.email" data-cms="email_text">
                 <IconMail />
                 {{ memberData.email_text }}
                 <a class="lable-name" :href="'mailto:' + item.email">{{ item.email }}</a>
@@ -101,7 +101,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
               <li v-if="item.name_text"><IconUser />{{ item.name_text }}</li>
             </ul>
             <ul v-if="item.list && item.list.length" class="member-list">
-              <li v-for="(user, i) in item.list" :key="i">
+              <li v-for="(user, i) in item.list" :key="i" :data-cms="`member_list[${index}].list[${i}]`">
                 <img class="avatar" :src="user.img" :alt="user.name" />
                 <p class="m-name lable-name">
                   {{ user.name }}
@@ -117,7 +117,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
                 </p>
               </li>
             </ul>
-            <div v-if="item.id === 'board'" class="board-view">
+            <div v-if="item.id === 'board'" class="board-view" data-cms="view_board">
               <a :href="`/${lang}/member/detail/`" target="_blank" rel="noopener noreferrer">
                 <OButton animation type="text" class="case-more-item">
                   {{ memberData.view_board }}
@@ -129,7 +129,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
             </div>
           </template>
           <template v-else>
-            <div v-for="subitem in item.children" :key="subitem.id" class="member-subitem">
+            <div v-for="(subitem, ci) in item.children" :key="subitem.id" class="member-subitem" :data-cms="`member_list[${index}].children[${ci}]`">
               <template v-if="!subitem.other">
                 <h2 :id="subitem.id" class="sub-title">
                   {{ subitem.name }}
@@ -137,17 +137,17 @@ const handleChangeActiveMobile = (activeNames: any) => {
                 <ul class="member-info lable-name7">
                   <li>
                     <IconHome />
-                    <a :href="subitem.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
+                    <a :href="subitem.git_path" target="_blank" rel="noopener noreferrer" data-cms="git_text">{{ memberData.git_text }}</a>
                   </li>
-                  <li>
+                  <li data-cms="email_text">
                     <IconMail />
                     {{ memberData.email_text }}
                     <a :href="'mailto:' + subitem.email">{{ subitem.email }}</a>
                   </li>
-                  <li><IconUser />{{ memberData.namel_text }}</li>
+                  <li data-cms="namel_text"><IconUser />{{ memberData.namel_text }}</li>
                 </ul>
                 <ul v-if="subitem.list && subitem.list.length" class="member-list lable-name8">
-                  <li v-for="(user, i) in subitem.list" :key="i">
+                  <li v-for="(user, i) in subitem.list" :key="i" :data-cms="`member_list[${index}].children[${ci}].list[${i}]`">
                     <img class="avatar" :src="user.img" :alt="user.name" />
                     <p class="m-name lable-name9">{{ user.name }}</p>
                     <p class="m-title" :title="user.title">{{ user.title }}</p>
@@ -173,7 +173,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
         </div>
       </OCollapseItem>
     </OCollapse>
-    <div v-for="item in memberData.member_list" :key="item.id" class="member-panel member-pc">
+    <div v-for="(item, gi) in memberData.member_list" :key="item.id" class="member-panel member-pc" :data-cms="`member_list[${gi}]`">
       <template v-if="!item.children">
         <h2 :id="item.id" :ref="navTitle" class="member-title">
           {{ item.name }}
@@ -182,15 +182,16 @@ const handleChangeActiveMobile = (activeNames: any) => {
           <ul class="member-info">
             <li v-if="item.git_path">
               <IconHome />
-              <a :href="item.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
+              <a :href="item.git_path" target="_blank" rel="noopener noreferrer" data-cms="git_text">{{ memberData.git_text }}</a>
             </li>
-            <li v-if="item.email">
+            <li v-if="item.email" data-cms="email_text">
               <IconMail />
               {{ memberData.email_text }}
               <a :href="'mailto:' + item.email">{{ item.email }}</a>
             </li>
             <li v-if="item.name_text"><IconUser />{{ item.name_text }}</li>
           </ul>
+          <!-- 顾问委员会成员列表经 slice 拆成两行(原始下标丢失),列表项不标,仅保留外层标注 -->
           <template v-if="item.id === 'counselor'">
             <ul v-if="item.list && item.list.length > 0" class="member-list">
               <li v-for="(user, i) in item.list.slice(0, 2)" :key="i">
@@ -227,7 +228,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
           </template>
           <template v-else>
             <ul v-if="item.list && item.list.length > 0" class="member-list">
-              <li v-for="(user, i) in item.list" :key="i">
+              <li v-for="(user, i) in item.list" :key="i" :data-cms="`member_list[${gi}].list[${i}]`">
                 <img class="avatar" :src="user.img" :alt="user.name" />
                 <p class="m-name" :title="user.name">{{ user.name }}</p>
                 <p class="m-title" :title="user.title">{{ user.title }}</p>
@@ -244,7 +245,7 @@ const handleChangeActiveMobile = (activeNames: any) => {
             </ul>
           </template>
 
-          <div v-if="item.id === 'board'" class="board-view">
+          <div v-if="item.id === 'board'" class="board-view" data-cms="view_board">
             <a :href="`/${lang}/member/detail/`" target="_blank" rel="noopener noreferrer">
               <OButton animation type="text" class="case-more-item">
                 {{ memberData.view_board }}
@@ -261,23 +262,23 @@ const handleChangeActiveMobile = (activeNames: any) => {
           {{ item.name }}
         </h2>
         <div class="gap">
-          <div v-for="subitem in item.children" :key="subitem.id" class="member-panel-content">
+          <div v-for="(subitem, ci) in item.children" :key="subitem.id" class="member-panel-content" :data-cms="`member_list[${gi}].children[${ci}]`">
             <template v-if="!subitem.other">
               <h2 :id="subitem.id" class="sub-title">{{ subitem.name }}</h2>
               <ul class="member-info">
                 <li>
                   <IconHome />
-                  <a :href="subitem.git_path" target="_blank" rel="noopener noreferrer">{{ memberData.git_text }}</a>
+                  <a :href="subitem.git_path" target="_blank" rel="noopener noreferrer" data-cms="git_text">{{ memberData.git_text }}</a>
                 </li>
-                <li>
+                <li data-cms="email_text">
                   <IconMail />
                   {{ memberData.email_text }}
                   <a :href="'mailto:' + subitem.email">{{ subitem.email }}</a>
                 </li>
-                <li><IconUser />{{ memberData.namel_text }}</li>
+                <li data-cms="namel_text"><IconUser />{{ memberData.namel_text }}</li>
               </ul>
               <ul v-if="subitem.list && subitem.list.length" class="member-list">
-                <li v-for="(user, i) in subitem.list" :key="i">
+                <li v-for="(user, i) in subitem.list" :key="i" :data-cms="`member_list[${gi}].children[${ci}].list[${i}]`">
                   <img class="avatar" :src="user.img" :alt="user.name" />
                   <p class="m-name" :title="user.name">{{ user.name }}</p>
                   <p class="m-title" :title="user.title">{{ user.title }}</p>

@@ -58,7 +58,7 @@ const onChange = (option: string) => {
           </h3>
           <ORadioGroup direction="v" v-model="activeTab" @change="onChange">
             <ORadio
-              v-for="option in DownloadConfig"
+              v-for="(option, i) in DownloadConfig"
               :key="option.name"
               :value="option.name"
               v-analytics="{
@@ -70,6 +70,7 @@ const onChange = (option: string) => {
                   target: 'openGauss' + option.name,
                 },
               }"
+              :data-cms="`download:versions[${i}]`"
             >
               openGauss {{ option.name }}
             </ORadio>
@@ -77,7 +78,7 @@ const onChange = (option: string) => {
         </template>
         <OSelect v-else size="large" v-model="activeTab" @change="onChange">
           <OOption
-            v-for="item in DownloadConfig"
+            v-for="(item, i) in DownloadConfig"
             :key="item.name"
             :value="item.name"
             :label="item.name"
@@ -90,6 +91,7 @@ const onChange = (option: string) => {
                 target: 'openGauss' + item.name,
               },
             }"
+            :data-cms="`download:versions[${i}]`"
           >
             openGauss {{ item.name }}
           </OOption>

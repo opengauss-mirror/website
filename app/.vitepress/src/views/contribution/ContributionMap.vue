@@ -25,7 +25,7 @@ const isZh = computed(() => (lang.value === 'zh' ? true : false));
 const linkList = computed(() => (isZh.value ? contributionContent.zh : contributionContent.en).link_list);
 </script>
 <template>
-  <div class="contribution-map">
+  <div class="contribution-map" data-cms="link_list">
     <div class="contribution-map-img-wrapper" v-if="gtPhone">
       <img v-show="!isDark" :src="isZh ? contributionMap_light_zh : contributionMap_light_en" alt="contribution map" />
       <img v-show="isDark" :src="isZh ? contributionMap_dark_zh : contributionMap_dark_en" alt="contribution map" />
@@ -38,19 +38,21 @@ const linkList = computed(() => (isZh.value ? contributionContent.zh : contribut
         :href="item.url"
         :target="item.blank ? '_blank' : undefined"
         :rel="item.blank ? 'noopener noreferrer' : undefined"
+        :data-cms="`link_list[${index}]`"
       ></a>
     </div>
     <div v-else class="contribution-map-mobile-img-wrapper">
       <img v-show="!isDark" :src="isZh ? contributionMap_light_zh_mb : contributionMap_light_en_mb" alt="contribution map" />
       <img v-show="isDark" :src="isZh ? contributionMap_dark_zh_mb : contributionMap_dark_en_mb" alt="contribution map" />
       <a
-        v-for="item in linkList"
+        v-for="(item, i) in linkList"
         :key="item.url"
         :class="isZh ? 'mobile-link' : 'mobile-link en'"
         :title="item.alt"
         :href="item.url"
         :target="item.blank ? '_blank' : undefined"
         :rel="item.blank ? 'noopener noreferrer' : undefined"
+        :data-cms="`link_list[${i}]`"
       ></a>
     </div>
   </div>

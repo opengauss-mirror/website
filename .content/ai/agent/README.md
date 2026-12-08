@@ -1,4 +1,4 @@
-# Agent 专区 / Agent Zone
+# 智能体专区（Agent Zone）
 
 本目录存放 `/zh/ai/agent/` 和 `/en/ai/agent/` 页面的数据源，由 `OPlusYamlContentVitePlugin` 自动接入 Vite 资源管线。banner / tabs 等专区共享数据见 `../common/`。
 

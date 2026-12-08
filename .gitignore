@@ -151,3 +151,5 @@ rules/seo-geo/
 .agents/skills/img-alt-fix/
 .agents/skills/internal-link-analyzer/
 .agents/skills/llms-txt-deploy/
+
+.idea

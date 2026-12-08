@@ -38,7 +38,8 @@ const swiperTheme = computed<'light' | 'dark'>(() => (theme.value === 'dark' ? '
 </script>
 
 <template>
-  <AppSection class="home-partner" :title="t('home.partners.title')" :full="true">
+  <!-- organization 被重新分桶成行(丢失原始下标),仅标区块级 -->
+  <AppSection class="home-partner" :title="t('home.partners.title')" :full="true" data-cms="organization">
     <OPlusConfigProvider :theme="swiperTheme">
       <OLogoSwiper class="partner-swiper">
         <OLogoSwiperItems

@@ -72,12 +72,13 @@ onMounted(() => {
 });
 </script>
 <template>
-  <BannerLevel2 :background-image="ogspData.banner.background" :title="ogspData.banner.title" :illustration="ogspData.banner.illustration" />
+  <BannerLevel2 :background-image="ogspData.banner.background" :title="ogspData.banner.title" :illustration="ogspData.banner.illustration" data-cms="banner" />
   <AppContent :mobile-top="16">
     <div class="o-search">
-      <OSearch v-model="searchContent" clearable :placeholder="ogspData.search_placeholder" @change="queryTableData"></OSearch>
+      <OSearch v-model="searchContent" clearable :placeholder="ogspData.search_placeholder" @change="queryTableData" data-cms="search_placeholder"></OSearch>
     </div>
-    <OTable class="list-pc" :data="randerTableData" style="width: 100%">
+    <!-- certifications 经排序、分页 slice,且表格行由 :data 渲染(无行元素),原始下标不可得 → 仅标区块级 -->
+    <OTable class="list-pc" :data="randerTableData" style="width: 100%" data-cms="certifications">
       <OTableColumn :label="ogspData.table_headers.name" show-overflow-tooltip prop="name" min-width="200"></OTableColumn>
       <OTableColumn :label="ogspData.table_headers.level" prop="level" align="center" min-width="100"></OTableColumn>
       <OTableColumn :label="ogspData.table_headers.version" show-overflow-tooltip prop="version" min-width="115"></OTableColumn>
@@ -85,11 +86,11 @@ onMounted(() => {
       <OTableColumn :label="ogspData.table_headers.expiration" show-overflow-tooltip prop="expiration" min-width="115"></OTableColumn>
       <el-table-column :label="ogspData.table_headers.certificate" align="center">
         <template #default="scope">
-          <a :href="scope.row.certificate" download target="_blank" rel="noopener noreferrer">{{ ogspData.certify }}</a>
+          <a :href="scope.row.certificate" download target="_blank" rel="noopener noreferrer" data-cms="certify">{{ ogspData.certify }}</a>
         </template>
       </el-table-column>
     </OTable>
-    <ul class="list-mb">
+    <ul class="list-mb" data-cms="certifications">
       <li v-for="(item, index) in tableData" :key="index" class="item">
         <ul>
           <li>
@@ -109,7 +110,7 @@ onMounted(() => {
           </li>
           <li>
             <span>{{ ogspData.table_headers.certificate }}:</span>
-            <a :href="item.certificate" rel="noopener noreferrer">{{ ogspData.certify }}</a>
+            <a :href="item.certificate" rel="noopener noreferrer" data-cms="certify">{{ ogspData.certify }}</a>
           </li>
         </ul>
       </li>
@@ -131,7 +132,7 @@ onMounted(() => {
       </OPagination>
       <AppPaginationMo :total-page="totalPage" :current-page="currentPage" @turn-page="changeCurrentMb" @jump-page="jumpPageMb" />
     </ClientOnly>
-    <p class="tips">
+    <p class="tips" data-cms="tips">
       {{ ogspData.tips.text }}<a
         :href="ogspData.tips.link_href"
         target="_blank"

@@ -115,8 +115,10 @@ const getData = computed(() => {
   <ContentWrapper :vertical-padding="['32px', '32px']">
     <OTab v-model="activeTab" variant="text" :line="false" @change="handleTabChange" :lazy="true">
       <OTabPane v-for="item in tabLists" :key="item.id" :label="item.label" :value="item.id" >
+        <!-- 版本数据区块:选中版本经 find 取得(无原始下标)、包列表来自跨模块 download/versions,仅标区块级 -->
         <div
           class="download-panel"
+          data-cms="versions"
           v-analytics.catchBubble="{
             properties: {
               module: 'download',
