@@ -36,6 +36,12 @@ declare module '#content/activity' {
 }
 
 declare module '#content/home' {
+  interface BannerButtonT {
+    text?: string;
+    href?: string;
+    blank?: boolean;
+  }
+
   interface BannerItemT {
     bg?: Record<string, string>;
     bg_dark?: Record<string, string>;
@@ -54,8 +60,8 @@ declare module '#content/home' {
     subtitle_en?: string;
     desc_zh?: string[];
     desc_en?: string[];
-    btn_zh?: string;
-    btn_en?: string;
+    buttons_zh?: BannerButtonT[];
+    buttons_en?: BannerButtonT[];
     href_zh?: string;
     href_en?: string;
     is_blank?: boolean;

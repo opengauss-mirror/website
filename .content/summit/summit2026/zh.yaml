@@ -1,0 +1,267 @@
+# openGauss Summit 2026 峰会页数据（/zh/summit/summit2026/）
+# 站点无对应 en 页面（app/en/summit/ 不存在），故仅 zh.yaml，禁止编造 en 数据。
+#
+# 板块按页面从上到下视觉顺序排列：
+# banner: 顶部横幅
+#   bg / bg_pad / bg_mo: PC / 平板 / 移动端背景图（按断点切换）
+#   text_img: 主视觉文字图（大会名称+主题的图形化文字）
+#   text_alt: text_img 的无障碍替代文本
+#   link_title: 报名按钮文案
+#   注：报名按钮跳转地址由组件内 EVENTS01_LINK（环境变量）拼接，不在数据中维护
+# intro: 大会简介
+#   title: 区块标题 / title_bg: 标题背景英文水印 / desc: 段落数组（按顺序成段渲染）
+# 注：会议直播（SummitLive）未纳入本数据文件 —— 页面中该楼层处于注释停用状态，且原数据是
+#     2025 年的直播间 id，待 2026 直播信息确定后再补 live 板块与 SummitLive.vue 的字段访问。
+# agenda: 会议日程
+#   date: 中文日期文案（12月16日）
+#   date_latin: 拉丁字母日期角标（DEC 16），是同一天的另一种书写形式而非英文站点文案，
+#               故不用 _en 后缀，以免与「按文件拆分 locale」的约定混淆
+#   forum_list: 主论坛 / 分论坛切换页签文案，数组顺序即页签顺序，下标即 tabType
+#   main_forum: 主论坛议程，按时段（上午 / 下午）划分
+#     periods[].label: 时段标签
+#     periods[].sessions[]: 议程条目；time 起止时间 / title 议题（多条议题以 \n 分隔，同格内分行展示）
+#       persons[]: 嘉宾；name 姓名 / post 职务（可省略，如「特邀嘉宾」「获奖代表」无职务）
+#   sub_forum: 分论坛（下午）议程
+#     label: 时段标签
+#     list[]: 各分论坛；tab_title 页签文案 / location 会场 / items[] 议程条目
+#       items[].time: 起止时间
+#       items[].title: 议题
+#       items[].host: 主讲人；name 姓名 / post 职务（留空则不显示职务）
+# guests: 活动嘉宾
+#   list[]: avatar 头像 / name 姓名 / post 职务
+# partner: 共建单位
+#   content[]: title 类别（主办单位 / 协办单位等）/ name 单位名称
+# review: 精彩回顾
+#   list[]: title 历届大会名称 / link 对应页面路径
+
+banner:
+  bg: ./images/banner.jpg
+  bg_pad: ./images/banner_pad.jpg
+  bg_mo: ./images/banner_mo.png
+  text_img: ./images/banner_text_pc.png
+  text_alt: '汇聚产业创新力量，共筑AI时代数据库新范式 openGauss Summit 2026，时间：2026年12月16日，地点：中国北京'
+  link_title: 立即报名
+
+intro:
+  title: 大会简介
+  title_bg: INTRODUCTION
+  desc:
+    - '历经六年深耕，作为中国领先的开源数据库，openGauss已广泛应用于国计民生及互联网等千行百业，率先发布业界首个开源多写数据库oGRAC，持续引领数据库技术创新。面向Agentic AI时代，openGauss以"1+2"战略为牵引，持续深耕一个内核底座，协同推进超节点多写架构与AI原生数据库两大技术方向创新，拓展Agentic AI时代数据库技术边界，推动数据库从传统数据管理走向AI时代的核心数据引擎。'
+    - '为此，我们诚挚邀请您出席于2026年12月16日在北京北辰万豪侯爵酒店举行的openGauss Summit 2026。本届峰会以"汇聚产业创新力量，共筑AI时代数据库新范式"为主题，汇聚产业领袖、客户伙伴与开发者，共话数据库技术变革，共探产业未来。'
+    - '莅临大会现场，您将：'
+    - '• 见证openGauss超节点数据库最新成果发布及ServerlessDB、oGMemory等AI原生关键技术突破；'
+    - '• 参与系列主题演讲与圆桌论坛，与社区专家、开发者共话Agentic Infra前沿观点与落地实践；'
+    - '• 体验沉浸式展区，亲手实践最新Agentic AI技术创新，感受伙伴AI联创成果的全景演绎。'
+
+agenda:
+  title: 会议日程
+  title_bg: AGENDA
+  date: '12月16日'
+  date_latin: 'DEC 16'
+  forum_list:
+    - 主论坛
+    - 分论坛
+  main_forum:
+    - label: 上午
+      sessions:
+        - time: '9:00-10:00'
+          title: '展区讲解参观'
+        - time: '10:00-10:15'
+          title: '大会致辞'
+          persons:
+            - name: 特邀嘉宾
+        - time: '10:15-10:50'
+          title: '汇聚产业创新力量，共筑Agentic数据底座'
+          persons:
+            - name: 熊伟
+              post: openGauss开源社区理事长
+            - name: 李庆
+              post: 弗若斯特沙利文中国执行董事
+        - time: '10:50-10:55'
+          title: '2026年度openGauss标杆应用实践颁奖'
+          persons:
+            - name: 获奖代表
+        - time: '10:55-11:05'
+          title: '中国移动 x openGauss：基于磐维打造的超节点数据库应用实践'
+          persons:
+            - name: 特邀嘉宾
+        - time: '11:05-11:15'
+          title: '金山云携手openGauss，共探Agent记忆&知识应用实践'
+          persons:
+            - name: 王天宇
+              post: 金山云数据库总监
+        - time: '11:15-11:25'
+          title: '国能 x openGauss： 擎源AI助手应用实践'
+          persons:
+            - name: 平雷
+              post: 国能数科公司云服务中心主任
+        - time: '11:25-11:35'
+          title: '中国民航携手海量数据在空管综合领域的自主创新改造实践'
+          persons:
+            - name: 王凯
+              post: 中南空管局 通信网络中心飞行计划业务负责人
+        - time: '11:35-11:45'
+          title: 'openGauss 产业解决方案落地实践'
+          persons:
+            - name: 特邀嘉宾
+        - time: '11:45-11:50'
+          title: |-
+            2026年度openGauss社区突出贡献单位
+            2026年度openGauss社区贡献之星
+          persons:
+            - name: 获奖代表
+    # 下午时段的主论坛议程待设计稿补充后再追加到 main_forum 数组
+  sub_forum:
+    label: 下午
+    list:
+      - tab_title: 南大通用分论坛
+        location: 侯爵厅1
+        items:
+          - time: '14:00-14:05'
+            title: '领导致辞'
+            host:
+              name: 刘林超
+              post: 华为
+          - time: '14:05-14:10'
+            title: '南大通用领导致辞'
+            host:
+              name: 张益
+              post: 南大通用
+          - time: '14:10-14:30'
+            title: 'GBase 8c 介绍'
+            host:
+              name: 王薇
+              post: 南大通用
+          - time: '14:30-14:50'
+            title: '基于 GBase 8c 的金融级高可用架构设计与落地经验分享'
+            host:
+              name: 待定
+          - time: '14:50-15:10'
+            title: '高并发写入与实时查询: GBase 8c 赋能电信计费系统数字化转型'
+            host:
+              name: 待定
+          - time: '15:10-15:30'
+            title: '医疗信创落地实战：基于 GBase 8c 的核心HIS系统迁移与高可用保障'
+            host:
+              name: 待定
+          - time: '15:30-15:50'
+            title: '政务云分布式数据库架构演进: GBase 8c 的多租户与高安全隔离实战'
+            host:
+              name: 待定
+      - tab_title: 海量数据分论坛
+        location: 侯爵厅3
+        items:
+          - time: '14:00-14:05'
+            title: '领导致辞'
+            host:
+              name: 熊伟
+              post: 华为
+          - time: '14:05-14:25'
+            title: '海量数据2026年成就回顾'
+            host:
+              name: 王艺昕
+              post: 海量数据市场总监伙伴
+          - time: '14:25-14:45'
+            title: '多模原生，融算一体海量数据库多模多态最新能力介绍'
+            host:
+              name: 黄薇
+              post: 海量数据产品经理
+          - time: '14:45-15:05'
+            title: '船舶制造行业案例分享'
+            host:
+              name: 待定
+          - time: '15:05-15:25'
+            title: '金融行业核心系统替换案例分享'
+            host:
+              name: 待定
+          - time: '15:25-15:45'
+            title: '宣武医院核心系统升级联合方案分享'
+            host:
+              name: 待定
+          - time: '15:45-16:05'
+            title: '新开普校园一卡通联合AI方案分享'
+            host:
+              name: 待定
+      - tab_title: AI原生分论坛
+        location: 宴会厅1
+        items:
+          - time: '14:00-14:05'
+            title: '开场致辞'
+            host:
+              name: 赵章淳
+              post: 华为/九问部部长
+          - time: '14:05-14:25'
+            title: '【Agent】openJiuwen X openGauss协同实践'
+            host:
+              name: 李中华、吴家佑
+              post: 华为/OpenJiuwen社区专家
+          - time: '14:25-14:45'
+            title: '【海外AI】openGauss 在海外智能 AI 与大数据场景应用实践'
+            host:
+              name: 张会昌
+              post: 瞻言科技
+          - time: '14:45-15:05'
+            title: '【AI运维】关于智能体平台的openGauss运维的实践应用'
+            host:
+              name: 杨廷琨
+              post: 云和恩墨/数据库资深技术专家
+          - time: '15:05-15:25'
+            title: '【边端AI】基于IntarkDB的边端侧AI应用解析'
+            host:
+              name: 吕政
+              post: 粤港澳大湾区国家技术创新中心/嵌入式数据库产品CTO
+          - time: '15:25-15:45'
+            title: '【推理平台】新大陆基于openGauss的智能体方案实践'
+            host:
+              name: 待定
+          - time: '15:45-16:00'
+            title: '自由研讨：Agent对数据库有哪些需求，给数据库带来哪些机遇'
+            host:
+              name: 待定
+
+guests:
+  title: 活动嘉宾
+  title_bg: EVENT GUESTS
+  list:
+    - avatar: ./images/xiongwei.png
+      name: 熊伟
+      post: openGauss开源社区理事长
+    - avatar: ./images/pinglei.png
+      name: 平雷
+      post: 国能数科公司云服务中心主任
+    - avatar: ./images/wangtianyu.png
+      name: 王天宇
+      post: 金山云数据库总监
+    - avatar: ./images/liqing.png
+      name: 李庆
+      post: 弗若斯特沙利文中国执行董事
+
+partner:
+  title: 共建单位
+  title_bg: COLLABORATOR
+  content:
+    - title: 主办单位
+      name: openGauss开源社区
+    # - title: 协办单位
+    #   name: 中国科学院软件研究所、清华大学、北京海量数据技术股份有限公司、粤港澳大湾区国家技术创新中心
+
+review:
+  title: 精彩回顾
+  title_bg: HIGHLIGHTS REVIEW
+  list:
+    - title: openGauss Summit 2025
+      link: /zh/summit/summit2025/
+    - title: openGauss Summit 2024
+      link: /zh/summit/summit2024/
+    - title: openGauss Developer Day 2024
+      link: /zh/summit/devday2024/
+    - title: openGauss Summit 2023
+      link: /zh/summit/summit2023/
+    - title: openGauss Developer Day 2023
+      link: /zh/summit/devday2023/
+    - title: openGauss Summit 2022
+      link: /zh/summit/summit2022/
+    - title: openGauss Developer Day 2022
+      link: /zh/summit/devday2022/
+    - title: openGauss Summit 2021
+      link: /zh/summit/summit2021/

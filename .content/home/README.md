@@ -48,9 +48,9 @@
 | `title_mb_zh` | 可选 | 移动端标题数组 |
 | `subtitle_zh` / `subtitle_en` | 可选 | 副标题 |
 | `desc_zh` / `desc_en` | 可选 | 描述数组 |
-| `btn_zh` / `btn_en` | 可选 | 按钮文案 |
-| `href_zh` / `href_en` | ✅ | 跳转链接 |
-| `is_blank` | 可选 | 是否新窗口打开 |
+| `buttons_zh` / `buttons_en` | 可选 | 按钮数组，每项 `{ text, href, blank }`；当前最多渲染 2 个（第 1 个 solid 主按钮，第 2 个 outline 次要按钮） |
+| `href_zh` / `href_en` | 可选 | 整图跳转链接（无按钮时整图可点击；有按钮时回退到第 1 个按钮的链接） |
+| `is_blank` | 可选 | 整图链接是否新窗口打开 |
 | `class_name` | 可选 | CSS 类名 |
 | `attach` / `attach_href` | 可选 | 装饰图及链接 |
 | `locale` | 可选 | 可见语言（默认 zh,en） |
