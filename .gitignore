@@ -153,5 +153,3 @@ rules/seo-geo/
 .agents/skills/llms-txt-deploy/
 
 .idea
-
-.geo/sitemap-records.json
