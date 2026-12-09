@@ -12,3 +12,4 @@ minimumReleaseAgeExclude:
   - "@opendesign-plus/*"
   - "@opendesign-plus-test/*"
   - '@opensig/*'
+  - portal-cms@0.1.0-rc.16
