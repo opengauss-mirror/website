@@ -8,6 +8,7 @@ import { useCommon } from '@/stores/common';
 import IconAddress from '~icons/app/icon-address.svg';
 
 import floorImg from '../img/floor-img.png';
+import { useScreen } from '@opendesign-plus/composables';
 
 const props = defineProps({
   agendaData: {
@@ -17,6 +18,7 @@ const props = defineProps({
   },
 });
 
+const { lePadV } = useScreen();
 const commonStore = useCommon();
 const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 
@@ -86,7 +88,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
       <div v-else class="agenda-period">
         <span class="period-label" data-cms="agenda.sub_forum.label">{{ agendaData.sub_forum.label }}</span>
         <div class="period-card sub-forum-card">
-          <OTab v-model="subForumIndex" variant="text" :line="false" class="sub-forum-tabs">
+          <OTab v-model="subForumIndex" variant="text" :line="lePadV" class="sub-forum-tabs">
             <OTabPane v-for="(item, index) in agendaData.sub_forum.list" :key="item.tab_title" :value="index">
               <!-- 同上:子页签(南大通用/…切换)是页内导航,不带标注,保证编辑态可切换 -->
               <template #nav>{{ item.tab_title }}</template>
@@ -114,7 +116,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
                   </div>
                 </div>
               </div>
-              <ODivider v-if="index < currentSubForum.items.length - 1" class="row-divider" />
+              <ODivider v-if="index as number < currentSubForum.items.length - 1" class="row-divider" />
             </template>
           </div>
         </div>
@@ -397,14 +399,14 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
     --tab-nav-justify: center;
     --tab-nav-text-size: var(--o-r-font_size-h3);
     --tab-nav-text-height: var(--o-r-line_height-h3);
+    --tab-nav-padding: 0 0 16px;
     --tab-nav-color: var(--o-color-info1);
     // 页签文字色取自 --tab-icon-color，需一并覆盖
     --tab-icon-color: var(--o-color-info1);
   }
 
-  :deep(.o-tab-nav) {
-    font-size: var(--o-r-font_size-h3);
-    line-height: var(--o-r-line_height-h3);
+  :deep(.o-tab-nav-anchor-line) {
+    width: 100%;
   }
 
   :deep(.o-tab-nav-active) {
@@ -473,31 +475,6 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
   // 窄屏卡片较窄，会场信息靠左
   .sub-forum-location {
     justify-content: flex-start;
-  }
-
-  // 三个分论坛名称较长（12–16px 下合计 291–383px），窄屏容器只有 280–310px，
-  // 会被 .o-tab-navs-container 的 overflow 裁掉且 OTab 折叠判定不触发；
-  // 故改为等宽三列居中，字号取 12px 保证 360px 下也不溢出
-  .sub-forum-tabs {
-    // 页签自带下内边距，窄屏不再叠加 PC 的 21px
-    margin-bottom: var(--o-gap-2);
-
-    :deep(.o-tab-nav-list) {
-      width: 100%;
-    }
-
-    :deep(.o-tab-nav) {
-      flex: 1;
-      min-width: 0;
-      justify-content: center;
-      margin-right: 0;
-      font-size: var(--o-r-font_size-tip1);
-      line-height: var(--o-r-line_height-tip1);
-    }
-
-    :deep(.o-tab-nav + .o-tab-nav) {
-      margin-left: 0;
-    }
   }
 
   // 移动端切图 900x1431 竖幅、透明底，立方体在右上：
