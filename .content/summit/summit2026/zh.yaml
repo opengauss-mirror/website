@@ -248,6 +248,8 @@ partner:
   content:
     - title: 主办单位
       name: openGauss开源社区
+    - title: 协办单位
+      name: 北京海量数据技术股份有限公司、天津南大通用技术股份有限公司、中移动信息技术有限公司
     - title: 支持单位
       name: 粤港澳大湾区国家技术创新中心
 
