@@ -38,7 +38,10 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
       <div class="agenda-header">
         <OTab v-model="tabType" :line="false" variant="solid" class="forum-tabs">
           <OTabPane v-for="(item, index) in agendaData.forum_list" :key="item" :value="index">
-            <template #nav><span :data-cms="`agenda.forum_list[${index}]`">{{ item }}</span></template>
+            <!-- 页签不带 data-cms 标注:页签切换是编辑工作流的页内导航,带标注会被
+                 preview-overlay 的统一拦截吞掉(编辑站点分论坛无法切换,2026-12-09);
+                 forum_list 的值仍可从左侧大纲树/点击议程区其他标注定位 -->
+            <template #nav>{{ item }}</template>
           </OTabPane>
         </OTab>
         <div class="forum-date">
@@ -85,7 +88,8 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
         <div class="period-card sub-forum-card">
           <OTab v-model="subForumIndex" variant="text" :line="false" class="sub-forum-tabs">
             <OTabPane v-for="(item, index) in agendaData.sub_forum.list" :key="item.tab_title" :value="index">
-              <template #nav><span :data-cms="`agenda.sub_forum.list[${index}].tab_title`">{{ item.tab_title }}</span></template>
+              <!-- 同上:子页签(南大通用/…切换)是页内导航,不带标注,保证编辑态可切换 -->
+              <template #nav>{{ item.tab_title }}</template>
             </OTabPane>
           </OTab>
           <div class="sub-forum-body">
