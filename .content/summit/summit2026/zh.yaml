@@ -229,18 +229,36 @@ guests:
   title: 活动嘉宾
   title_bg: EVENT GUESTS
   list:
-    - avatar: ./images/xiongwei.png
-      name: 熊伟
-      post: openGauss开源社区理事长
-    - avatar: ./images/pinglei.png
-      name: 平雷
-      post: 国能数科公司云服务中心主任
+    - avatar: ./images/libo.png
+      name: 李博
+      post: 开放原子国际开源基金会 副秘书长
+    # 丁明峰头像未到位，先省略；补图后加 avatar: ./images/dingmingfeng.png
+    # - name: 丁明峰
+    #   post: 中国软件行业协会 副理事长
+    - avatar: ./images/liyi.png
+      name: 李义
+      post: 华为鲲鹏计算产品线 总裁
+    - avatar: ./images/zhengwenwen.png
+      name: 郑文雯
+      post: 中国移动数智事业部 解决方案总监
+    - avatar: ./images/xuyifan.png
+      name: 徐一帆
+      post: 江西移动数智化部 数据库工程师
     - avatar: ./images/wangtianyu.png
       name: 王天宇
-      post: 金山云数据库总监
-    - avatar: ./images/liqing.png
-      name: 李庆
-      post: 弗若斯特沙利文中国执行董事
+      post: 金山云数据库 研发总监
+    - avatar: ./images/pinglei.png
+      name: 平雷
+      post: 国能数科公司云服务中心 主任
+    - avatar: ./images/wangkai.png
+      name: 王凯
+      post: 中南空管局 通信网络中心飞行计划 业务负责人
+    - avatar: ./images/zhangyi.png
+      name: 张益
+      post: 南大通用 副总裁、CTO
+    - avatar: ./images/liqiang.png
+      name: 李强
+      post: 乌鲁木齐银行科技部 副总经理
 
 partner:
   title: 共建单位

@@ -13,7 +13,8 @@
 | `images/banner_pad.jpg` | 横幅平板背景图 |
 | `images/banner_mo.png` | 横幅移动端背景图 |
 | `images/banner_text_pc.png` | 横幅主视觉文字图 |
-| `images/{xiongwei,pinglei,wangtianyu,liqing}.png` | 活动嘉宾头像（480×480，圆形透明底） |
+| `images/{libo,liyi,zhengwenwen,xuyifan,wangtianyu,pinglei,wangkai,zhangyi,liqiang}.png` | 活动嘉宾头像（9 张，480×480，圆形透明底） |
+| `images/{xiongwei,liqing}.png` | 旧名单遗留头像，**当前 `guests.list` 未引用**（2026-12-09 名单调整后保留备查，确认不再复用可删） |
 
 ## 数据板块（按页面视觉顺序）
 
@@ -27,6 +28,7 @@
 | `review` | 对象 | 精彩回顾：历届大会名称 + 页面链接 |
 
 ## 设计原则
+- **嘉宾名单以 `guests.list` 数组顺序为准**：楼层是 4 列栅格（`<=pad_v` 为 2 列），人数变化不需要改组件。2026-12-09 按最新名单调整为 10 人，原名单中的 熊伟、李庆 已移出 `guests`（其头像文件仍在 `images/` 下未删）。
 
 - **按文件拆分 locale**：仅 `zh.yaml`。站点无 en 页面（`app/en/summit/` 不存在），禁止编造 en 数据。
 - **字段统一 snake_case**：原 TS 中的 `bgPad` / `bgMo` / `textImg` / `textAlt` / `linkTitle` / `titleBg` / `dateEn` / `tabTitle` / `mainForum` 已全部改为 `bg_pad` / `bg_mo` / `text_img` / `text_alt` / `link_title` / `title_bg` / `date_latin` / `tab_title` / `main_forum`，消费端同步更新。
@@ -118,7 +120,7 @@ const summitData = summitContent.zh;
 | 字段 | 必填 | 说明 |
 |------|------|------|
 | `title` / `title_bg` | 是 | 区块标题与英文水印 |
-| `list[].avatar` | 是 | 头像（`./images/` 相对路径） |
+| `list[].avatar` | 否 | 头像（`./images/` 相对路径）。头像未到位时**省略该字段**而不是写空串：`src=""` 会被解析成当前页面 URL 并发出请求，而缺省 `src` 不产生请求，仅按 `alt` 渲染 |
 | `list[].name` | 是 | 姓名 |
 | `list[].post` | 是 | 职务 |
 
