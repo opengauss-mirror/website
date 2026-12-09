@@ -90,9 +90,4 @@ defineProps<{
     height: auto;
   }
 }
-@include in-dark {
-  .summit-banner {
-    @include img-in-dark;
-  }
-}
 </style>
