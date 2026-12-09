@@ -272,7 +272,13 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+
+    // 图层高度钉成常量，不让它跟随卡片高度。
+    // agenda-bg-pc.png 比例 2.105，比卡片扁得多，cover 的缩放由「高度」主导，
+    // 于是主论坛 892 / 分论坛 744 / 696 会各自算出 0.632 / 0.527 / 0.501 三种缩放，
+    // 切换分论坛页签时背景整张缩放跳动。取当前最高的主论坛卡片高 892 钉住后缩放恒定；
+    // max(100%, …) 兜底：万一将来出现比 892 更高的卡片，退回按高度铺满而不留接缝。
+    height: max(100%, 892px);
     content: '';
     background: url('../img/agenda-bg-pc.png') no-repeat right top;
     background-size: cover;
@@ -476,6 +482,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
   // 移动端切图 900x1431 竖幅、透明底，立方体在右上：
   // 按卡片宽度等比缩放并贴右上角，保证整个立方体不被裁掉
   .period-card::before {
+    height: 100%;
     background-image: url('../img/agenda-bg-mb.png');
     background-position: right top;
     background-size: 100% auto;
@@ -541,6 +548,11 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 // 深色模式
 @include in-dark {
   .period-card {
+    // 底色与 agenda-bg-mb_dark.png 的平涂色取同一个值，这样窄屏竖幅切图按宽度铺时，
+    // 下方未被覆盖的区域不会露出色差。token 表里没有 48,48,48 这一档
+    // （grey-5=43,43,47、grey-6=53,53,57），故按切图实测值写死。
+    background-color: rgb(48, 48, 48);
+
     &::before {
       background: url('../img/agenda-bg-pc_dark.png') no-repeat right top;
       background-size: cover;
@@ -549,7 +561,11 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
     @include respond('<=pad_v') {
       &::before {
         background-image: url('../img/agenda-bg-mb_dark.png');
-        background-size: cover;
+
+        // 不用 cover：这张图比例 0.629，窄屏卡片高宽比一旦超过它（508px 及以下可达 1.85~2.9），
+        // cover 就转为高度主导，三个分论坛卡片高度不同（849 / 871）会让背景跟着跳。
+        // 与浅色态一样按卡片宽度等比铺，缩放只与视口有关、与卡片高度无关，且立方体不被裁。
+        background-size: 100% auto;
       }
     }
   }
