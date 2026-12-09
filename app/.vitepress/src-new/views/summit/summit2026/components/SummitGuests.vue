@@ -47,9 +47,9 @@ const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-top: var(--o-r-gap-7);
+  row-gap: 20px;
   @include respond('<=pad_v') {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 20px;
   }
 }
 
