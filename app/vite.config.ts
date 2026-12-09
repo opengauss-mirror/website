@@ -28,14 +28,17 @@ const isEditMode = process.env.VITE_EDIT_MODE === 'true';
 
 export default {
   build: {},
-  // 编译期折叠(SDK pitfalls #11):把 import.meta.env.VITE_EDIT_MODE 定成常量,
-  // 普通构建折叠为 'false' → Rollup DCE 掉 theme 里动态 import 的 portal-cms
-  // 整个模块图(含 #content-manifest 虚拟模块引用,主站产物零编辑器代码,C2);
-  // 编辑站构建折叠为 'true' 完整保留。缺这条时普通 build 因 #content-manifest
-  // 无人解析而失败:Rollup failed to resolve import "#content-manifest"。
-  define: {
-    'import.meta.env.VITE_EDIT_MODE': JSON.stringify(isEditMode),
-  },
+  // 注意:此处不要给 import.meta.env.VITE_EDIT_MODE 注入 define!
+  // 2026-12-09 实测(vite 5.4.14 探针):JSON.stringify(isEditMode) 的替换文本
+  // 是布尔字面量 true/false,而 theme 与 editor-plugin 的守卫都是
+  // === 'true' 的【字符串】比较 → true === 'true' 折叠为 false,编辑构建
+  // 会把 defineContentEditor 安装块(含动态 import 与 routes 配置)整体
+  // DCE —— 产物有 cms-version.json 却没有任何编辑器代码,?edit=1 失效
+  // (线上 opengauss-cms 编辑站 2026-12-09 事故根因)。
+  // 正确机制(删 define 后自然成立):vite 从 loadEnv 逐键注入进程变量
+  // VITE_EDIT_MODE,编辑构建下守卫折叠为真、编辑器完整打包;
+  // 普通构建下键不存在 → 守卫留作运行时判断,动态 import 由下方别名
+  // 解析到空替身,编辑器模块图不进主站产物(C2)。
   publicDir: path.resolve(__dirname, './.vitepress/public'),
   resolve: {
     alias: {
