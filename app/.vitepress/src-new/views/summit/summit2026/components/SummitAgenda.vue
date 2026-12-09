@@ -169,7 +169,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
   }
 
   :deep(.o-tab-nav:first-child) {
-    border-radius: var(--o-radius-s) 0 0 var(--o-radius-s);
+    border-radius: var(--o-radius-xs) 0 0 var(--o-radius-xs);
   }
 
   // 页签列表末尾常驻省略号节点，:last-child 会落空，两个页签固定取第二个
@@ -265,7 +265,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 .period-card {
   position: relative;
   overflow: hidden;
-  background-color: var(--o-color-white);
+  background-color: var(--o-color-fill2);
   border-radius: var(--o-radius-xs);
 
   // 装饰蒙版：切图已内嵌设计稿 0.22 透明度，按 cover 保持比例并贴右上角裁切
@@ -420,6 +420,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 .sub-forum-body {
   display: flex;
   flex-direction: column;
+  z-index: 1;
 }
 
 // 会场位置
@@ -560,6 +561,31 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
       .person-post {
         display: inline;
       }
+    }
+  }
+}
+
+// 深色模式
+@include in-dark {
+  .period-card {
+    &::before {
+      background: url('../img/agenda-bg-pc_dark.png') no-repeat right top;
+      background-size: cover;
+    }
+
+    @include respond('<=pad_v') {
+      &::before {
+        background-image: url('../img/agenda-bg-mb_dark.png');
+        background-size: cover;
+      }
+    }
+  }
+
+  // solid 页签的非选中项底色同样硬编码了白色；选中项用 --o-color-primary1 自适应，无需覆盖
+  .forum-tabs {
+    :deep(.o-tab-head) {
+      --tab-nav-bg-color: var(--o-color-fill1);
+      --tab-nav-bg-color-hover: var(--o-color-fill2);
     }
   }
 }
