@@ -64,48 +64,53 @@ agenda:
   main_forum:
     - label: 上午
       sessions:
-        - time: '9:00-10:00'
-          title: '展区讲解参观'
-        - time: '10:00-10:15'
-          title: '大会致辞'
+        - time: 9:00-10:00
+          title: 展区讲解参观
+        - time: 10:00-10:15
+          title: 大会致辞
           persons:
             - name: 特邀嘉宾
-        - time: '10:15-10:50'
-          title: '汇聚产业创新力量，共筑Agentic数据底座'
+        - time: 10:15-10:50
+          title: 汇聚产业创新力量，共筑Agentic数据底座
           persons:
             - name: 熊伟
               post: openGauss开源社区理事长
             - name: 李庆
               post: 弗若斯特沙利文中国执行董事
-        - time: '10:50-10:55'
-          title: '2026年度openGauss标杆应用实践颁奖'
+        - time: 10:50-10:55
+          title: 2026年度openGauss标杆应用实践颁奖
           persons:
             - name: 获奖代表
-        - time: '10:55-11:05'
-          title: '中国移动 x openGauss：基于磐维打造的超节点数据库应用实践'
+        - time: 10:55-11:05
+          title: 携手openGauss，基于磐维共创中国移动内外部商业价值
           persons:
-            - name: 特邀嘉宾
-        - time: '11:05-11:15'
-          title: '金山云携手openGauss，共探Agent记忆&知识应用实践'
+            - name: 郑文雯
+              post: 中国移动数智事业部解决方案总监
+            - name: 徐一帆
+              post: 江西移动数智化部数据库工程师
+        - time: 11:05-11:15
+          title: 金山云携手openGauss，共探Agent记忆&知识应用实践
           persons:
             - name: 王天宇
               post: 金山云数据库总监
-        - time: '11:15-11:25'
-          title: '国能 x openGauss： 擎源AI助手应用实践'
+            - name: ""
+              post: ""
+        - time: 11:15-11:25
+          title: 国能 x openGauss： 擎源AI助手应用实践
           persons:
             - name: 平雷
               post: 国能数科公司云服务中心主任
-        - time: '11:25-11:35'
-          title: '中国民航携手海量数据在空管综合领域的自主创新改造实践'
+        - time: 11:25-11:35
+          title: 中国民航携手海量数据在空管综合领域的自主创新改造实践
           persons:
             - name: 王凯
               post: 中南空管局 通信网络中心飞行计划业务负责人
-        - time: '11:35-11:45'
-          title: '一库多模，智驭金融：乌鲁木齐银行AI向量场景的数据库选型与落地'
+        - time: 11:35-11:45
+          title: 一库多模，智驭金融：乌鲁木齐银行AI向量场景的数据库选型与落地
           persons:
             - name: 李强
               post: 乌鲁木齐银行 科技部副总经理
-        - time: '11:45-11:50'
+        - time: 11:45-11:50
           title: |-
             2026年度openGauss社区突出贡献单位
             2026年度openGauss社区贡献之星
