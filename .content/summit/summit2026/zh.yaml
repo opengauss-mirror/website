@@ -96,7 +96,7 @@ agenda:
             - name: ""
               post: ""
         - time: 11:15-11:25
-          title: 国能 x openGauss： 擎源AI助手应用实践
+          title: 国能擎源，智筑数基——基于openGauss的擎源AI助手实践
           persons:
             - name: 平雷
               post: 国能数科公司云服务中心主任
@@ -108,12 +108,14 @@ agenda:
         - time: 11:35-11:45
           title: 一库多模，智驭金融：乌鲁木齐银行AI向量场景的数据库选型与落地
           persons:
+            - name: "张益 "
+              post: 南大通用副总裁、CTO
             - name: 李强
               post: 乌鲁木齐银行 科技部副总经理
         - time: 11:45-11:50
           title: |-
-            2026年度openGauss社区突出贡献单位
-            2026年度openGauss社区贡献之星
+            2026年度openGauss社区突出贡献单位颁奖
+            2026年度openGauss社区贡献之星颁奖
           persons:
             - name: 获奖代表
     # 下午时段的主论坛议程待设计稿补充后再追加到 main_forum 数组
