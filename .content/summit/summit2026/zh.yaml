@@ -238,6 +238,12 @@ guests:
     - avatar: ./images/liyi.png
       name: 李义
       post: 华为鲲鹏计算产品线 总裁
+    - avatar: ./images/xiongwei.png
+      name: 熊伟
+      post: openGauss开源社区 理事长
+    - avatar: ./images/liqing.png
+      name: 李庆
+      post: 弗若斯特沙利文中国 执行董事
     - avatar: ./images/zhengwenwen.png
       name: 郑文雯
       post: 中国移动数智事业部 解决方案总监
