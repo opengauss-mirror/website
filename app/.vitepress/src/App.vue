@@ -199,7 +199,7 @@ provide('appHeaderHeight', headerHeight);
 <style lang="scss" scoped>
 main {
   min-height: calc(100vh - 280px);
-  background-color: var(--e-color-bg1);
+  background-color: var(--o-color-fill1);
   &::after {
     content: '';
     display: table;

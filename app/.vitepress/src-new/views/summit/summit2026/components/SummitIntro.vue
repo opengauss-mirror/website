@@ -39,13 +39,7 @@ const TITLE_BG = 'INTRODUCTION';
   font-size: var(--o-r-font_size-text2);
   line-height: var(--o-r-line_height-text2);
   .item {
-    margin-top: var(--e-spacing-h4);
-    @media (max-width: 767px) {
-      margin-top: var(--e-spacing-h6);
-    }
-    &:not(:first-child):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)) {
-      margin-top: 0;
-    }
+    margin-top: var(--o-r-gap-5);
   }
   @media (max-width: 767px) {
     margin-top: var(--e-spacing-h5);

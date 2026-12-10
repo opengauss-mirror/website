@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import AppContent from '@/components/AppContent.vue';
 import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
 import SummitBanner from './components/SummitBanner.vue';
 import SummitIntro from './components/SummitIntro.vue';
@@ -13,6 +12,7 @@ import summitContent from '#content/summit/summit2026';
 import { useCommon } from '@/stores/common';
 import { computed, provide, onMounted } from 'vue';
 
+import AppContent from '@/components/AppContent.vue';
 // 站点无 en 页面（app/en/summit/ 不存在），数据只取 zh
 const summitData = summitContent.zh;
 
@@ -64,55 +64,46 @@ onMounted(() => {
   max-width: var(--o-r-grid-section-width);
   width: var(--o-r-grid-section-width);
   margin: 0 auto;
+  padding-top: var(--o-r-gap-10) !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
 :deep(.title-box) {
+  position: relative;
   text-align: center;
+  // 与标题实际行高对齐（响应式 token，≥1681/1201–1680/841–1200/≤840 四档 = 56/44/32/26）
+  --the-line-height: var(--o-r-line_height-display3);
+  // 设计稿（PC 档）：水印行盒顶边=画板顶边，标题顶边下移 20/56 行高（5/14），
+  // 用 padding 预留这段使水印完整包在楼层盒子内；该区域由水印实际绘制填充，非空档
+  padding-top: calc(var(--the-line-height) * 5 / 14);
   .title-bg {
-    position: relative;
-    font-size: 40px;
-    --the-line-height: 56px;
-    top: calc(var(--the-line-height) / 1.5);
-    line-height: var(--the-line-height);
+    // 水印绝对定位脱离文档流，行盒顶边与 h2 顶边对齐（落在上方预留的 padding 区）
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: 0;
+    font-size: var(--o-r-font_size-display3);
+    line-height: var(--o-r-line_height-display3);
     font-weight: 600;
     background-image: linear-gradient(to bottom, rgba(#b461f6, 0.24) 0, rgba(#7d32ea, 0) 100%);
     -webkit-background-clip: text;
     color: transparent;
-    @media screen and (max-width: 1440px) {
-      font-size: var(--e-font-size-h3);
-      --the-line-height: var(--e-line-height-h3);
-    }
-    @media (max-width: 767px) {
-      font-size: var(--e-font-size-h7);
-      --the-line-height: var(--e-line-height-h7);
-    }
   }
   .title {
-    font-size: 40px;
     color: var(--e-color-text1);
-    line-height: 56px;
+    font-size: var(--o-r-font_size-display3);
+    line-height: var(--o-r-line_height-display3);
     font-weight: 500;
-    @media screen and (max-width: 1440px) {
-      font-size: var(--e-font-size-h3);
-      line-height: var(--e-line-height-h3);
-    }
-    @media (max-width: 767px) {
-      font-size: var(--e-font-size-h7);
-      line-height: var(--e-line-height-h7);
-    }
   }
   .floor-img {
-    width: 228px;
-    margin-top: -44px;
-    @media screen and (max-width: 1440px) {
-      width: 182px;
-      margin-top: -32px;
-    }
-    @media (max-width: 767px) {
-      width: 110px;
-      margin-top: -20px;
-    }
+    // 块级消除 inline 行盒 descent 底部空档，水平 auto 边距保持居中
+    display: block;
+    // 设计稿 PC 档底座图 264×71，宽 = 33/7 倍行高，随 display3 响应式行高在各断点档自动缩放
+    width: calc(var(--the-line-height) * 33 / 7);
+    // 设计稿：底座图顶边 = 标题顶边 + 5/14 行高，即与标题行盒重叠 9/14 行高
+    margin-top: calc(var(--the-line-height) * -9 / 14);
+    margin-right: auto;
+    margin-left: auto;
   }
 }
 </style>

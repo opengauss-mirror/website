@@ -40,7 +40,7 @@ export const useCommon = defineStore('common', {
         }
         document.documentElement.classList.add(this.theme);
 
-        setCustomCookie(APPEARANCE_KEY, this.theme, 180, 'localhost'/* import.meta.env.VITE_COOKIE_DOMAIN */);
+        setCustomCookie(APPEARANCE_KEY, this.theme, 180, import.meta.env.VITE_COOKIE_DOMAIN);
       }
     }
   }
