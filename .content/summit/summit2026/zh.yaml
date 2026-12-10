@@ -2,49 +2,52 @@
 # 站点无对应 en 页面（app/en/summit/ 不存在），故仅 zh.yaml，禁止编造 en 数据。
 #
 # 板块按页面从上到下视觉顺序排列：
-# banner: 顶部横幅
-#   bg / bg_pad / bg_mo: PC / 平板 / 移动端背景图（按断点切换）
-#   text_img: 主视觉文字图（大会名称+主题的图形化文字）
-#   text_alt: text_img 的无障碍替代文本
-#   link_title: 报名按钮文案
-#   注：报名按钮跳转地址由组件内 EVENTS01_LINK（环境变量）拼接，不在数据中维护
+# banner: 顶部横幅（视觉资源与按钮文案为呈现层内容，固化在 SummitBanner.vue 内、
+#   图片位于 views/summit/summit2026/img/，不入数据；2026-12-10 从数据撤回）
+#   link: 报名按钮跳转地址
 # intro: 大会简介
-#   title: 区块标题 / title_bg: 标题背景英文水印 / desc: 段落数组（按顺序成段渲染）
+#   desc: 大会简介描述
 # 注：会议直播（SummitLive）未纳入本数据文件 —— 页面中该楼层处于注释停用状态，且原数据是
 #     2025 年的直播间 id，待 2026 直播信息确定后再补 live 板块与 SummitLive.vue 的字段访问。
 # agenda: 会议日程
-#   date: 中文日期文案（12月16日）
-#   date_latin: 拉丁字母日期角标（DEC 16），是同一天的另一种书写形式而非英文站点文案，
-#               故不用 _en 后缀，以免与「按文件拆分 locale」的约定混淆
-#   forum_list: 主论坛 / 分论坛切换页签文案，数组顺序即页签顺序，下标即 tabType
-#   main_forum: 主论坛议程，按时段（上午 / 下午）划分
-#     periods[].label: 时段标签
-#     periods[].sessions[]: 议程条目；time 起止时间 / title 议题（多条议题以 \n 分隔，同格内分行展示）
-#       persons[]: 嘉宾；name 姓名 / post 职务（可省略，如「特邀嘉宾」「获奖代表」无职务）
-#   sub_forum: 分论坛（下午）议程
-#     label: 时段标签
-#     list[]: 各分论坛；tab_title 页签文案 / location 会场 / items[] 议程条目
-#       items[].time: 起止时间
-#       items[].title: 议题
-#       items[].host: 主讲人；name 姓名 / post 职务（留空则不显示职务）
+#   （区块标题「会议日程」/英文水印 AGENDA/日期角标「12月16日 · DEC 16」/主分论坛
+#     页签文案为呈现层内容，固化在 SummitAgenda.vue 内，不需要内容侧编辑；
+#     2026-12-10 从数据撤回，编辑站的区块显示名来自本注释首行）
+#   main_forum: 主论坛议程
+#     time: 起止时间
+#     title: 议题
+#     persons: 嘉宾
+#       name: 姓名
+#       post: 职务
+#   sub_forum: 分论坛议程
+#     list: 各分论坛议程
+#       tab_title: 分论坛页签文案
+#       location: 会场
+#       items: 议程条目
+#         time: 起止时间
+#         title: 议题
+#         host: 主讲人
+#           name: 姓名
+#           post: 职务
 # guests: 活动嘉宾
-#   list[]: avatar 头像 / name 姓名 / post 职务
+#   （区块标题「活动嘉宾」/英文水印 EVENT GUESTS 固化在 SummitGuests.vue 内，
+#     2026-12-10 从数据撤回，不需要内容侧编辑；编辑站显示名来自本注释首行）
+#   list: 嘉宾名单
 # partner: 共建单位
+#   （区块标题「共建单位」/英文水印 COLLABORATOR 固化在 SummitPartner.vue 内，
+#     2026-12-10 从数据撤回，不需要内容侧编辑；编辑站显示名来自本注释首行）
 #   content[]: title 类别（主办单位 / 协办单位等）/ name 单位名称
 # review: 精彩回顾
-#   list[]: title 历届大会名称 / link 对应页面路径
+#   （区块标题「精彩回顾」/英文水印 HIGHLIGHTS REVIEW 固化在 SummitReview.vue 内，
+#     2026-12-10 从数据撤回，不需要内容侧编辑；编辑站显示名来自本注释首行）
+#   list: 历届大会回顾链接
+#     title: 历届大会名称
+#     link: 对应页面路径
 
 banner:
-  bg: ./images/banner.jpg
-  bg_pad: ./images/banner_pad.jpg
-  bg_mo: ./images/banner_mo.png
-  text_img: ./images/banner_text_pc.png
-  text_alt: '汇聚产业创新力量，共筑AI时代数据库新范式 openGauss Summit 2026，时间：2026年12月16日，地点：中国北京'
-  link_title: 立即报名
+  link: https://events01.huawei.com/t/bu6zim
 
 intro:
-  title: 大会简介
-  title_bg: INTRODUCTION
   desc:
     - '历经六年深耕，作为中国领先的开源数据库，openGauss已广泛应用于国计民生及互联网等千行百业，率先发布业界首个开源多写数据库oGRAC，持续引领数据库技术创新。面向Agentic AI时代，openGauss以"1+2"战略为牵引，持续深耕一个内核底座，协同推进超节点多写架构与AI原生数据库两大技术方向创新，拓展Agentic AI时代数据库技术边界，推动数据库从传统数据管理走向AI时代的核心数据引擎。'
     - '为此，我们诚挚邀请您出席于2026年12月16日在北京北辰万豪侯爵酒店举行的openGauss Summit 2026。本届峰会以"汇聚产业创新力量，共筑AI时代数据库新范式"为主题，汇聚产业领袖、客户伙伴与开发者，共话数据库技术变革，共探产业未来。'
@@ -54,73 +57,66 @@ intro:
     - '• 体验沉浸式展区，亲手实践最新Agentic AI技术创新，感受伙伴AI联创成果的全景演绎。'
 
 agenda:
-  title: 会议日程
-  title_bg: AGENDA
-  date: '12月16日'
-  date_latin: 'DEC 16'
-  forum_list:
-    - 主论坛
-    - 分论坛
   main_forum:
-    - label: 上午
-      sessions:
-        - time: 9:00-10:00
-          title: 展区讲解参观
-        - time: 10:00-10:15
-          title: 大会致辞
-          persons:
-            - name: 特邀嘉宾
-        - time: 10:15-10:50
-          title: 汇聚产业创新力量，共筑Agentic数据底座
-          persons:
-            - name: 熊伟
-              post: openGauss开源社区理事长
-            - name: 李庆
-              post: 弗若斯特沙利文中国执行董事
-        - time: 10:50-10:55
-          title: 2026年度openGauss标杆应用实践颁奖
-          persons:
-            - name: 获奖代表
-        - time: 10:55-11:05
-          title: 携手openGauss，基于磐维共创中国移动内外部商业价值
-          persons:
-            - name: 郑文雯
-              post: 中国移动数智事业部解决方案总监
-            - name: 徐一帆
-              post: 江西移动数智化部数据库工程师
-        - time: 11:05-11:15
-          title: 金山云携手openGauss，共探Agent记忆&知识应用实践
-          persons:
-            - name: 王天宇
-              post: 金山云数据库总监
-            - name: ""
-              post: ""
-        - time: 11:15-11:25
-          title: 国能擎源，智筑数基——基于openGauss的擎源AI助手实践
-          persons:
-            - name: 平雷
-              post: 国能数科公司云服务中心主任
-        - time: 11:25-11:35
-          title: 中国民航携手海量数据在空管综合领域的自主创新改造实践
-          persons:
-            - name: 王凯
-              post: 中南空管局 通信网络中心飞行计划业务负责人
-        - time: 11:35-11:45
-          title: 一库多模，智驭金融：乌鲁木齐银行AI向量场景的数据库选型与落地
-          persons:
-            - name: "张益 "
-              post: 南大通用副总裁、CTO
-            - name: 李强
-              post: 乌鲁木齐银行 科技部副总经理
-        - time: 11:45-11:50
-          title: |-
-            2026年度openGauss社区突出贡献单位颁奖
-            2026年度openGauss社区贡献之星颁奖
-          persons:
-            - name: 获奖代表
-    # 下午时段的主论坛议程待设计稿补充后再追加到 main_forum 数组
+    - time: 9:00-10:00
+      title: 展区讲解参观
+    - time: 10:00-10:15
+      title: 大会致辞
+      persons:
+        - name: 特邀嘉宾
+          post: 
+    - time: 10:15-10:50
+      title: 汇聚产业创新力量，共筑Agentic数据底座
+      persons:
+        - name: 熊伟
+          post: openGauss开源社区理事长
+        - name: 李庆
+          post: 弗若斯特沙利文中国执行董事
+    - time: 10:50-10:55
+      title: 2026年度openGauss标杆应用实践颁奖
+      persons:
+        - name: 获奖代表
+          post:
+    - time: 10:55-11:05
+      title: 携手openGauss，基于磐维共创中国移动内外部商业价值
+      persons:
+        - name: 郑文雯
+          post: 中国移动数智事业部解决方案总监
+        - name: 徐一帆
+          post: 江西移动数智化部数据库工程师
+    - time: 11:05-11:15
+      title: 金山云携手openGauss，共探Agent记忆&知识应用实践
+      persons:
+        - name: 王天宇
+          post: 金山云数据库总监
+        - name: ""
+          post: ""
+    - time: 11:15-11:25
+      title: 国能擎源，智筑数基——基于openGauss的擎源AI助手实践
+      persons:
+        - name: 平雷
+          post: 国能数科公司云服务中心主任
+    - time: 11:25-11:35
+      title: 中国民航携手海量数据在空管综合领域的自主创新改造实践
+      persons:
+        - name: 王凯
+          post: 中南空管局 通信网络中心飞行计划业务负责人
+    - time: 11:35-11:45
+      title: 一库多模，智驭金融：乌鲁木齐银行AI向量场景的数据库选型与落地
+      persons:
+        - name: "张益 "
+          post: 南大通用副总裁、CTO
+        - name: 李强
+          post: 乌鲁木齐银行 科技部副总经理
+    - time: 11:45-11:50
+      title: |-
+        2026年度openGauss社区突出贡献单位颁奖
+        2026年度openGauss社区贡献之星颁奖
+      persons:
+        - name: 获奖代表
+          post:
+  
   sub_forum:
-    label: 下午
     list:
       - tab_title: 南大通用分论坛
         location: 侯爵厅1
@@ -144,18 +140,22 @@ agenda:
             title: '基于 GBase 8c 的金融级高可用架构设计与落地经验分享'
             host:
               name: 待定
+              post: ''
           - time: '14:50-15:10'
             title: '高并发写入与实时查询: GBase 8c 赋能电信计费系统数字化转型'
             host:
               name: 待定
+              post: ''
           - time: '15:10-15:30'
             title: '医疗信创落地实战：基于 GBase 8c 的核心HIS系统迁移与高可用保障'
             host:
               name: 待定
+              post: ''
           - time: '15:30-15:50'
             title: '政务云分布式数据库架构演进: GBase 8c 的多租户与高安全隔离实战'
             host:
               name: 待定
+              post: ''
       - tab_title: 海量数据分论坛
         location: 侯爵厅3
         items:
@@ -178,18 +178,22 @@ agenda:
             title: '船舶制造行业案例分享'
             host:
               name: 待定
+              post: ''
           - time: '15:05-15:25'
             title: '金融行业核心系统替换案例分享'
             host:
               name: 待定
+              post: ''
           - time: '15:25-15:45'
             title: '宣武医院核心系统升级联合方案分享'
             host:
               name: 待定
+              post: ''
           - time: '15:45-16:05'
             title: '新开普校园一卡通联合AI方案分享'
             host:
               name: 待定
+              post: ''
       - tab_title: AI原生分论坛
         location: 宴会厅1
         items:
@@ -222,14 +226,14 @@ agenda:
             title: '【推理平台】新大陆基于openGauss的智能体方案实践'
             host:
               name: 待定
+              post: ''
           - time: '15:45-16:00'
             title: '自由研讨：Agent对数据库有哪些需求，给数据库带来哪些机遇'
             host:
               name: 待定
+              post: ''
 
 guests:
-  title: 活动嘉宾
-  title_bg: EVENT GUESTS
   list:
     - avatar: ./images/libo.png
       name: 李博
@@ -269,8 +273,6 @@ guests:
       post: 乌鲁木齐银行科技部 副总经理
 
 partner:
-  title: 共建单位
-  title_bg: COLLABORATOR
   content:
     - title: 主办单位
       name: openGauss开源社区
@@ -280,8 +282,6 @@ partner:
       name: 粤港澳大湾区国家技术创新中心
 
 review:
-  title: 精彩回顾
-  title_bg: HIGHLIGHTS REVIEW
   list:
     - title: openGauss Summit 2025
       link: /zh/summit/summit2025/

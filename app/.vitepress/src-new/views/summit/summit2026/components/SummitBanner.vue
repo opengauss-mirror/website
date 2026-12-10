@@ -1,32 +1,29 @@
 <script setup lang="ts">
 import { OButton } from '@opensig/opendesign';
-import { EVENTS01_LINK } from '~@/data/url-config';
+
+import bgImg from '../img/banner.jpg';
+import bgPadImg from '../img/banner_pad.jpg';
+import bgMoImg from '../img/banner_mo.png';
+import textImg from '../img/banner_text_pc.png';
 
 defineProps<{
-  bg: string;
-  bg_pad: string;
-  bg_mo: string;
-  text_alt?: string;
-  text_img?: string;
-  link_title?: string;
+  link?: string;
 }>();
 
-// const reviewLive = () => {
-//   (document.getElementById('live') as HTMLElement).scrollIntoView({
-//     behavior: 'smooth',
-//     block: 'start',
-//   });
-// };
+// 视觉资源与按钮文案属呈现层内容，固化在组件内（2026-12-10 从 .content 数据撤回，
+// 报名跳转地址仍由数据 banner.link 驱动）
+const TEXT_ALT =
+  '汇聚产业创新力量，共筑AI时代数据库新范式 openGauss Summit 2026，时间：2026年12月16日，地点：中国北京';
 </script>
 <template>
   <div class="summit-banner" data-cms="banner">
-    <img class="banner-img pc" :src="bg" alt="" data-cms="banner.bg" />
-    <img class="banner-img pad" :src="bg_pad" alt="" data-cms="banner.bg_pad" />
-    <img class="banner-img mo" :src="bg_mo" alt="" data-cms="banner.bg_mo" />
+    <img class="banner-img pc" :src="bgImg" alt="" />
+    <img class="banner-img pad" :src="bgPadImg" alt="" />
+    <img class="banner-img mo" :src="bgMoImg" alt="" />
     <div class="inner" data-o-theme="dark">
       <div>
-        <img v-if="text_img" class="cover" :src="text_img" :alt="text_alt ?? ''" data-cms="banner.text_img" />
-        <OButton size="large" round="pill" color="primary" variant="solid" :href="`${EVENTS01_LINK}t/bu6zim`" target="_blank" data-cms="banner.link_title">{{ link_title! }}</OButton>
+        <img class="cover" :src="textImg" :alt="TEXT_ALT" />
+        <OButton size="large" round="pill" color="primary" variant="solid" :href="link" target="_blank" data-cms="banner.link">立即报名</OButton>
       </div>
     </div>
   </div>

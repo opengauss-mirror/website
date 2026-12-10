@@ -11,27 +11,14 @@
  */
 
 declare module '#content/summit/summit2026' {
-  /** 顶部横幅 */
+  /** 顶部横幅（仅报名链接入数据；视觉资源与按钮文案固化在组件内，见 SummitBanner.vue） */
   export interface Summit2026BannerDataT {
-    /** PC 背景图 */
-    bg: string;
-    /** 平板背景图 */
-    bg_pad: string;
-    /** 移动端背景图 */
-    bg_mo: string;
-    /** 主视觉文字图 */
-    text_img: string;
-    /** text_img 的无障碍替代文本 */
-    text_alt: string;
-    /** 报名按钮文案；跳转地址由组件内 EVENTS01_LINK 拼接 */
-    link_title: string;
+    /** 报名按钮跳转地址（绝对 URL 直写） */
+    link: string;
   }
 
-  /** 大会简介 */
+  /** 大会简介（区块标题与英文水印固化在组件内） */
   export interface Summit2026IntroDataT {
-    title: string;
-    /** 标题背景英文水印 */
-    title_bg: string;
     /** 简介段落，按顺序成段渲染 */
     desc: string[];
   }
@@ -48,12 +35,6 @@ declare module '#content/summit/summit2026' {
     /** 议题，多条议题以 \n 分隔，同格内分行展示 */
     title: string;
     persons?: Summit2026AgendaPersonItemT[];
-  }
-
-  /** 主论坛议程时段（上午 / 下午） */
-  export interface Summit2026AgendaPeriodItemT {
-    label: string;
-    sessions: Summit2026AgendaSessionItemT[];
   }
 
   export interface Summit2026SubForumHostT {
@@ -77,21 +58,13 @@ declare module '#content/summit/summit2026' {
   }
 
   export interface Summit2026SubForumDataT {
-    /** 时段标签（下午） */
-    label: string;
     list: Summit2026SubForumTabItemT[];
   }
 
+  /** 会议日程（区块标题/水印/日期角标/页签文案/时段划分固化在组件内，见 SummitAgenda.vue） */
   export interface Summit2026AgendaDataT {
-    title: string;
-    title_bg: string;
-    /** 中文日期文案，如 12月16日 */
-    date: string;
-    /** 拉丁字母日期角标，如 DEC 16；非英文站点文案，故不用 _en 后缀 */
-    date_latin: string;
-    /** 主论坛 / 分论坛页签文案，下标即 tabType */
-    forum_list: string[];
-    main_forum: Summit2026AgendaPeriodItemT[];
+    /** 主论坛议程条目数组；上午/下午时段由组件按条目起始小时分组渲染 */
+    main_forum: Summit2026AgendaSessionItemT[];
     sub_forum: Summit2026SubForumDataT;
   }
 
@@ -101,9 +74,8 @@ declare module '#content/summit/summit2026' {
     post: string;
   }
 
+  /** 活动嘉宾（区块标题与英文水印固化在组件内） */
   export interface Summit2026GuestsDataT {
-    title: string;
-    title_bg: string;
     list: Summit2026GuestItemT[];
   }
 
@@ -113,9 +85,8 @@ declare module '#content/summit/summit2026' {
     name: string;
   }
 
+  /** 共建单位（区块标题与英文水印固化在组件内） */
   export interface Summit2026PartnerDataT {
-    title: string;
-    title_bg: string;
     content: Summit2026PartnerItemT[];
   }
 
@@ -124,9 +95,8 @@ declare module '#content/summit/summit2026' {
     link: string;
   }
 
+  /** 精彩回顾（区块标题与英文水印固化在组件内） */
   export interface Summit2026ReviewDataT {
-    title: string;
-    title_bg: string;
     list: Summit2026ReviewItemT[];
   }
 

@@ -13,12 +13,17 @@ defineProps({
 
 const commonStore = useCommon();
 const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
+
+// 区块标题与英文水印属呈现层装饰，固化在组件内（2026-12-10 从数据撤回，
+// 不需要内容侧编辑；编辑站的区块显示名来自 yaml 头部注释，不受影响）
+const TITLE = '大会简介';
+const TITLE_BG = 'INTRODUCTION';
 </script>
 <template>
   <div class="summit-intro" data-cms="intro">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg" data-cms="intro.title_bg">{{ introData.title_bg }}</p>
-      <p class="title" data-cms="intro.title">{{ introData.title }}</p>
+      <p class="title-bg">{{ TITLE_BG }}</p>
+      <p class="title">{{ TITLE }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
     <ul class="list" data-cms="intro.desc">

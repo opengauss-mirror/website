@@ -48,7 +48,7 @@ onMounted(() => {
 
 <template>
   <AppHiddenPageTitle />
-  <SummitBanner v-bind="summitData.banner" />
+  <SummitBanner :link="summitData.banner.link" />
   <AppContent>
     <SummitIntro :intro-data="summitData.intro" />
     <!-- <SummitLive id="live" :live-data="summitData.live" /> -->
