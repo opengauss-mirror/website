@@ -22,8 +22,50 @@ const { lePadV } = useScreen();
 const commonStore = useCommon();
 const isLight = computed(() => (commonStore.theme === 'light' ? true : false));
 
-// 主论坛 / 分论坛切换，页签文案来自数据 agendaData.forum_list
+// 区块标题/英文水印/日期角标/页签文案属呈现层内容，固化在组件内（2026-12-10 从数据
+// 撤回，不需要内容侧编辑；议程数据 main_forum / sub_forum 仍由数据驱动）
+const TITLE = '会议日程';
+const TITLE_BG = 'AGENDA';
+const DATE = '12月16日';
+const DATE_LATIN = 'DEC 16';
+
+// 主论坛 / 分论坛切换，页签文案数组顺序即页签顺序，下标即 tabType
+const FORUM_LIST = ['主论坛', '分论坛'];
 const tabType = ref(0);
+
+interface AgendaSession {
+  time: string;
+  title: string;
+  persons?: Array<{ name: string; post?: string }>;
+}
+interface MainForumEntry {
+  session: AgendaSession;
+  /** 在 main_forum 数组中的下标（data-cms 标注路径用） */
+  index: number;
+  /** 在所属时段内的位置（条目间分隔线用） */
+  pos: number;
+}
+
+/** 主论坛议程条目按起始小时分组（<12 上午，≥12 下午）：时段划分与标签是呈现层逻辑
+ *  （2026-12-10 起数据不再带时段结构，main_forum 直接是条目数组），下午议程补充后
+ *  直接追加到 main_forum 数组即自动归入下午时段 */
+const mainForumGroups = computed(() => {
+  const list = (props.agendaData.main_forum ?? []) as AgendaSession[];
+  const morning: MainForumEntry[] = [];
+  const afternoon: MainForumEntry[] = [];
+  list.forEach((session, index) => {
+    const hour = Number(String(session.time).split('-')[0].split(':')[0]) || 0;
+    const bucket = hour < 12 ? morning : afternoon;
+    bucket.push({ session, index, pos: bucket.length });
+  });
+  return [
+    { label: '上午', items: morning },
+    { label: '下午', items: afternoon },
+  ].filter((g) => g.items.length > 0);
+});
+
+// 分论坛整体时段固定为下午
+const SUB_FORUM_LABEL = '下午';
 
 // 当前展示的分论坛
 const subForumIndex = ref(0);
@@ -32,52 +74,50 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 <template>
   <div class="summit-agenda" data-cms="agenda">
     <h2 class="title-box" :class="{ 'title-box-dark': !isLight }">
-      <p class="title-bg" data-cms="agenda.title_bg">{{ agendaData.title_bg }}</p>
-      <p class="title" data-cms="agenda.title">{{ agendaData.title }}</p>
+      <p class="title-bg">{{ TITLE_BG }}</p>
+      <p class="title">{{ TITLE }}</p>
       <img class="floor-img" :src="floorImg" alt="" />
     </h2>
     <div>
       <div class="agenda-header">
         <OTab v-model="tabType" :line="false" variant="solid" class="forum-tabs">
-          <OTabPane v-for="(item, index) in agendaData.forum_list" :key="item" :value="index">
-            <!-- 页签不带 data-cms 标注:页签切换是编辑工作流的页内导航,带标注会被
-                 preview-overlay 的统一拦截吞掉(编辑站点分论坛无法切换,2026-12-09);
-                 forum_list 的值仍可从左侧大纲树/点击议程区其他标注定位 -->
+          <OTabPane v-for="(item, index) in FORUM_LIST" :key="item" :value="index">
+            <!-- 页签文案已固化在组件 FORUM_LIST 常量,无需 data-cms 标注 -->
             <template #nav>{{ item }}</template>
           </OTabPane>
         </OTab>
         <div class="forum-date">
-          <span class="date-cn" data-cms="agenda.date">{{ agendaData.date }}</span>
-          <span class="date-en" data-cms="agenda.date_latin">{{ agendaData.date_latin }}</span>
+          <span class="date-cn">{{ DATE }}</span>
+          <span class="date-en">{{ DATE_LATIN }}</span>
         </div>
         <div class="date-divider"></div>
       </div>
 
-      <!-- 主论坛议程 -->
+      <!-- 主论坛议程:main_forum 为条目数组,组件按起始小时分上午/下午时段渲染 -->
       <template v-if="tabType === 0">
-        <div v-for="(period, pIdx) in agendaData.main_forum" :key="period.label" class="agenda-period" :data-cms="`agenda.main_forum[${pIdx}]`">
-          <span class="period-label" :data-cms="`agenda.main_forum[${pIdx}].label`">{{ period.label }}</span>
+        <div v-for="group in mainForumGroups" :key="group.label" class="agenda-period">
+          <span class="period-label">{{ group.label }}</span>
           <div class="period-card">
             <div class="card-list">
-              <template v-for="(session, index) in period.sessions" :key="session.time">
-                <div class="agenda-row" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}]`">
+              <template v-for="{ session, index, pos } in group.items" :key="session.time">
+                <div class="agenda-row" :data-cms="`agenda.main_forum[${index}]`">
                   <div class="row-time">
                     <OIcon class="row-icon"><OIconTime /></OIcon>
-                    <span :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].time`">{{ session.time }}</span>
+                    <span :data-cms="`agenda.main_forum[${index}].time`">{{ session.time }}</span>
                   </div>
                   <div class="row-body">
-                    <p class="row-title" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].title`">
+                    <p class="row-title" :data-cms="`agenda.main_forum[${index}].title`">
                       <span v-for="line in session.title.split('\n')" :key="line">{{ line }}</span>
                     </p>
                     <div class="row-persons">
-                      <div v-for="(person, hIdx) in session.persons" :key="person.name" class="person" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].persons[${hIdx}]`">
-                        <span class="person-name" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].persons[${hIdx}].name`">{{ person.name }}</span>
-                        <span v-if="person.post" class="person-post" :data-cms="`agenda.main_forum[${pIdx}].sessions[${index}].persons[${hIdx}].post`">{{ person.post }}</span>
+                      <div v-for="(person, hIdx) in session.persons" :key="person.name" class="person" :data-cms="`agenda.main_forum[${index}].persons[${hIdx}]`">
+                        <span class="person-name" :data-cms="`agenda.main_forum[${index}].persons[${hIdx}].name`">{{ person.name }}</span>
+                        <span v-if="person.post" class="person-post" :data-cms="`agenda.main_forum[${index}].persons[${hIdx}].post`">{{ person.post }}</span>
                       </div>
                     </div>
                   </div>
                 </div>
-                <ODivider v-if="index as number < period.sessions.length - 1" class="row-divider" />
+                <ODivider v-if="pos < group.items.length - 1" class="row-divider" />
               </template>
             </div>
           </div>
@@ -86,7 +126,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 
       <!-- 分论坛议程 -->
       <div v-else class="agenda-period">
-        <span class="period-label" data-cms="agenda.sub_forum.label">{{ agendaData.sub_forum.label }}</span>
+        <span class="period-label">{{ SUB_FORUM_LABEL }}</span>
         <div class="period-card sub-forum-card">
           <OTab v-model="subForumIndex" variant="text" :line="lePadV" class="sub-forum-tabs">
             <OTabPane v-for="(item, index) in agendaData.sub_forum.list" :key="item.tab_title" :value="index">
