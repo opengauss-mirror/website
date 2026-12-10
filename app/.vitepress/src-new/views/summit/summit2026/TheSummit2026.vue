@@ -51,7 +51,7 @@ onMounted(() => {
   <SummitBanner :link="summitData.banner.link" />
   <AppContent>
     <SummitIntro :intro-data="summitData.intro" />
-    <!-- <SummitLive id="live" :live-data="summitData.live" /> -->
+    <SummitLive id="live" :live-data="summitData.live" />
     <SummitAgenda :agenda-data="summitData.agenda" />
     <SummitGuests :guest-data="summitData.guests" />
     <SummitPartner :partner-data="summitData.partner" />
