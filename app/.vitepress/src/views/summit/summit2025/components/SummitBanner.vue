@@ -68,9 +68,6 @@ const reviewLive = () => {
     }
     .o-btn {
       margin-top: 24px;
-      --btn-bg-color: var(--o-color-primary2);
-      --btn-bd-color: var(--o-color-primary2);
-      --btn-bg-color-hover: var(--o-color-primary1);
       @include respond('<=pad_v') {
         display: none;
       }

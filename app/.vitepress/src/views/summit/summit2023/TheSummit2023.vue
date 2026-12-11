@@ -280,7 +280,8 @@ onMounted(() => {
     }
     :deep(.el-tabs__nav) {
       float: none;
-      display: inline-block;
+      // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+      display: inline-flex;
       .el-tabs__active-bar {
         display: none;
       }
@@ -295,7 +296,6 @@ onMounted(() => {
     }
     .time-tabs {
       display: inline-block;
-      margin: 0 0 24px;
       cursor: pointer;
       border: 1px solid var(--e-color-border2);
       color: var(--e-color-text1);
