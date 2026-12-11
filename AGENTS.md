@@ -25,13 +25,22 @@
 
 ### 常用命令
 
+> **装依赖当前用 pnpm 10（现状说明，不是长期要求）**：依赖覆盖写在两处且有一条版本不一致——package.json 的 `pnpm.overrides`（js-cookie 3.0.7）与 pnpm-workspace.yaml 的 `overrides`（js-cookie 3.0.8）；pnpm 11 起只读后者，装依赖会因锁定文件与配置对不上而失败。想升级 pnpm 11：两处归一（以哪条 js-cookie 版本为准请核对后定）合进 pnpm-workspace.yaml、删掉 package.json 旧位置、重新安装生成锁定文件——属依赖配置决策。
+
 | 命令 | 用途 |
 |------|------|
 | `pnpm dev` | 启动开发服务器（VitePress） |
-| `pnpm build` | 生产构建（先 `sync:blogs` / `gen:news`） |
+| `pnpm build` | 生产构建（先 `sync:blogs` 同步博客数据） |
 | `pnpm lint` / `pnpm fix` | ESLint 检查 / 修复 |
-| `pnpm test:unit` / `pnpm test:cov` | 单元测试 / 覆盖率 |
-| `pnpm test:e2e` | Playwright e2e |
+| `pnpm test:unit` / `pnpm test:cov` | 单元测试 / 覆盖率（行为提示见第 5 节） |
+| `pnpm test:contract` | 产物契约测试（先构建再检查产物，见第 5 节） |
+| `pnpm test:e2e` | Playwright e2e（跑完自动打开报告页，前置与提示见第 5 节） |
+
+> **装依赖的副作用**：`pnpm install` 会触发 `postinstall`（`pnpm geo-specs:sync`）——浅克隆外部规范仓、覆盖式同步 `rules/seo-geo/` 与技能文件，并把工具装进用户级全局目录 `~/.seo-geo/`（离线 / CI 环境可用环境变量跳过，详见 3.1）。
+
+> **跑 `pnpm build` 前先看这两条**（均为脚本行为实测）：
+> 1. 构建命令的第一步是 `git fetch --unshallow`，只在浅克隆上有意义——完整克隆（普通 `git clone` 得到的）跑这步会直接报错「on a complete repository does not make sense」，构建链停在那。完整克隆上不需要展开历史，可直接跑后两步（`pnpm sync:blogs && vitepress build app`）。
+> 2. `sync:blogs` 按外部博客源重写两个被 git 跟踪的文件（`app/zh/blogs/index.md`、`app/en/blogs/index.md`，博客首页数据）；`.geo/sitemap-records.json`（sitemap 记录）则由随后的 vitepress 构建里配置的 sitemap 插件写出。构建后 `git status` 会看到这三个文件变脏——属数据重排产物，提交前先核对差异，不要把无心的重排混进功能提交。
 
 ---
 
@@ -40,7 +49,7 @@
 ```
 openGauss-website/
 ├── .geo/
-│   ├── tdks/                         # SEO：按路径查找的TDK配置项（/{zh,en}/path/to/page/index.json）
+│   ├── tdks/                         # SEO：按路径查找的 TDK 配置项（title/description/keywords，页面的标题、描述与关键词元信息；/{zh,en}/path/to/page/index.json）
 │   └── jsonld/                       # SEO：按路径查找的JSON-LD配置项（/{zh,en}/path/to/page/index.json）
 ├── app/
 │   ├── zh/ , en/                    # md 页面（双语镜像）
@@ -54,8 +63,14 @@ openGauss-website/
 │           └── tokens/
 ├── .agents/                         # AI 技能（Skills，按需 Read）
 │   └── skills/
-│       └── frontmatter-data-extractor/  # 将硬编码静态配置数据提取为 .content/ 下的 yaml
-├── scripts/                         # gen:blogs / gen:news / 事件 frontmatter 预处理
+│       ├── frontmatter-data-extractor/  # 将硬编码静态配置数据提取为 .content/ 下的 yaml
+│       └── testing/                     # 测试规范全文（怎么跑、期望值怎么写、失败怎么排查）
+├── tests/
+│   ├── unit/                        # Vitest 单元测试（vitest.config.ts 只收集 tests/unit/**）
+│   ├── contract/                    # Vitest 产物契约测试（vitest.contract.config.ts，先 pnpm build）
+│   ├── helpers/                     # 测试辅助（contract 层静态服务）
+│   └── e2e/                         # Playwright e2e 用例
+├── scripts/                         # sync:blogs 博客同步 / geo 规范同步 / llms.txt 生成
 ├── rules/                           # 代码规范（工具无关，本文件索引）
 └── AGENTS.md                        # 本文件
 ```
@@ -145,6 +160,7 @@ llms-full.txt由脚本 `app/.vitepress/config.ts` 的 `buildEnd` 钩子调用 `g
 | 技能 | 文件 | 触发场景 |
 |------|------|---------|
 | frontmatter-data-extractor | [.agents/skills/frontmatter-data-extractor/SKILL.md](.agents/skills/frontmatter-data-extractor/SKILL.md) | 将 Vue 组件 / TS 数据文件中硬编码的静态配置型数据（文案、链接、图片路径、轮播实体等）提取为 `.content/` 下的 yaml；触发词："提取数据到 yaml"、"把数据转到 .content"、"数据外置"、"yaml 数据化"、"把页面数据提取到 yaml 里" |
+| testing | [.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md) | 本仓测试规范全文：怎么跑单测与 e2e、新用例放哪、期望值怎么写、测试红了怎么排查、整层用例被清空的风险与查法；触发词："写测试"、"加用例"、"测试怎么跑"、"测试红了"、"跑 e2e" |
 
 ### 红线（最高频踩坑）
 
@@ -160,9 +176,27 @@ llms-full.txt由脚本 `app/.vitepress/config.ts` 的 `buildEnd` 钩子调用 `g
 
 ---
 
-## 5. 提交前检查
+## 5. 测试（Vitest + Playwright）
 
-- [ ] `pnpm lint` 无 error（git hooks 已配 husky 校验）
+| 命令 | 说明 |
+|------|------|
+| `pnpm test:unit` | 跑全部单元测试（`tests/unit/**`）。**交互终端里会进入 watch 模式**（保存即重跑）；一次性跑完退出用 `pnpm exec vitest run`。AI 会话、CI、脚本等非交互环境会被 vitest 自动只跑一遍（环境探测直接关监听），不会卡住 |
+| `pnpm test:cov` | 同上，另出覆盖率报告（`coverage/`，已被 git 忽略） |
+| `pnpm test:e2e` | Playwright 浏览器测试（`tests/e2e/`），**结束后自动打开报告页**。前置：另一终端先起 `pnpm dev`（用例访问 localhost:5173）；浏览器未装时先 `pnpm exec playwright install` |
+| `pnpm test:contract` | **先 `pnpm build` 再跑**产物契约测试（`tests/contract/`，独立配置 `vitest.contract.config.ts`）：检查构建产物的 TDK 注入与站内链接可达，零浏览器；构建耗时分钟级 |
+
+- 单测只收集 `tests/unit/**`（`vitest.config.ts` 的 `include`），产物契约在 `tests/contract/`（独立配置 `vitest.contract.config.ts`），e2e 用例在 `tests/e2e/`——**新用例文件放错目录不会被跑到**。
+- **三类测试各守什么**：单测（`test:unit`）验源码与数据逻辑；e2e（`test:e2e`）在 dev server 上守用户交互旅程；产物契约（`test:contract`）验构建产物——页面 TDK 是否真注入、站内链接是否真实落地——只有构建后才能验，e2e 跑在 dev 态替代不了它，contract 也不替代 e2e。
+- **写测试前先读 [.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md)**：新用例放哪、期望值怎么写、失败怎么排查，全文在那里。
+- **红线**：不删用例来"修复"失败；改了被测代码/数据，同步改对应用例；存量失败如实报告，不顺手改业务断言。
+- **一组用例被删光时会静默通过吗？**不会：三层入口各自只收集自己的目录，任一层清零时该层命令直接报错退出（vitest 提示 No test files found，playwright 提示 No tests found，均实测行为），别在配置里加"零用例也算过"的开关把防线关掉。注意：`vitest`（不带 `--config`）只跑单测层——产物契约必须显式跑 `pnpm test:contract`，别以为全量跑过了。另有 `tests/unit/test-infra.test.ts` 守卫用例钉住三层用例数各 ≥1、四条命令在场、文档引用的技能文件存在，随 `pnpm test:unit` 常跑；跑完留意输出的 Test Files 数与该层目录下实际文件数对得上，才说明没有整层被漏跑。
+
+---
+
+## 6. 提交前检查
+
+- [ ] `pnpm lint` 无 error（仓内没有配置 git hooks，不会自动拦截，需提交前自查）
+- [ ] `pnpm test:unit` 跑完出结果（存量红按第 5 节红线处置，不删用例）
 - [ ] `pnpm build` 构建无报错
 - [ ] zh / en 双语页面均已验证（涉及 i18n 时）
 - [ ] 无 `console.log` / `debugger` 残留
