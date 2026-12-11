@@ -492,21 +492,27 @@ const reportTabChange = (val: string) => {
       }
     }
     .o-tab-nav-list {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      position: relative;
-      z-index: 9;
-      .o-tab-nav {
-        flex: 1;
-        margin-right: 0;
-        justify-content: center;
-        line-height: var(--height);
-        padding: 0;
-        &.o-tab-nav-active {
-          color: var(--o-color-primary1);
-          position: relative;
-          z-index: 3;
+      // 库内 .width-measurement 是隐藏的宽度测量节点（默认 width: fit-content），组件靠它的
+      // 固有宽度与容器宽度比较来判断是否需要折叠出省略号。下面的拉伸样式必须排除该节点，
+      // 否则测出的宽度恒等于容器宽度，折叠判定只剩亚像素误差，
+      // 会在 1900 / 1881 / 1600 / 1500 / 1350 / 1280 / 1150 等宽度误把最后一个 tab 折成省略号。
+      &:not(.width-measurement) {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        z-index: 9;
+        .o-tab-nav {
+          flex: 1;
+          margin-right: 0;
+          justify-content: center;
+          line-height: var(--height);
+          padding: 0;
+          &.o-tab-nav-active {
+            color: var(--o-color-primary1);
+            position: relative;
+            z-index: 3;
+          }
         }
       }
     }
