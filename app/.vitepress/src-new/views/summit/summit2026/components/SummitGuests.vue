@@ -41,20 +41,21 @@ const TITLE_BG = 'EVENT GUESTS';
 
 <style lang="scss" scoped>
 .summit-guests {
-  margin-top: 44px;
-  @media (max-width: 767px) {
-    margin-top: 31px;
-  }
+  margin-top: var(--o-r-gap-10);
 }
 
-// PC 为 1488 / 4 = 372 等宽四列；<=840px 改为 2 行 2 列
+// PC 为 1488 / 4 = 372 等宽四列；601–840 三列；≤600 两列
 .guest-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-top: var(--o-r-gap-7);
+  column-gap: 20px;
   row-gap: 20px;
-  @include respond('<=pad_v') {
-    grid-template-columns: repeat(2, 1fr);
+  @include respond('pad_v') {
+    grid-template-columns: repeat(3, 1fr); // 601–840
+  }
+  @include respond('phone') {
+    grid-template-columns: repeat(2, 1fr); // ≤600
   }
 }
 
@@ -65,9 +66,22 @@ const TITLE_BG = 'EVENT GUESTS';
 }
 
 .guest-avatar {
-  width: 120px;
-  height: 120px;
+  // 多宽度等比适配：宽高同档（正方形）
+  width: 48px;
+  height: 48px; // ≤840
   object-fit: cover;
+  @include respond('pad_h') {
+    width: 80px;
+    height: 80px; // 841–1200
+  }
+  @include respond('laptop') {
+    width: 100px;
+    height: 100px; // 1201–1680
+  }
+  @include respond('>laptop') {
+    width: 120px;
+    height: 120px; // ≥1681
+  }
 }
 
 .guest-name {

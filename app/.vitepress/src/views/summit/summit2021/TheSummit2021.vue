@@ -213,7 +213,8 @@ const videoClickBtn = (path: string) => {
       margin-top: 24px;
       :deep(.el-tabs__nav) {
         float: none;
-        display: inline-block;
+        // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+        display: inline-flex;
         .el-tabs__active-bar {
           display: none;
         }

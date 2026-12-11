@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
+import { OTab, OTabPane } from '@opensig/opendesign';
+import { useScreen } from '@opendesign-plus/composables';
 
 import AppContent from '@/components/AppContent.vue';
 import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
@@ -19,6 +21,7 @@ import IconArrowRight from '~icons/app/icon-arrow-right.svg';
 
 const tabType = ref('main');
 const otherTabType = ref(0);
+const { lePadV } = useScreen();
 </script>
 
 <template>
@@ -67,12 +70,13 @@ const otherTabType = ref(0);
           <SummitSchedule :options="summitData.online.list[0].children" />
         </div>
         <div class="schedule-item other" :class="{ isShow: tabType === 'other' }">
-          <OTabs v-model="otherTabType" class="other-tabs">
-            <OTabPane v-for="item in summitData.online.list[1].children" :key="item.id" :label="item.name" :name="item.id">
+          <OTab v-model="otherTabType" variant="text" :line="lePadV" class="other-tabs">
+            <OTabPane v-for="item in summitData.online.list[1].children" :key="item.id" :value="item.id">
+              <template #nav>{{ item.name }}</template>
               <p class="other-text">联合主办：{{ item.desc }}</p>
               <SummitSchedule :options="item.children" />
             </OTabPane>
-          </OTabs>
+          </OTab>
         </div>
         <div class="schedule-item" :class="{ isShow: tabType === 'sig' }">
           <div class="sig-box">
@@ -333,21 +337,21 @@ const otherTabType = ref(0);
 }
 .other-tabs {
   margin-bottom: 24px;
-  :deep(.el-tabs__nav) {
-    float: none;
-    display: inline-block;
-    @media (max-width: 1100px) {
-      line-height: 44px;
-    }
+  // 分论坛页签：对齐 summit2026 分论坛卡片（.sub-forum-card）内的 OTab 文字页签样式
+  :deep(.o-tab-head) {
+    --tab-nav-justify: center;
+    --tab-nav-text-size: var(--o-r-font_size-h3);
+    --tab-nav-text-height: var(--o-r-line_height-h3);
+    --tab-nav-padding: 0 0 16px;
+    --tab-nav-color: var(--o-color-info1);
+    // 页签文字色取自 --tab-icon-color，需一并覆盖
+    --tab-icon-color: var(--o-color-info1);
   }
-  :deep(.el-tabs__header) {
-    text-align: center;
-    .el-tabs__item {
-      @media (max-width: 1100px) {
-        font-size: var(--e-font-size-tip);
-        line-height: var(--e-line-height-tip);
-      }
-    }
+  :deep(.o-tab-nav-anchor-line) {
+    width: 100%;
+  }
+  :deep(.o-tab-nav-active) {
+    font-weight: 500;
   }
   .other-text {
     text-align: center;
@@ -368,7 +372,9 @@ const otherTabType = ref(0);
   margin-top: 24px;
   :deep(.el-tabs__nav) {
     float: none;
-    display: inline-block;
+    // element-plus 2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，
+    // 需用 inline-flex 保持页签横排，同时靠 text-align: center 居中
+    display: inline-flex;
     .el-tabs__active-bar {
       display: none;
     }

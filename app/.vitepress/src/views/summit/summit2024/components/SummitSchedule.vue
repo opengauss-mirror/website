@@ -196,7 +196,8 @@ watch(
     }
     :deep(.el-tabs__nav) {
       float: none;
-      display: inline-block;
+      // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+      display: inline-flex;
       .el-tabs__active-bar {
         display: none;
       }
@@ -249,7 +250,8 @@ watch(
         }
         .el-tabs__nav {
           float: none;
-          display: inline-block;
+          // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+          display: inline-flex;
           @media (max-width: 1100px) {
             line-height: 44px;
           }
@@ -277,7 +279,8 @@ watch(
       }
       :deep(.el-tabs__nav) {
         float: none;
-        display: inline-block;
+        // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+        display: inline-flex;
         @media (max-width: 1100px) {
           line-height: 44px;
         }

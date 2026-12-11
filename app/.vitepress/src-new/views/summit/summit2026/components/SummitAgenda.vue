@@ -167,10 +167,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 
 <style lang="scss" scoped>
 .summit-agenda {
-  margin-top: 44px;
-  @media (max-width: 767px) {
-    margin-top: 31px;
-  }
+  margin-top: var(--o-r-gap-10);
 }
 .agenda-header {
   display: flex;
@@ -319,10 +316,12 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 
     // 图层高度钉成常量，不让它跟随卡片高度。
     // agenda-bg-pc.png 比例 2.105，比卡片扁得多，cover 的缩放由「高度」主导，
-    // 于是主论坛 892 / 分论坛 744 / 696 会各自算出 0.632 / 0.527 / 0.501 三种缩放，
-    // 切换分论坛页签时背景整张缩放跳动。取当前最高的主论坛卡片高 892 钉住后缩放恒定；
-    // max(100%, …) 兜底：万一将来出现比 892 更高的卡片，退回按高度铺满而不留接缝。
-    height: max(100%, 892px);
+    // 于是主论坛 916 / 分论坛 744 / 696 会各自算出 0.649 / 0.527 / 0.501 三种缩放，
+    // 切换页签时背景整张缩放跳动。取当前最高的主论坛卡片高 916 钉住后缩放恒定；
+    // max(100%, …) 兜底：万一将来出现比钉住值更高的卡片，退回按高度铺满而不留接缝
+    // （图底部是 alpha≈56 的半透明紫调，缩放随卡片变会重新出现跳动，
+    //  议程数据增删导致最高卡片变化时需同步更新此常量）。
+    height: max(100%, 916px);
     content: '';
     background: url('../img/agenda-bg-pc.png') no-repeat right top;
     background-size: cover;
@@ -391,7 +390,9 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 
   .row-persons {
     display: flex;
-    flex: none;
+    // basis 265 + grow：嘉宾列吃满议题列右侧剩余宽度，左缘由议题列固定宽决定、逐行对齐；
+    // 不再随最宽一行的 max-content 撑宽反噬议题列（AI原生分论坛第 2/5 行长职务曾把整列顶偏）
+    flex: 1 1 265px;
     flex-direction: column;
     min-width: 265px;
 
@@ -400,8 +401,8 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
       gap: var(--o-gap-2);
       font-size: var(--o-r-font_size-text1);
       line-height: var(--o-r-line_height-text1);
-      // 宽屏保持姓名与职务同行；窄屏改为行内流式换行
-      white-space: nowrap;
+      // 列宽足够时姓名与职务同行；列不够宽时长职务在列内换行，而不是撑宽整列
+      white-space: normal;
     }
 
     .person-name {
@@ -492,7 +493,7 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 // 行分隔线去掉组件默认上下间距
 .row-divider {
   --o-divider-gap: 0;
-  --o-divider-bd-color: var(--o-color-control1);
+  --o-divider-bd-color: rgba(0, 47, 167, 0.1);
 }
 
 // 601–1200px 无对应设计稿，但 PC 三列固定宽合计 1052px 会溢出卡片（620px 时还会撑出横向滚动），
@@ -568,6 +569,8 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
     }
 
     .row-persons {
+      // 纵向堆叠后 flex-grow 作用于高度，需撤销 PC 的 1 1 265px
+      flex: none;
       gap: var(--o-gap-3);
       min-width: 0;
 
@@ -591,6 +594,9 @@ const currentSubForum = computed(() => props.agendaData.sub_forum.list[subForumI
 
 // 深色模式
 @include in-dark {
+  .row-divider {
+    --o-divider-bd-color: rgba(255,255,255,.15);
+  }
   .period-card {
     // 底色与 agenda-bg-mb_dark.png 的平涂色取同一个值，这样窄屏竖幅切图按宽度铺时，
     // 下方未被覆盖的区域不会露出色差。token 表里没有 48,48,48 这一档
