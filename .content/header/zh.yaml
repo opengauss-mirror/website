@@ -24,9 +24,9 @@ nav:
     children:
       - label: 获取openGauss
         children:
-          - label: openGauss 6.0.6 (LTS)
-            description: openGauss 6.0.6 LTS 作为openGauss 6系列最新补丁版本，社区提供3年支持，社区OGSP伙伴提供三年以后维护支持服务
-            href: /zh/download/archive/?version=6.0.6%20(LTS)
+          - label: openGauss 6.0.7 (LTS)
+            description: openGauss 6.0.7 LTS 作为openGauss 6系列最新补丁版本，社区提供3年支持，社区OGSP伙伴提供三年以后维护支持服务
+            href: /zh/download/archive/?version=6.0.7%20(LTS)
           - label: openGauss 7.0.0 (LTS)
             description: openGauss 7.0.0 LTS及后续LTS版本发布间隔周期为2年，社区提供3年支持，社区OGSP伙伴提供3年以后维护支持服务。
             tag: new

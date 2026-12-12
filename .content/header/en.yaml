@@ -20,9 +20,9 @@ nav:
     children:
       - label: Get openGauss
         children:
-          - label: openGauss 6.0.6(LTS)
-            description: openGauss 6.0.6 LTS (the latest patch version in the openGauss 6 series) is backed by 3 years of community support and extended maintenance from OGSPs thereafter.
-            href: /en/download/archive/?version=6.0.6%20(LTS)
+          - label: openGauss 6.0.7(LTS)
+            description: openGauss 6.0.7 LTS (the latest patch version in the openGauss 6 series) is backed by 3 years of community support and extended maintenance from OGSPs thereafter.
+            href: /en/download/archive/?version=6.0.7%20(LTS)
           - label: openGauss 7.0.0 (LTS)
             description: openGauss 7.0.0 LTS and subsequent LTS versions will follow a 2-year release cycle, offering 3 years of community support with extended maintenance by OGSPs thereafter.
             tag: NEW
