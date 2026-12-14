@@ -37,7 +37,7 @@ concurrency:
 jobs:
   hello:
     name: hello-action
-    runs-on: default
+    runs-on: [self-hosted, server_x86, cpu=16]
     timeout-minutes: 5
     steps:
       - name: Print hello message
