@@ -27,7 +27,7 @@ permissions:
 
 concurrency:
   enable: true
-  max: 1
+  max: 10
   exceed-action: QUEUE
   preemption:
     enable: true
