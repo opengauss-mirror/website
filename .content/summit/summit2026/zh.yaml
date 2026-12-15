@@ -7,8 +7,14 @@
 #   link: 报名按钮跳转地址
 # intro: 大会简介
 #   desc: 大会简介描述
-# 注：会议直播（SummitLive）未纳入本数据文件 —— 页面中该楼层处于注释停用状态，且原数据是
-#     2025 年的直播间 id，待 2026 直播信息确定后再补 live 板块与 SummitLive.vue 的字段访问。
+# live: 会议直播
+#   title: 区块标题 / title_bg: 标题背景英文水印
+#   list[]: 直播间，顺序即楼层按钮顺序（第一项为主会场，占满整行）
+#     live_id: 直播间 id（务必加引号，否则 yaml 会解析成数字）
+#     live_test_id: 测试直播间 id
+#     name: 直播间名称
+#     time: 时段
+#     token: 播放访问令牌，组件拼进 liveUrl 的 token 查询参数
 # agenda: 会议日程
 #   （区块标题「会议日程」/英文水印 AGENDA/日期角标「12月16日 · DEC 16」/主分论坛
 #     页签文案为呈现层内容，固化在 SummitAgenda.vue 内，不需要内容侧编辑；
@@ -55,6 +61,23 @@ intro:
     - '• 见证openGauss超节点数据库最新成果发布及ServerlessDB、oGMemory等AI原生关键技术突破；'
     - '• 参与系列主题演讲与圆桌论坛，与社区专家、开发者共话Agentic Infra前沿观点与落地实践；'
     - '• 体验沉浸式展区，亲手实践最新Agentic AI技术创新，感受伙伴AI联创成果的全景演绎。'
+
+live:
+  title: 会议直播
+  title_bg: LIVE BROADCAST
+  list:
+    - live_id: '16786'
+      name: openGauss Summit 2026 主峰会
+      time: '10:00-12:00'
+      token: '815f78061f8e8271690829b3f8ff434c'
+    - live_id: '16789'
+      name: 海量数据分论坛
+      time: '14:00-17:00'
+      token: 'ab177ba415f42bad81b35e607b6ea61e'
+    - live_id: '16790'
+      name: 南大通用分论坛
+      time: '14:00-17:00'
+      token: 'a1222cae690d281bf85f55351f0e7c45'
 
 agenda:
   main_forum:

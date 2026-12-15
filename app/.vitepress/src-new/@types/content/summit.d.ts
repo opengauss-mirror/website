@@ -23,6 +23,28 @@ declare module '#content/summit/summit2026' {
     desc: string[];
   }
 
+  /** 单个直播间 */
+  export interface Summit2026LiveItemT {
+    /** 直播间 id（yaml 中须加引号，避免被解析成数字） */
+    live_id: string;
+    /** 测试直播间 id */
+    live_test_id?: string;
+    name: string;
+    /** 时段，如 14:00-17:00 */
+    time?: string;
+    /** 播放访问令牌，组件拼进 liveUrl 的 token 查询参数 */
+    token?: string;
+  }
+
+  /** 会议直播 */
+  export interface Summit2026LiveDataT {
+    title: string;
+    /** 标题背景英文水印 */
+    title_bg: string;
+    /** 顺序即楼层按钮顺序，第一项为主会场（占满整行） */
+    list: Summit2026LiveItemT[];
+  }
+
   export interface Summit2026AgendaPersonItemT {
     name: string;
     /** 职务，可省略（如「特邀嘉宾」「获奖代表」） */
@@ -103,6 +125,7 @@ declare module '#content/summit/summit2026' {
   export interface Summit2026DataT {
     banner: Summit2026BannerDataT;
     intro: Summit2026IntroDataT;
+    live: Summit2026LiveDataT;
     agenda: Summit2026AgendaDataT;
     guests: Summit2026GuestsDataT;
     partner: Summit2026PartnerDataT;
