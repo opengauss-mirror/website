@@ -65,8 +65,8 @@ importers:
         specifier: 2.3.1
         version: 2.3.1(typescript@5.5.4)(vue@3.5.35(typescript@5.5.4))
       portal-cms:
-        specifier: 0.1.0-rc.26
-        version: 0.1.0-rc.26(element-plus@2.13.1(vue@3.5.35(typescript@5.5.4)))(sass@1.85.0)(vitepress@1.6.4(@algolia/client-search@5.67.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(postcss@8.5.35)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4))(vue@3.5.35(typescript@5.5.4))
+        specifier: 0.1.0-rc.27
+        version: 0.1.0-rc.27(element-plus@2.13.1(vue@3.5.35(typescript@5.5.4)))(sass@1.85.0)(vitepress@1.6.4(@algolia/client-search@5.67.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(postcss@8.5.35)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4))(vue@3.5.35(typescript@5.5.4))
       uuid:
         specifier: 14.0.0
         version: 14.0.0
@@ -2777,8 +2777,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  portal-cms@0.1.0-rc.26:
-    resolution: {integrity: sha512-Lv1Xn6tvGm/VtmFBH/MZnTtcj+mLJAxdNKOnulXMEXkjdObghrY+64wqADjGzOogkffhF4Yltg/7cwNRXPFzCA==}
+  portal-cms@0.1.0-rc.27:
+    resolution: {integrity: sha512-wWjCOA6687tSuD49n85jM7EGFFOH1yxAJ1xmRI8/O/QLfddCumMEhwo58bYM6AkXh7BVdiUe57kemtCZ1L+q+g==}
     engines: {node: '>=22.6'}
     peerDependencies:
       '@nuxt/kit': '*'
@@ -6083,7 +6083,7 @@ snapshots:
     dependencies:
       playwright-core: 1.66.0
 
-  portal-cms@0.1.0-rc.26(element-plus@2.13.1(vue@3.5.35(typescript@5.5.4)))(sass@1.85.0)(vitepress@1.6.4(@algolia/client-search@5.67.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(postcss@8.5.35)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4))(vue@3.5.35(typescript@5.5.4)):
+  portal-cms@0.1.0-rc.27(element-plus@2.13.1(vue@3.5.35(typescript@5.5.4)))(sass@1.85.0)(vitepress@1.6.4(@algolia/client-search@5.67.0)(@types/node@20.5.9)(async-validator@4.2.5)(axios@1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(postcss@8.5.35)(sass@1.85.0)(search-insights@2.17.3)(typescript@5.5.4))(vue@3.5.35(typescript@5.5.4)):
     dependencies:
       '@vue/compiler-sfc': 3.5.47
       '@vue/devtools-kit': 8.2.1
