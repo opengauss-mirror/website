@@ -46,13 +46,10 @@ const TITLE_BG = 'COLLABORATOR';
 
 <style lang="scss" scoped>
 .summit-partner {
-  margin-top: 44px;
-  @media (max-width: 767px) {
-    margin-top: 31px;
-  }
+  margin-top: var(--o-r-gap-10);
 }
 .partner {
-  background-color: var(--e-color-bg2);
+  background-color: var(--o-color-fill2);
   margin-top: var(--e-spacing-h2);
   padding: 24px 32px;
   .content-item {

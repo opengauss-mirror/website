@@ -48,12 +48,12 @@ const TEXT_ALT =
         display: block;
       }
     }
-    @include respond('pad') {
+    @include respond('pad_h') {
       &.pad {
         display: block;
       }
     }
-    @include respond('phone') {
+    @include respond('<=pad_v') {
       position: static;
       &.mo {
         display: block;
@@ -68,7 +68,7 @@ const TEXT_ALT =
     align-items: center;
     position: relative;
     color: var(--o-color-info1);
-    @include respond('phone') {
+    @include respond('<=pad_v') {
       display: none;
     }
     .o-btn {
@@ -79,11 +79,18 @@ const TEXT_ALT =
     }
     .cover {
       object-fit: cover;
-      height: 201px;
       display: block;
+      // 多宽度高度适配；≤840px 时 .inner 整体隐藏（手机端直接展示背景图），无需单独取值
+      height: 140px; // 841–1200
+      @include respond('laptop') {
+        height: 160px; // 1201–1680
+      }
+      @include respond('>laptop') {
+        height: 180px; // ≥1681
+      }
     }
   }
-  @include respond('phone') {
+  @include respond('<=pad_v') {
     height: auto;
   }
 }

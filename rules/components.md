@@ -19,13 +19,13 @@ import { OLink, OIcon, OButton } from '@opensig/opendesign';
 import { useLocale } from '~@/composables/useLocale';
 import { useScreen } from '~@/composables/useScreen';
 import { useCookieStore } from '~@/stores/cookie';
-import { getNewsData } from '~@/api/api-news';
+import { getSigList } from '~@/api/api-sig';
 
 // 5. 内部组件（非自动导入，需显式引入）
 import AppSection from '~@/components/AppSection.vue';
 
 // 6. 类型导入
-import type { NewsItemT } from '~@/@types/news';
+import type { NavItemT } from '~@/@types/type-nav';
 
 // 7. Props 定义
 interface CardPropsT {
@@ -50,19 +50,19 @@ const { lePadV, isPhone } = useScreen();
 
 // 10. 响应式状态
 const loading = ref(false);
-const list = ref<NewsItemT[]>([]);
+const list = ref<NavItemT[]>([]);
 
 // 11. Computed 属性
 const filteredList = computed(() =>
-  list.value.filter((item) => item.lang === (isZh.value ? 'zh' : 'en'))
+  list.value.filter((item) => item.CHILDREN?.length)
 );
 
 // 12. Methods
 const fetchData = async () => {
   loading.value = true;
   try {
-    const res = await getNewsData({ page: 1 });
-    list.value = res.list ?? [];
+    const res = await getSigList();
+    list.value = res.data ?? [];
   } catch (error) {
     console.error('获取数据失败:', error);
   } finally {

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import { OTab, OTabPane } from '@opensig/opendesign';
+import { useScreen } from '@opendesign-plus/composables';
 import { useCommon } from '@/stores/common';
 
 import AppContent from '@/components/AppContent.vue';
@@ -19,6 +21,7 @@ import otherBg from './img/cover.png';
 import IconArrowRight from '~icons/app/icon-arrow-right.svg';
 
 const commonStore = useCommon();
+const { lePadV } = useScreen();
 const liveImg = computed(() => (commonStore.theme === 'light' ? liveLight : liveDark));
 const bannerInfo = {
   pc_banner: banner,
@@ -89,11 +92,12 @@ const videoClickBtn = (path: string) => {
             <SummitSchedule :options="summitData.agenda.meetingList[index].list[0].children" />
           </div>
           <div class="schedule-item other" :class="{ isShow: tabType[index] === 'other' }">
-            <OTabs v-model="otherTabType[index]" class="other-tabs">
-              <OTabPane v-for="itemList in summitData.agenda.meetingList[index].list[1].children" :key="itemList.id" :label="itemList.name" :name="itemList.id">
+            <OTab v-model="otherTabType[index]" variant="text" :line="lePadV" class="other-tabs">
+              <OTabPane v-for="itemList in summitData.agenda.meetingList[index].list[1].children" :key="itemList.id" :value="itemList.id">
+                <template #nav>{{ itemList.name }}</template>
                 <SummitSchedule :options="itemList.children" />
               </OTabPane>
-            </OTabs>
+            </OTab>
           </div>
         </OContainer>
       </div>
@@ -412,7 +416,8 @@ const videoClickBtn = (path: string) => {
   }
   :deep(.el-tabs__nav) {
     float: none !important;
-    display: inline-block;
+    // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+    display: inline-flex;
     margin: 0 auto;
   }
   :deep(.el-tabs__active-bar) {
@@ -464,19 +469,6 @@ const videoClickBtn = (path: string) => {
     margin-top: var(--e-spacing-h2);
     @media (max-width: 767px) {
       margin-top: var(--e-spacing-h4);
-    }
-    &:nth-of-type(1) {
-      // 暂时取消第一天的分会选中状态
-      .other {
-        :deep(.o-tabs) {
-          .is-active {
-            color: var(--e-color-brand1);
-          }
-          .el-tabs__item:hover {
-            color: var(--e-color-text1);
-          }
-        }
-      }
     }
     // 暂时隐藏时间
     &:nth-of-type(2) {
@@ -538,7 +530,8 @@ const videoClickBtn = (path: string) => {
       margin: 24px 0;
       :deep(.el-tabs__nav) {
         float: none;
-        display: inline-block;
+        // EP2.x 的 .el-tabs__item 为块级 flex，inline-block 容器会使其纵向堆叠，改用 inline-flex 保持横排
+        display: inline-flex;
         .el-tabs__active-bar {
           display: none;
         }
@@ -568,25 +561,6 @@ const videoClickBtn = (path: string) => {
         background: var(--e-color-brand1);
         border-color: var(--e-color-brand2);
       }
-      .other-tabs {
-        margin-bottom: 24px;
-        :deep(.el-tabs__nav) {
-          float: none;
-          display: inline-block;
-          @media (max-width: 1100px) {
-            line-height: 44px;
-          }
-        }
-        :deep(.el-tabs__header) {
-          text-align: center;
-          .el-tabs__item {
-            @media (max-width: 1100px) {
-              font-size: var(--e-font-size-tip);
-              line-height: var(--e-line-height-tip);
-            }
-          }
-        }
-      }
     }
     .schedule-item {
       display: none;
@@ -598,17 +572,22 @@ const videoClickBtn = (path: string) => {
         display: block;
       }
       &.other {
-        :deep(.el-tabs__nav-scroll) {
-          text-align: center;
-        }
-        :deep(.el-tabs__content) {
-          overflow: visible;
-        }
-        :deep(.el-tabs__nav) {
-          float: none;
-          display: inline-block;
-          @media (max-width: 1100px) {
-            line-height: 44px;
+        // 分论坛页签：对齐 summit2026 分论坛卡片（.sub-forum-card）内的 OTab 文字页签样式
+        .other-tabs {
+          :deep(.o-tab-head) {
+            --tab-nav-justify: center;
+            --tab-nav-text-size: var(--o-r-font_size-h3);
+            --tab-nav-text-height: var(--o-r-line_height-h3);
+            --tab-nav-padding: 0 0 16px;
+            --tab-nav-color: var(--o-color-info1);
+            // 页签文字色取自 --tab-icon-color，需一并覆盖
+            --tab-icon-color: var(--o-color-info1);
+          }
+          :deep(.o-tab-nav-anchor-line) {
+            width: 100%;
+          }
+          :deep(.o-tab-nav-active) {
+            font-weight: 500;
           }
         }
         .other-text {

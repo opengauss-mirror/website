@@ -37,10 +37,7 @@ const TITLE_BG = 'HIGHLIGHTS REVIEW';
 
 <style lang="scss" scoped>
 .summit-review {
-  margin-top: 44px;
-  @media (max-width: 767px) {
-    margin-top: 31px;
-  }
+  margin-top: var(--o-r-gap-10);
 }
 .link-box {
   margin-top: var(--e-spacing-h2);

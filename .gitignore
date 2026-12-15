@@ -139,13 +139,12 @@ npmcachae
 
 # Agent tool artifacts
 .codegraph/
-.claude/
 .opencode/
 .cursor/
 .aider/
 opencode.jsonc
 
-# SEO/GEO rules and skills
+# SEO/GEO 规范与各维度配套 skills（geo-specs:sync 同步产物，不入 git；skills 落 rules/seo-geo/skills/）
 rules/seo-geo/
 .agents/skills/fix-tdk/
 .agents/skills/img-alt-fix/
@@ -153,3 +152,15 @@ rules/seo-geo/
 .agents/skills/llms-txt-deploy/
 
 .idea
+
+# AI agent skills 目录：skills CLI（pnpm skills:install）装的第三方技能是本地缓存，只跟踪自建技能（下方反选白名单）。
+# 详见 AGENTS.md 第 4 节「Skills」。
+.*/skills/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/frontmatter-data-extractor/
+!.agents/skills/testing/
+
+# Claude Code 已退役（团队不再使用，.claude 目录不再有 git 跟踪内容；本地残留文件一律忽略）
+.claude/

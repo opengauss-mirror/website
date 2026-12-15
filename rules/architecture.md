@@ -34,20 +34,24 @@
 ```
 .content/
 ├── activity/list.yaml          # 活动列表
-├── certification/zh.yaml, en.yaml  # 认证页面
-├── compatibility/zh.yaml, en.yaml  # 兼容性页面
+├── ai/                         # AI 页面数据（agent/、common/、rag/）
+├── certification/zh.yaml, en.yaml, images/  # 认证页面
+├── compatibility/zh.yaml, en.yaml, images/  # 兼容性页面
 ├── download/
 │   ├── versions.yaml           # 下载版本元数据（含 is_login、data_file 等）
 │   └── versions/               # 各版本详情数据
 │       ├── download7.0.0-RC3.yaml
 │       ├── download6.0.5.yaml
 │       └── ...
-├── home/banner.yaml            # 首页 Banner
-├── honor/zh.yaml, en.yaml      # 荣誉页面
-├── ogsp/zh.yaml, en.yaml       # OGSP 页面
+├── home/banner.yaml, organization.yaml, images/  # 首页 Banner 与组织信息
+├── honor/zh.yaml, images/     # 荣誉页面
+├── ogsp/zh.yaml, en.yaml, images/  # OGSP 页面
+├── sig/zh.yaml, en.yaml        # SIG 页面
 ├── tools/zh.yaml, en.yaml      # 工具页面
-└── video/zh.yaml, en.yaml      # 视频页面
+└── video/zh.yaml, en.yaml, images/  # 视频页面
 ```
+
+除 `ai/` 外各模块目录下另有 `README.md`，说明该模块的数据格式。
 
 ### bridge 文件职责
 
@@ -73,7 +77,7 @@ Bridge 映射：src-new/data/download/content-bridge.ts
 
 ## i18n 双语同步
 
-修改 i18n 键时，zh / en 必须成对增删，禁止只改一侧导致另一侧缺失。详见 [portal-frontend-common.md §三](portal-frontend-common.md)。
+修改 i18n 键时，zh / en 必须成对增删，禁止只改一侧导致另一侧缺失。
 
 ---
 

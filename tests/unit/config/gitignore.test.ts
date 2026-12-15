@@ -29,10 +29,16 @@ describe('.gitignore agent tool entries', () => {
 
   it('agent entries are grouped together after the comment', () => {
     const commentIndex = gitignoreContent.indexOf('# Agent tool artifacts');
-    for (const entry of agentEntries) {
+    for (const entry of agentEntries.filter((e) => e !== '.claude/')) {
       const entryIndex = gitignoreContent.indexOf(entry, commentIndex);
       expect(entryIndex).toBeGreaterThan(commentIndex);
     }
+  });
+
+  it('retired .claude/ is grouped under its retirement comment', () => {
+    const commentIndex = gitignoreContent.indexOf('# Claude Code 已退役');
+    expect(commentIndex).toBeGreaterThan(-1);
+    expect(gitignoreContent.indexOf('.claude/', commentIndex)).toBeGreaterThan(commentIndex);
   });
 });
 

@@ -771,12 +771,15 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
           position: absolute;
           top: 0;
           right: 0;
+          bottom: 0;
           left: 0;
-          min-height: 100%;
           display: flex;
           flex-direction: column;
-          justify-content: center;
+          // 溢出时从顶部开始排布，配合下面首尾元素的 auto 外边距：
+          // 内容不满一屏时垂直居中，内容超出时不会把首行顶到滚不到的负偏移里
+          justify-content: flex-start;
           align-items: flex-start;
+          overflow-y: auto;
           padding: 16px;
           line-height: 20px;
           background: #2d0a60;
@@ -784,6 +787,14 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
           opacity: 0.9;
           font-size: var(--e-font-size-text);
           text-align: left;
+
+          > :first-child {
+            margin-top: auto;
+          }
+
+          > :last-child {
+            margin-bottom: auto;
+          }
 
           @media (max-width: 768px) {
             font-size: var(--e-font-size-tip);
@@ -793,6 +804,19 @@ const getCertificateBoxGridTemplateColumns = (length: number, isMobile: boolean)
             word-wrap: break-word;
             word-break: break-all;
             color: white;
+          }
+
+          &::-webkit-scrollbar {
+            width: 6px;
+          }
+
+          &::-webkit-scrollbar-track {
+            background: transparent;
+          }
+
+          &::-webkit-scrollbar-thumb {
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.4);
           }
         }
       }

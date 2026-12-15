@@ -254,9 +254,9 @@ section {
 .container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: 32px;
-  row-gap: 32px;
-  margin-top: 32px;
+  column-gap: var(--o-r-gap-6);
+  row-gap: var(--o-r-gap-6);
+  margin-top: var(--o-r-gap-6);
   width: 100%;
 
   --item-bg-1: url('~@/assets/category/download/supporttools/tool-bg1_light.png');
@@ -272,7 +272,7 @@ section {
   }
 
   .item {
-    padding: 24px 32px;
+    padding: var(--o-r-gap-5) var(--o-r-gap-6);
     background-color: var(--o-color-fill2);
     background-size: cover;
     height: 216px;

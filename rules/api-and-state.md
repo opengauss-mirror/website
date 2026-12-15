@@ -6,12 +6,10 @@
 
 ```plaintext
 app/.vitepress/src-new/api/
-├── api-news.ts          # 新闻接口
+├── api-magic.ts         # 数据统计接口
+├── api-notification.ts  # 消息通知接口
 ├── api-search.ts        # 搜索接口
 ├── api-sig.ts           # SIG 接口
-├── api-security.ts      # 安全公告接口
-├── api-meeting.ts       # 会议接口
-├── api-download.ts      # 下载接口
 └── api-[模块名].ts      # 其他业务接口
 ```
 
@@ -42,31 +40,28 @@ axios 实例已内置：
 
 ### API 函数编写规范
 
-`get` 请求使用 `params` 传参，禁止直接拼接 URL。
+- 接口方法与公共 utils 方法按 [JSDoc 注释规范](https://www.shouce.ren/api/view/a/13232)给出注释，接口方法集中在 `api/api-*.ts`、按业务模块分文件（见上方「文件组织」）
+- `get` 请求使用 `params` 传参，禁止直接拼接 URL。
 
 ```typescript
-// api/api-news.ts
+// api/api-sig.ts
 import { request } from '~@/shared/axios';
 
 /**
- * 获取新闻列表
+ * 获取 SIG 列表
  */
-export const getNewsData = (params: NewsQueryT) => {
-  return request
-    .post('/api-search/search/sort', params)
-    .then((res) => res.data);
-};
+export function getSigList() {
+  const url = `/api-magic/stat/sig/info`;
+  return request.get(url, { params: { community: 'opengauss' } }).then((res) => res.data);
+}
 
 /**
- * 获取 SIG 详情
+ * 按关键词搜索 SIG
  */
-export const getSigDetail = (sigName: string) => {
-  return request
-    .get('/api-sig/detail', {
-      params: { name: decodeURIComponent(sigName) },
-    })
-    .then((res) => res.data);
-};
+export function sigSearch(data: { keyword: string; keywordType: string }) {
+  const url = `/api-search/sigsearch/docs`;
+  return request.post(url, { data }).then((res) => res.data);
+}
 ```
 
 ---
@@ -81,10 +76,10 @@ const loading = ref(false);
 const fetchData = async () => {
   loading.value = true;
   try {
-    const res = await getNewsData({ page: 1, pageSize: 10 });
-    list.value = res.list ?? [];
+    const res = await getSigList();
+    list.value = res.data ?? [];
   } catch (error) {
-    console.error('获取新闻列表失败:', error);
+    console.error('获取 SIG 列表失败:', error);
   } finally {
     loading.value = false;
   }
@@ -95,7 +90,7 @@ onMounted(() => {
 });
 
 // ❌ 禁止不处理错误
-const res = await getNewsData({ page: 1 }); // 无 try/catch
+const res = await getSigList(); // 无 try/catch
 ```
 
 ---

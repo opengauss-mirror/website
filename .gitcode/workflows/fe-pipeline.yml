@@ -8,6 +8,8 @@ name: FE Pipeline (stage 0 - hello probe)
 
 on:
 
+  workflow_dispatch:
+
   pull_request_target:
     types: [open, update, reopen]
     branches:
@@ -22,9 +24,6 @@ on:
 
 permissions:
   repository: read
-  pr: read
-  issue: read
-  note: read
 
 concurrency:
   enable: true
@@ -35,12 +34,22 @@ concurrency:
     events: [mr_id]
 
 jobs:
-  hello:
-    name: hello-action
-    runs-on: default
+  hello-x86:
+    name: hello-x86
+    runs-on: [self-hosted, server_x86, cpu=16]
     timeout-minutes: 5
     steps:
       - name: Print hello message
         run: |
-          echo "Hello GitCode Action"
+          echo "Hello GitCode Action (x86)"
+          echo "runner: $(hostname) | event: ${ATOMGIT_EVENT_NAME:-?} | sha: ${ATOMGIT_SHA:-?}"
+
+  hello-arm:
+    name: hello-arm
+    runs-on: [self-hosted, server_arm, cpu=16]
+    timeout-minutes: 5
+    steps:
+      - name: Print hello message
+        run: |
+          echo "Hello GitCode Action (arm)"
           echo "runner: $(hostname) | event: ${ATOMGIT_EVENT_NAME:-?} | sha: ${ATOMGIT_SHA:-?}"

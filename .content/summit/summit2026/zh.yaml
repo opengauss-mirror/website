@@ -163,12 +163,12 @@ agenda:
             title: '领导致辞'
             host:
               name: 熊伟
-              post: 华为
+              post: openGauss开源社区
           - time: '14:05-14:25'
             title: '海量数据2026年成就回顾'
             host:
               name: 王艺昕
-              post: 海量数据市场总监伙伴
+              post: 海量数据市场总监
           - time: '14:25-14:45'
             title: '多模原生，融算一体海量数据库多模多态最新能力介绍'
             host:
@@ -178,22 +178,22 @@ agenda:
             title: '船舶制造行业案例分享'
             host:
               name: 待定
-              post: ''
+              post: 黄埔文冲
           - time: '15:05-15:25'
             title: '金融行业核心系统替换案例分享'
             host:
               name: 待定
-              post: ''
+              post: 中信证券/长城人寿
           - time: '15:25-15:45'
             title: '宣武医院核心系统升级联合方案分享'
             host:
               name: 待定
-              post: ''
+              post: 科大讯飞
           - time: '15:45-16:05'
             title: '新开普校园一卡通联合AI方案分享'
             host:
               name: 待定
-              post: ''
+              post: 新开普
       - tab_title: AI原生分论坛
         location: 宴会厅1
         items:
@@ -230,7 +230,7 @@ agenda:
           - time: '15:45-16:00'
             title: '自由研讨：Agent对数据库有哪些需求，给数据库带来哪些机遇'
             host:
-              name: 待定
+              name: 主持人
               post: ''
 
 guests:
