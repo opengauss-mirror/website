@@ -17,7 +17,7 @@ import process from 'node:process';
 import { dirname, join } from 'node:path';
 import hljs from 'highlight.js';
 import { fileURLToPath } from 'node:url';
-import generateLastmodAndChangefreq from '@opendesign-plus/plugins/vite/generate-lastmod-changefreq';
+import { OPlusLastmodChangefreqVitePlugin, readLastmodDump } from '@opendesign-plus/vite-plugins';
 import generateLLMsFull from '@opendesign-plus/geo-scripts/generate-llms-full';
 import matter from 'gray-matter';
 import generateSEOManifest, { ARTICLE_SECTION_TITLES, type ArticleSection } from './scripts/generate-tdk-schema-for-articles';
@@ -209,16 +209,11 @@ const config: UserConfig = {
   sitemap: {
     hostname: 'https://opengauss.org',
     transformItems(items) {
-      let records: Record<string, { lastmod?: number; changefreq?: string }> = {};
-      try {
-        records = readJson(join(geoDir, 'sitemap-records.json')) as typeof records;
-      } catch {
-        // 记录文件缺失时忽略，后续按兜底规则处理
-      }
+      const records = readLastmodDump(join(geoDir, 'lastmod-changefreq-dump'));
       const now = Date.now();
       for (const item of items) {
         const key = item.url.endsWith('.html') ? item.url.replace('.html', '.md') : (item.url.endsWith('/') ? `${item.url}index.md` : `${item.url}/index.md`);
-        const generatedItem = records[key];
+        const generatedItem = records?.get(key.replace(/^\//, ''));
         if (generatedItem) {
           Object.assign(item, generatedItem);
         }
@@ -231,8 +226,6 @@ const config: UserConfig = {
           if (!item.lastmod) item.lastmod = now;
           if (!item.changefreq || item.changefreq === 'never') item.changefreq = 'weekly';
         }
-      }
-      for (const item of items) {
         const normalizedUrl = normalizeSitemapUrl(item.url);
         let matched = false;
         for (const [pattern, prio] of PRIORITY_MAP) {
@@ -440,10 +433,20 @@ const config: UserConfig = {
       },
     },
     plugins: [
-      generateLastmodAndChangefreq({
+      OPlusLastmodChangefreqVitePlugin({
         rootDir: join(__dirname, '../'),
         pageEntryPattern: ['zh/**/*.md', 'en/**/*.md'],
-        outputFile: join(__dirname, '../../.geo/sitemap-records.json'),
+        outputFile: join(geoDir, 'lastmod-changefreq-dump'),
+        // 内容层（权重机制，vite-plugins rc.5+）：.content 数据归档与 i18n 词条驱动 lastmod；
+        // 入口 md 自身恒计入；views/src 组件等结构层依赖仅进 deps 全集供变更影响分析
+        contentGlobs: ['**/.content/**', '**/i18n/**'],
+        ignoreDeps: [
+          '**/opendesign/**/*',
+          '**/{src,src-new}/{api,components,layouts,assets,shared,stores}/**/*',
+          '**/src-new/{header,footer}/**/*',
+          '**/*.{jpg,jpeg,png,webp,svg,gif,css,scss}',
+          '**/{utils,util}.{ts,js}'
+        ]
       }),
       // https://github.com/intlify/vue-i18n/issues/1569
       vueI18n({

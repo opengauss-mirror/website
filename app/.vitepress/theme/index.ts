@@ -34,6 +34,19 @@ import i18n from '~@/i18n';
 import '@opendesign-plus/components/styles';
 import '@opensig/opendesign-token/themes/g.light.token.css';
 import '@opensig/opendesign-token/themes/g.dark.token.css';
+// 鸿蒙字体按字重引入，只取站点实际用到的三档：400 / 500 / 600
+// （src-new 与 @opendesign-plus/components 的 font-weight 全落在这三档）。
+// sans-* 是拉丁族、sc-* 是中文族，二者都要引——--o-font_family 靠拉丁族在前、
+// 中文族按 unicode-range 兜底 CJK，只引一边会导致另一半字体回退到系统字体。
+// 不用包文档里的 fonts/css 全量入口：它一次带 7 字重 + 拉丁斜体，
+// 产物多出 100+ 个字体文件。路径以 .css 结尾，也顺带避开该入口的
+// "JS 包装器 import .css" 在 SSR 构建里被 Node 直接加载的问题（见 app/vite.config.ts）。
+import '@opensig/opendesign-token/fonts/sans-regular/font.min.css';
+import '@opensig/opendesign-token/fonts/sans-medium/font.min.css';
+import '@opensig/opendesign-token/fonts/sans-semibold/font.min.css';
+import '@opensig/opendesign-token/fonts/sc-regular/font.min.css';
+import '@opensig/opendesign-token/fonts/sc-medium/font.min.css';
+import '@opensig/opendesign-token/fonts/sc-semibold/font.min.css';
 
 // import '~@/assets/style/theme/default-light.token.css';
 // import '~@/assets/style/theme/dark.token.css';
