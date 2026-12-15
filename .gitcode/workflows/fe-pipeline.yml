@@ -37,6 +37,9 @@ jobs:
   hello-x86:
     name: hello-x86
     runs-on: [self-hosted, server_x86, cpu=16]
+    container:
+      image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:script-1.0.1
+      options: --user root
     timeout-minutes: 5
     steps:
       - name: Print hello message
@@ -47,6 +50,9 @@ jobs:
   hello-arm:
     name: hello-arm
     runs-on: [self-hosted, server_arm, cpu=16]
+    container:
+      image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:llt-1.0.2
+      options: --user root
     timeout-minutes: 5
     steps:
       - name: Print hello message
