@@ -19,9 +19,7 @@ id: Education
 
 CitySPS提供多模混合负载的数据库平台。城市规划-建设-监测评估-治理一体化决策支持基于数据库技术的大数据治理与挖掘，成为智慧平台建设的基础关键环节。
 
-<div class="case-img case-right">
 <img src="./e1.png"/>
-</div>
 
 ## 客户收益
 

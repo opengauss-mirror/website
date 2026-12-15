@@ -243,7 +243,7 @@ const config: UserConfig = {
     },
   },
   lastUpdated: true,
-  srcExclude: [...excludes, ...emptyPracticeExcludes],
+  srcExclude: ['en/user-practice/**/*', ...excludes, ...emptyPracticeExcludes],
   base: '/',
   head: [
     [

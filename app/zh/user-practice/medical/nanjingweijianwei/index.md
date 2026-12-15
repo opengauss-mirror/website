@@ -17,9 +17,7 @@ id: Medical
 
 Vastbase以良好的兼容性、基于openGauss内核的稳定性能、智能化运维性，满足选型中重点考量的业务痛点，助力远程影像诊断平台互联互通，打造医疗卫生行业信息化建设解决方案。
 
-<div class="case-img case-right">
 <img src="./o1.png"/>
-</div>
 
 ## 客户收益
 

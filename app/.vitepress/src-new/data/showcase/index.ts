@@ -55,6 +55,8 @@ export interface ShowCaseData {
   detail: boolean;
   officialPath: string;
   path: string;
+  /** md 文件的最后更新时间（git 提交时间，毫秒时间戳），供列表页时间筛选 */
+  lastModified?: number;
 }
 
 export default {

@@ -26,7 +26,7 @@ export const PRIORITY_MAP: [RegExp, number][] = [
   [/^\/(zh|en)\/events\/(list|\d{4}-\d{2}-\d{2})\/$/, 0.4],
   [/^\/(zh|en)\/news\/\d{4}/, 0.4],
   [/^\/(zh|en)\/blogs\//, 0.4],
-  [/^\/(zh|en)\/user-practice\/(bigbusiness|carrier|dbv|education|energy|finance|internet|isv|manufacture|medical|others)\//, 0.4],
+  [/^\/(zh|en)\/user-practice\/(bigbusiness|carrier|dbv|education|energy|finance|government|internet|isv|manufacture|medical|others|transport|ai)\//, 0.4],
   [/^\/(zh|en)\/(legal|privacy|cookies|data-sharing-with-third-parties|personal-data-collection-overview|search|notifications|home1)\/$/, 0.2],
   [/^\/(zh|en)\/summit\/devday\d+\/(legal|privacy)\/$/, 0.2],
 ];

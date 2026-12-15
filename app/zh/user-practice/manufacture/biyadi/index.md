@@ -17,7 +17,7 @@ id: Manufacture
 
 比亚迪采用openGauss发行版海量数据Vastbase作为MES（制造执行系统）底层数据管理平台。凭借openGauss强大的高并发性能和大数据吞吐能力满足MES对于数据并行大批量写入和实时查询的诉求。同时openGauss从单点、主备、异地灾备等高可用性保证比亚迪MES连续服务。集群故障自动恢复实现RTO＜10s，保障数据资产安全性。
 
-<div class="case-img"><img src="./i1.png"/></div>
+<img src="./i1.png"/>
 
 ## 客户收益
 

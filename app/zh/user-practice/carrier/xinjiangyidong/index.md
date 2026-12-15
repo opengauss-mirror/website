@@ -15,7 +15,7 @@ id: Carrier
 
 ## 解决方案
 
-<div class="case-img"><img src="./c1.png"/></div>
+<img src="./c1.png"/>
 
 ## 客户收益
 

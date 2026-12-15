@@ -18,7 +18,7 @@ id: Finance
 渤海财险采用 openGauss 发行版 MogDB 作为向监管平台呈报数据的汇总处理平台，与周边的中间件、数仓等对接，利用 openGauss 高性能优势结合云和恩墨对数据格式兼容能力和配套工具，完成数据合规整
 改，与监管平台对接。
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

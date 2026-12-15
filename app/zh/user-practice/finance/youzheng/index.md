@@ -19,7 +19,7 @@ id: Finance
 通过鲲鹏+国产操作系统+openGauss软硬全栈作为IT基础设施，以高性能、高安全、高可靠的出色综合表
 现为邮政储蓄银行分布式金融核心提供了底层IT能力，支持存款、汇款等核心业务处理。
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

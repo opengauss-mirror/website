@@ -208,12 +208,12 @@ nav:
           - label: 用户案例
             description: 了解openGauss在各行业的最佳案例
             href: /zh/user-practice/
+            tag: new
           - label: 金融专区
             description: 基于openGauss的金融解决方案
             href: /zh/finance/
           - label: 政策规则
             description: 了解openGauss社区的行为准则、AI贡献策略等相关内容
-            tag: new
             href: /zh/conduct/
       - label: 社区交流
         children:

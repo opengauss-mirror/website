@@ -17,7 +17,7 @@ id: Finance
 
 冠字号码管理系统新增数据库服务器采用 openGauss 数据库单轨运行，替代 oracle 数据库。采用一主两备的高可用数据库部署架构。
 
-<div class="case-img"><img style="width: 980px" src="./manage.png"/></div>
+<img style="width: 980px" src="./manage.png"/>
 
 ## 客户收益
 
@@ -25,4 +25,4 @@ id: Finance
 
 ## 合作伙伴
 
-<div class="case-img"><img style="width: 242px" src="./gauss.png"/></div>
+<img style="width: 242px" src="./gauss.png"/>

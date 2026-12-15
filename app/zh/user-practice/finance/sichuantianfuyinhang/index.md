@@ -18,7 +18,7 @@ id: Finance
 云和恩墨与四川天府银行、容器平台厂商结合实际场景。共同设计实现容器化数据库在容器平台运行与管理的总体方案。该方案在行方现有容器平台上部署 MogDB Container（MogDB容器版）集群来承载当前业务，同时配合 MogDB 集群统一运维管控平台 MogDB Stack，形成覆盖数据库全生命周期的管理和监控能力；在此基础上与上层应用对接，构建出一套自主创新的“全栈容器化数据库管理新模式”，即：容器平台 + MogDB container + MogDB Stack + APP container，实现全栈资源的统一调度、分配与管理。
 
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

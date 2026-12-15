@@ -12,6 +12,7 @@
 
 import { createContentLoader, defineLoader } from 'vitepress';
 import { ShowCaseData } from '.';
+import { caseLastModified } from './git-last-modified';
 
 // 案例分类 id（frontmatter.id，英文）-> 中文分类名，用于归一化 md 中可能中英文混写的 industry
 const INDUSTRY_ZH: Record<string, string> = {
@@ -26,6 +27,9 @@ const INDUSTRY_ZH: Record<string, string> = {
   Bigbusiness: '大企业',
   Medical: '医疗',
   Others: '其他',
+  Government: '政府',
+  Transport: '交通',
+  AI: 'AI场景',
 };
 
 declare const data: ShowCaseData[];
@@ -51,6 +55,7 @@ export default defineLoader(
             detail: fm.detail === true,
             officialPath: fm.officialPath || '',
             path: p.url.replace(/^\//, '').replace(/\.html$/, ''),
+            lastModified: caseLastModified(`${p.url.replace(/^\//, '').replace(/\.html$/, '').replace(/\/$/, '')}/index.md`),
           };
         })
         .sort((a, b) => a.path.localeCompare(b.path));

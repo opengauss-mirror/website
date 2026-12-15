@@ -28,6 +28,7 @@ import internship from './internship';
 import sig from './sig';
 import maillist from './maillist';
 import ai from './ai';
+import showcase from './showcase';
 
 const messages = {
   zh: {
@@ -47,6 +48,7 @@ const messages = {
     sig: sig.zh,
     maillist: maillist.zh,
     ai: ai.zh,
+    showcase: showcase.zh,
   },
   en: {
     // 公共模块
@@ -64,6 +66,7 @@ const messages = {
     sig: sig.en,
     maillist: maillist.en,
     ai: ai.en,
+    showcase: showcase.en,
   },
 };
 

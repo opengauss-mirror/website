@@ -58,7 +58,7 @@ id: Others
 
 </div>
 
-<div class="case-img case-right"><img src="./o1.png"/></div>
+<img src="./o1.png"/>
 
 </div>
 

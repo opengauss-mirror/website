@@ -20,7 +20,7 @@ id: Carrier
 
 5万+云化节点、1000+应用，打造全栈信创示范营业厅
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

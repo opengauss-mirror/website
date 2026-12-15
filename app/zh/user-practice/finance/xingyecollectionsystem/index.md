@@ -17,7 +17,7 @@ id: Finance
 
 openGauss 数据库迁移涉及数据库结构和数据迁移、应用适配。兴业银行借助第三方数据库迁移工具，实现自动化、流程化迁移，解决了迁移前后数据库的字符集、存储过程语法兼容等问题。
 
-<div class="case-img"><img style="width: 956px" src="./collection.png"/></div>
+<img style="width: 956px" src="./collection.png"/>
 
 ## 客户收益
 
@@ -25,4 +25,4 @@ openGauss 数据库迁移涉及数据库结构和数据迁移、应用适配。�
 
 ## 合作伙伴
 
-<div class="case-img"><img style="width: 242px" src="./gauss.png"/></div>
+<img style="width: 242px" src="./gauss.png"/>

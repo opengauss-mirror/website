@@ -147,12 +147,12 @@ nav:
           - label: Governance
             description: Members of openEuler committees.
             href: /en/member/
-          - label: Success Stories
-            description: Discover how openGauss is transforming business across sectors.
-            href: /en/user-practice/
+          # - label: Success Stories
+          #   description: Discover how openGauss is transforming business across sectors.
+          #   href: /en/user-practice/
+          #   tag: new
           - label: Policies & Rules
             description: Learn about the code of conduct and AI contribution policies of the openGauss community.
-            tag: NEW
             href: /en/conduct/
       - label: Engage with Us
         children:

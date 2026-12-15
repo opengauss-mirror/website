@@ -29,7 +29,7 @@ id: Carrier
 
 - 通过建立应用保障模式，采取双通道运行，管控割接风险。
 
-<div class="case-img"><img src="./c1.png"/></div>
+<img src="./c1.png"/>
 
 
 ## 客户收益
