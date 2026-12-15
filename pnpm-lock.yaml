@@ -35,8 +35,8 @@ importers:
         specifier: 1.2.7-sp2
         version: 1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4))
       '@opensig/opendesign-token':
-        specifier: 0.0.11
-        version: 0.0.11
+        specifier: 0.1.2
+        version: 0.1.2
       '@vueuse/core':
         specifier: 14.3.0
         version: 14.3.0(vue@3.5.35(typescript@5.5.4))
@@ -966,8 +966,8 @@ packages:
   '@opensig/open-analytics@1.0.1':
     resolution: {integrity: sha512-MH+RsgfoPdckVm+Q3kOOunHpiFMHtBwjoGgAoDytxoms6P/HXiyPDEL8GdGAO/K7xaTYfOknk08c21dTq+panA==}
 
-  '@opensig/opendesign-token@0.0.11':
-    resolution: {integrity: sha512-Cu/7H6amgaMUr243UDl7Tx5LTYSZAnep/bhHxoMX4wNMFILZdUvju6PzQ6d/ZYclgt37XpOdAvHY4rCNKYVI5Q==}
+  '@opensig/opendesign-token@0.1.2':
+    resolution: {integrity: sha512-bfpSEvkUW9V8Wg2CTZABity8XCo7mG/XR9K+++7/jaeDUPNDWij2QDR0uauS9Mol5PF8vJOULxutt/O7QZFJbg==}
 
   '@opensig/opendesign@1.2.7-sp2':
     resolution: {integrity: sha512-o0/Hzd2pOJ9vXcbsnxhI8C9b0zkSQ2oQere9xM6R+M8o+zjy2TounOoMRH23zWxheRs7HBCxaxCTQ0lCjgHTDA==}
@@ -3999,7 +3999,7 @@ snapshots:
       uuid: 14.0.0
       web-vitals: 3.5.2
 
-  '@opensig/opendesign-token@0.0.11': {}
+  '@opensig/opendesign-token@0.1.2': {}
 
   '@opensig/opendesign@1.2.7-sp2(@vueuse/core@14.3.0(vue@3.5.35(typescript@5.5.4)))(dayjs@1.11.13)(vue@3.5.35(typescript@5.5.4))':
     dependencies:

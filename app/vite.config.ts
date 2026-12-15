@@ -84,6 +84,17 @@ export default {
     // 壳注册的模块在大纲/属性面板里读不到(工作台显示"未选择页面")。
     exclude: ['portal-cms'],
   },
+  ssr: {
+    // 防线,不是当前构建的必需项:@opensig/opendesign-token 包文档里的字体入口
+    // fonts/css 实际是 fonts/css.js —— 一个 "JS 里 import .css" 的包装器。
+    // 这类不以 .css 结尾的 id 会被 SSR 构建当普通依赖外置,原样留在 SSR 产物里;
+    // vitepress 渲染页面前先 import .vitepress/temp/app.js,Node 没有 .css loader,
+    // 于是 ERR_UNKNOWN_FILE_EXTENSION ".css" .../fonts/font-harmony.css,构建中断。
+    // 当前 theme 走 fonts/<字重>/font.min.css(以 .css 结尾,vite:css 直接接管,
+    // 实测关掉本项也能构建通过),保留 noExternal 是为了下次有人按包 README
+    // 改回 fonts/css 时不再踩同一坑——该包唯一的 JS 入口就是这种包装器。
+    noExternal: ['@opensig/opendesign-token'],
+  },
   plugins: [
     // SDK 插件(enforce:pre 抢先 reactive 化 .content yaml,对上游插件透明):
     // 仅编辑模式注册,普通模式与 build 零侵入
