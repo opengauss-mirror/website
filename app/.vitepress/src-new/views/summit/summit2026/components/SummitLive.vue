@@ -69,10 +69,10 @@ const changeLiveUrl = (item: RenderData) => {
 
 // iframe 实际宽度（取不到时退化为屏幕宽度）
 const getIframeWidth = (): number => sectionWidth.value || screenWidth.value;
-// 未开播/已结束：可见区域高度 = 16:9 视频区 + 2px 缓冲。
+// 未开播/已结束：可见区域高度 = 16:9 视频区。
 // 移动版页面此状态下播放区下方是空白的 bottombox/ques-wrapper 占位元素（跨域无法 display:none），
 // 通过外层容器裁剪隐藏：iframe 拉高到一屏让内部弹性占满（无内部滚动条），可见区域只保留视频区
-const getIdleHeight = (): number => Math.ceil((getIframeWidth() * 9) / 16) + 2;
+const getIdleHeight = (): number => Math.ceil((getIframeWidth() * 9) / 16);
 // 可见区域高度（外层裁剪容器）：直播中/回放中与 iframe 等高；未开播/已结束只保留 16:9 视频区
 
 // 移动版横屏比例判定：宽 ≥ 高*0.75（非明显竖屏）时移动版页面为横屏布局（播放区撑满、互动区在侧边/浮层）
