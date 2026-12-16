@@ -78,7 +78,7 @@ const activeIndex = computed(() => {
 const { height } = useElementSize(headerWrap);
 
 const availableLangOptions = computed(() => {
-  if (/^\/(?:zh|en)\/(?:events|user-practice)\/?$/.test(route.path)) {
+  if (/^\/(?:zh|en)\/(?:events|user-practice)\//.test(route.path)) {
     return [];
   }
   if (/^\/(?:zh|en)\/sig\/[^/]+/.test(route.path)) {

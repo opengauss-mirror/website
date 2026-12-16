@@ -397,6 +397,11 @@ const caseHref = (path: string) => `/${path.replace('index', '')}`;
   background-color: var(--o-color-fill2);
   border-radius: var(--o-radius-xs);
   overflow: hidden;
+  transition: box-shadow var(--o-easing-standard) var(--o-duration-m2);
+
+  @include hover {
+    box-shadow: var(--o-shadow-2);
+  }
 }
 
 /* 右下渐变折线装饰，铺满卡片；深浅色各一张，随 html.dark 切换 */
@@ -426,7 +431,6 @@ const caseHref = (path: string) => `/${path.replace('index', '')}`;
   font-size: var(--o-r-font_size-h3);
   line-height: var(--o-r-line_height-h3);
   font-weight: 600;
-  color: var(--o-color-info1);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -460,12 +464,6 @@ const caseHref = (path: string) => `/${path.replace('index', '')}`;
   display: flex;
   align-items: center;
   gap: var(--o-r-gap-5);
-
-  .o-btn {
-    --btn-color: var(--o-color-info2);
-    --btn-color-hover: var(--o-color-info1);
-    --btn-color-active: var(--o-color-info1);
-  }
 }
 
 /* ---------------- 分页 ---------------- */

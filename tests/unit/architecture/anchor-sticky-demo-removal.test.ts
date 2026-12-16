@@ -129,10 +129,12 @@ describe('useWindowScroll / TheMember / VideoAnchor — scrollTop 读取直连 w
     expect(content).not.toContain('anchor-sticky-demo');
   });
 
-  it('VideoAnchor 不再 inject scrollContainerRef,getScrollContainer 直返 documentElement', () => {
+  it('VideoAnchor 不再 inject scrollContainerRef，锚点滚动与监听直连 window', () => {
     const content = readRel('app/.vitepress/src/views/video/VideoAnchor.vue');
     expect(content).not.toContain('scrollContainerRef');
-    expect(content).toMatch(/getScrollContainer\s*=\s*\(\)\s*=>\s*document\.documentElement/);
+    expect(content).not.toContain('getScrollContainer');
+    expect(content).toMatch(/window\.scrollTo\(/);
+    expect(content).toMatch(/window\.addEventListener\('scroll'/);
   });
 });
 
