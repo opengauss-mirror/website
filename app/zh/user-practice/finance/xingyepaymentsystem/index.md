@@ -18,7 +18,7 @@ id: Finance
 兴业银行支付系统属于存量系统，迁移到 openGauss 数据库涉及数据库结构和数据迁移、应用适配。兴业银行借助第三方数据库迁移工具，实现自动化、流程化迁移，解决了迁移前后数据库的字符集、存储过程语法兼容等问题。
 系统灾备体系架构采用“1 主 2 备 1 级联”，并通过性能监控、预警的运维机制保障迁移后数据库的高可用性。
 
-<div class="case-img"><img style="width: 571px" src="./solution.png"/></div>
+<img style="width: 571px" src="./solution.png"/>
 
 ## 客户收益
 
@@ -26,4 +26,4 @@ id: Finance
 
 ## 合作伙伴
 
-<div class="case-img"><img style="width: 242px" src="./gauss.png"/></div>
+<img style="width: 242px" src="./gauss.png"/>

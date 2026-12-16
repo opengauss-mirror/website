@@ -7,7 +7,8 @@ import { execSync } from 'child_process';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../');
 
-// 本次改动涉及的 12 个源文件(滚动容器从 div#anchor-sticky-demo 回归 window)
+// 本次改动涉及的源文件(滚动容器从 div#anchor-sticky-demo 回归 window)
+// 注：src/views/showcase/TheShowCase.vue 已迁移至 src-new/views/showcase/ 且不再包含滚动逻辑，故不在清单内
 const CHANGED_FILES = [
   'app/.vitepress/src/App.vue',
   'app/.vitepress/src/components/AppFloat.vue',
@@ -15,7 +16,6 @@ const CHANGED_FILES = [
   'app/.vitepress/src/views/blogs/TheBlogs.vue',
   'app/.vitepress/src/views/community/TheMember.vue',
   'app/.vitepress/src/views/news/TheNews.vue',
-  'app/.vitepress/src/views/showcase/TheShowCase.vue',
   'app/.vitepress/src/views/video/VideoAnchor.vue',
   'app/.vitepress/src-new/components/AppTour.vue',
   'app/.vitepress/src-new/layouts/LayoutCharter.vue',
@@ -96,7 +96,6 @@ describe('scrollTo 路径组件 — 直接调用 window.scrollTo', () => {
     'app/.vitepress/src-new/components/AppTour.vue',
     'app/.vitepress/src/components/AppFloat.vue',
     'app/.vitepress/src-new/views/download/DownloadSection.vue',
-    'app/.vitepress/src/views/showcase/TheShowCase.vue',
     'app/.vitepress/src/views/news/TheNews.vue',
     'app/.vitepress/src/views/blogs/TheBlogs.vue',
   ];

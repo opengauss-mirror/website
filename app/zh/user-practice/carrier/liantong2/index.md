@@ -11,5 +11,5 @@ id: Carrier
 
 
 
-<div class="case-img"><img src="./c2.png"/></div>
+<img src="./c2.png"/>
 

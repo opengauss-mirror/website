@@ -20,7 +20,7 @@ id: DBV
 
 ## 产品亮点——最佳实践积累，实现高效、平稳迁移
 
-<div class="case-img"><img src="./d1.png"/></div>
+<img src="./d1.png"/>
 
 ## 全国营销服务——交付服务有保障
 

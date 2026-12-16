@@ -27,7 +27,7 @@ id: Finance
 
 数据库采用基于用 openGauss 的发行版海量数据 Vastbase，在基础环境方面全面采用国内标准构建，摒弃了以美国科技公司为代表的的 IBM 小型机、AIX 操作系统、WebSphere 中间件、等软硬件，形成了以海光超融合服务器、中标麒麟操作系统、海量数据库、东方通中间件为基础的软硬件环境，实现自主可控。
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 用户收益
 

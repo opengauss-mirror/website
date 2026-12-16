@@ -39,9 +39,9 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 ### 1. 测试环境
 
-<div class="case-img"><img src="./o1.webp"/></div>
+<img src="./o1.webp"/>
 
-<div class="case-img"><img src="./o2.webp"/></div>
+<img src="./o2.webp"/>
 
 *超融合测试场景中，需要留部分 CPU 和内存资源给 SMTX OS 作为开销，因此，openGauss数据库无法独占物理机。
 
@@ -49,11 +49,11 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 超融合场景测试分为两种部署架构：
 
-<div class="case-img"><img src="./o3.webp"/></div>
+<img src="./o3.webp"/>
 
 部署架构 1：openGauss 数据库和 BenchmarkSQL 压力程序分别部署在不同的虚拟机（并运行在不同物理服务器节点），BenchmarkSQL 虚拟机的访问请求通过网络发送到 openGauss 数据库虚拟机进行处理。
 
-<div class="case-img"><img src="./o4.webp"/></div>
+<img src="./o4.webp"/>
 
 部署架构 2：openGauss 数据库和 BenchmarkSQL 部署在同一虚拟机之内（openGauss 所在虚拟机），BenchmarkSQL 虚拟机的访问请求在虚拟机内部直接传送到 openGauss 数据库虚拟机进行处理，没有网络开销。
 
@@ -63,11 +63,11 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 部署架构 1 测试结果：（测试结果为 Neworder 交易，单位：TPM）
 
-<div class="case-img"><img src="./o5.webp"/></div>
+<img src="./o5.webp"/>
 
 部署架构 2 测试结果：（测试结果为 Neworder 交易，单位：TPM）
 
-<div class="case-img"><img src="./o6.webp"/></div>
+<img src="./o6.webp"/>
 
 #### 3.2 主要调优手段
 
@@ -125,7 +125,7 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 当 BenchmarkSQL 程序填充数据时，它主要通过调用脚本来创建数据库表格。然而，原始脚本只通过创建单一表格来进行填充，这会限制并发访问的优势。为了解决该问题，我们对创建脚本进行了优化，将数据分表存放，让数据库访问时可以获取多个表格的响应。
 
-<div class="case-img"><img src="./o7.webp"/></div>
+<img src="./o7.webp"/>
 
 <div style="padding: 20px; margin-top: 16px; background-color: rgba(222, 222, 222, 0.3)">
 
@@ -149,13 +149,13 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 经调优后，tpmC 性能提升了 16%~ 43%。
 
-<div class="case-img"><img src="./o8.webp"/></div>
+<img src="./o8.webp"/>
 
 **综合调优前后性能对比**
 
 在超融合场景下，经过多种手段调优后，tpmC 性能综合提升了 41% ~ 174%，性能提升效果非常明显。
 
-<div class="case-img"><img src="./o9.webp"/></div>
+<img src="./o9.webp"/>
 
 
 
@@ -165,11 +165,11 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 #### 1.1 使用 iSCSI 方式时，计算端配置情况
 
-<div class="case-img"><img src="./o10.webp"/></div>
+<img src="./o10.webp"/>
 
 #### 1.2 使用 NVMe-oF 方式时，计算端配置情况
 
-<div class="case-img"><img src="./o11.webp"/></div>
+<img src="./o11.webp"/>
 
 *分离式部署场景中， opengauss 数据库直接部署在物理机上，可完全独占这台服务器的所有资源。
 
@@ -177,11 +177,11 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 分离式部署场景测试分为两种部署架构：
 
-<div class="case-img"><img src="./o12.png"/></div>
+<img src="./o12.png"/>
 
 部署架构 1：openGauss 数据库服务器通过 iSCSI 协议连接 SMTX ZBS 分布式存储，这是一种连接分布式存储最常用（最通用）的协议，由于 iSCSI 协议性能开销较大，因此 IO 延时较高。
 
-<div class="case-img"><img src="./o13.webp"/></div>
+<img src="./o13.webp"/>
 
 部署架构 2：为应对 IO 延时要求苛刻的数据库场景，SMTX ZBS 提供了高性能、低延时的 NVMe-oF 接入协议。openGauss 数据库服务器通过 NVMe-oF 协议接入存储可有效降低 IO 延时。
 
@@ -191,11 +191,11 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 在 SMTX ZBS 分离部署场景下沿用了前面章节 SMTX OS 超融合场景的调优手段，并额外增加了索引的优化，性能测试结果如下：
 
-<div class="case-img"><img src="./o14.webp"/></div>
+<img src="./o14.webp"/>
 
-<div class="case-img"><img src="./o15.webp"/></div>
+<img src="./o15.webp"/>
 
-<div class="case-img"><img src="./o16.webp"/></div>
+<img src="./o16.webp"/>
 
 <div style="padding: 20px; margin-top: 16px; background-color: rgba(222, 222, 222, 0.3)">
 
@@ -213,11 +213,11 @@ BenchmarkSQL 是一款可以使用 TPC-C 测试规范来运行基准测试的工
 
 众所周知，NVMe 裸盘的 IO 性能是非常优秀的，因为我们以此模型为参照物，对比 SMTX ZBS 分布式存储在 NVMe-oF 接入协议下的性能表现，其测试结果如下：
 
-<div class="case-img"><img src="./o17.webp"/></div>
+<img src="./o17.webp"/>
 
-<div class="case-img"><img src="./o18.webp"/></div>
+<img src="./o18.webp"/>
 
-<div class="case-img"><img src="./o19.webp"/></div>
+<img src="./o19.webp"/>
 
 <div style="padding: 20px; margin-top: 16px; background-color: rgba(222, 222, 222, 0.3)">
 

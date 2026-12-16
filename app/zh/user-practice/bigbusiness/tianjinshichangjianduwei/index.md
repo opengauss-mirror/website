@@ -18,9 +18,7 @@ id: Bigbusiness
 
 GBase 8c通过分布式集群的弹性伸缩的能力，帮助用户灵活的应对峰值的业务访问量
 
-<div class="case-img case-right">
 <img src="./b1.png"/>
-</div>
 
 ## 客户收益
 

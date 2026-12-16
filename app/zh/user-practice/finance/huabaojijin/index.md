@@ -19,7 +19,7 @@ id: Finance
 向MogDB的平稳迁移。主、备、级联同步备库、异步备库的结合部署，辅以MogHA高可用管理组件，满足了华宝基金数据库容灾要求，搭建起坚固的数据承载平台。
 
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

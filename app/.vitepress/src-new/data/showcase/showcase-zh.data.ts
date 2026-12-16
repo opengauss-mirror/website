@@ -12,6 +12,7 @@
 
 import { createContentLoader, defineLoader } from 'vitepress';
 import { ShowCaseData } from '.';
+import { caseLastModified } from './git-last-modified';
 
 // 案例分类 id（frontmatter.id，英文）-> 中文分类名，用于归一化 md 中可能中英文混写的 industry
 const INDUSTRY_ZH: Record<string, string> = {
@@ -26,7 +27,13 @@ const INDUSTRY_ZH: Record<string, string> = {
   Bigbusiness: '大企业',
   Medical: '医疗',
   Others: '其他',
+  Government: '政府',
+  Transport: '交通',
+  AI: 'AI场景',
 };
+
+/** 标题按中文拼音的字母序比较（zh-CN 排序规则）；Collator 建一次复用，别在比较函数里反复构造 */
+const zhCollator = new Intl.Collator('zh-CN', { sensitivity: 'base' });
 
 declare const data: ShowCaseData[];
 export { data };
@@ -51,9 +58,11 @@ export default defineLoader(
             detail: fm.detail === true,
             officialPath: fm.officialPath || '',
             path: p.url.replace(/^\//, '').replace(/\.html$/, ''),
+            lastModified: caseLastModified(`${p.url.replace(/^\//, '').replace(/\.html$/, '').replace(/\/$/, '')}/index.md`),
           };
         })
-        .sort((a, b) => a.path.localeCompare(b.path));
+        // 拼音序为主，同音/同名（如多个「某公司」）再按 path 兜底，保证构建产物顺序稳定
+        .sort((a, b) => zhCollator.compare(a.title, b.title) || a.path.localeCompare(b.path));
     },
   })
 );

@@ -18,7 +18,7 @@ id: Finance
 哈尔滨银行采用数据库 MogDB 替换多个B类和C类系统，MogDB 配套的数据库迁移工具 MTK 、高可用
 管理系统 MogHA 和备份恢复工具 BRM 确保了数据库平稳迁移和高效管理。
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 
