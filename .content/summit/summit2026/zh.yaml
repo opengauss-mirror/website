@@ -144,113 +144,108 @@ agenda:
       - tab_title: 南大通用分论坛
         location: 侯爵厅1
         items:
-          - time: '14:00-14:05'
-            title: '领导致辞'
+          - time: '14:00-14:10'
+            title: '开场致辞'
             host:
-              name: 刘林超
-              post: 华为
-          - time: '14:05-14:10'
-            title: '南大通用领导致辞'
-            host:
-              name: 张益
-              post: 南大通用
+              name: 特邀嘉宾
+              post: ''
           - time: '14:10-14:30'
-            title: 'GBase 8c 介绍'
+            title: '从多模融合到 Agent 原生：GBase 8c 重新定义AI时代数据底座'
             host:
               name: 王薇
-              post: 南大通用
+              post: 'GBase 8c产品经营部总经理'
           - time: '14:30-14:50'
-            title: '基于 GBase 8c 的金融级高可用架构设计与落地经验分享'
+            title: '政策筑基，AI赋能 分布式数据库支撑时空智能平台全面升级'
             host:
-              name: 待定
-              post: ''
+              name: 康来成
+              post: '易智瑞副总经理首席架构师'
           - time: '14:50-15:10'
-            title: '高并发写入与实时查询: GBase 8c 赋能电信计费系统数字化转型'
+            title: '数筑通信基座，赋能数智转型：GBase 8c运营商数字化落地实践'
             host:
-              name: 待定
-              post: ''
+              name: 赵健
+              post: '电信行业专家'
           - time: '15:10-15:30'
-            title: '医疗信创落地实战：基于 GBase 8c 的核心HIS系统迁移与高可用保障'
+            title: '数智赋能全民健康信息平台解决方案'
             host:
-              name: 待定
-              post: ''
+              name: 海文波
+              post: '东华医为产品经理'
           - time: '15:30-15:50'
-            title: '政务云分布式数据库架构演进: GBase 8c 的多租户与高安全隔离实战'
+            title: '从批量提速到秒级切换：GBase 8c支撑银行信贷核心国产化实践'
             host:
-              name: 待定
-              post: ''
+              name: 齐文涛
+              post: '金融行业专家'
       - tab_title: 海量数据分论坛
         location: 侯爵厅3
         items:
           - time: '14:00-14:05'
-            title: '领导致辞'
+            title: '开场致辞'
             host:
               name: 熊伟
-              post: openGauss开源社区
-          - time: '14:05-14:25'
-            title: '海量数据2026年成就回顾'
+              post: openGauss开源社区理事长
+          - time: '14:10-14:30'
+            title: '中船黄埔文冲基于海量数据库的核心工业软件升级实践'
             host:
-              name: 王艺昕
-              post: 海量数据市场总监
-          - time: '14:25-14:45'
-            title: '多模原生，融算一体海量数据库多模多态最新能力介绍'
+              name: 关建荣
+              post: 中船黄埔文冲科技信息部高级工程师
+          - time: '14:30-14:50'
+            title: '长城人寿基于海量数据库的新保险合同准则系统自主创新实践'
+            host:
+              name: 柳怀宇
+              post: 长城人寿数智科技部副总经理
+          - time: '14:50-15:10'
+            title: '山西省人民医院门诊医生工作站及双向转诊系统安全可靠数据库升级实践'
+            host:
+              name: 苏鹏
+              post: 山西省人民医院信息中心门诊首席专家
+          - time: '15:10-15:25'
+            title: '泛微联合海量数据构建数智底座——数智大脑Xiaoe.AI场景应用实践分享'
+            host:
+              name: 蒋童
+              post: 泛微北方区售前总监
+          - time: '15:25-15:40'
+            title: '数智一体，向新而行——国泰新点招采行业大模型应用探索与分享'
+            host:
+              name: 杜马
+              post: 国泰新点软件资深解决方案专家
+          - time: '15:40-15:55'
+            title: '海量数据多模多态最新能力介绍'
             host:
               name: 黄薇
-              post: 海量数据产品经理
-          - time: '14:45-15:05'
-            title: '船舶制造行业案例分享'
-            host:
-              name: 待定
-              post: 黄埔文冲
-          - time: '15:05-15:25'
-            title: '金融行业核心系统替换案例分享'
-            host:
-              name: 待定
-              post: 中信证券/长城人寿
-          - time: '15:25-15:45'
-            title: '宣武医院核心系统升级联合方案分享'
-            host:
-              name: 待定
-              post: 科大讯飞
-          - time: '15:45-16:05'
-            title: '新开普校园一卡通联合AI方案分享'
-            host:
-              name: 待定
-              post: 新开普
+              post: 海量数据产品专家
       - tab_title: AI原生分论坛
         location: 宴会厅1
         items:
           - time: '14:00-14:05'
             title: '开场致辞'
             host:
-              name: 赵章淳
-              post: 华为/九问部部长
-          - time: '14:05-14:25'
-            title: '【Agent】openJiuwen X openGauss协同实践'
+              name: 蔡亚杰
+              post: openGauss社区理事会秘书长
+          - time: '14:05-14:20'
+            title: '面向企业级Agent平台的openJiuwen及与openGauss协同实践'
             host:
-              name: 李中华、吴家佑
+              name: 李中华
               post: 华为/OpenJiuwen社区专家
-          - time: '14:25-14:45'
-            title: '【海外AI】openGauss 在海外智能 AI 与大数据场景应用实践'
+          - time: '14:20-14:35'
+            title: '从数字员工升维到AgentOS智能体技术的落地实践与演进'
             host:
-              name: 张会昌
-              post: 瞻言科技
-          - time: '14:45-15:05'
-            title: '【AI运维】关于智能体平台的openGauss运维的实践应用'
-            host:
-              name: 杨廷琨
-              post: 云和恩墨/数据库资深技术专家
-          - time: '15:05-15:25'
-            title: '【边端AI】基于IntarkDB的边端侧AI应用解析'
+              name: 王雷
+              post: 福建新大陆软件工程有限公司/南京研究院院长
+          - time: '14:35-14:50'
+            title: '基于IntarkDB的边端侧AI应用解析'
             host:
               name: 吕政
               post: 粤港澳大湾区国家技术创新中心/嵌入式数据库产品CTO
-          - time: '15:25-15:45'
-            title: '【推理平台】新大陆基于openGauss的智能体方案实践'
+          - time: '14:50-15:05'
+            title: '基于Mopheus工程系统的AI智能体运维实践'
             host:
-              name: 待定
-              post: ''
-          - time: '15:45-16:00'
+              name: 杨廷琨
+              post: 云和恩墨/数据库资深技术专家
+          - time: '15:05-15:20'
+            title: '瞻言科技：openGauss在海外AI与大数据场景的应用实践'
+            host:
+              name: 张会昌
+              post: '瞻言科技高级工程师'
+          - time: '15:20-15:50'
             title: '自由研讨：Agent对数据库有哪些需求，给数据库带来哪些机遇'
             host:
               name: 主持人
