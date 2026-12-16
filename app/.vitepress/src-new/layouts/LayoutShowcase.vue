@@ -83,7 +83,7 @@ const { isDark } = storeToRefs(useCommon());
   position: absolute;
   top: 50%;
   right: 0;
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% - 1px));
   height: 180px;
   width: auto;
   max-width: none;
@@ -206,23 +206,28 @@ const { isDark } = storeToRefs(useCommon());
     border: 1px solid var(--o-color-control4);
     border-radius: var(--o-radius-xs);
 
-    /* logo 已在卡片内，中和 OMarkdown 图片增强的二次描边与放大交互 */
+    /* logo 已在卡片内：只去掉 OMarkdown 图片增强的二次描边与内距，
+       放大交互（光标 / hover 蒙版 / 阴影 / 放大图标 / 点击预览）与正文普通图片保持一致 */
     .o-md-img {
       padding: 0;
       border: none;
       margin: 0;
-      cursor: default;
-      --o-md-img-mask-display: none;
-
-      &:hover {
-        box-shadow: none;
-      }
     }
 
     img:not(.o-md-img-icon-zoom) {
       width: auto;
       background-color: #ffffff;
       height: 100px;
+
+      /* 放大图标与点击预览由 OMarkdown 按「渲染宽 >= 216px」判定：窄长比 logo（如 248x120 按
+         height:100 换算只有 206.7px）会被判为不可放大，导致同一面墙里两张 logo 表现不一致。
+         给 216px 下限并用 contain 装原图——只补留白、不拉伸；下限只在放大图标会出现的 >pad_v 段
+         生效，避免窄屏下两枚 216px 的 logo 撑破卡片 */
+      @include respond('>pad_v') {
+        min-width: 216px;
+        object-fit: contain;
+      }
+
       @media (max-width: 768px) {
         height: 60px;
       }
@@ -263,5 +268,9 @@ const { isDark } = storeToRefs(useCommon());
       }
     }
   }
+}
+
+.dark .case-content .o-md-img img {
+  filter: brightness(80%) grayscale(20%) contrast(1.2);
 }
 </style>

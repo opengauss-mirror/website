@@ -23,7 +23,6 @@ const props = defineProps({
 
 const emits = defineEmits(['update:currentIndex']);
 
-const getScrollContainer = () => document.documentElement;
 const left = ref('0');
 const top = ref('0');
 
@@ -37,14 +36,13 @@ const updatePosition = () => {
 
 // 滚动到指定位置
 let scrolling = false;
+let scrollTimer = 0;
 const scrollToTarget = (id: string) => {
   const el = document.body.querySelector(id) as HTMLElement;
   if (!el) return;
-  const container = getScrollContainer();
-  const elTop = el.getBoundingClientRect().top;
-  const containerTop = container.getBoundingClientRect().top;
-  const y = container.scrollTop + (elTop - containerTop) - 100;
-  container.scrollTo({
+  // 根滚动元素被滚动时其自身 rect.top 恒为 -scrollTop，不能再用「元素 rect.top 减容器 rect.top」换算偏移（会把当前滚动量重复计入，导致目标越算越向下）
+  const y = window.scrollY + el.getBoundingClientRect().top - 100;
+  window.scrollTo({
     top: y,
     behavior: 'smooth',
   });
@@ -54,9 +52,11 @@ const onClick = (index: number, key: string) => {
   scrolling = true;
   emits('update:currentIndex', index);
   scrollToTarget(`#${key}`);
-  setTimeout(() => {
+  // 平滑滚动约 500ms，期间抑制滚动监听对高亮位的回写；计时随每次点击重置
+  window.clearTimeout(scrollTimer);
+  scrollTimer = window.setTimeout(() => {
     scrolling = false;
-  }, 1);
+  }, 800);
 };
 
 // 滚动激活导航
@@ -67,17 +67,17 @@ const onScrollTop = () => {
     return;
   }
 
-  const container = getScrollContainer();
-  const containerTop = container.getBoundingClientRect().top;
   const activeList: Array<number> = [];
   props.list.forEach((item: NavItemT, index: number) => {
     const el = document.body.querySelector(`#${item.key}`) as HTMLElement;
-    if (el && el.getBoundingClientRect().top - containerTop < 200) {
+    if (el && el.getBoundingClientRect().top < 200) {
       activeList.push(index);
     }
   });
 
-  emits('update:currentIndex', activeList[activeList.length - 1]);
+  if (activeList.length) {
+    emits('update:currentIndex', activeList[activeList.length - 1]);
+  }
 };
 
 // 窗口位置变化
@@ -85,22 +85,19 @@ const onResize = () => {
   updatePosition();
 };
 
-// 监听/移除事件
-let scrollEl: HTMLElement | Document | null = null;
+// 监听/移除事件（页面根滚动事件在 Chromium 下不会派发到根元素，监听目标用 window）
 onMounted(() => {
   window.addEventListener('resize', onResize);
+  window.addEventListener('scroll', onScrollTop, { passive: true });
   nextTick(() => {
-    scrollEl = getScrollContainer();
-    scrollEl.addEventListener('scroll', onScrollTop, { passive: true });
     updatePosition();
   });
 });
 
 onUnmounted(() => {
-  if (scrollEl) {
-    scrollEl.removeEventListener('scroll', onScrollTop);
-  }
+  window.removeEventListener('scroll', onScrollTop);
   window.removeEventListener('resize', onResize);
+  window.clearTimeout(scrollTimer);
 });
 </script>
 
