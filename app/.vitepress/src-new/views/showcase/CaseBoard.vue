@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { OButton, ODateRangePicker, OIcon, OIconSearch, OInput, OOption, OSearch, OSelect, OPagination, OTag, OToggle, useScreen, OIconChevronRight } from '@opensig/opendesign';
 
-import showCaseData, { ShowCaseData } from '~@/data/showcase';
+import showCaseData, { filterCategory, ShowCaseData } from '~@/data/showcase';
 import { data as showcaseZhList } from '~@/data/showcase/showcase-zh.data';
 import { data as showcaseEnList } from '~@/data/showcase/showcase-en.data';
 import { useLocale } from '~@/composables/useLocale';
@@ -18,10 +18,16 @@ const { lePadV, isPhone } = useScreen();
 /** 日期面板挂到时间筛选行内（同 /zh/blogs/），否则面板被传送到 body、scoped 样式覆盖不到 */
 const timeFilterRef = useTemplateRef('timeFilterRef');
 
-/** 行业分类（全部 + 11 类），icon 用于卡片标签 */
-const categories = showCaseData.category;
-
 const caseListAll = computed<ShowCaseData[]>(() => (isZh.value ? showcaseZhList : showcaseEnList));
+
+/**
+ * 行业分类（全部 + 各行业），只保留当前语言案例数据里真实出现的行业：
+ * 新增行业（政府 / 交通 / AI场景）目前只有中文案例，英文镜像页补齐前英文站不出现空 chip。
+ */
+const categories = computed(() => {
+  const present = new Set(caseListAll.value.map((item) => item.industry).filter(Boolean));
+  return filterCategory.filter((item) => present.has(item.type) || present.has(item.typeEn));
+});
 
 /** 当前选中的分类下标：0 全部，1~N 对应 categories */
 const activeIndex = ref(0);
@@ -54,11 +60,18 @@ const pageSize = ref(12);
 /** 首页楼层「查看更多」带 ?industry=N 进入时定位对应分类 tab */
 onMounted(() => {
   const matched = window.location.search.match(/industry=(\d+)/);
-  if (matched) {
-    const index = Number(matched[1]);
-    if (index >= 0 && index <= categories.length) {
-      activeIndex.value = index;
-    }
+  if (!matched) {
+    return;
+  }
+  // 链接里的下标是首页楼层 tab 的位置（对应 showCaseData.category 11 类），
+  // 列表页分类表更长，按行业名换算成本地分类表的下标
+  const target = showCaseData.category[Number(matched[1]) - 1];
+  if (!target) {
+    return;
+  }
+  const index = categories.value.findIndex((item) => item.typeEn === target.typeEn);
+  if (index >= 0) {
+    activeIndex.value = index + 1;
   }
 });
 
@@ -67,9 +80,11 @@ const filteredList = computed<ShowCaseData[]>(() => {
   let list = caseListAll.value;
 
   if (activeIndex.value > 0) {
-    const category = categories[activeIndex.value - 1];
-    const tag = isZh.value ? category.type : category.typeEn;
-    list = list.filter((item) => item.industry === tag);
+    const category = categories.value[activeIndex.value - 1];
+    const tag = isZh.value ? category?.type : category?.typeEn;
+    if (tag) {
+      list = list.filter((item) => item.industry === tag);
+    }
   }
 
   const keyword = keyWord.value.trim();
@@ -103,9 +118,6 @@ const pagedList = computed(() => filteredList.value.slice((page.value - 1) * pag
 watch([activeIndex, keyWord, dateStartTs, dateEndTs], () => {
   page.value = 1;
 });
-
-/** 卡片行业标签图标：按分类名匹配列表页行业 icon */
-// const industryIcon = (item: ShowCaseData) => categories.find((c) => c.type === item.industry || c.typeEn === item.industry)?.icon;
 
 /** 案例详情链接（OButton 设 href 后渲染为 <a>，跳转交给浏览器原生行为） */
 const caseHref = (path: string) => `/${path.replace('index', '')}`;
