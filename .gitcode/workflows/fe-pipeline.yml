@@ -1,14 +1,16 @@
 # ==========================================================================
-# 实例化产物（源模板：gate_check examples/fe-pipeline.stage1.yml，快照取自 gate_check main@749c118；
+# 实例化产物（源模板：gate_check examples/fe-pipeline.template.yml，快照取自 gate_check main@749c118；
 #             运行时脚本经 GATE_SCRIPTS_REF 跟踪 gate_check main，非钉版）
-# 实例化：2026-12-16 · 目标仓：opengauss/website · 分支：v2 · 锚点：issues/488
-# 阶段目标：验证 gate_check 私仓 clone（token 读权）、锚点 prefetch、终态标签回写
-#           （成功=gate_check_pass）、结果评论——环境层全部关键依赖在此阶段暴露
+# 实例化：2026-12-17 · 目标仓：opengauss/website · 分支：v2 · 锚点：issues/488（已由 #1937 resolve 关闭，closed issue API 可读、
+#         org ∈ design-doc SKIP_ORGS 走保守跳过，不影响）
+# 最终形态（gate 全腿 7 项：sast / ut / geo / gitleaks / design-doc / license / cve）
 # 仓适配：runs-on=[self-hosted, server_x86, cpu=16]（对齐 openGauss-server 已验证标签）；
-#         每 job 补 container 块（本 org 为 K8s runner-set 弹性 pod 容器化执行，CP.COMP1106 教训）；
-#         hello 仅保留 x86（arm runner 暂不消费）；concurrency max=10；全绿 → 换用最终形态模板
+#         每 job 补 container 块（本 org 为 K8s runner-set 弹性 pod 容器化执行，CP.COMP1106 教训沉淀）；
+#         hello 仅保留 x86（arm runner 暂不消费）；concurrency max=10；
+#         stage1 已实证：tokened clone/prefetch/评论回写 ✓（gate_check_pass 打标待换高权 token，标签挂账）
+# 机制说明：gate_check 仓 docs/pipeline-guide.md；配套准备（secrets / cve 备案）：docs/pipeline-guide.md §九
 # ==========================================================================
-name: FE Pipeline (stage 1 - label-start and finalize)
+name: FE Pipeline
 
 on:
 
@@ -41,6 +43,7 @@ concurrency:
     events: [mr_id]
 
 jobs:
+  # 最小 smoke 探针（无 needs，失败不挡门禁）
   hello-x86:
     name: hello-x86
     runs-on: [self-hosted, server_x86, cpu=16]
@@ -103,6 +106,12 @@ jobs:
 
           bash /home/slave1/ci-scripts/run/set-ci-running.sh
           set -x
+      - name: Upload gate scripts artifact
+        if: ${{ always() }}
+        uses: upload-artifact
+        with:
+          name: ci-scripts
+          path: /home/slave1/ci-scripts
       - name: Upload label-start debug log
         if: ${{ always() }}
         uses: upload-artifact
@@ -110,9 +119,95 @@ jobs:
           name: label-start-debug-log
           path: /tmp/label-start.log
 
+  gate:
+    name: Gate
+    needs: [label-start]
+    runs-on: [self-hosted, server_x86, cpu=16]
+    container:
+      image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:script-1.0.1
+      options: --user root
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [sast, ut, geo, gitleaks, design-doc, license, cve]
+    steps:
+      - name: Download gate scripts
+        if: ${{ always() }}
+        uses: download-artifact
+        with:
+          name: ci-scripts
+          path: /tmp/ci-dl
+      - name: Run gate
+        env:
+          CI_REPO_URL: https://atomgit.com/opengauss/website.git
+
+          # ci-clone.sh 兜底分支（origin/<此值>）：与触发分支保持一致
+          CI_BASE_BRANCH: v2
+          GATE_CHECKOUT_PR: "1"
+
+          GITHUB_TOKEN: ${{ secrets.CI_GITHUB_TOKEN || secrets.GITHUB_TOKEN || secrets.GH_TOKEN || vars.CI_GITHUB_TOKEN || '' }}
+          ISSUE_URL: https://atomgit.com/opengauss/website/issues/488
+
+          RECORD_FILE: .gitcode/cve-putonrecord.json
+        run: |
+          exec > >(tee /tmp/gate-${{ matrix.check }}.log) 2>&1
+          set -e
+          set +x
+
+          echo "failure" > /tmp/gate-${{ matrix.check }}-result.txt
+
+          rm -rf /home/slave1/ci-scripts
+          if [ -d /tmp/ci-dl/ci-scripts/run ]; then
+            mv /tmp/ci-dl/ci-scripts /home/slave1/ci-scripts
+          elif [ -d /tmp/ci-dl/ci-scripts/ci-scripts/run ]; then
+            mv /tmp/ci-dl/ci-scripts/ci-scripts /home/slave1/ci-scripts
+          elif [ -d /tmp/ci-dl/run ] && [ -d /tmp/ci-dl/lib ]; then
+            # 平铺布局：制品内容直接落在 path 下
+            mkdir -p /home/slave1/ci-scripts && cp -a /tmp/ci-dl/. /home/slave1/ci-scripts/
+          else
+            echo ">> ci-scripts 制品缺失/布局异常："; find /tmp/ci-dl -maxdepth 3 2>/dev/null | head -10; exit 1
+          fi
+
+          set -x
+          bash /home/slave1/ci-scripts/run/ci-clone.sh
+          RC=0
+          if bash /home/slave1/ci-scripts/run/${{ matrix.check }}-run.sh; then
+            echo "success" > /tmp/gate-${{ matrix.check }}-result.txt
+          else
+            RC=1
+          fi
+          exit $RC
+
+      - name: Append job summary
+        if: ${{ always() }}
+        run: |
+          S="${ATOMGIT_STEP_SUMMARY:-}"
+
+          if [ -z "$S" ]; then
+            echo ">> [summary] ATOMGIT_STEP_SUMMARY empty in gate leg (${{ matrix.check }}) — skip write"
+            exit 0
+          fi
+          R=$(cat /tmp/gate-${{ matrix.check }}-result.txt 2>/dev/null || echo failure)
+          if [ "$R" = "success" ]; then ICON="✅"; else ICON="❌"; fi
+          echo "### gate: ${{ matrix.check }} $ICON" >> "$S"
+          echo ">> [summary] appended gate:${{ matrix.check }} $ICON -> $S"
+      - name: Upload gate result
+        if: ${{ always() }}
+        uses: upload-artifact
+        with:
+          name: gate-${{ matrix.check }}-result
+          path: /tmp/gate-${{ matrix.check }}-result.txt
+      - name: Upload gate debug log
+        if: ${{ always() }}
+        uses: upload-artifact
+        with:
+          name: gate-${{ matrix.check }}-debug-log
+          path: /tmp/gate-${{ matrix.check }}.log
+
   finalize:
     name: Finalize
-    needs: [label-start]
+    needs: [gate]
 
     if: ${{ always() }}
     permissions:
@@ -126,17 +221,26 @@ jobs:
       options: --user root
     timeout-minutes: 15
     steps:
+      - name: Download gate results
+        if: ${{ always() }}
+        uses: download-artifact
+        with:
+          path: /tmp/gate-results
       - name: Write back result
+        if: ${{ always() }}
         env:
-          GATE_SCRIPTS_REF: v0.0.0   # 哨兵值=跟踪 gate_check main（非钉版）；钉版时填真实 tag/commit
           CI_REPO_URL: https://atomgit.com/opengauss/website.git
           WRITEBACK_TOKEN: ${{ secrets.CI_WRITEBACK_TOKEN || secrets.GITHUB_TOKEN || secrets.GH_TOKEN || secrets.CI_TOKEN || vars.CI_WRITEBACK_TOKEN || '' }}
 
           # 标签可选覆盖（缺省：不打进行中 / 成功=gate_check_pass / 失败不打标）：
           #   LABEL_RUNNING / LABEL_SUCCESS / LABEL_FAILED
 
-          # stage1 无 gate job，聚合结果取 label-start（全量模板为 needs.gate.result）
-          GATE_RESULT: ${{ needs.label-start.result }}
+          # 脚本获取：WRITEBACK_TOKEN 重 clone（clone 后删 .git；gate 腿仍走制品）
+          GATE_SCRIPTS_REF: v0.0.0   # 哨兵值=跟踪 gate_check main（非钉版）；钉版时填真实 tag/commit
+
+          GATE_RESULT: ${{ needs.gate.result }}
+
+          GATE_RESULT_DIR: /tmp/gate-results
         run: |
           exec > >(tee /tmp/finalize.log) 2>&1
           set -e
