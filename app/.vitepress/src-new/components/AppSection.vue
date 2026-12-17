@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isArray, OLink } from '@opensig/opendesign';
+import { isArray, OButton } from '@opensig/opendesign';
 
 import OIcon from 'opendesign/icon/OIcon.vue';
 import { ref, watch } from 'vue';
@@ -65,12 +65,12 @@ watch(footerIconRef, (iconRef) => {
         <!-- footer -->
         <footer v-if="$slots.footer || props.footer" class="section-footer">
           <slot name="footer">
-            <OLink :href="props.footerHref" target="_blank">
+            <OButton :href="props.footerHref" color="normal" size="large" variant="text" target="_blank">
               {{ props.footer }}
               <template #suffix>
-                <OIcon ref="footerIconRef" class="footer-icon"><IconChevronRight /> </OIcon>
+                <OIcon ref="footerIconRef"><IconChevronRight /> </OIcon>
               </template>
-            </OLink>
+            </OButton>
           </slot>
         </footer>
       </slot>
@@ -159,13 +159,17 @@ watch(footerIconRef, (iconRef) => {
     max-width: var(--layout-content-max-width);
     padding: 0 var(--layout-content-padding);
     margin: 0 auto;
+    margin-top: 32px;
 
     display: flex;
     justify-content: center;
+
+    .o-btn {
+      --btn-color: var(--o-color-info1);
+      --btn-icon-size: var(--o-r-line_height-text1);
+    }
+
     @include text1;
-
-    margin-top: 32px;
-
     @include respond('<=laptop_s') {
       margin-top: 16px;
     }
@@ -173,10 +177,6 @@ watch(footerIconRef, (iconRef) => {
     @include respond('phone') {
       margin-top: 12px;
     }
-  }
-
-  .footer-icon {
-    font-size: 16px;
   }
 }
 </style>
