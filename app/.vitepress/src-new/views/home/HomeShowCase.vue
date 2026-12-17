@@ -158,15 +158,7 @@ const selectedOverflowTabIndex = computed<number>({
 });
 </script>
 <template>
-  <AppSection ref="containerRef" :title="t('home.USER_TITLE')" class="user-case" :footer="t('common.VIEW_MORE')" v-show="isZh">
-    <template #footer>
-      <OLink :href="`/${locale}/user-practice/?industry=${activeTab + 1}`" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center">
-        {{ t('common.VIEW_MORE') }}
-        <template #suffix>
-          <OIcon style="font-size: 1.5rem"><OIconChevronRight /></OIcon>
-        </template>
-      </OLink>
-    </template>
+  <AppSection ref="containerRef" :title="t('home.USER_TITLE')" class="user-case" :footer="t('common.VIEW_MORE')" :footer-href="`/${locale}/user-practice/?industry=${activeTab + 1}`" v-show="isZh">
     <div ref="userCase">
       <OScroller :disabled-y="true" id="scrollTab" show-type="hover">
         <div class="tab" ref="tabsRef">
