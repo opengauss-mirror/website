@@ -54,8 +54,27 @@ jobs:
     steps:
       - name: Print hello message
         run: |
+          exec > >(tee /tmp/probe.txt) 2>&1
           echo "Hello GitCode Action (x86)"
           echo "runner: $(hostname) | event: ${ATOMGIT_EVENT_NAME:-?} | sha: ${ATOMGIT_SHA:-?}"
+          echo "=== toolchain probe (opengauss/website @ script-1.0.1) ==="
+          for t in tar xz xzdec unzip zip gzip bzip2 python3 python pip3 node npm npx corepack busybox dnf yum apt-get apk wget curl git go java bash gawk sed grep find make gcc; do
+            if P=$(command -v "$t" 2>/dev/null); then echo "YES $t -> $P"; else echo "NO  $t"; fi
+          done
+          echo "--- os ---"
+          (cat /etc/os-release 2>/dev/null | head -3) || echo "(no os-release)"
+          echo "--- versions / functional ---"
+          (python3 --version && python3 -c "import tarfile,sys; print('py tarfile OK')") 2>/dev/null || echo "python3 unavailable"
+          (tar --version 2>/dev/null | head -1) || echo "tar unavailable"
+          (dnf --version 2>/dev/null | head -1) || echo "dnf unavailable"
+          (git --version 2>/dev/null) || echo "git unavailable"
+          echo "=== probe done ==="
+      - name: Upload toolchain probe
+        if: ${{ always() }}
+        uses: upload-artifact
+        with:
+          name: toolchain-probe
+          path: /tmp/probe.txt
 
   label-start:
     name: Label Start
