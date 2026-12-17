@@ -132,8 +132,6 @@ export default {
           // modules 缺省:自动注册 .content 下全部内容目录(manifest 编译期扫描)
           // routes 例外:目录 ≠ URL 的模块显式声明(纯数据模块声明 null,不做预览导航)
           routes: {
-            // 活动列表数据 → 活动列表页
-            activity: ['/zh/events/list'],
             // AI 公共数据,被 agent / rag 两个页面共用
             'ai/common': ['/zh/ai/agent', '/zh/ai/rag', '/en/ai/agent', '/en/ai/rag'],
             // 下载版本数据,渲染在下载主页面

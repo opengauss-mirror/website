@@ -69,6 +69,7 @@ const afterLogined = (userInfo: UserInfoT) => {
   const userInfoStore = useUserInfoStore();
   userInfoStore.$patch(userInfo);
   setStatus(LOGIN_STATUS.DONE);
+  console.log('userLoginStore set DONE');
 };
 
 // 退出

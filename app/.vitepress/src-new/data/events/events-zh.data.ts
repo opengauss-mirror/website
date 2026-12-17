@@ -10,9 +10,18 @@
  * See the Mulan PSL v2 for more details.
  */
 
-import eventsEn from './events-en';
-import eventsZh from './events-zh';
-export default {
-  zh: eventsZh,
-  en: eventsEn,
-};
+// 活动列表（中文）：直接加载 app/zh/events/**/*.md 的 frontmatter，不再另存 YAML / src/data 副本
+
+import { createContentLoader } from 'vitepress';
+import { pickEvents, type EventRecordT } from './event-md-utils';
+
+declare const data: EventRecordT[];
+export { data };
+
+export default createContentLoader('zh/events/**/*.md', {
+  includeSrc: false,
+  render: false,
+  transform(raw) {
+    return pickEvents(raw, ['events']);
+  },
+});

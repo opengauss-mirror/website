@@ -10,7 +10,7 @@ import { getGroupInfosApi, getMeetingListApi } from '@/api/api-meeting';
 import { doLogin, getUserAuth } from '@/shared/login';
 import { windowOpen } from '@/shared/utils';
 import type { GroupItemT } from '@/shared/@types/type-meeting';
-import eventsAllData from '@/data/events';
+import { listData as eventsListData } from '~@/data/events/content-bridge';
 import summitData from '~@/data/summit';
 import { toCalendarEvents, toCalendarSummits } from './calendar-data';
 import AppSection from '~@/components/AppSection.vue';
@@ -21,7 +21,7 @@ const message = useMessage(null);
 
 // --------------------活动 / 峰会本地数据 -> 组件数据格式-----------------------------
 const eventList = computed(() => {
-  return toCalendarEvents(lang.value === 'zh' ? eventsAllData.zh : eventsAllData.en);
+  return toCalendarEvents(lang.value === 'zh' ? eventsListData.zh : eventsListData.en);
 });
 
 const summitList = computed(() => toCalendarSummits(summitData));

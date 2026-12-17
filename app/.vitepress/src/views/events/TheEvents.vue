@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n';
 import { useCommon } from '@/stores/common';
 import useWindowResize from '@/components/hooks/useWindowResize';
 
-import eventsAllData from '@/data/events';
+import { listData as eventsAllData } from '~@/data/events/content-bridge';
 
 import AppContent from '@/components/AppContent.vue';
 import BannerLevel2 from '@/components/BannerLevel2.vue';

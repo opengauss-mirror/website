@@ -10,31 +10,6 @@
  * See the Mulan PSL v2 for more details.
  */
 
-declare module '#content/activity' {
-  interface EventItemT {
-    id: number;
-    title_zh: string;
-    title_en?: string;
-    display_date_zh: string;
-    start_date: string;
-    series: string;
-    format: 'offline' | 'online' | 'hybrid';
-    city_zh?: string;
-    city_en?: string;
-    poster_image?: string;
-    poster_image_mb?: string;
-    review_url?: string;
-    synopsis_zh?: string;
-    synopsis_en?: string;
-    status: 'ended' | 'ongoing';
-  }
-
-  const data: {
-    list: EventItemT[];
-  };
-  export default data;
-}
-
 declare module '#content/home' {
   interface OrganizationItemT {
     name: string;
@@ -72,11 +47,6 @@ declare module '#content/download' {
   const data: {
     versions: VersionMetaT[];
   };
-  export default data;
-}
-
-declare module '#content/activity/*.yaml' {
-  const data: unknown;
   export default data;
 }
 

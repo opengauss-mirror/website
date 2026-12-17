@@ -6,11 +6,12 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../../');
 
-const zhTsPath = resolve(rootDir, 'app/.vitepress/src-new/data/events/zh.ts');
-const scriptPath = resolve(rootDir, 'scripts/readEventsFrontmatter.js');
-const packageJsonPath = resolve(rootDir, 'package.json');
 const contentBridgePath = resolve(rootDir, 'app/.vitepress/src-new/data/events/content-bridge.ts');
-const oldSourceIndexPath = resolve(rootDir, 'app/.vitepress/src/data/events/index.ts');
+const zhLoaderPath = resolve(rootDir, 'app/.vitepress/src-new/data/events/events-zh.data.ts');
+const enLoaderPath = resolve(rootDir, 'app/.vitepress/src-new/data/events/events-en.data.ts');
+const homeCalendarPath = resolve(rootDir, 'app/.vitepress/src-new/views/home/HomeCalendar.vue');
+const theEventsPath = resolve(rootDir, 'app/.vitepress/src/views/events/TheEvents.vue');
+const packageJsonPath = resolve(rootDir, 'package.json');
 
 function readJson(filePath: string) {
   // 1. 防御：先检查文件大小，超过 5MB 拒绝执行，防止大文件攻击
@@ -24,15 +25,21 @@ function readJson(filePath: string) {
   return JSON.parse(content);
 }
 
-describe('zh.ts 文件删除验证', () => {
-  it('zh.ts 文件不存在', () => {
-    expect(existsSync(zhTsPath)).toBe(false);
+describe('活动列表数据源已归一为 events md（createContentLoader）', () => {
+  it('旧源 app/.vitepress/src/data/events 目录已删除', () => {
+    expect(existsSync(resolve(rootDir, 'app/.vitepress/src/data/events'))).toBe(false);
   });
-});
 
-describe('readEventsFrontmatter.js 脚本删除验证', () => {
-  it('readEventsFrontmatter.js 文件不存在', () => {
-    expect(existsSync(scriptPath)).toBe(false);
+  it('.content/activity 目录已删除', () => {
+    expect(existsSync(resolve(rootDir, '.content/activity'))).toBe(false);
+  });
+
+  it('zh.ts 文件不存在', () => {
+    expect(existsSync(resolve(rootDir, 'app/.vitepress/src-new/data/events/zh.ts'))).toBe(false);
+  });
+
+  it('readEventsFrontmatter.js 脚本不存在', () => {
+    expect(existsSync(resolve(rootDir, 'scripts/readEventsFrontmatter.js'))).toBe(false);
   });
 });
 
@@ -56,57 +63,39 @@ describe('package.json predev/prebuild 移除验证', () => {
   });
 });
 
-describe('content-bridge.ts 不依赖 zh.ts', () => {
-  const content = readFileSync(contentBridgePath, 'utf-8');
-
-  it('content-bridge.ts 不包含对 zh.ts 的 import', () => {
-    const importRegex = /import\s+.*from\s+['"]\.\/zh['"]/;
-    expect(importRegex.test(content)).toBe(false);
+describe('loader / bridge 接线正确', () => {
+  it('events-zh.data.ts 用 createContentLoader 读取 zh/events md', () => {
+    const content = readFileSync(zhLoaderPath, 'utf-8');
+    expect(content).toContain('createContentLoader');
+    expect(content).toContain("'zh/events/**/*.md'");
   });
 
-  it('content-bridge.ts 不包含对 zh 的 import', () => {
-    const importRegex = /import\s+zh\s+from/;
-    expect(importRegex.test(content)).toBe(false);
+  it('events-en.data.ts 用 createContentLoader 读取 en/events md', () => {
+    const content = readFileSync(enLoaderPath, 'utf-8');
+    expect(content).toContain('createContentLoader');
+    expect(content).toContain("'en/events/**/*.md'");
   });
 
-  it('content-bridge.ts 使用 #content/activity 数据源', () => {
-    expect(content).toContain('#content/activity');
+  it('content-bridge.ts 从 loader 取数，不再依赖 #content/activity', () => {
+    const content = readFileSync(contentBridgePath, 'utf-8');
+    expect(content).toContain("from './events-zh.data'");
+    expect(content).toContain("from './events-en.data'");
+    expect(content).not.toContain('#content/activity');
   });
 
-  it('content-bridge.ts 导出 listData', () => {
+  it('content-bridge.ts 导出 listData（zh / en 均来自 loader 数据）', () => {
+    const content = readFileSync(contentBridgePath, 'utf-8');
     expect(content).toContain('export const listData');
-  });
-});
-
-describe('旧源事件数据不受影响', () => {
-  it('旧源 events/index.ts 文件仍存在', () => {
-    expect(existsSync(oldSourceIndexPath)).toBe(true);
+    expect(content).toContain('zh: toListItems(zhEventRecords)');
+    expect(content).toContain('en: toListItems(enEventRecords)');
   });
 
-  it('旧源 events-zh.ts 文件仍存在', () => {
-    expect(existsSync(resolve(rootDir, 'app/.vitepress/src/data/events/events-zh.ts'))).toBe(true);
-  });
-
-  it('旧源 events-en.ts 文件仍存在', () => {
-    expect(existsSync(resolve(rootDir, 'app/.vitepress/src/data/events/events-en.ts'))).toBe(true);
-  });
-
-  const oldIndexContent = readFileSync(oldSourceIndexPath, 'utf-8');
-  it('旧源 index.ts 仍从 events-zh 和 events-en 导入', () => {
-    expect(oldIndexContent).toContain("import eventsZh from './events-zh'");
-    expect(oldIndexContent).toContain("import eventsEn from './events-en'");
-  });
-});
-
-describe('src-new 目录中无残留 zh.ts 引用', () => {
-  const content = readFileSync(contentBridgePath, 'utf-8');
-
-  it('content-bridge.ts 的 listData.zh 不依赖 zh.ts 导入的数据', () => {
-    expect(content).not.toContain("import zh from './zh'");
-    expect(content).not.toContain('zh: zh');
-  });
-
-  it('content-bridge.ts 的 listData.zh 使用 rawEvents 映射', () => {
-    expect(content).toContain('zh: rawEvents');
+  it('首页日历与活动列表页共用 bridge 的 listData，不再引用旧 src/data/events', () => {
+    const homeCalendar = readFileSync(homeCalendarPath, 'utf-8');
+    const theEvents = readFileSync(theEventsPath, 'utf-8');
+    expect(homeCalendar).toContain('~@/data/events/content-bridge');
+    expect(homeCalendar).not.toContain("'@/data/events'");
+    expect(theEvents).toContain('~@/data/events/content-bridge');
+    expect(theEvents).not.toContain("'@/data/events'");
   });
 });
