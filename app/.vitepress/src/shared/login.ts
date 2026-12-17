@@ -76,8 +76,18 @@ export async function doLogout() {
   location.href = `${import.meta.env.VITE_LOGIN_URL}/logout?redirect_uri=${encodeURIComponent(location.href)}`;
 }
 
+// 缓存本次登录态检测任务：多处并发调用只发起一次请求，且调用方可以 await 到检测落定后的结果
+let requestUserInfoTask: Promise<void> | null = null;
+
 // 获取用户信息
-export async function requestUserInfo() {
+export function requestUserInfo() {
+  if (!requestUserInfoTask) {
+    requestUserInfoTask = doRequestUserInfo();
+  }
+  return requestUserInfoTask;
+}
+
+async function doRequestUserInfo() {
   const { csrfToken } = getUserAuth();
   if (csrfToken) {
     try {
