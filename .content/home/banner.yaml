@@ -1,33 +1,33 @@
-# 首页轮播图 / Home Banner
+# 首页轮播图数据（/zh/、/en/ 首页 banner 楼层） / Home Banner
 #
-# 字段说明：
-#   bg                    背景图映射，按 useScreen 屏幕分级取图，未配置的 key 回退到 default：
-#     default               桌面端（laptop）及未单列尺寸的兜底背景图（中英文共用）
-#     pad_h                 横版平板（pad_h）背景图（可选）
-#     pad_v                 竖版平板（pad_v）背景图（可选）
-#     phone                 移动端（phone）背景图（可选）
-#   bg_dark               暗色主题背景图映射，key 与 bg 相同（可选，未配置时暗色沿用 bg）
-#   bg_theme              light | dark
-#   text_image_zh         PC 端文字图（可选）
-#   text_image_pad_zh     pad端文字图（可选）
-#   text_image_mb_zh      移动端文字图（可选）
-#   banner_img_position   banner背景图的object-position样式（可选）
-#   hide_subtitle_le_pad  小于padV宽度时是否展示subtitle
-#   title_zh/en           中英文标题
-#   title_mb_zh           移动端标题数组（可选）
-#   subtitle_zh/en        中英文副标题（可选）
-#   desc_zh/en            中英文描述数组（可选）
-#   buttons_zh/en         中英文按钮配置数组（可选，当前最多渲染 2 个：第 1 个为 solid 主按钮，第 2 个为 outline 次要按钮）
-#     text                  按钮文案
-#     href                  跳转链接
-#     blank                 是否新窗口打开（可选，默认同窗口）
-#   href_zh/en            中英文整图跳转链接（无按钮时整图可点击跳转用；有按钮时回退到第 1 个按钮的链接）
-#   is_blank              整图链接是否新窗口打开（可选）
-#   alt_zh/en             背景图 alt 文案（可选，仅当轮播项没有任何文案描述、且图片内含文字时填写）
-#   class_name            CSS 类名（可选）
-#   attach                右侧装饰图（可选）
-#   attach_href           装饰图链接（可选）
-#   locale                可见语言 zh / en / zh,en（可选，默认 zh,en）
+# 顶层为轮播项数组（顺序即轮播顺序），每条记录字段：
+#   bg: 背景图映射，按 useScreen 屏幕分级取图，未配置的 key 回退到 default
+#     default: 桌面端（laptop）及未单列尺寸的兜底背景图（中英文共用）
+#     pad_h: 横版平板（pad_h）背景图（可选）
+#     pad_v: 竖版平板（pad_v）背景图（可选）
+#     phone: 移动端（phone）背景图（可选）
+#   bg_dark: 暗色主题背景图映射，key 与 bg 相同（可选，未配置时暗色沿用 bg）
+#   bg_theme: light | dark（组件据此适配 banner 文字与按钮的明暗配色）
+#   text_image_zh: PC 端文字图（可选）
+#   text_image_pad_zh: pad 端文字图（可选）
+#   text_image_mb_zh: 移动端文字图（可选）
+#   banner_img_position: banner 背景图的 object-position 样式（可选）
+#   hide_subtitle_le_pad: 屏宽小于 pad_v 断点时隐藏 subtitle（可选，true 生效）
+#   title_zh/en: 中英文标题
+#   title_mb_zh: 移动端标题数组（可选）
+#   subtitle_zh/en: 中英文副标题（可选）
+#   desc_zh/en: 中英文描述数组（可选）
+#   buttons_zh/en: 中英文按钮配置数组（可选，当前最多渲染 2 个：第 1 个为 solid 主按钮，第 2 个为 outline 次要按钮）
+#     text: 按钮文案
+#     href: 跳转链接
+#     blank: 是否新窗口打开（可选，默认同窗口）
+#   href_zh/en: 中英文整图跳转链接（无按钮时整图可点击跳转用；有按钮时回退到第 1 个按钮的链接）
+#   is_blank: 整图链接是否新窗口打开（可选）
+#   alt_zh/en: 背景图 alt 文案（可选，仅当轮播项没有任何文案描述、且图片内含文字时填写）
+#   class_name: CSS 类名（可选）
+#   attach: 右侧装饰图（可选）
+#   attach_href: 装饰图链接（可选）
+#   locale: 可见语言 zh / en / zh,en（可选，默认 zh,en）
 
 - locale: zh
   bg:
