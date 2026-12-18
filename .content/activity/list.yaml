@@ -1,18 +1,19 @@
-# 活动事件数据 / Event Entities
+# 活动事件数据（/zh/events/list/ 活动列表页） / Event Entities
+# 站点无 en 列表页（bridge 的 en 固定为空数组），本文件仅维护 zh 字段，禁止编造 en 数据。
 #
-# 字段说明：
-#   id                唯一键
-#   title_zh          中文标题
-#   display_date_zh   展示用日期文本
-#   start_date        排序用日期 YYYY-MM-DD
-#   series            系列标识 meetup | conference | activity
-#   format            offline | online | hybrid
-#   city_zh           城市
-#   poster_image      PC 端海报（public 静态资源路径）
-#   poster_image_mb   移动端海报
-#   review_url        回顾/详情链接
-#   synopsis_zh       简介
-#   status            ended | ongoing
+# 顶层为事件记录数组，每条记录字段：
+#   id: 唯一键
+#   title_zh: 中文标题
+#   display_date_zh: 展示用日期文本
+#   start_date: 排序用日期 YYYY-MM-DD
+#   series: 系列标识 meetup | conference | activity
+#   format: 活动形式 offline | online | hybrid（页面标签渲染为 线下 / 线上 / 线上线下）
+#   city_zh: 城市（组件按城市匹配兜底海报，无对应城市取默认图）
+#   poster_image: PC 端海报（public 静态资源路径）
+#   poster_image_mb: 移动端海报
+#   review_url: 回顾/详情链接
+#   synopsis_zh: 简介
+#   status: 活动状态 ended | ongoing
 
 - id: 1
   title_zh: 【北京】openGauss Meetup

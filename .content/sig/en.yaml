@@ -1,11 +1,11 @@
-# SIG List (English)
+# SIG list data (shared by /en/sig/sig-list/, /en/sig/<sig>/ detail and /en/online-communication/ mailing list pages)
 #
-# Fields:
-#   sig_name      SIG name
-#   mailing_list  Mailing list email address
-#   description   SIG description
-#   mailweb_link  Subscription link (mailweb platform)
-#   archive_link  Mail archive link
+# Top level is an array of SIG records; fields per record:
+#   sig_name: SIG name (component matches API detail data and builds the AtomGit repo path by this value, do not change)
+#   mailing_list: Mailing list email address
+#   description: SIG description
+#   mailweb_link: Subscription link (mailweb platform)
+#   archive_link: Mail archive link
 
 - sig_name: AI
   mailing_list: ai@opengauss.org

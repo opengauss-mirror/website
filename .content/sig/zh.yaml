@@ -1,11 +1,11 @@
-# SIG 列表数据（中文） / SIG List (Chinese)
+# SIG 列表数据（/zh/sig/sig-list/ 列表页、/zh/sig/<sig>/ 详情页与 /zh/online-communication/ 邮件列表页共用） / SIG List
 #
-# 字段说明：
-#   sig_name      SIG 名称
-#   mailing_list  邮件列表地址
-#   description   SIG 描述
-#   mailweb_link  订阅链接（mailweb 平台）
-#   archive_link  历史邮件归档链接
+# 顶层为 SIG 记录数组（中文），每条记录字段：
+#   sig_name: SIG 名称（组件按名称与接口详情数据匹配并拼 AtomGit 仓库路径，勿随意改动）
+#   mailing_list: 邮件列表地址
+#   description: SIG 描述
+#   mailweb_link: 订阅链接（mailweb 平台）
+#   archive_link: 历史邮件归档链接
 
 - sig_name: AI
   mailing_list: ai@opengauss.org

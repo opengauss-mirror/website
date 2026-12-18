@@ -1,11 +1,10 @@
-# 首页合作单位 / Home partner organizations
+# 首页合作单位数据（/zh/、/en/ 首页「社区伙伴」楼层） / Home partner organizations
 #
 # 顶层为数组，每条记录为一个合作单位实体（中英文共用，名称为专有名词不做翻译）。
-#
-# 字段说明：
-#   name       单位名称（中英文共用）
-#   img_light  亮色主题 logo（相对当前 yaml 文件）
-#   img_dark   暗色主题 logo（相对当前 yaml 文件，与 img_light 相同表示无暗色变体）
+# 每条记录字段：
+#   name: 单位名称（中英文共用）
+#   img_light: 亮色主题 logo（相对当前 yaml 文件）
+#   img_dark: 暗色主题 logo（相对当前 yaml 文件，与 img_light 相同表示无暗色变体）
 - name: "北京宝兰德软件股份有限公司"
   img_light: ./images/organization/baolande.png
   img_dark: ./images/organization/baolande_dark.png

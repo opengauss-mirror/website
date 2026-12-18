@@ -1,15 +1,15 @@
-# Support Tools Configuration (English)
+# Support tools data (categorized tool list on /zh/tools/ and /en/tools/ pages) / Support Tools Configuration (English)
 #
-# Field descriptions:
-#   id       Category identifier
-#   name     Category name
-#   children Tools under this category
-#     iden    Category identifier the tool belongs to (for tag display)
-#     name    Tool name
-#     desc    Tool description
-#     address Source code / official site URL
-#     guide   Operation guide link (optional)
-#     site    Whether address is an official site (optional, true = official site, not source code)
+# Top level is an array of tool categories (order = page order); fields per record:
+#   id: Category identifier
+#   name: Category name
+#   children[]: Tools under this category
+#     iden: Category identifier the tool belongs to (for tag display)
+#     name: Tool name
+#     desc: Tool description
+#     address: Source code / official site URL
+#     guide: Operation guide link (optional)
+#     site: Whether address is an official site (optional, true = official site, not source code)
 
 - id: connectors
   name: Connectors
