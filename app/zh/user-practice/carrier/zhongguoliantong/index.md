@@ -24,7 +24,7 @@ id: Carrier
 • 提供外部数据封装能力，可通过DBLINK访问Vastbase及Oracle中的数据
 
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

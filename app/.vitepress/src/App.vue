@@ -14,7 +14,7 @@ import LayoutSecurity from '@/layouts/LayoutSecurity.vue';
 import LayoutBlog from '@/layouts/LayoutBlog.vue';
 import LayoutNews from '@/layouts/LayoutNews.vue';
 import LayoutEvents from '~@/layouts/LayoutEvents.vue';
-import LayoutShowcase from '@/layouts/LayoutShowcase.vue';
+import LayoutShowcase from '~@/layouts/LayoutShowcase.vue';
 import LayoutMigration from '@/layouts/LayoutMigration.vue';
 import LayoutFaq from '@/layouts/LayoutFaq.vue';
 
@@ -180,6 +180,14 @@ provide('appHeaderHeight', headerHeight);
   @include respond('phone') {
     --layout-content-padding: 24px;
   }
+}
+
+:root {
+  font-family: var(--o-font_family);
+}
+
+code {
+  font-family: var(--o-font_family-code);
 }
 
 .visually-hidden {

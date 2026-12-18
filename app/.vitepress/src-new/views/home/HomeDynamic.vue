@@ -42,15 +42,7 @@ const activeTab = ref('blogs');
 </script>
 
 <template>
-  <AppSection :title="t('home.COMMUNITY_ACTIVITY.TITLE')">
-    <template #footer>
-      <OLink :href="`/${locale}/${activeTab}`" target="_blank" style="display: flex; align-items: center;" rel="noopener noreferrer">
-        {{ t('common.VIEW_MORE') }}
-        <template #suffix>
-          <OIcon style="font-size: 1.5rem;"><OIconChevronRight /> </OIcon>
-        </template>
-      </OLink>
-    </template>
+  <AppSection :title="t('home.COMMUNITY_ACTIVITY.TITLE')" :footer="t('common.VIEW_MORE')" :footer-href="`/${locale}/${activeTab}`">
     <OTab v-model="activeTab" variant="text" :line="false">
       <OTabPane value="blogs" :label="t('home.blog')">
         <OScroller size="small" disabled-y :show-type="lePadV ? 'never' : 'always'">
@@ -115,12 +107,6 @@ const activeTab = ref('blogs');
     width: 100% !important;
     padding-right: 0 !important;
     padding-left: 0 !important;
-  }
-}
-
-:deep(.o-tab-navs) {
-  @include respond('phone') {
-    transform: translateX(calc(-1 * var(--layout-content-padding) / 2));
   }
 }
 

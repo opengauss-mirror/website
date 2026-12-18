@@ -1,15 +1,15 @@
-# 支持工具配置（中文） / Support Tools Configuration (Chinese)
+# 支持工具数据（/zh/tools/、/en/tools/ 工具页分类清单，zh） / Support Tools Configuration (Chinese)
 #
-# 字段说明：
-#   id       工具分类标识
-#   name     分类名称
-#   children 分类下的工具列表
-#     iden    工具所属分类标识（用于页面 tag 显示）
-#     name    工具名称
-#     desc    工具描述
-#     address 源码/官网地址
-#     guide   操作指南链接（可选）
-#     site    是否为官网链接（可选，true 表示 address 指向官网而非源码）
+# 顶层为工具分类数组（顺序即页面分类顺序），每条记录字段：
+#   id: 工具分类标识
+#   name: 分类名称
+#   children[]: 分类下的工具列表
+#     iden: 工具所属分类标识（用于页面 tag 显示）
+#     name: 工具名称
+#     desc: 工具描述
+#     address: 源码/官网地址
+#     guide: 操作指南链接（可选）
+#     site: 是否为官网链接（可选，true 表示 address 指向官网而非源码）
 
 - id: connectors
   name: 标准SQL及驱动

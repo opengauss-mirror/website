@@ -1,19 +1,21 @@
-# 版本元数据 / Version Metadata
+# 下载页版本元数据（/zh/download/、/en/download/ 及 archive 历史版本页） / Version Metadata
 #
-# 字段说明：
-#   version_name             版本号显示名（如 "7.0.0-RC3"、"6.0.5 (LTS)"）
-#   new_layout               是否使用新版布局（可选）
-#   is_login                 是否需要登录才能下载（可选）
-#   data_file                对应版本数据文件名（不含扩展名）
-#   release_date             发布日期
-#   planned_eol              计划终止维护日期
-#   desc_zh/en               中英文版本描述（可选）
-#   init_previous            历史版本页默认选中版本（可选，仅一个版本设置）
-#   version_capability_path  版本能力矩阵文档链接（可选，含占位符 {ATOMGIT} / {DOCS_ORIGIN}）
-#   release_notes_docs       发行说明链接（可选，含占位符）
-#   docs_list                相关文档列表（可选）
-#     name_zh/en             中英文文档名
-#     path_zh/en             中英文文档路径
+# 顶层为版本数组（顺序即页面版本展示顺序），每条记录字段：
+#   version_name: 版本号显示名（如 "7.0.0-RC3"、"6.0.5 (LTS)"）
+#   new_layout: 是否使用新版布局（可选）
+#   is_login: 是否需要登录才能下载（可选）
+#   data_file: 对应版本数据文件名（versions/ 子目录，不含扩展名）
+#   release_date: 发布日期
+#   planned_eol: 计划终止维护日期
+#   desc_zh/en: 中英文版本描述（可选）
+#   init_previous: 历史版本页默认选中版本（可选，仅一个版本设置）
+#   version_capability_path: 版本能力矩阵文档链接（可选，含占位符 {ATOMGIT} / {DOCS_ORIGIN}）
+#   release_notes_docs: 发行说明链接组（可选，值含占位符；en 键缺失时组件回退中文键）
+#     openGauss/openGaussEn: openGauss 发行说明 中/英链接
+#     ograc/ogracEn: oGRAC 发行说明 中/英链接
+#   docs_list: 相关文档列表（可选）
+#     name_zh/en: 中英文文档名
+#     path_zh/en: 中英文文档路径
 
 - version_name: "7.0.0 (LTS)"
   new_layout: true
@@ -84,6 +86,21 @@
       name_en: Release Notes
       path_zh: /zh/news/2025-03-31/
       path_en: /zh/news/2025-03-31/
+
+- version_name: "6.0.7 (LTS)"
+  new_layout: true
+  is_login: false
+  data_file: download6.0.7
+  release_date: "2026.12"
+  planned_eol: "2027.09.30"
+  desc_zh: openGauss 6.0.0 LTS及后续LTS版本发布间隔周期为2年，社区提供3年支持，社区OGSP伙伴提供3年以后维护支持服务。
+  desc_en: An LTS version for openGauss 6.0.0 and later is provided with 3 years of community support, followed by additional maintenance support by oGSPs.
+  version_capability_path: "{ATOMGIT}/opengauss/docs/blob/6.0.0/content/zh/docs/VersionCapability/index.md"
+  docs_list:
+    - name_zh: 发行说明
+      name_en: Release Notes
+      path_zh: /zh/news/2026-12-09/
+      path_en: /zh/news/2026-12-09/
 
 - version_name: "6.0.6 (LTS)"
   new_layout: true

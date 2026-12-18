@@ -387,6 +387,22 @@ sections:
       architecture: { label: 架构, help: 如 AArch64 }
       os: 操作系统
       system: { label: 系统版本, help: 如 openEuler 24.03 LTS (aarch64) }
+  download6.0.7:
+    label: 6.0.7 版本下载
+    fields:
+      category: 分类名称
+      name: 下载项名称
+      name_zh: 下载项名称
+      size: { label: 包大小, help: 如 142.50MB }
+      edition: { label: 版本类型, help: enterprise / simple / lite / distributed 等，组件按此分组 }
+      down_url: { label: 下载地址, type: link }
+      sha_code: { label: 校验码, type: textarea }
+      docs_name: 安装指南名称
+      docs_name_zh: 安装指南名称
+      docs_url: { label: 安装指南链接, type: link }
+      architecture: { label: 架构, help: 如 AArch64 }
+      os: 操作系统
+      system: { label: 系统版本, help: 如 openEuler 24.03 LTS (aarch64) }
   download6.0.6:
     label: 6.0.6 版本下载
     fields:

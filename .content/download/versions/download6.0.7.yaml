@@ -1,0 +1,939 @@
+# download6.0.7 下载数据
+# 由 zh/en 合并而来，name_zh/name_en 为多语言字段，公共字段无后缀
+
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 80MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-All-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: c319caed7c5ee3f87e2af05ba0910f9a480b9eae00fb3838302708ea5b9110c3
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 69MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-Server-6.0.7-openEuler24.03-aarch64.tar.bz2
+  sha_code: 7da7686b756c82d8224019ac02cdb217b0d8f74b1812c1df25ee0bc7c708c213
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 35MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-Lite-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: ea35c4fb0f8eaf62def3a1e12fe56981e0fee022cc5783ef65c83677d340b1e6
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 87MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-All-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: 15ab63feff859172653d2a532f983871cee51932c10bb46d74883e28065a2dd1
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 76MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-Server-6.0.7-openEuler24.03-x86_64.tar.bz2
+  sha_code: ac0d2fde7da4b10e2d7430ddaea1c2108fd8358ad3380c80daa6de0c18d82f37
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 36MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-Lite-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: 29616f0278df03434a4ec3709d3c052e9fe8cfc3cfe1f10ebee5ee17b37032c7
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 100MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-All-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: 32e9e66602d62a1479edf4c021d5d0509bcf60f9bf5f1a26cd2c5809fb4d8f1c
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 72MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-Server-6.0.7-openEuler22.03-aarch64.tar.bz2
+  sha_code: dbe944ea73ace96a6f58844a9279966509f8a2d7030c177e5eebb6e8a07439ae
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 35MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-Lite-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: 03cbbab6355c5b1c6fedba0386821e552169726582da4dd9864424e158bb44d5
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 104MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-All-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: b502c75688edbc9fb70733610d4069e757e3379a7b216b18f023823240957632
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 76MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-Server-6.0.7-openEuler22.03-x86_64.tar.bz2
+  sha_code: d2d39bb5286ebbca73116e5971b965c5c8dd1d1d152885b25ed66082c633cab6
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 36MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-Lite-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: 0ecde36b2f43d1b158f95946bd8821c526c920c7c3285454e873748c3a53ca04
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 100MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-All-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: beedbc70fa09f345d9238cb339285d4b105e63285b64b9f1ef57e4acf2ff9756
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 72MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-Server-6.0.7-openEuler20.03-aarch64.tar.bz2
+  sha_code: 1a446b1f24fe291a790123e052afd219d9ca6103eec7dd540b38b85ab3f499a5
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 35MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-Lite-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: 339af1f5b9d3edae1db0a0260838db928150d63dc823d3d7fea1d398d5398357
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 104MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-All-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: ae97f3b3e08503f79f513b1f4a449acd431fbb3b5b9b4af1c66858b0d0832bbd
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 76MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-Server-6.0.7-openEuler20.03-x86_64.tar.bz2
+  sha_code: 40d62c38af502294fbacb78a855dce339afc2f6555d1a466c14741775d008655
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 36MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-Lite-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: 27a4e4b8c2ae519c362022400221ef32721f84eeee7c09ce6b89b3d3bd063d55
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 企业版
+  name_en: openGauss_6.0.7 Enterprise-Edition
+  size: 103MB
+  edition: enterprise
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-All-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: 1375a3cedc7719616ada50af6ffae562ea270f1432f0fbebe1da6071bc64dd0d
+  docs_name: 企业版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E4%BC%81%E4%B8%9A%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simplified
+  size: 74MB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-Server-6.0.7-CentOS7-x86_64.tar.bz2
+  sha_code: c0afe2376d6d684fc467b9aa3f554b5c3806720d87d2e533c4712376090f851d
+  docs_name: 极简版安装指南
+  docs_url: /docs/6.0.0/docs/InstallationGuide/%E6%9E%81%E7%AE%80%E7%89%88%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 轻量版
+  name_en: openGauss_6.0.7 Lite
+  size: 36MB
+  edition: lite
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-Lite-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: 4df4ee7fcc787e16601138a022ba166ca8b86e81dc9bfbdadc2bb894657e1932
+  docs_name: 轻量版安装指南
+  docs_url: /docs/6.0.0-lite/docs/InstallationGuide/%E5%AE%89%E8%A3%85%E6%A6%82%E8%BF%B0.html
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Server
+  name: openGauss_6.0.7 极简版
+  size: 1.6GB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openGauss-Docker-6.0.7-x86_64.tar
+  sha_code: 8c7c43d653b860fd8d8a1aca547a79a685f29362eec89d7f33655d2829c31684
+  docs_name_zh: 极简版容器安装指南
+  docs_name_en: docker deploy
+  docs_url: /docs/7.0.0-RC1/docs/InstallationGuide/%E5%AE%B9%E5%99%A8%E9%95%9C%E5%83%8F%E5%AE%89%E8%A3%85.html
+  architecture: x86_64
+  os: Docker
+  system: Docker (x86_64)
+- category: openGauss Server
+  name_zh: openGauss_6.0.7 极简版
+  name_en: openGauss_6.0.7 Simple
+  size: 1.3GB
+  edition: simple
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openGauss-Docker-6.0.7-aarch64.tar
+  sha_code: 07b05ee61646b640859f65b924bd795cb01e90c16d3910d94678552712fbe830
+  docs_name_zh: 极简版容器安装指南
+  docs_name_en: docker deploy
+  docs_url: /docs/7.0.0-RC1/docs/InstallationGuide/%E5%AE%B9%E5%99%A8%E9%95%9C%E5%83%8F%E5%AE%89%E8%A3%85.html
+  architecture: AArch64
+  os: Docker
+  system: Docker (AArch64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 97e7e6455864bfaf12094551ecb59c1a72aa8dca0b880ed855fdd4d7c9e32fc8
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 8.2MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-ODBC-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: f548efe24199094f1ad18c4a5bb1c752349a3c18b79a209b92d679a7400d0188
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.0MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-Python-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: 61a98e4cd985afadfe33e31ced0dd9e1fe1dfdce56f2368fa18613ae16c62b74
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 3.6MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-Libpq-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: b0be1e866e9ed38fdfc8fe97164d62fd05434d2867624b82b365c9873e1908c6
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 2e684c89d05f92ec21c67e8cfe23629cad1f4be951de0237c88598512fcdd1d0
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 9.2MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-ODBC-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: 7fb684d07d4c36c053ca57f62039474f17e10220dbea290a019967a7288b7e8f
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-Python-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: e48739f16db6d4d2d8fb183ffbd479d377c6027e094334c7ff03796683f0787d
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 5.3MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-Libpq-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: 0cd50952c3f4f6e598526eb32dce74510867d864f066bdeb685b969a35a85d01
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)  
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 240661cafbc5b4599b90e72ce9bdd1b89524d95e307493ec8685089a3b110d06
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 8.9MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-ODBC-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: 8efcbd4191b4e6e4ab22ab88d683387bc855be988e23d7d4def293e483553526
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.0MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-Python-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: a6f4ecf265dc9789e54ac04d8995c6b7f3b319c3f590caf42366dfc2fd222801
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 5.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-Libpq-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: c328fc73e2e75ba4c314b6c515efa962f9196000fa4e1c7356dd4304e4f44bba
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 08b37bd21e9a35b2a38a10100f97901a60f686b2d6167a879f30ecbe1c084b8f
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 9.2MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-ODBC-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: 65b2fe3ee9f2abb3df79eec942e271e6c4950a6cc821aa7ef6c578b05f905782
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-Python-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: f4730fd9dd5ccc6d57cfad9d1d75a6b6f25aadcfd6a52c05f3768ed279ca682b
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 5.3MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-Libpq-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: b4fe9a9d4878e75bb494b469847bb5b283a43a46a4626f76a94ce6eb1fa05ca5
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: ecfae3136151ac8e91358fd668f463f24ddc96b047f10a94cc4f6835f3909410
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 8.9MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-ODBC-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: bb31903078df1c438d2867e4335f6b5dc7494207b8496516aef9d55f3def0338
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.0MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-Python-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: 018425cc719409c7bb7f0e12f5f8ff666d9a79fdba9c9b566b99514bb17a0769
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 5.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-Libpq-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: 099c0fd5d7cf7121a6f39bc8dec867e29ad8baa5a190b0f8633717521daa3ccc
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 6516158b29e49553acd9ca11c1b4f9978b5686146fafb906cd97788cdc2cdf50
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 9.3MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-ODBC-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: 2d2cb46195ab1286d78dbd6f1380268c184641e3ccbcecad50fd8c8a11bae955
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-Python-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: 559ffce1d040eae13ba24c8cee2d38159b488190b66f7b5d8f7ee490f21da0fa
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 5.3MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-Libpq-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: 571ec8b54669a8fd015aac0ac8288ee2f706f08ef76c26ce0203ffc0da3c348a
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 47d01d373a12065cb93e739a3b800b833d3a62fdca5c61f96bec0d8316329651
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Connectors
+  name: ODBC_6.0.7
+  size: 9.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-ODBC-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: 962bc89d3d8f6fab857f4f247a3037b8177d095de8271f3b59083aebf23b1249
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Connectors
+  name: Python-psycopg2_6.0.7
+  size: 3.1MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-Python-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: 54b1b748da52da62f36969d641cd3590714f533b4383b06949fe45bd3c182c98
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Connectors
+  name: libpq_6.0.7
+  size: 5.2MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-Libpq-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: 3e69e134ab211fd053f642c0eb9975b88bd0734b8406aab58eb14c136aa594a4
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Connectors
+  name: JDBC_6.0.7
+  size: 1.8MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-JDBC-6.0.7.tar.gz
+  sha_code: 47d01d373a12065cb93e739a3b800b833d3a62fdca5c61f96bec0d8316329651
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Windows
+  system: Windows
+- category: openGauss Connectors
+  name: ODBC_6.0.0
+  size: 5.24MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/windows/openGauss-ODBC-6.0.0-windows.tar.gz
+  sha_code: c8118e11f6a5be259f3704783591b9d3e833a97c8a924964ae00d973cd9c83f5
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Windows
+  system: Windows
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 403MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-Symbol-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: 2bafd3a04a21c9e4140598672b1e05390c4d7089e72fae1282aa5fe8ff54d7ab
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 6.2MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/arm/openGauss-CM-6.0.7-openEuler24.03-aarch64.tar.gz
+  sha_code: a18a44e23ef35941a471b9f5721d70731007e6a0eb0422fe87c406e4b2b03db5
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (aarch64)
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 429MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-Symbol-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: aaf2d7ee1e9b550f4acd8208d70ebf301a09c9a44aced80c407cb2084db0ac40
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 24MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler24.03/x86/openGauss-CM-Symbol-6.0.7-openEuler24.03-x86_64.tar.gz
+  sha_code: ffaa8bb362b3634ae91e559e7eed4a9f27ef85fce0ccc0d0ced2e7dbc72ef16b
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 24.03 LTS
+  system: openEuler 24.03 LTS (x86_64)  
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 431MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-Symbol-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: ffaea0aea9d6d5aff4a6c77992a70667589676f99fe6f7c45f870d0b5d0a427b
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 24MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/arm/openGauss-CM-6.0.7-openEuler22.03-aarch64.tar.gz
+  sha_code: 333ed48e130b1d69744f2d31a24e7acf9a4bdf1dd72055a6a4eaf5ce6aa88465
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 428MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-Symbol-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: 17d87e253167cb431828af4c6e21cff6e9ce89dec32cab43b99ad50a5361b471
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 24MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler22.03/x86/openGauss-CM-Symbol-6.0.7-openEuler22.03-x86_64.tar.gz
+  sha_code: ad771ce3ddf1912d312f3a606fa233a4d5e27d41db163167b55a518c951790ab
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 429MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-Symbol-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: 65e1935d838f34187a14c4e54842ad46e02db1dbc0eb99842e1d07216cadd1f0
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 26MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/arm/openGauss-CM-Symbol-6.0.7-openEuler20.03-aarch64.tar.gz
+  sha_code: e58af68b3394b394a6f83b7fe36b9d548d6a005e0f2ce39477f1343dfe0ad000
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 427MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-Symbol-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: 58d0638fb5935e2582a3cb6efabd11c9556fb2538c57d474b620cd9308f0d405
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 24MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/openEuler20.03/x86/openGauss-CM-Symbol-6.0.7-openEuler20.03-x86_64.tar.gz
+  sha_code: feac446a6b9cd2a1c21c0ff917fe9a40edb6d1c48b57597bb948aa20f61be302
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Symbol
+  name: symbol_6.0.7
+  size: 413MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-Symbol-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: 31807331687147da6bd9ccaf3685393ed6cfdd1047a74a08ddef7296225e0db7
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Symbol
+  name: cm-symbol_6.0.7
+  size: 22MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.7/CentOS7/x86/openGauss-CM-Symbol-6.0.7-CentOS7-x86_64.tar.gz
+  sha_code: c444e5b961601792d4b8414700ebe8d8c7350bc4b0651de1554beb259020b5fe
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Tools
+  name: replicate-mysql2openGauss_6.0.0
+  size: 10.44MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/replicate-mysql2openGauss-6.0.0.tar.gz
+  sha_code: 2a4593af644265d01c0003367cadae5f52359fb9c57a67ded5ac7aaa588263d9
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: Linux
+  system: Linux (aarch64)
+- category: openGauss Tools
+  name: replicate-openGauss2mysql_6.0.0
+  size: 15.41MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/replicate-openGauss2mysql-6.0.0.tar.gz
+  sha_code: 92ab3c90b7e35a2c96bdb6b56deedda13daace4233f8e33064bcd1021cc09edf
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: Linux
+  system: Linux (aarch64)
+- category: openGauss Tools
+  name: gs_datacheck_6.0.0
+  size: 83.71MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/gs_datacheck-6.0.0.tar.gz
+  sha_code: dd8c053aa784096cd6bdeaf3472181e29b67dc38d0a8c78860ab3fee3b9857f1
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: Linux
+  system: Linux (aarch64)
+- category: openGauss Tools
+  name: Datakit_6.0.0
+  size: 858.10MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/Datakit/Datakit-6.0.0.tar.gz
+  sha_code: 7c972d987ca93a097a388d5ea6153debe430f6e8846b0906b575317038a1f543
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: Linux
+  system: Linux (aarch64)
+- category: openGauss Tools
+  name: dbmind_6.0.0
+  size: 281.28MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/dbmind/arm/dbmind-installer-aarch64.tar.gz
+  sha_code: 91eadf1a47f29f153e4bcf8837a4d81929647b7eb8638f6285cebe7264ab2098
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: Linux
+  system: Linux (aarch64)
+- category: openGauss Tools
+  name: transcribe_replay_tool_6.0.0
+  size: 23.90MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/transcribe-replay-tool-6.0.0.tar.gz
+  sha_code: ca4f8acf5253cbee55cb31eb576da44a2bfcda9242a19cb4484d747534cb1ccc
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: Linux
+  system: Linux (aarch64)
+- category: openGauss Tools
+  name: replicate-mysql2openGauss_6.0.0
+  size: 10.44MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/replicate-mysql2openGauss-6.0.0.tar.gz
+  sha_code: 2a4593af644265d01c0003367cadae5f52359fb9c57a67ded5ac7aaa588263d9
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Linux
+  system: Linux (x86_64)
+- category: openGauss Tools
+  name: replicate-openGauss2mysql_6.0.0
+  size: 15.41MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/replicate-openGauss2mysql-6.0.0.tar.gz
+  sha_code: 92ab3c90b7e35a2c96bdb6b56deedda13daace4233f8e33064bcd1021cc09edf
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Linux
+  system: Linux (x86_64)
+- category: openGauss Tools
+  name: gs_datacheck_6.0.0
+  size: 83.71MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/gs_datacheck-6.0.0.tar.gz
+  sha_code: dd8c053aa784096cd6bdeaf3472181e29b67dc38d0a8c78860ab3fee3b9857f1
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Linux
+  system: Linux (x86_64)
+- category: openGauss Tools
+  name: Datakit_6.0.0
+  size: 858.10MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/Datakit/Datakit-6.0.0.tar.gz
+  sha_code: 7c972d987ca93a097a388d5ea6153debe430f6e8846b0906b575317038a1f543
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Linux
+  system: Linux (x86_64)
+- category: openGauss Tools
+  name: dbmind_6.0.0
+  size: 370.47MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/dbmind/x86/dbmind-installer-x86_64.tar.gz
+  sha_code: 3dc41b6ffa64f25990ad644cff6a8b3da28f4f140dfacf5df704fc4a51f55ede
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Linux
+  system: Linux (x86_64)
+- category: openGauss Tools
+  name: transcribe_replay_tool_6.0.0
+  size: 23.90MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/transcribe-replay-tool-6.0.0.tar.gz
+  sha_code: ca4f8acf5253cbee55cb31eb576da44a2bfcda9242a19cb4484d747534cb1ccc
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Linux
+  system: Linux (x86_64)
+- category: openGauss Tools
+  name: Chameleon_6.0.0
+  size: 74.52MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler22.03/chameleon-6.0.0-aarch64.tar.gz
+  sha_code: bf07d4a210e2e38cd513f78c2c925692363a0c1087f9289b18dba7c0f1c481cc
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Tools
+  name: PortalControl_6.0.0
+  size: 589.86MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler22.03/PortalControl-6.0.0-aarch64.tar.gz
+  sha_code: c789e2a4acd8edd024b0a589423001cf3af05901194a1a51ae56ceace31ed0ba
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (aarch64)
+- category: openGauss Tools
+  name: Chameleon_6.0.0
+  size: 74.77MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler22.03/chameleon-6.0.0-x86_64.tar.gz
+  sha_code: 8a20dae7c21fea8d7d793ba4bc16376b2426a8c9c37e2b2f6f030997531d0364
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Tools
+  name: PortalControl_6.0.0
+  size: 590.10MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler22.03/PortalControl-6.0.0-x86_64.tar.gz
+  sha_code: 68964b49bfdc9cb0af8822cde0bd7c452d0f7584fa31b28482234f5e86dcf83c
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 22.03 LTS
+  system: openEuler 22.03 LTS (x86_64)
+- category: openGauss Tools
+  name: Chameleon_6.0.0
+  size: 71.99MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler20.03/chameleon-6.0.0-aarch64.tar.gz
+  sha_code: e5d1f91d006e35f6261bf3b5dd5bca8de233937cddd2e774bfe2224aab84e44e
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Tools
+  name: PortalControl_6.0.0
+  size: 628.37MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler20.03/PortalControl-6.0.0-aarch64.tar.gz
+  sha_code: 89418e1c4a071b71f00c6ba92568f34ccacab46718ae36d33f495dc7b904c0af
+  docs_name: ""
+  docs_url: ""
+  architecture: AArch64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (aarch64)
+- category: openGauss Tools
+  name: Chameleon_6.0.0
+  size: 71.20MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler20.03/chameleon-6.0.0-x86_64.tar.gz
+  sha_code: 860b140ce85855a5c1f8ed258ffb37a26c37a05b4d8d2126b1157d316533ef15
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Tools
+  name: PortalControl_6.0.0
+  size: 643.22MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/openEuler20.03/PortalControl-6.0.0-x86_64.tar.gz
+  sha_code: 367d3d30ba3f6f365b8c707959888af17456ee0b59fc3f9b7dfaa34a67370813
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: openEuler 20.03 LTS
+  system: openEuler 20.03 LTS (x86_64)
+- category: openGauss Tools
+  name: Chameleon_6.0.0
+  size: 72.00MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/centos7/chameleon-6.0.0-x86_64.tar.gz
+  sha_code: c602ef1680dbae88ed855c75a8263eb5fb3428395e7e2fe66ee76eef1c6ba020
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)
+- category: openGauss Tools
+  name: PortalControl_6.0.0
+  size: 621.23MB
+  down_url: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/tools/centos7/PortalControl-6.0.0-x86_64.tar.gz
+  sha_code: b7265c4e87660f7cbf4505c60c1d28bd25ba9f1905b1c7ae525b948c9e9eb908
+  docs_name: ""
+  docs_url: ""
+  architecture: x86_64
+  os: Centos 7.6
+  system: Centos 7.6 (x86_64)

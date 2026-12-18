@@ -28,7 +28,7 @@ id: Finance
 方案三：
 本地和异地备份采用数据页CRC校验，损坏数据页通过备机自动修复机制保障数据的完整性。
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

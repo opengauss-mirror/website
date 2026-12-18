@@ -17,7 +17,7 @@ id: Manufacture
 
 该企业采用openGauss发行版海量数据Vastbase，并选用一主两备，两中心的部署方案。Vastbase具备业界领先的高性能，带来芯片制造时更短的数据处理，使数据实时性更强。两中心方案为系统整体带来金融级可靠性，芯片数据供给与管理更有保障。
 
-<div class="case-img"><img src="./i1.png"/></div>
+<img src="./i1.png"/>
 
 ## 客户收益
 
@@ -37,7 +37,7 @@ id: Manufacture
 
 内核机制优化，保障系统运行平稳无抖动；高可用组件对数据库性能影响小于1%，满足用户业务使用需求。
 
-<div class="case-img"><img src="./i2.png"/></div>
+<img src="./i2.png"/>
 
 ## 合作伙伴
 

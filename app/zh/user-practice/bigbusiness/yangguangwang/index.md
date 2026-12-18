@@ -18,9 +18,7 @@ id: Bigbusiness
 
 针对 MySQL 的性能不足、并发度差的问题，央广网选用 openGauss 的发行版海量数据 Vastbase，将 Vastbase 替代 MySQL 进行平滑迁移；首先 Vastbase 数据库高度兼容 MySQL，并且适配 PHP 与 Nginx；迁移 MySQL 到 Vastbase 过程中，可以做到一次性快速平滑迁移，无需任何人工手动修改部分。
 
-<div class="case-img case-right">
 <img src="./o1.png"/>
-</div>
 
 ## 客户收益
 

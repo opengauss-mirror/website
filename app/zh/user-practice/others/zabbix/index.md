@@ -22,7 +22,7 @@ openGauss 通过将业界的性能分析手段与数据库内核逻辑相结合�
 反过来，如果网络或存储的硬件资源性能有异常波动，可以顺着资源消耗链往上去探究，看该资源的异常对数据库内核会产生什么样的影响，对上层应用会产生什么样的影响，及时发现潜在的问题。
 
 
-<div class="case-img"><img src="./o1.webp"/></div>
+<img src="./o1.webp"/>
 
 ## 2. openGauss WDR 功能介绍
 
@@ -108,11 +108,11 @@ Output format is aligned.
 Tuples only is off.
 ```
 
-<div class="case-img"><img src="./o2.webp"/></div>
+<img src="./o2.webp"/>
 
 WDR报告样例的部分截图如下：
 
-<div class="case-img"><img src="./o3.webp"/></div>
+<img src="./o3.webp"/>
 
 ## 3. openGauss ASP 功能介绍
 
@@ -122,7 +122,7 @@ ASP(Active Session Profile) 活跃会话概要信息，主要用于诊断秒级�
 
 ASP 每秒获取活跃会话事件，放到内存中，当内存中的数据到达阈值，会存放到 gs_asp 表中。
 
-<div class="case-img"><img src="./o4.webp"/></div>
+<img src="./o4.webp"/>
 
 ## 4. 基于openGauss适配Zabbix
 
@@ -130,28 +130,28 @@ Zabbix 监控平台默认情况下，原生不支持 openGauss 数据库作为�
 
 1.在 openGauss 数据库中建立和导入 Zabbix 系统需要的所有底层表数据
 
-<div class="case-img"><img src="./o5.webp"/></div>
+<img src="./o5.webp"/>
 
 2.修改Zabbix源码中对数据库版本的要求，重新编译安装
 
-<div class="case-img"><img src="./o6.webp"/></div>
+<img src="./o6.webp"/>
 
 3.修改Zabbix Server中连接底层数据库的配置参数，启动Zabbix Server和Agentd
 
-<div class="case-img"><img src="./o7.webp"/></div>
+<img src="./o7.webp"/>
 
 4.适配完成，启动后，检查Zabbix监控平台各个功能均正常运行，性能稳定
 
-<div class="case-img"><img src="./o8.webp"/></div>
+<img src="./o8.webp"/>
 
 ## 5. 使用Zabbix监控openGauss的运行状态
 
 通过Zabbix高度灵活的自定义模板的功能可以快速创建出适配openGauss的模板。
 
-<div class="case-img"><img src="./o9.webp"/></div>
+<img src="./o9.webp"/>
 
 在Zabbix中添加openGauss数据库所在的主机后，可以正确监控到当前数据库的版本等基本信息。
 
-<div class="case-img"><img src="./o10.webp"/></div>
+<img src="./o10.webp"/>
 
-<div class="case-img"><img src="./o11.webp"/></div>
+<img src="./o11.webp"/>

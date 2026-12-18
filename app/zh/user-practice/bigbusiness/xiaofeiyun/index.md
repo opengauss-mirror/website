@@ -23,7 +23,7 @@ GaussDB(for openGauss)通过提供以下解决方案，完成消费者云关键�
 
 • 同城跨 AZ 多活、跨 Region 容灾：单集群同城跨 AZ 部署，RPO=0、RTO<60s，AZ 级故障数据不丢失。跨 Region 多活容灾，业务就近接入。
 
-<div class="case-img case-right"><img src="./o1.png"/></div>
+<img src="./o1.png"/>
 
 ## 客户收益
 

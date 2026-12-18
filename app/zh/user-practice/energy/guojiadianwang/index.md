@@ -17,7 +17,7 @@ id: Energy
 
 基于openGauss内核的海量数据Vastbase除了换流站生产系统提供基本数据管理能力外，其独特的亲核调度和新数据引擎为业务提供极速响应和处理。应用海量数据库Vastbase、鲲鹏计算平台和openEuler共同构成软硬深度协同，RAS特性带来整体稳定性提升和运维简化，实现全栈国产技术栈之间紧密耦合。
 
-<div class="case-img"><img src="./e1.png"/></div>
+<img src="./e1.png"/>
 
 ## 客户价值
 

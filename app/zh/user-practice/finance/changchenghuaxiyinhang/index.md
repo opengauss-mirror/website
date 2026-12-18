@@ -20,7 +20,7 @@ id: Finance
 • 要求国产数据库对国产硬件、软件平台有较强的适配兼容能力。
 
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

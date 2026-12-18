@@ -8,7 +8,7 @@
 
 | 文件 | 用途 |
 |------|------|
-| `zh.yaml` | 中文页面数据（banner / intro / agenda / guests / partner / review 六个板块） |
+| `zh.yaml` | 中文页面数据（banner / intro / live / agenda / guests / partner / review 七个板块） |
 | `images/{libo,liyi,xiongwei,liqing,zhengwenwen,xuyifan,wangtianyu,pinglei,wangkai,zhangyi,liqiang}.png` | 活动嘉宾头像（11 张，480×480，圆形透明底，与 `guests.list` 一一对应） |
 
 > banner 的背景图（`banner.jpg` / `banner_pad.jpg` / `banner_mo.png`）与主视觉文字图（`banner_text_pc.png`）原随数据放在 `images/`，2026-12-10 视觉字段撤出数据后已移至组件目录 `views/summit/summit2026/img/`（呈现层资源，与 `floor-img.png` 等同址）。
@@ -19,6 +19,7 @@
 |------|------|------|
 | `banner` | 对象 | 顶部横幅：仅报名按钮跳转链接（视觉资源与按钮文案固化在 `SummitBanner.vue`） |
 | `intro` | 对象 | 大会简介：简介段落（标题与英文水印固化在 `SummitIntro.vue`） |
+| `live` | 对象 | 会议直播：区块标题与英文水印 + 直播间列表（id / 测试 id / 名称 / 时段 / 访问令牌） |
 | `agenda` | 对象 | 会议日程：主论坛议程条目、分论坛三会场议程（标题/日期角标/页签文案/时段划分固化在 `SummitAgenda.vue`） |
 | `guests` | 对象 | 活动嘉宾：头像 + 姓名 + 职务（标题与水印固化在 `SummitGuests.vue`） |
 | `partner` | 对象 | 共建单位：类别 + 单位名称（标题与水印固化在 `SummitPartner.vue`） |
@@ -28,11 +29,12 @@
 - **嘉宾名单以 `guests.list` 数组顺序为准**：楼层是 4 列栅格（`<=pad_v` 为 2 列），人数变化不需要改组件（当前 11 人，熊伟、李庆已于后续名单调整加回）。
 
 - **按文件拆分 locale**：仅 `zh.yaml`。站点无 en 页面（`app/en/summit/` 不存在），禁止编造 en 数据。
-- **字段统一 snake_case**：原 TS 中的 `bgPad` / `bgMo` / `textImg` / `textAlt` / `linkTitle` / `titleBg` / `dateEn` / `tabTitle` / `mainForum` 已全部改为 `bg_pad` / `bg_mo` / `text_img` / `text_alt` / `link_title` / `title_bg` / `date_latin` / `tab_title` / `main_forum`，消费端同步更新。
+- **字段统一 snake_case**：原 TS 中的 `bgPad` / `bgMo` / `textImg` / `textAlt` / `linkTitle` / `titleBg` / `dateEn` / `tabTitle` / `mainForum` / `liveId` / `liveTestId` 已全部改为 `bg_pad` / `bg_mo` / `text_img` / `text_alt` / `link_title` / `title_bg` / `date_latin` / `tab_title` / `main_forum` / `live_id` / `live_test_id`，消费端同步更新。
 - **不存布局参数**：列宽、间距、断点等仍留在组件 `<style>` 中。报名按钮跳转地址是内容数据，入 `banner.link`（绝对 URL 直写，不走 Vite 资源管线）；原先由 `SummitBanner.vue` 用环境变量 `EVENTS01_LINK` 拼接 `t/bu6zim` 后缀的逻辑已删除（2026-12-10 随本次提取一并清理，`url-config` 中的常量已移除）。
 - **banner 视觉字段已撤出数据**（2026-12-10）：背景图、主视觉文字图、替代文本、按钮文案不再需要内容侧配置，全部固化在 `SummitBanner.vue` 内（图片移至 `views/summit/summit2026/img/`）；`banner` 板块仅剩 `link` 一个字段，CMS 编辑站的 banner 表单相应只显示报名链接。
 - **样式资源不入数据**：`img/floor-img.png`（楼层标题底纹，被本页 6 个组件的 `.title-box` 共用）、`img/agenda-bg-{pc,mb}.png`（议程卡片底纹，在 `SummitAgenda.vue` 的 `<style>` 中以 `url()` 引用）与 `img/banner*.{jpg,png}`（banner 背景图与主视觉文字图，2026-12-10 从数据撤回）属于呈现层装饰，保留在 `summit2026/img/`，未迁入本目录。
-- **`live` 板块未迁移**：`TheSummit2026.vue` 中 `<SummitLive />` 处于注释停用状态，且原 `live` 数据是 2025 年的直播间 id（`live_id: 16011` 等，名称仍写 "openGauss Summit 2025 主题演讲"），本次按约定不迁移，`SummitLive.vue` 保持原样未改动。待 2026 直播信息确定后，需同时补 `zh.yaml` 的 `live` 板块并把该组件的 `liveId` / `liveTestId` / `titleBg` 字段访问改为 snake_case。
+- **`live` 板块（2026 直播间）**：楼层已在 `TheSummit2026.vue` 中启用，数据由原先内联在调用处迁入本文件。`live_id` / `live_test_id` / `token` **必须加引号**：`live_id` 是纯数字串，不加引号会被解析成 number；`token` 存在以数字开头且含 `e` 的值（如 `3317e82d…`），加引号可彻底规避这类歧义。
+- **`token` 是播放凭证**：`SummitLive.vue` 的 `createLiveUrl` 将其作为 `token` 查询参数拼进 `${VHALLYUN_URL}/v2/watch/{live_id}`，完整形式为 `...&lang=zh&landScape=true&thirdId={uuid}&token={token}`。每个直播间一条；缺失时拼成空值（`token=`）而非省略该参数。
 - **多行议题用 `\n`**：`agenda.main_forum[].title` 中同一时段的多条议题以换行分隔，消费端 `title.split('\n')` 分行渲染。yaml 用 `|-` 字面块书写（**不要用 `|`**，其行尾换行会多渲染一个空行）。
 - **职务可空**：`persons[].post` 与 `sub_forum.list[].items[].host.post` 为空时不渲染职务；原内联数据里 `host: {name:'待定', title:''}` 的空串已转为字段省略。
 
@@ -71,6 +73,19 @@ const summitData = summitContent.zh;
 | `desc` | 是 | 段落字符串数组，按顺序成段渲染 |
 
 > 区块标题「大会简介」与英文水印 `INTRODUCTION` 已于 2026-12-10 撤出数据，固化在 `SummitIntro.vue` 内。
+
+### live
+
+| 字段 | 必填 | 说明 |
+|------|------|------|
+| `title` | 是 | 区块标题 |
+| `title_bg` | 是 | 标题背景英文水印 |
+| `list` | 是 | 直播间数组，顺序即楼层按钮顺序，**第一项为主会场**（`link-main`，占满整行） |
+| `list[].live_id` | 是 | 直播间 id，字符串（加引号） |
+| `list[].live_test_id` | 是 | 测试直播间 id，字符串；当前仅作 `v-for` 的 key，组件未用于切换环境 |
+| `list[].name` | 是 | 直播间名称，渲染在按钮上并作为下拉框 label |
+| `list[].time` | 否 | 时段；当前楼层未渲染，留作后续展示 |
+| `list[].token` | 否 | 播放访问令牌，拼进 liveUrl 的 `token` 查询参数 |
 
 ### agenda
 

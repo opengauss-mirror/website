@@ -19,9 +19,7 @@ id: Finance
     <div class='text'>
     以合规工作管理平台为例，平台采用“一主一备”架构，利用MogDB 配套的异构数据库迁移工具 MTK 实现全量数据的高速导入，完成对平台使用的 Oracle 的替换。kettle工具向核心业务系统的Oracle 数据库做数据双向同步，同时向CIF系统的Oracle 数据库做单向数据同步；MogDB 的高可用管理软件 MogHA 保障了数据库主备集群高可用；BRM 备份恢复工具对 MogDB 数据库的集中式备份和恢复管理工作提供了强有力的支撑。
     </div>
-<div class="case-img">
     <img src="./f1.png"/>
-</div>
 </div>
 
 ## 客户收益

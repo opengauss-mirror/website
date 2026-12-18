@@ -18,7 +18,7 @@ id: Finance
 数据库采用海量数据基于 openGauss 的商业发行版 Vastbase，连同鲲鹏计算平台和 openEuler 形成全栈解决
 方案，为中华保险提供极致的性能。
 
-<div class="case-img"><img src="./f1.png"/></div>
+<img src="./f1.png"/>
 
 ## 客户收益
 

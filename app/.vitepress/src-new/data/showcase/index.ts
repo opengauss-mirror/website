@@ -55,97 +55,128 @@ export interface ShowCaseData {
   detail: boolean;
   officialPath: string;
   path: string;
+  /** md 文件的最后更新时间（git 提交时间，毫秒时间戳），供列表页时间筛选 */
+  lastModified?: number;
 }
 
+const category = [
+  {
+    type: '金融',
+    typeEn: 'Finance',
+    id: 1,
+    icon: financeIcon,
+    img: financeImg,
+    img_dark: financeImgDark,
+  },
+  {
+    type: '运营商',
+    typeEn: 'Carrier',
+    id: 2,
+    icon: telecomIcon,
+    img: telecomImg,
+    img_dark: telecomImgDark,
+  },
+  {
+    type: '互联网',
+    typeEn: 'Internet',
+    id: 3,
+    icon: internetIcon,
+    img: internetImg,
+    img_dark: internetImgDark,
+  },
+  {
+    type: '制造',
+    typeEn: 'Manufacture',
+    id: 4,
+    icon: manufactureIcon,
+    img: manufactureImg,
+    img_dark: manufactureImgDark,
+  },
+  {
+    type: '能源',
+    typeEn: 'Energy',
+    id: 5,
+    icon: energyIcon,
+    img: energyImg,
+    img_dark: energyImgDark,
+  },
+  {
+    type: 'DBV',
+    typeEn: 'DBV',
+    id: 6,
+    icon: DBVIcon,
+    img: DBVImg,
+    img_dark: DBVImgDark,
+  },
+  {
+    type: 'ISV',
+    typeEn: 'ISV',
+    id: 7,
+    icon: ISVIcon,
+    img: ISVImg,
+    img_dark: ISVImgDark,
+  },
+  {
+    type: '教育',
+    typeEn: 'Education',
+    id: 8,
+    icon: eduIcon,
+    img: eduImg,
+    img_dark: eduImgDark,
+  },
+  {
+    type: '大企业',
+    typeEn: 'Bigbusiness',
+    id: 9,
+    icon: enterpriseIcon,
+    img: enterpriseImg,
+    img_dark: enterpriseImgDark,
+  },
+  {
+    type: '医疗',
+    typeEn: 'Medical',
+    id: 10,
+    icon: medicineIcon,
+    img: medicineImg,
+    img_dark: medicineImgDark,
+  },
+  {
+    type: '其他',
+    typeEn: 'Others',
+    id: 11,
+    icon: otherIcon,
+    img: otherImg,
+    img_dark: otherImgDark,
+  },
+];
+
 export default {
-  category: [
-    {
-      type: '金融',
-      typeEn: 'Finance',
-      id: 1,
-      icon: financeIcon,
-      img: financeImg,
-      img_dark: financeImgDark,
-    },
-    {
-      type: '运营商',
-      typeEn: 'Carrier',
-      id: 2,
-      icon: telecomIcon,
-      img: telecomImg,
-      img_dark: telecomImgDark,
-    },
-    {
-      type: '互联网',
-      typeEn: 'Internet',
-      id: 3,
-      icon: internetIcon,
-      img: internetImg,
-      img_dark: internetImgDark,
-    },
-    {
-      type: '制造',
-      typeEn: 'Manufacture',
-      id: 4,
-      icon: manufactureIcon,
-      img: manufactureImg,
-      img_dark: manufactureImgDark,
-    },
-    {
-      type: '能源',
-      typeEn: 'Energy',
-      id: 5,
-      icon: energyIcon,
-      img: energyImg,
-      img_dark: energyImgDark,
-    },
-    {
-      type: 'DBV',
-      typeEn: 'DBV',
-      id: 6,
-      icon: DBVIcon,
-      img: DBVImg,
-      img_dark: DBVImgDark,
-    },
-    {
-      type: 'ISV',
-      typeEn: 'ISV',
-      id: 7,
-      icon: ISVIcon,
-      img: ISVImg,
-      img_dark: ISVImgDark,
-    },
-    {
-      type: '教育',
-      typeEn: 'Education',
-      id: 8,
-      icon: eduIcon,
-      img: eduImg,
-      img_dark: eduImgDark,
-    },
-    {
-      type: '大企业',
-      typeEn: 'Bigbusiness',
-      id: 9,
-      icon: enterpriseIcon,
-      img: enterpriseImg,
-      img_dark: enterpriseImgDark,
-    },
-    {
-      type: '医疗',
-      typeEn: 'Medical',
-      id: 10,
-      icon: medicineIcon,
-      img: medicineImg,
-      img_dark: medicineImgDark,
-    },
-    {
-      type: '其他',
-      typeEn: 'Others',
-      id: 11,
-      icon: otherIcon,
-      img: otherImg,
-      img_dark: otherImgDark,
-    },
-  ],
+  category,
 };
+
+/**
+ * 列表页行业筛选用的分类 = 首页楼层 11 类 + 新增行业，「其他」按惯例收尾。
+ *
+ * 新增行业（政府 / 交通 / AI场景）的案例已入库，但首页楼层的 tab 需要 icon 与楼层配图
+ * （assets/category/home/showcase/*.png，设计侧尚未产出），所以只并进列表页筛选：
+ * 列表页的 chip 与下拉只用到 type / typeEn / id。
+ */
+const extraCategory = [
+  {
+    type: '政府',
+    typeEn: 'Government',
+    id: 12,
+  },
+  {
+    type: '交通',
+    typeEn: 'Transport',
+    id: 13,
+  },
+  {
+    type: 'AI场景',
+    typeEn: 'AI',
+    id: 14,
+  },
+];
+
+export const filterCategory = [...category.slice(0, -1), ...extraCategory, category[category.length - 1]];
