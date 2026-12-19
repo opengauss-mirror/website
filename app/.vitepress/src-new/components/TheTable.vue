@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import { OCheckbox, OCheckboxGroup, OIconFilter, OPopover } from '@opensig/opendesign';
-import { TableColumnCtx } from 'element-plus';
-import OIcon from 'opendesign/icon/OIcon.vue';
-import { watch } from 'vue';
-import { computed, CSSProperties, effectScope, onUnmounted, ref, shallowRef } from 'vue';
-import useCheckbox from '~@/composables/useCheckbox';
+import { DataTableColumnT, DataTableSpanMethod, ODataTable, TableRowT } from '@opensig/opendesign';
+import { defineComponent, useSlots } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = withDefaults(
   defineProps<{
-    data: any[];
-    columns?: { key: string; label: string; minWidth?: string | number; width?: number | string; filter?: { checkboxOptions: { label: string; value: string }[] } }[];
+    data: TableRowT[];
+    columns?: DataTableColumnT[];
+    /** 树形数据时，用展开/收起，还是行合并（根据当前业务场景，行合并仅限首列）。 collapse：展开/收起，span：行合并 */
     childrenType?: 'collapse' | 'span';
-    cellStyle?: (<T>(data: { row: any; column: TableColumnCtx<T>; rowIndex: number; columnIndex: number }) => CSSProperties) | CSSProperties;
-    headerCellStyle?: (<T>(data: { row: any; column: TableColumnCtx<T>; rowIndex: number; columnIndex: number }) => CSSProperties) | CSSProperties;
   }>(),
   {
     childrenType: 'collapse',
@@ -23,86 +19,65 @@ const emit = defineEmits<{
   (e: 'filterChange', v: { prop: string; value: (string | number)[] }): void;
 }>();
 
-const checkboxOptions = shallowRef<Record<string, ReturnType<typeof useCheckbox>>>({});
+const slots = useSlots();
 
-let currentScope = effectScope();
-
-watch(
-  () => props.columns,
-  (val) => {
-    currentScope?.stop();
-    currentScope = effectScope();
-    currentScope.run(() => {
-      checkboxOptions.value =
-        val?.reduce(
-          (acc, item) => {
-            if (item.filter?.checkboxOptions) {
-              acc[item.key] = useCheckbox(item.filter?.checkboxOptions);
-              acc[item.key].checkAll.value = [1];
-            }
-            return acc;
-          },
-          {} as Record<string, ReturnType<typeof useCheckbox>>
-        ) ?? {};
-    });
-  },
-  { immediate: true }
-);
-
-onUnmounted(() => currentScope?.stop());
-
-const _cellStyle = computed(() => {
-  const cSty = props.cellStyle;
-  return (prop: any) => {
-    const defaultStyle = prop.columnIndex === 0 ? { 'padding-left': '28px' } : ({} as CSSProperties);
-    const input = typeof cSty === 'function' ? cSty(prop) : cSty;
-    return {
-      ...defaultStyle,
-      ...input,
-    } as CSSProperties;
-  };
-});
-
-const _headerCellStyle = computed(() => {
-  const cSty = props.headerCellStyle;
-  return (prop: any) => {
-    const defaultStyle = prop.columnIndex === 0 ? { 'padding-left': '28px' } : ({} as CSSProperties);
-    const input = typeof cSty === 'function' ? cSty(prop) : cSty;
-    return {
-      ...defaultStyle,
-      ...input,
-    } as CSSProperties;
-  };
+const tableColumns = computed(() => {
+  if (!props.columns) return [];
+  return props.columns.map((col) => {
+    // 收集 slots 渲染函数，转成 DataTableColumnT.formatter ，兼容 td_ 前缀
+    const cellRenderFn = slots[col.key] || slots[`td_${col.key}`];
+    if (typeof cellRenderFn === 'function') {
+      return {
+        ...col,
+        formatter: (payload) => defineComponent({ render: () => cellRenderFn(payload) }),
+      } as DataTableColumnT;
+    }
+    return col;
+  });
 });
 
 const tableRef = ref();
 const tableData = computed(() => {
-  if (props.childrenType === 'collapse') return props.data;
-  return props.data.flatMap((item) => {
+  if (props.childrenType === 'collapse') {
+    const setKey = (parentKey?: string | number) => (item: TableRowT, index: number): TableRowT => {
+      if (item.children?.length) {
+        return {
+          key: parentKey !== undefined ? `${parentKey}_${index}` : `${index}`,
+          ...item,
+          children: item.children.map(setKey(index))
+        };
+      }
+      return {
+        key: parentKey !== undefined ? `${parentKey}_${index}` : `${index}`,
+        ...item,
+      };
+    }
+    return props.data.map(setKey());
+  }
+  return props.data.flatMap<TableRowT>((item) => {
     if (Array.isArray(item.children)) {
       const childrenLen = item.children.length;
-      return (item.children as any[]).map((child, index) => ({
+      return item.children.map((child, index) => ({
         ...child,
-        span: index === 0 ? [childrenLen, 1] : [0, 0],
+        span: index === 0 ? { rowSpan: childrenLen, colSpan: 1 } : { rowSpan: 0, colSpan: 0 },
       }));
     }
     return item;
   });
 });
 
-const tableSpan = ({ row, columnIndex }: { row: any; columnIndex: number }) => {
-  if (columnIndex === 0) {
-    return row.span ?? [1, 1];
+const tableSpan: DataTableSpanMethod = ({ row, colIndex }) => {
+  if (colIndex === 0) {
+    return row.span ?? { rowSpan: 1, colSpan: 1 };
   }
-  return [1, 1];
 };
 
 const handleTableRef = (fn: (ref: any) => void) => {
   if (tableRef.value) fn(tableRef.value);
 };
 
-const onFilterChange = (prop: string) => {
-  emit('filterChange', { prop, value: checkboxOptions.value[prop].checkboxValues.value });
+const onFilterChange = (payload: any) => {
+  emit('filterChange', { prop: payload.key as string, value: payload.newVal as (string | number)[] });
 };
 
 defineExpose({
@@ -111,79 +86,24 @@ defineExpose({
 </script>
 
 <template>
-  <el-table ref="tableRef" v-bind="$attrs" :cell-style="_cellStyle" :header-cell-style="_headerCellStyle" :data="tableData" :span-method="tableSpan">
-    <slot>
-      <el-table-column v-for="col in columns" :prop="col.key" :label="col.label" :key="col.key" :width="col.width ?? 'auto'" :min-width="col.minWidth ?? ''">
-        <template #header="{ column }">
-          <div style="display: flex; align-items: center">
-            {{ column.label }}
-            <o-popover v-if="col.filter?.checkboxOptions" trigger="click" position="bl" :anchor="false">
-              <template #target>
-                <o-icon class="header-filter-icon"><o-icon-filter /></o-icon>
-              </template>
-
-              <o-checkbox
-                v-model="checkboxOptions[col.key].checkAll.value"
-                :indeterminate="checkboxOptions[col.key].indeterminate.value"
-                :value="1"
-                @change="() => onFilterChange(col.key)"
-                >全选</o-checkbox
-              >
-              <o-checkbox-group v-model="checkboxOptions[col.key].checkboxValues.value" direction="v" @change="() => onFilterChange(col.key)">
-                <o-checkbox v-for="opt in col.filter.checkboxOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</o-checkbox>
-              </o-checkbox-group>
-            </o-popover>
-          </div>
-        </template>
-        <template #default="{ row, column }">
-          <slot :row="row" :name="`td_${column.property}`">
-            {{ row[column.property] }}
-          </slot>
-        </template>
-      </el-table-column>
-    </slot>
-  </el-table>
+  <ODataTable
+    :class="{ 'is-span': childrenType === 'span' }"
+    :columns="tableColumns"
+    header-style="fill"
+    :data="tableData"
+    :span-method="tableSpan"
+    @condition-update="onFilterChange"
+  ></ODataTable>
 </template>
 
 <style lang="scss" scoped>
-.header-filter-icon {
-  margin-left: 4px;
-  cursor: pointer;
+.o-table {
+  --table-radius: var(--o-radius_control-xs);
 
-  &-active {
-    color: var(--o-color-primary1);
-  }
-}
-
-.o-checkbox-group {
-  display: flex;
-  align-items: start;
-}
-
-.o-checkbox {
-  margin: 0 !important;
-  padding: 0 12px !important;
-  --checkbox-text-height: 30px !important;
-}
-
-.el-table {
-  --el-table-header-bg-color: var(--o-color-control3-light);
-  --el-table-header-text-color: var(--o-color-info1);
-  --el-table-text-color: var(--o-color-info1);
-  --el-table-row-hover-bg-color: var(--o-color-fill3);
-  --el-table-tr-bg-color: transparent;
-  :deep(.el-table__header-wrapper) {
-    border-radius: 4px 4px 0 0;
-  }
-  :deep(th) {
-    font-weight: normal;
-  }
-
-  :deep(.el-table__cell) {
-    .cell {
-      @include text1;
+  &.is-span {
+    :deep(td.o-cell-first-col) {
+      border-right: var(--table-border-width) solid var(--o-color-control4);
     }
-    padding: 12px 0;
   }
 }
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { OLink, OButton, OTable, OPopover, OIcon, useMessage } from '@opensig/opendesign';
+import { OLink, OButton, OPopover, OIcon, useMessage, TableRowT } from '@opensig/opendesign';
 import { useScreen } from '~@/composables/useScreen';
 import { useClipboard } from '@/components/hooks/useClipboard';
 import { useI18n } from '@/i18n';
@@ -9,25 +9,19 @@ import { useLocale } from '~@/composables/useLocale';
 import IconDownload from '~icons/app/icon-download.svg';
 import IconCopy from '~icons/app/icon-copy2.svg';
 import IconTips from '~icons/app/icon-tips.svg';
+import TheTable from '~@/components/TheTable.vue';
 
-defineProps({
-  options: {
-    required: true,
-    type: Array,
-    default: () => {
-      return [];
-    },
-  },
-  versionShown: {
-    required: true,
-    type: String,
-    default: '',
-  },
-  type: {
-    type: String,
-    default: '',
-  },
-});
+withDefaults(
+  defineProps<{
+    options: TableRowT[];
+    versionShown: string;
+    type: string;
+  }>(),
+  {
+    versionShown: '',
+    type: '',
+  }
+);
 
 const i18n = useI18n();
 const message = useMessage();
@@ -81,7 +75,7 @@ const collectDownloadData = (name: string) => {
 <template>
   <!-- pc -->
   <template v-if="gtPadV">
-    <OTable :columns="columns" :data="options" style="width: 100%">
+    <TheTable :columns="columns" :data="options" style="width: 100%">
       <template #td_name="{ row }">
         {{ row.name }}
         <template v-if="row.name.includes('noLSE')">
@@ -94,9 +88,6 @@ const collectDownloadData = (name: string) => {
             </div>
           </OPopover>
         </template>
-      </template>
-      <template #td_size="{ row }">
-        {{ row.size }}
       </template>
       <template #td_down_url="{ row }">
         <div v-if="row.down_url !== ''" class="down-action">
@@ -128,7 +119,7 @@ const collectDownloadData = (name: string) => {
         </div>
         <div v-else class="no-data">--</div>
       </template>
-    </OTable>
+    </TheTable>
   </template>
   <!-- 手机端 -->
   <ul v-else class="download-mobile">

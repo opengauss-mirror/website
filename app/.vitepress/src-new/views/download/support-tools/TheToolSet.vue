@@ -10,9 +10,9 @@ import {
   OSelect,
   OToggle,
   useMessage,
-  OIconChevronRight,
   OCollapse,
   OCollapseItem,
+  DataTableColumnT,
 } from '@opensig/opendesign';
 import TagFilter from '~@/components/TagFilter.vue';
 import IconCopy from '~icons/app/icon-copy2.svg';
@@ -26,6 +26,7 @@ import IconQuestion from '~icons/app/icon-question-mark.svg';
 import { useScreen } from '~@/composables/useScreen';
 import { useI18n } from 'vue-i18n';
 import TheTable from '~@/components/TheTable.vue';
+import AppSection from '~@/components/AppSection.vue';
 
 const DOWNLOAD_DATA = downloadData.filter((item) => item.newLayout) as (typeof downloadData)[1][];
 
@@ -42,7 +43,7 @@ const message = useMessage(null);
 // 版本筛选
 const versions = DOWNLOAD_DATA.map((item) => ({ label: 'openGauss ' + item.name, value: item.name }));
 const currentVersion = ref(versions[0].value);
-const tableFilter = ref<{ prop: string; value: any }>();
+const tableFilter = ref<{ prop: string; value: any[] }>();
 
 const onTableFilterChange = (val: any) => {
   tableFilter.value = val;
@@ -63,7 +64,7 @@ const displayTools = computed(() => {
 
 const filteredTools = computed(() => {
   const filter = tableFilter.value;
-  if (filter) {
+  if (filter && filter.value.length > 0) {
     const _value = Array.isArray(filter.value) ? new Set(filter.value) : new Set([filter.value]);
     return displayTools.value.filter((item: any) => _value.has(item[filter.prop]));
   }
@@ -103,27 +104,28 @@ const matrix = computed(() => {
 });
 const enabledOs = computed(() => matrix.value.get(activeArchitecture.value));
 
-const tableColumns = computed(() => {
+const tableColumns = computed<DataTableColumnT[]>(() => {
   if (isGroupedByType.value) {
+    const filterOpts = toolTypes.value.map((item) => ({ label: item, value: item }));
     return [
       {
         key: 'type',
         label: t('download.TABLE_HEAD[0]'),
         width: 200,
-        filter: { checkboxOptions: toolTypes.value.map((item) => ({ label: item, value: item })) },
+        filter: { multiple: true, optionsFn: () => filterOpts },
       },
       { key: 'name', label: t('download.TABLE_HEAD[5]'), width: 300 },
       { key: 'description', label: t('download.TABLE_HEAD[6]'), width: 360 },
       { key: 'size', label: t('download.TABLE_HEAD[1]'), width: 150 },
-      { key: 'sha_code', label: t('download.TABLE_HEAD[3]'), width: 150 },
+      { key: 'sha_code', label: t('download.TABLE_HEAD[3]'), minWidth: 150 },
       { key: 'download', label: t('download.TABLE_HEAD[2]'), minWidth: 150 },
     ];
   }
   return [
     { key: 'name', label: t('download.TABLE_HEAD[0]') },
-    { key: 'size', label: t('download.TABLE_HEAD[1]'), width: 280 },
-    { key: 'sha_code', label: t('download.TABLE_HEAD[3]'), width: 280 },
-    { key: 'download', label: t('download.TABLE_HEAD[2]'), minWidth: 150 },
+    { key: 'size', label: t('download.TABLE_HEAD[1]') },
+    { key: 'sha_code', label: t('download.TABLE_HEAD[3]'), minWidth: 150 },
+    { key: 'download', label: t('download.TABLE_HEAD[2]') },
   ];
 });
 
@@ -223,8 +225,7 @@ const reportVersionSelect = () => {
 </script>
 
 <template>
-  <section>
-    <h2>{{ $t('tools.TOOLSET') }}</h2>
+  <AppSection :title="$t('tools.TOOLSET')">
     <div class="card">
       <!-- 版本选择 -->
       <TagFilter v-if="gtPadV" class="architecture-box" :label="$t('download.VERSION')">
@@ -313,13 +314,6 @@ const reportVersionSelect = () => {
               </template>
               <p class="lse-content">支持ARMv8.1以下芯片，适配飞腾2000和鲲鹏916平台（LSE即大型系统扩展指令集从ARMv8.1开始引入，ARMv8.1以下芯片不支持该特性）</p>
             </OPopover>
-            <OIcon
-              :class="{ 'row-expand-icon': true, expanded: datakitRowExpanded }"
-              v-if="row.children?.length"
-              @click="expandDatakitRow(row)"
-              style="font-size: 24px"
-              ><OIconChevronRight
-            /></OIcon>
           </p>
         </template>
         <!-- 完整性校验 -->
@@ -451,13 +445,10 @@ const reportVersionSelect = () => {
         </OCollapse>
       </div>
     </template>
-  </section>
+  </AppSection>
 </template>
 
 <style lang="scss" scoped>
-h2 {
-  font-weight: 600;
-}
 .o-link-normal {
   --link-color: var(--o-color-info1);
 }
@@ -481,13 +472,7 @@ h2 {
     transform: rotate(90deg);
   }
 }
-:deep(.el-table__placeholder) {
-  display: none;
-}
-:deep(.el-table__expand-icon) {
-  visibility: hidden;
-  position: absolute;
-}
+
 .mobile-filter-label {
   @include text2;
   margin-bottom: 8px;
@@ -553,12 +538,6 @@ h2 {
   :deep(.label) {
     width: 100px;
   }
-}
-
-.o-table {
-  --table-cell-padding: 16px 0 16px 20px;
-  --table-head-bg: rgb(var(--o-mixedgray-4));
-  --table-row-hover: var(--o-color-fill3);
 }
 
 .o-toggle {
