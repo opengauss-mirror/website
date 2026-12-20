@@ -36,41 +36,6 @@ declare module '#content/activity' {
 }
 
 declare module '#content/home' {
-  interface BannerButtonT {
-    text?: string;
-    href?: string;
-    blank?: boolean;
-  }
-
-  interface BannerItemT {
-    bg?: Record<string, string>;
-    bg_dark?: Record<string, string>;
-    bg_pc: string;
-    bg_pad?: string;
-    bg_mb?: string;
-    bg_pc_dark?: string;
-    bg_mb_dark?: string;
-    bg_theme: 'light' | 'dark';
-    text_image_zh?: string;
-    text_image_mb_zh?: string;
-    title_zh?: string | string[];
-    title_en?: string | string[];
-    title_mb_zh?: string[];
-    subtitle_zh?: string;
-    subtitle_en?: string;
-    desc_zh?: string[];
-    desc_en?: string[];
-    buttons_zh?: BannerButtonT[];
-    buttons_en?: BannerButtonT[];
-    href_zh?: string;
-    href_en?: string;
-    is_blank?: boolean;
-    class_name?: string;
-    attach?: string;
-    attach_href?: string;
-    locale?: string;
-  }
-
   interface OrganizationItemT {
     name: string;
     img_light: string;
@@ -78,7 +43,6 @@ declare module '#content/home' {
   }
 
   const data: {
-    banner: BannerItemT[];
     organization: OrganizationItemT[];
   };
   export default data;

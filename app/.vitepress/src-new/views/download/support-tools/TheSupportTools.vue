@@ -6,6 +6,7 @@ import { computed } from 'vue';
 import { ref } from 'vue';
 import { useCommon } from '@/stores/common';
 import { useScreen } from '~@/composables/useScreen';
+import AppSection from '~@/components/AppSection.vue';
 
 const { gtPadV } = useScreen();
 const { isZh, t } = useLocale();
@@ -50,8 +51,7 @@ const onClickTool = (item: any) => {
 </script>
 
 <template>
-  <section data-cms="list">
-    <h2>{{ $t('common.COMMON_CONFIG.SUPPORTTOOLS') }}</h2>
+  <AppSection :title="$t('common.COMMON_CONFIG.SUPPORTTOOLS')" data-cms="list">
     <div class="tools-type">
       <p class="label">{{ $t('tools.TOOL_TYPE') }}</p>
       <OScroller v-if="gtPadV" show-type="hover" disabled-y>
@@ -141,12 +141,9 @@ const onClickTool = (item: any) => {
         </div>
       </div>
     </ODialog>
-  </section>
+  </AppSection>
 </template>
 <style lang="scss">
-h2 {
-  font-weight: 600;
-}
 .o-toggle:not(.o-toggle-disabled):not(.o-toggle-checked) {
   --toggle-size: 32px;
   --toggle-padding: 3px 15px;
@@ -191,14 +188,6 @@ h2 {
 }
 </style>
 <style lang="scss" scoped>
-section {
-  margin-top: 72px;
-
-  @include respond('<=pad_v') {
-    margin-top: 32px;
-  }
-}
-
 .o-scroller {
   --scroller-padding: 28px 0;
   width: 0;
@@ -225,8 +214,7 @@ section {
   display: flex;
   align-items: center;
   background: var(--o-color-fill2);
-  margin-top: 40px;
-  padding: 0 32px;
+  padding: 0 var(--o-r-gap-6);
   border-radius: 4px;
   width: 100%;
   max-width: 100%;

@@ -196,6 +196,7 @@ const changeLive = (val: string): void => {
         }
       }
       .link {
+        border-radius: 4px;
         flex: 1;
         padding: var(--e-spacing-h6) 0;
         cursor: pointer;

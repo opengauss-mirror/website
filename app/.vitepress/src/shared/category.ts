@@ -19,7 +19,6 @@ const categories: string[] = [
   'showcase',
   'migration',
   'faq',
-  'banner-layout',
   'charter',
   'contribution',
   'sig-apply'

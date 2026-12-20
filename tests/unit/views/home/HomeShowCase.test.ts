@@ -61,8 +61,8 @@ describe('HomeShowCase — 无站内详情页时用 officialPath 兜底', () => 
   });
 
   it('卡片的跳转地址与 v-for key 都用 caseLink，不再手拼 `/${item.path}`', () => {
-    expect(src).toContain(':href="caseLink(item)"');
-    expect(src).toContain(':key="caseLink(item)"');
+    expect(src).toContain(':href="caseLink(item as ShowCaseData)"');
+    expect(src).toContain(':key="caseLink(item as ShowCaseData)"');
     expect(src).not.toContain(':href="`/${item.path}`"');
   });
 });

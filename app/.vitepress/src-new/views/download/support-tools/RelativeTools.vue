@@ -108,7 +108,6 @@ const isDark = computed(() => commonStore.theme === 'dark');
 .container {
   display: flex;
   width: 100%;
-  margin-top: 40px;
   border-radius: 4px;
   overflow: hidden;
 

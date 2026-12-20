@@ -163,10 +163,7 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
 }
 
 .quickstart-header {
-  padding: 24px;
-  @include respond('phone') {
-    padding: 12px;
-  }
+  padding: var(--o-r-gap-5);
   border-bottom: 1px solid var(--o-color-control4);
   display: flex;
   align-items: center;
@@ -181,10 +178,7 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
 }
 
 .quickstart-body {
-  padding: 24px;
-  @include respond('phone') {
-    padding: 12px;
-  }
+  padding: var(--o-r-gap-5);
   color: var(--o-color-info2);
   line-height: 1.6;
   pre {
@@ -206,10 +200,7 @@ const docsUrl = (href: string) => href.replace('{DOCS_ORIGIN}', DOCS_ORIGIN);
     margin: 0;
   }
   .best-practice-title {
-    margin-bottom: 24px;
-    @include respond('phone') {
-      margin-bottom: 12px;
-    }
+    margin-bottom: var(--o-r-gap-5);
   }
   .list-item {
     @include respond('pad_h') {

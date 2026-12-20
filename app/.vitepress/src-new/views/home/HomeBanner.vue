@@ -148,9 +148,6 @@ const currentBgTheme = computed(() => {
                   {{ item.title }}
                 </p>
                 <p v-if="item.subtitle" class="subtitle">{{ item.subtitle }}</p>
-                <p v-if="item.desc.length" class="desc">
-                  <span v-for="itemDesc in item.desc" :key="itemDesc">{{ itemDesc }}</span>
-                </p>
                 <img
                   v-if="item.textImg || item.textImgPad || item.textImgMb"
                   class="text-img"
@@ -197,23 +194,23 @@ const currentBgTheme = computed(() => {
 }
 
 .home-banner-wrap {
+  width: 100vw;
   --banner-height: 460px;
 
-  @include respond('laptop_s') {
+  @include respond('laptop') {
     --banner-height: 400px;
   }
   @include respond('pad_h') {
     --banner-height: 320px;
   }
-  @include respond('pad_v') {
+  @include respond('<=pad_v') {
     --banner-height: 184px;
-    padding: 2px 32px 0;
-  }
-  @include respond('phone') {
+    padding-top: 2px;
     width: var(--o-r-grid-section-width);
     margin: 0 auto;
-    padding: 16px 0;
-    --banner-height: 184px;
+  }
+  @include respond('phone') {
+    padding-top: 16px;
   }
 }
 
@@ -253,12 +250,14 @@ const currentBgTheme = computed(() => {
 }
 
 .home-banner {
-  height: var(--banner-height);
-  max-width: 100vw;
+  width: 100%;
   overflow: hidden;
+  height: var(--banner-height);
+
   @include respond('<=pad_v') {
     border-radius: 4px;
   }
+
   --carousel-indicator-bg-color-selected: var(--o-color-info1);
   .banner-bg {
     height: 100%;
@@ -294,41 +293,16 @@ const currentBgTheme = computed(() => {
               max-width: var(--o-r-grid-3);
             }
             @include respond('<=pad_v') {
-              font-size: 22px;
-              line-height: 30px;
-              line-height: var(--e-line-height-h4);
               text-align: center;
             }
           }
           .subtitle {
             margin-top: var(--e-spacing-h8);
-            font-size: 30px;
-            line-height: 40px;
             font-weight: normal;
+            @include text2;
             @include respond('<=pad_v') {
               margin-top: 8px;
-              font-size: var(--e-font-size-h7);
-              line-height: var(--e-line-height-h7);
               text-align: center;
-            }
-          }
-          .desc {
-            margin-top: 16px;
-            @include respond('<=pad_v') {
-              text-align: center;
-              margin-top: 8px;
-            }
-            span {
-              font-size: var(--e-font-size-h5);
-              line-height: 40px;
-              @include respond('<=pad_v') {
-                font-size: var(--e-font-size-text);
-                line-height: 24px;
-              }
-              @include respond('phone') {
-                font-size: 12px;
-                line-height: 18px;
-              }
             }
           }
           .teamup-title {

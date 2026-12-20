@@ -81,9 +81,9 @@ const tableColumns = [
       height="550"
     >
       <template #td_name="{ row }">
-        <span>
-          openGauss {{ row.name }}
-          <OTag v-if="row.isEol" size="small"> {{ $t('download.EOM') }} </OTag>
+        <span class="name-col-cell">
+          <span>openGauss {{ row.name }} </span>
+          <OTag v-if="row.isEol" size="medium"> {{ $t('download.EOM') }} </OTag>
         </span>
       </template>
       <template #td_releaseDate="{ row }">
@@ -148,6 +148,15 @@ const tableColumns = [
 </template>
 
 <style lang="scss" scoped>
+.name-col-cell {
+  display: inline-flex;
+  align-items: center;
+
+  .o-tag {
+    margin-left: 2px;
+  }
+}
+
 .el-table {
   --el-table-row-hover-bg-color: var(--o-color-control2-light);
 }

@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { OSigDetail, OMeetingSigCalendar, OPlusConfigProvider } from '@opendesign-plus/components';
+import { OSigDetail, OMeetingSigCalendar } from '@opendesign-plus/components';
 
 import bg from '~@/assets/category/sig/sig-detail-banner.png';
 import bgDark from '~@/assets/category/sig/sig-detail-banner-dark.png';
-import notFoundImg_light from '@/assets/illustrations/404.png';
-import notFoundImg_dark from '@/assets/illustrations/404-dark.png';
 
 import { OBreadcrumb, OBreadcrumbItem } from '@opensig/opendesign';
 import { useData } from 'vitepress';
@@ -20,7 +18,7 @@ import { MeetingItemT } from '@/shared/@types/type-meeting';
 import { ETHERPAD_LINK, ATOMGIT_LINK, GITEE_LINK } from '~@/data/url-config';
 
 const { lang, params, frontmatter } = useData();
-const { isDark, theme } = storeToRefs(useCommon());
+const { isDark } = storeToRefs(useCommon());
 const i18n = useI18n();
 
 const sigName = computed(() => {
@@ -166,21 +164,18 @@ const getContributeData = async (params: any) => {
       <OBreadcrumbItem :href="frontmatter.goBackUrl">{{ i18n.sig.sigCenter }}</OBreadcrumbItem>
       <OBreadcrumbItem>{{ sigName }}</OBreadcrumbItem>
     </OBreadcrumb>
-    <OPlusConfigProvider :locale="lang" :theme="theme">
-      <OSigDetail :sig-name="sigName" :sig-detail="sigDetail" :repositories="sigRepos" :getContributeData="getContributeData" :headerBg="isDark ? bgDark : bg" data-cms="sig:list">
-        <template #meeting>
-          <OMeetingSigCalendar
-            :sigName="sigName"
-            :is-stream-date-list="true"
-            :empty-img="isDark ? notFoundImg_dark : notFoundImg_light"
-            :getMeetingListRequest="getMeetingListRequest"
-            :getEventsListRequest="getEventsListRequest"
-            :getDateListRequest="getDateListRequest"
-          >
-          </OMeetingSigCalendar>
-        </template>
-      </OSigDetail>
-    </OPlusConfigProvider>
+    <OSigDetail :sig-name="sigName" :sig-detail="sigDetail" :repositories="sigRepos" :getContributeData="getContributeData" :headerBg="isDark ? bgDark : bg" data-cms="sig:list">
+      <template #meeting>
+        <OMeetingSigCalendar
+          :sigName="sigName"
+          :is-stream-date-list="true"
+          :getMeetingListRequest="getMeetingListRequest"
+          :getEventsListRequest="getEventsListRequest"
+          :getDateListRequest="getDateListRequest"
+        >
+        </OMeetingSigCalendar>
+      </template>
+    </OSigDetail>
   </div>
 </template>
 <style lang="scss" scoped>

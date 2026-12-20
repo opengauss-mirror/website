@@ -27,6 +27,7 @@ import contributorRequirementIcon from '~@/assets/category/sig/join-requirement-
 import committerRequirementIcon from '~@/assets/category/sig/join-requirement-committer.png';
 import maintainerRequirementIcon from '~@/assets/category/sig/join-requirement-maintainer.png';
 import { computed } from 'vue';
+import BannerLevel2 from '~@/components/BannerLevel2.vue';
 
 const i18n = useI18n();
 
@@ -44,6 +45,7 @@ const jumpAnchor = (e: MouseEvent) => {
 </script>
 
 <template>
+  <BannerLevel2 :background-image="isDark && frontmatter.bannerImgDark ? frontmatter.bannerImgDark : frontmatter.bannerImg" />
   <AppSection>
     <OBreadcrumb>
       <OBreadcrumbItem :href="goBackUrl">{{ i18n.sig.sigCenter }}</OBreadcrumbItem>
@@ -227,12 +229,6 @@ const jumpAnchor = (e: MouseEvent) => {
 
 :deep(.o-link .o-link-label) {
   display: inline;
-}
-
-.app-section:first-child {
-  :deep(.section-wrapper) {
-    margin-top: var(--o-r-gap-6) !important;
-  }
 }
 
 .role-overview {

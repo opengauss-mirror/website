@@ -13,7 +13,7 @@ import { getUrlParams } from '@/shared/utils';
 import IconVersion from '~icons/app-new/icon-version.svg';
 import { useI18n } from 'vue-i18n';
 
-const { size } = useScreen();
+const { size, gtPadV } = useScreen();
 const { lang } = useData();
 const router = useRouter();
 
@@ -41,7 +41,7 @@ const onChange = (option: string) => {
     <AppHiddenPageTitle>
       {{ $t('common.COMMON_CONFIG.DOWNLOAD') }} | {{ $t('download.VERSION_ALL') }} | {{ activeTab }}
     </AppHiddenPageTitle>
-    <OBreadcrumb class="app-breadcrumb">
+    <OBreadcrumb v-if="gtPadV" class="app-breadcrumb">
       <OBreadcrumbItem>
         <a :href="`/${lang}/download/`"> {{ $t('common.COMMON_CONFIG.DOWNLOAD') }} </a>
       </OBreadcrumbItem>
@@ -118,6 +118,10 @@ const onChange = (option: string) => {
 </template>
 
 <style lang="scss" scoped>
+:deep(.o-radio-label) {
+  white-space: nowrap;
+}
+
 .archive-content {
   border-radius: 4px;
   background: var(--o-color-fill2);
@@ -132,6 +136,9 @@ const onChange = (option: string) => {
   &.select {
     flex-direction: column;
     margin-top: 16px;
+    @include respond('<=pad_v') {
+      margin-top: 0;
+    }
     .archive-main {
       width: 100%;
       flex: 1;

@@ -4,8 +4,6 @@ import { useData } from 'vitepress';
 import { OTab, OTabPane } from '@opensig/opendesign';
 import DownloadConfig from '~@/data/download/content-bridge';
 import BannerLevel2 from '~@/components/BannerLevel2.vue';
-import ContentWrapper from '~@/components/ContentWrapper.vue';
-import AppSection from '~@/components/AppSection.vue';
 import DownloadContent from './DownloadContent.vue';
 
 import { useLocale } from '~@/composables/useLocale';
@@ -17,6 +15,7 @@ import DownloadAll from './DownloadAll.vue';
 import RelativeTools from './support-tools/RelativeTools.vue';
 import SupportServices from './support-tools/SupportServices.vue';
 import { oaReport } from '@opendesign-plus/plugins/analytics';
+import AppSection from '~@/components/AppSection.vue';
 
 const { t, $t, locale } = useLocale();
 const { lang } = useData();
@@ -112,7 +111,7 @@ const getData = computed(() => {
     </p>
   </BannerLevel2>
 
-  <ContentWrapper :vertical-padding="['32px', '32px']">
+  <AppSection>
     <OTab v-model="activeTab" variant="text" :line="false" @change="handleTabChange" :lazy="true">
       <OTabPane v-for="item in tabLists" :key="item.id" :label="item.label" :value="item.id" >
         <!-- 版本数据区块:选中版本经 find 取得(无原始下标)、包列表来自跨模块 download/versions,仅标区块级 -->
@@ -136,7 +135,7 @@ const getData = computed(() => {
         </div>
       </OTabPane>
     </OTab>
-  </ContentWrapper>
+  </AppSection>
   <AppSection
     :title="$t('download.RELATED_TOOLS')"
     v-analytics.catchBubble="{
@@ -166,25 +165,16 @@ const getData = computed(() => {
 :deep(.o-table thead::after) {
   display: none;
 }
+
 .banner-level2 {
-  @include respond('<=pad_v') {
-    background: none;
-    :deep(.banner-bg) {
-      display: none;
-    }
-    :deep(.wrap) {
-      height: auto;
-      .banner-text {
-        max-width: 100%;
-        padding: 16px 0 0;
-        color: var(--o-color-info2);
-      }
-      .banner-title {
-        text-align: center;
-      }
+  :deep(.banner-operation) {
+    @include respond('pad_h') {
+      max-height: 50%;
+      overflow: auto;
     }
   }
 }
+
 .download-panel {
   border-radius: 4px;
   background: var(--o-color-fill2);

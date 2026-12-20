@@ -1,18 +1,16 @@
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, watch, computed, Directive } from 'vue';
-import { ODropdown, ODropdownItem, OIcon, OFigure, ODivider, OLink, OScroller } from '@opensig/opendesign';
+import { ref, computed, Directive, watch, onMounted, onUnmounted } from 'vue';
+import { OIcon, OFigure, ODivider, OLink, OScroller, ODropdown, ODropdownItem, OIconEllipsis } from '@opensig/opendesign';
 import { useLocale } from '~@/composables/useLocale';
 import { useScreen } from '~@/composables/useScreen';
 import AppSection from '~@/components/AppSection.vue';
 import IconChevronRight from '~icons/app-new/icon-chevron-right.svg';
-import IconEllipsis from '~icons/app-new/icon-ellipsis.svg';
 import showCaseData, { ShowCaseData } from '~@/data/showcase';
 import { data as showcaseZhList } from '~@/data/showcase/showcase-zh.data';
 import { data as showcaseEnList } from '~@/data/showcase/showcase-en.data';
 import { storeToRefs } from 'pinia';
 import { useCommon } from '@/stores/common';
 import { useOverflowChildren } from '~@/composables/useOverflowChildren';
-import { OEmpty } from '@opendesign-plus/components';
 
 defineEmits(['result']);
 
@@ -21,12 +19,26 @@ const { isPhone, size } = useScreen();
 const { theme } = storeToRefs(useCommon());
 
 const userCase = ref<HTMLElement>();
-const activeTab = ref(0);
 const caseCategories = showCaseData.category;
+const activeTab = ref(caseCategories[0].id);
 
 const tabs = ref();
 const activeWidth = ref();
 const activeLeft = ref();
+
+// 案列列表改用占位元素撑开父元素高度，父元素不再写死高度
+type PlaceholderShowcaseT = Partial<ShowCaseData> & { id: string };
+
+const isPlaceholder = (showcase: ShowCaseData | PlaceholderShowcaseT): showcase is PlaceholderShowcaseT =>
+  typeof showcase.id === 'string' && showcase.id.startsWith('placeholder_');
+
+const padArray = (caseArray: ShowCaseData[]) => {
+  if (caseArray.length === 4) {
+    return caseArray;
+  }
+
+  return [...caseArray, ...Array.from({ length: 4 - caseArray.length }, (_, idx) => ({ id: `placeholder_${idx}` }) as PlaceholderShowcaseT)];
+};
 
 // -------------------- 获取案例数据（构建时由 createContentLoader 从 user-practice md 页面提取） --------------------
 const caseData = computed(() => {
@@ -45,8 +57,6 @@ const caseData = computed(() => {
   );
 });
 
-const currentUserCases = computed(() => caseData.value[caseCategories[activeTab.value].typeEn]?.slice(0, 4) ?? []);
-
 /**
  * 案例跳转地址。
  *
@@ -54,7 +64,12 @@ const currentUserCases = computed(() => caseData.value[caseCategories[activeTab.
  * srcExclude（scripts/filter-empty-practice.ts）排除，拼 `/${path}` 会 404，
  * 因此兜底到企业官网 officialPath。
  */
-const caseLink = (item: ShowCaseData) => (item.detail ? `/${item.path}` : item.officialPath || `/${item.path}`);
+const caseLink = (item: ShowCaseData | PlaceholderShowcaseT) => {
+  if (isPlaceholder(item)) {
+    return `javascript:void 0`;
+  }
+  return item.detail ? `/${item.path}` : item.officialPath || `/${item.path}`;
+};
 
 // -------------------- tab切换动效 --------------------
 const init = () => {
@@ -77,28 +92,28 @@ const clearCaseInterval = () => {
 };
 
 // -------------------- 点击切换tab --------------------
+/**
+ * 选中 tab 后将其滚动进可视区。
+ * show-more 按钮悬浮在滚动容器右侧会遮挡尾部 tab，滚动时需要避开其宽度。
+ */
+const scrollTabIntoView = (index: number) => {
+  const container = document.querySelector('#scrollTab > .o-scroller-container') as HTMLElement | null;
+  const tabEl = tabs.value?.children[index] as HTMLElement | undefined;
+  if (!container || !tabEl) return;
+  const moreWidth = (document.querySelector('#scrollTab .show-more-tabs') as HTMLElement | null)?.offsetWidth ?? 0;
+  const containerRect = container.getBoundingClientRect();
+  const tabRect = tabEl.getBoundingClientRect();
+  if (tabRect.left < containerRect.left) {
+    container.scrollTo({ left: container.scrollLeft + tabRect.left - containerRect.left, behavior: 'smooth' });
+  } else if (tabRect.right + moreWidth > containerRect.right) {
+    container.scrollTo({ left: container.scrollLeft + tabRect.right + moreWidth - containerRect.right, behavior: 'smooth' });
+  }
+};
+
 const changeTab = (val: number) => {
   activeTab.value = val;
-
-  // 移动端最后一个tab看不见，需要选中的时候tab自动滑动
-  const tabWidth = tabs.value.offsetWidth;
-  const indexWidth = tabs.value?.children[activeTab.value].offsetWidth;
-  const indexLeft = tabs.value?.children[activeTab.value].offsetLeft;
-  if (tabWidth + 48 > size.width) {
-    const scrollTab = document.querySelector('#scrollTab > .o-scroller-container');
-    if (indexLeft * 2 > tabWidth) {
-      scrollTab?.scrollTo({
-        left: scrollTab?.scrollLeft + indexWidth,
-        behavior: 'instant',
-      });
-    }
-    if (indexLeft * 2 + indexWidth < tabWidth) {
-      scrollTab?.scrollTo({
-        left: scrollTab?.scrollLeft - indexWidth,
-        behavior: 'instant',
-      });
-    }
-  }
+  // 移动端最后一个tab看不见，需要选中的时候tab自动滑动到出现
+  scrollTabIntoView(val);
   init();
 };
 
@@ -137,19 +152,23 @@ const tabsRef = ref<HTMLDivElement>();
 const scrollerContainerRef = computed(() => tabsRef.value?.parentElement);
 
 const { overflowChildren } = useOverflowChildren(scrollerContainerRef, (el) => el.querySelectorAll('li.item-tab') as NodeListOf<HTMLElement>, 0.9);
-const rightOverflowTabs = computed(() =>
-  overflowChildren.value
+const rightOverflowTabs = computed(() => {
+  const tabEls = tabs.value ? Array.from<HTMLElement>(tabs.value.children) : [];
+  return overflowChildren.value
     .filter((item) => item.types.includes('right'))
-    .map((item, index) => {
+    .map((item) => {
       return {
-        index: caseCategories.length - overflowChildren.value.length + index,
+        // 直接按元素反查下标：overflowChildren 里可能混有左侧裁剪的项，按数量倒推会错位
+        index: tabEls.indexOf(item.target),
         label: item.target.textContent!.trim(),
       };
-    })
-);
+    });
+});
 const selectedOverflowTabIndex = computed<number>({
   set(index) {
     activeTab.value = index as number;
+    // 从下拉列表选中溢出的 tab 后，tab 列表要滚动到该 tab 出现
+    scrollTabIntoView(index as number);
     init();
   },
   get() {
@@ -169,7 +188,7 @@ const selectedOverflowTabIndex = computed<number>({
     <div ref="userCase">
       <OScroller :disabled-y="true" id="scrollTab" show-type="hover">
         <div class="tab" ref="tabsRef">
-          <ul class="tab-list" ref="tabs">
+          <ul class="tab-list" :class="{ 'tab-list-more': rightOverflowTabs.length }" ref="tabs">
             <li v-for="(tab, i) in caseCategories" :key="i" class="item-tab" :class="{ 'item-tab-active-mb': activeTab === i }" @click="changeTab(i)">
               <OIcon class="nav-item-icon" v-svg-color="'path'">
                 <component :is="tab.icon"> </component>
@@ -180,7 +199,7 @@ const selectedOverflowTabIndex = computed<number>({
           </ul>
         </div>
         <ODropdown class="show-more-tabs" option-wrap-class="home-showcase-tab-dropdown" v-show="rightOverflowTabs?.length" option-position="br">
-          <OIcon><IconEllipsis /></OIcon>
+          <OIcon><OIconEllipsis /></OIcon>
           <template #dropdown>
             <ODropdownItem
               v-for="item in rightOverflowTabs"
@@ -194,26 +213,27 @@ const selectedOverflowTabIndex = computed<number>({
           </template>
         </ODropdown>
       </OScroller>
-      <ul class="content">
-        <li class="case-list">
-          <template v-if="currentUserCases.length">
-            <div flex="0 0 100%" v-for="(item, i) in currentUserCases" :key="caseLink(item)" class="item-case">
-              <ODivider v-if="i !== 0" />
-              <OLink :href="caseLink(item)" target="_blank" rel="noopener noreferrer" class="item-link">
-                <div class="item-title">
-                  <p class="company">{{ item.company }}</p>
-                  <OIcon class="company-icon" v-svg-color><IconChevronRight /></OIcon>
-                </div>
-                <p class="summary">{{ item.summary }}</p>
-              </OLink>
-            </div>
-          </template>
-          <OEmpty v-else />
-        </li>
-        <li v-if="!isPhone" class="case-img">
-          <OFigure :src="theme === 'light' ? caseCategories[activeTab].img : caseCategories[activeTab].img_dark" colorful class="right-img" />
-        </li>
-      </ul>
+      <template v-for="(cat, idx) in caseCategories" :key="cat.id">
+        <div class="content" v-show="activeTab === idx">
+          <ul class="case-list">
+            <template v-for="(item, i) in padArray(caseData[cat.typeEn]?.slice(0, 4) ?? [])" :key="caseLink(item as ShowCaseData)">
+              <li flex="0 0 100%" class="item-case" :class="{ 'is-placeholder': isPlaceholder(item) }">
+                <ODivider v-if="i !== 0" />
+                <OLink :href="caseLink(item as ShowCaseData)" target="_blank" rel="noopener noreferrer" class="item-link">
+                  <div class="item-title">
+                    <p class="company">{{ item.company ?? '_' }}</p>
+                    <OIcon class="company-icon" v-svg-color><IconChevronRight /></OIcon>
+                  </div>
+                  <p class="summary">{{ item.summary ?? '_' }}</p>
+                </OLink>
+              </li>
+            </template>
+          </ul>
+          <div v-if="!isPhone" class="case-img">
+            <OFigure :src="theme === 'light' ? cat.img : cat.img_dark" colorful class="right-img" />
+          </div>
+        </div>
+      </template>
     </div>
   </AppSection>
 </template>
@@ -228,11 +248,12 @@ const selectedOverflowTabIndex = computed<number>({
 .o-link-normal {
   --link-color: var(--o-color-info1);
 }
-:deep(.section-wrapper) {
-  margin: calc(var(--o-gap-section) - 24px) auto 0 !important;
-}
-.o-scroller {
-  position: relative;
+// show-more 按钮宽度（按钮与 tab 列表预留的避让宽度共用）
+#scrollTab {
+  --show-more-width: 48px;
+  @include respond('<=pad_v') {
+    --show-more-width: 32px;
+  }
 }
 .show-more-tabs {
   cursor: pointer;
@@ -240,16 +261,12 @@ const selectedOverflowTabIndex = computed<number>({
   right: 0;
   top: 0;
   height: 100%;
-  background-color: rgb(var(--o-grey-3));
-  @include respond('<=pad_v') {
-    background-color: var(--e-color-bg1);
-    width: 32px;
-  }
+  background-color: var(--o-color-fill1);
   @include hover {
     color: var(--o-color-primary1);
   }
   z-index: 100;
-  width: 48px;
+  width: var(--show-more-width);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -260,7 +277,7 @@ const selectedOverflowTabIndex = computed<number>({
     top: 0;
     width: 8px;
     height: 100%;
-    background: linear-gradient(90deg, rgba(var(--o-mixedgray-9), 0) 0%, rgb(var(--o-mixedgray-9)) 100%);
+    background: linear-gradient(90deg, rgba(var(--o-grey-9), 0) 0%, rgb(var(--o-grey-9)) 100%);
     opacity: 0.1;
   }
 }
@@ -278,6 +295,10 @@ const selectedOverflowTabIndex = computed<number>({
   position: relative;
   @include respond('<=laptop_s') {
     padding: 4px 6px;
+  }
+  // show-more 按钮悬浮遮挡滚动区右侧，溢出时给列表尾部预留按钮宽度，保证最后一个 tab 也能完整滚出来
+  &.tab-list-more {
+    padding-right: var(--show-more-width);
   }
 }
 .item-tab {
@@ -341,7 +362,6 @@ const selectedOverflowTabIndex = computed<number>({
 
 .content {
   width: 100%;
-  height: 491px;
   background: linear-gradient(226.57deg, rgba(230, 230, 255, 0.8) 7%, rgba(255, 255, 255, 0.8) 56%, rgba(241, 245, 254, 0.8) 96%);
   border-radius: var(--o-radius-xs);
   margin-top: 32px;
@@ -370,8 +390,8 @@ const selectedOverflowTabIndex = computed<number>({
   margin-left: 48px;
   padding: 32px 0 40px;
   .o-divider {
-    --o-divider-gap: 24px 0 24px;
-    --o-divider-color: rgba(var(--o-mixedgray-14), 0.1);
+    --o-divider-gap: var(--o-r-gap-5) 0 var(--o-r-gap-5);
+    --o-divider-color: rgba(var(--o-grey-14), 0.1);
   }
 }
 .item-case {
@@ -380,6 +400,11 @@ const selectedOverflowTabIndex = computed<number>({
     .company {
       color: var(--o-color-link1);
     }
+  }
+
+  &.is-placeholder {
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 .item-link {
@@ -398,13 +423,13 @@ const selectedOverflowTabIndex = computed<number>({
     @include text-truncate(1);
   }
   .company-icon {
-    @include h1;
+    font-size: var(--o-r-font_size-h1);
   }
 }
 .summary {
   @include text1;
   color: var(--o-color-info2);
-  margin-top: 12px;
+  margin-top: var(--o-r-gap-3);
   @include text-truncate(1);
 }
 
@@ -423,7 +448,6 @@ const selectedOverflowTabIndex = computed<number>({
 
 @include respond('laptop_s') {
   .content {
-    height: 387px;
     margin-top: 24px;
     &::after {
       width: 12px;
@@ -433,12 +457,6 @@ const selectedOverflowTabIndex = computed<number>({
     width: 48%;
     margin-left: 36px;
     padding: 24px 0 32px;
-    .o-divider {
-      --o-divider-gap: 16px 0 16px;
-    }
-  }
-  .summary {
-    margin-top: 8px;
   }
   .case-img {
     width: 38%;
@@ -460,9 +478,6 @@ const selectedOverflowTabIndex = computed<number>({
     width: 48%;
     margin-left: 36px;
     padding: 24px 0;
-    .o-divider {
-      --o-divider-gap: 12px 0 12px;
-    }
   }
   .case-img {
     width: 40%;
@@ -472,14 +487,10 @@ const selectedOverflowTabIndex = computed<number>({
     width: 100%;
   }
   .content {
-    height: 347px;
     margin-top: 24px;
     &::after {
       width: 12px;
     }
-  }
-  .summary {
-    margin-top: 8px;
   }
 }
 
@@ -496,7 +507,6 @@ const selectedOverflowTabIndex = computed<number>({
     width: 100%;
   }
   .content {
-    height: 299px;
     margin-top: 16px;
     &::after {
       width: 8px;
@@ -506,17 +516,11 @@ const selectedOverflowTabIndex = computed<number>({
     width: 47%;
     margin-left: 16px;
     padding: 12px 0;
-    .o-divider {
-      --o-divider-gap: 12px 0 12px;
-    }
   }
   .item-title {
     .company {
       @include h3;
     }
-  }
-  .summary {
-    margin-top: 4px;
   }
 }
 
@@ -560,7 +564,6 @@ const selectedOverflowTabIndex = computed<number>({
     margin-bottom: 12px;
   }
   .content {
-    height: 267px;
     margin-top: 16px;
     &::after {
       width: 8px;
@@ -571,8 +574,7 @@ const selectedOverflowTabIndex = computed<number>({
     margin-left: 8px;
     padding: 12px 0;
     .o-divider {
-      --o-divider-gap: 12px 0 12px;
-      --o-divider-color: rgba(var(--o-mixedgray-14), 0.1);
+      --o-divider-color: rgba(var(--o-grey-14), 0.1);
     }
   }
   .item-link {
@@ -588,14 +590,10 @@ const selectedOverflowTabIndex = computed<number>({
     .company {
       @include text2;
     }
-    .company-icon {
-      @include h2;
-    }
   }
   .summary {
     padding: 0 16px 0 8px;
-    @include text1;
-    margin-top: 2px;
+    @include tip1;
   }
 }
 </style>

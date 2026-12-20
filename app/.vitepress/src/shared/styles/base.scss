@@ -89,3 +89,7 @@ html {
   background-color: var(--e-color-brand1);
   color: #fff;
 }
+
+.dark .o-markdown .o-md-img-content {
+  @include img-in-dark;
+}

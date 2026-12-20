@@ -1,5 +1,4 @@
 ---
-category: banner-layout
 bannerImg: /category/internship/banner.png
 bannerImgDark: /category/internship/banner-dark.png
 title: 开源实习

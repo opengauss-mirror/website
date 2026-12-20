@@ -90,7 +90,7 @@ const activeTab = ref('blogs');
 }
 :deep(.o-scrollbar-wrapper) {
   padding-top: 32px !important;
-  padding-bottom: 16px !important;
+  padding-bottom: 0 !important;
   @include respond('laptop_s') {
     padding-top: 24px !important;
   }
@@ -98,7 +98,6 @@ const activeTab = ref('blogs');
     padding-top: 16px !important;
   }
   @include respond('<=pad_v') {
-    padding-bottom: 12px !important;
     padding-top: 12px !important;
   }
 }
@@ -107,13 +106,6 @@ const activeTab = ref('blogs');
     width: 100% !important;
     padding-right: 0 !important;
     padding-left: 0 !important;
-  }
-}
-
-:deep(.o-scroller-container) {
-  padding-bottom: 24px;
-  @include respond('<=pad_v') {
-    padding-bottom: 0;
   }
 }
 
@@ -134,12 +126,6 @@ const activeTab = ref('blogs');
     --scrollbar-height: 100%;
   }
 
-  :deep(.o-scroller-container) {
-    @include respond('phone') {
-      padding: 0 var(--layout-content-padding);
-    }
-  }
-
   height: 100%;
   overflow-x: auto;
   overflow-y: auto;
@@ -154,22 +140,13 @@ const activeTab = ref('blogs');
   height: 100%;
   display: inline-flex;
   white-space: normal;
-  --card-gap: 32px;
-  width: calc((100% + var(--card-gap)) / 3 - var(--card-gap));
+  width: calc((100% + var(--o-r-gap-6)) / 3 - var(--o-r-gap-6));
 
   &:not(:first-child) {
-    margin-left: var(--card-gap);
-  }
-  @include respond('laptop_s') {
-    --card-gap: 24px;
-  }
-  @include respond('pad') {
-    --card-gap: 16px;
+    margin-left: var(--o-r-gap-6);
   }
   @include respond('phone') {
-    --card-gap: 12px;
-    --ltpad-content-width: calc(100vw - var(--layout-content-padding) * 2);
-    width: calc((var(--ltpad-content-width) + var(--card-gap)) / 2 - var(--card-gap));
+    width: calc((var(--o-r-grid-section-width) + var(--o-r-gap-6)) / 2 - var(--o-r-gap-6));
   }
 }
 

@@ -562,17 +562,15 @@ h2 {
 }
 
 .o-toggle {
-  --toggle-bg-color: rgb(var(--o-mixedgray-4));
+  --toggle-bg-color: rgb(var(--o-grey-4));
 }
 
 .card {
   width: 100%;
-  padding: 32px;
+  padding: var(--o-r-gap-6);
   border-radius: 4px;
   background: var(--o-color-fill2);
-  margin-top: 40px;
   @include respond('<=pad_v') {
-    padding: 16px 12px;
     margin-top: 12px;
   }
   .architecture-box {

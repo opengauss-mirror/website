@@ -30,7 +30,6 @@ const onClickStepsExpand = () => {
     :title="data.banner.title"
     :subtitle="data.banner.subtitle"
     :background-image="isDark ? bannerImgDark : bannerImg"
-    class="training-banner"
     data-cms="banner"
   />
 
@@ -148,20 +147,6 @@ const onClickStepsExpand = () => {
   }
   @include respond('phone') {
     --o-gap-section: 12px;
-  }
-}
-
-.training-banner {
-  @include respond('<=pad_v') {
-    background-color: transparent !important;
-    padding-top: 16px;
-    :deep(.banner-bg) {
-      display: none;
-    }
-
-    :deep(.wrap .banner-text) {
-      max-width: 100%;
-    }
   }
 }
 
