@@ -2,8 +2,8 @@
 import { OButton, OCarousel, OCarouselItem, OFigure, OIcon, OIconArrowRight } from '@opensig/opendesign';
 import { computed, ref, watchEffect } from 'vue';
 import { useData } from 'vitepress';
-import homeContent from '#content/home';
-import { useScreen } from '~@/composables/useScreen';
+import homeBannerData, { type HomeBannerButtonT, type HomeBannerItemT } from '~@/data/home-banner';
+import { useScreen, type ScreenSizeT } from '~@/composables/useScreen';
 import { useLocale } from '~@/composables/useLocale';
 import { useCommon } from '@/stores/common';
 import { storeToRefs } from 'pinia';
@@ -14,44 +14,61 @@ const { locale } = useLocale();
 const { lang } = useData();
 watchEffect(() => (locale.value = lang.value ?? 'zh'));
 
-function foldBanner(raw: any, langCode: string) {
-  const s = (field: string) => raw[`${field}_${langCode}`] ?? raw[field];
-  // bg / bg_dark 为 { default, pad_h, pad_v, phone } 图映射，未配置的尺寸 key 回退到 default
-  const bgProxy = (map: Record<string, string>) => new Proxy(map, { get: (t, p) => (p in t ? Reflect.get(t, p) : t.default) });
+// 字段值形态：普通值（字符串/数组，全尺寸共用），或断点对象——键对应 useScreen current 的屏幕分级名
+//（phone / pad_v / pad_h / laptop / pc / gtPc），default 为兜底键
+type ResponsiveValueT<V> = V | Partial<Record<ScreenSizeT | 'default', V>>;
+
+/**
+ * 解析响应式字段值：标量/数组原样返回；断点对象按 current 屏幕分级取匹配值，
+ * 未配置该分级回退 default，两者皆无返回 undefined（视同未配置）。
+ * 内部读取 current，在 homeBanner computed 中调用即可随断点切换自动重算。
+ */
+function pick<V>(val: ResponsiveValueT<V> | null | undefined): V | undefined {
+  if (val === null || val === undefined) return undefined;
+  if (typeof val !== 'object' || Array.isArray(val)) return val as V;
+  const map = val as Partial<Record<ScreenSizeT | 'default', V>>;
+  if (current.value in map) return map[current.value];
+  return map.default;
+}
+
+function foldBanner(raw: HomeBannerItemT, langCode: string) {
+  // 字段名带 _zh / _en 语言后缀，按模板键动态取值
+  const dyn = raw as Record<string, any>;
+  const s = (field: string) => dyn[`${field}_${langCode}`] ?? dyn[field];
   // 按钮当前最多支持 2 个：第 1 个为 solid 主按钮，第 2 个为 outline 次要按钮
-  const buttons = ((s('buttons') ?? []) as any[]).slice(0, 2).map((btn) => ({
+  const buttons = ((pick(s('buttons')) ?? []) as HomeBannerButtonT[]).slice(0, 2).map((btn) => ({
     text: btn.text ?? '',
     link: btn.href ?? '',
     target: btn.blank ? '_blank' : '_self',
   }));
   // 整图链接：无按钮项用 href 配置；有按钮时回退到第 1 个按钮的链接
-  const link = s('href') ?? buttons[0]?.link ?? '';
+  const link = pick(s('href')) ?? buttons[0]?.link ?? '';
   return {
-    bg: raw.bg ? bgProxy(raw.bg) : null,
-    bgDark: raw.bg_dark ? bgProxy(raw.bg_dark) : null,
+    // bg / bg_dark 为背景图配置（字符串或 { default, phone, pad_v, pad_h, laptop, pc, gtPc } 断点对象），按屏幕分级取图，未配置的尺寸回退 default
+    bg: raw.bg ? pick<string>(raw.bg) : null,
+    bgDark: raw.bg_dark ? pick<string>(raw.bg_dark) : null,
     isLightBg: raw.bg_theme === 'light',
-    title: s('title') ?? '',
-    titleMb: raw[`title_mb_${langCode}`] ?? [],
-    subtitle: s('subtitle') ?? '',
-    desc: s('desc') ?? [],
+    title: pick(s('title')) ?? '',
+    titleMb: pick(dyn[`title_mb_${langCode}`]) ?? [],
+    subtitle: pick(s('subtitle')) ?? '',
+    desc: pick(s('desc')) ?? [],
     buttons,
     link,
     target: raw.is_blank ? '_blank' : (buttons[0]?.target ?? '_self'),
-    imgAlt: s('alt') ?? '',
-    textImg: raw[`text_image_${langCode}`] ?? '',
-    textImgPad: raw[`text_image_pad_${langCode}`] ?? '',
-    textImgMb: raw[`text_image_mb_${langCode}`] ?? '',
+    imgAlt: pick(s('alt')) ?? '',
+    textImg: pick(dyn[`text_image_${langCode}`]) ?? '',
+    textImgPad: pick(dyn[`text_image_pad_${langCode}`]) ?? '',
+    textImgMb: pick(dyn[`text_image_mb_${langCode}`]) ?? '',
     className: raw.class_name ?? '',
-    rightInset: raw.attach ?? '',
+    rightInset: pick(raw.attach) ?? '',
     rightLink: raw.attach_href ?? '',
-    ...(raw.banner_img_position && { bannerImgPosition: raw.banner_img_position }),
-    ...(raw.hide_subtitle_le_pad && { hideSubTitleLePad: raw.hide_subtitle_le_pad }),
+    ...(raw.banner_img_position && { bannerImgPosition: pick(raw.banner_img_position) }),
   };
 }
 
 const homeBanner = computed(() => {
   const currentLang = lang.value ?? 'zh';
-  return (homeContent.banner as any[])
+  return homeBannerData
     .filter((item) => {
       if (!item.locale) return true;
       return item.locale
@@ -113,8 +130,8 @@ const currentBgTheme = computed(() => {
     >
       <OCarouselItem v-for="item in homeBanner" :key="item.title" class="home-banner-item">
         <OFigure
-          :class="{ 'banner-bg': true, 'use-dark-style': !item.bgDark?.[current] }"
-          :src="(theme === 'dark' && item.bgDark?.[current]) || item.bg[current]"
+          :class="{ 'banner-bg': true, 'use-dark-style': !item.bgDark }"
+          :src="(theme === 'dark' && item.bgDark) || item.bg!"
           :alt="figureAlt(item)"
           :style="item.bannerImgPosition ? { '--figure-position': item.bannerImgPosition } : {}"
           v-bind="figureAttrs(item)"
@@ -130,7 +147,7 @@ const currentBgTheme = computed(() => {
                 <p v-else class="title" :class="{ 'teamup-title': item.link.includes('team-up') }">
                   {{ item.title }}
                 </p>
-                <p v-if="item.subtitle && (!lePadV || !item.hideSubTitleLePad)" class="subtitle">{{ item.subtitle }}</p>
+                <p v-if="item.subtitle" class="subtitle">{{ item.subtitle }}</p>
                 <p v-if="item.desc.length" class="desc">
                   <span v-for="itemDesc in item.desc" :key="itemDesc">{{ itemDesc }}</span>
                 </p>

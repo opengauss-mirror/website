@@ -43,7 +43,7 @@
 │       ├── download7.0.0-RC3.yaml
 │       ├── download6.0.5.yaml
 │       └── ...
-├── home/banner.yaml, organization.yaml, images/  # 首页 Banner 与组织信息
+├── home/organization.yaml, images/  # 首页合作单位（轮播图数据已迁至 src-new/data/home-banner/）
 ├── honor/zh.yaml, images/     # 荣誉页面
 ├── ogsp/zh.yaml, en.yaml, images/  # OGSP 页面
 ├── sig/zh.yaml, en.yaml        # SIG 页面
