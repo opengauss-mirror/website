@@ -88,9 +88,9 @@ describe('new TDK JSON titles contain page-specific terms', () => {
     expect(tdk.title).toContain('活动列表');
   });
 
-  it('zh/user-practice title contains "用户实践"', () => {
+  it('zh/user-practice title contains "用户案例"（页面已由"用户实践"更名）', () => {
     const tdk = readTdkJson('zh/user-practice');
-    expect(tdk.title).toContain('用户实践');
+    expect(tdk.title).toContain('用户案例');
   });
 
   it('zh/summit/devday2025/legal title contains "法律声明"', () => {

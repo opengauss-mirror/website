@@ -1,0 +1,4 @@
+*.docx -diff
+*.xlsx -diff
+*.pptx -diff
+*.zip -diff

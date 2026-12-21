@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OIcon, OCard, OIconChevronRight, OLink, OScroller, OTab, OTabPane } from '@opensig/opendesign';
+import { OCard, OScroller, OTab, OTabPane } from '@opensig/opendesign';
 import { computed, ref } from 'vue';
 import AppSection from '~@/components/AppSection.vue';
 import blogsAllData from '@/data/blogs';

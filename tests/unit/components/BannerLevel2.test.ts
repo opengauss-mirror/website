@@ -47,9 +47,9 @@ describe('BannerLevel2 (src-new) 主色背景声明删除验证', () => {
 });
 
 describe('BannerLevel2 (src-new) backgroundColor prop 注入路径保留', () => {
-  it('仍声明 backgroundColor prop 且默认空字符串', () => {
+  it('仍声明 backgroundColor prop（type 式可选，rootStyle 消费）', () => {
     const content = readFile(bannerNewPath);
-    expect(content).toMatch(/backgroundColor:\s*\{[\s\S]*?type:\s*String[\s\S]*?default:\s*''/);
+    expect(content).toMatch(/backgroundColor\?:\s*string/);
   });
 
   it('rootStyle computed 仍存在', () => {
@@ -121,9 +121,9 @@ describe('BannerLevel2 (src-new) template 结构完整', () => {
   it('仍含 title / subtitle / illustration / backgroundImage props 声明', () => {
     const content = readFile(bannerNewPath);
     expect(content).toMatch(/backgroundImage:/);
-    expect(content).toMatch(/title:/);
-    expect(content).toMatch(/subtitle:/);
-    expect(content).toMatch(/illustration:/);
+    expect(content).toMatch(/title\?:/);
+    expect(content).toMatch(/subtitle\?:/);
+    expect(content).toMatch(/illustration\?:/);
   });
 });
 

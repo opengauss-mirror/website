@@ -24,8 +24,9 @@ function readFrontmatterTitle(lang: Lang, page: Page) {
 }
 
 const EXPECTED_TDK_TITLE: Record<Lang, Record<Page, string>> = {
-  zh: { agent: 'Agent专区', rag: 'RAG专区' },
-  en: { agent: 'Agent Zone', rag: 'RAG Zone' },
+  // 2026-12 改版：title 统一为「页面名 | 副标题」格式
+  zh: { agent: 'AI专区 | 支持', rag: 'RAG专区 | 支持' },
+  en: { agent: 'AI Zone | Support', rag: 'RAG Zone | Support' },
 };
 
 const FRONTMATTER_TITLE: Record<Lang, string> = {
@@ -82,11 +83,12 @@ describe('issue #432: TDK title 与 frontmatter title 不同（TDK 覆盖浏览�
 
 describe('issue #432: zh/en 双语语义对齐', () => {
   for (const page of PAGES) {
-    it(`agent/rag zh TDK title 与 en TDK title 语义一致（含共同子串）`, () => {
+    it(`agent/rag zh TDK title 与 en TDK title 语义一致（取 " | " 前主名比对）`, () => {
       const zhTdk = readTdk('zh', page);
       const enTdk = readTdk('en', page);
-      const zhKey = zhTdk.title.replace('专区', '');
-      const enKey = enTdk.title.replace(' Zone', '');
+      // 新格式 title =「页面名 | 副标题」，取 " | " 前的主名做语义比对
+      const zhKey = zhTdk.title.split(' | ')[0].replace('专区', '');
+      const enKey = enTdk.title.split(' | ')[0].replace(' Zone', '');
       expect(zhKey.toLowerCase()).toBe(enKey.toLowerCase());
     });
   }

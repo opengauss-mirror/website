@@ -9,7 +9,6 @@ const rootDir = resolve(__dirname, '../../../../');
 
 const zhMdPath = resolve(rootDir, 'app/zh/user-practice/dbv/langchaoyun/index.md');
 const enMdPath = resolve(rootDir, 'app/en/user-practice/dbv/langchaoyun/index.md');
-const configPath = resolve(rootDir, 'app/.vitepress/config.ts');
 
 const isBlogRegex = /.+\/(?:user-practice|events|news)\/.+$/;
 

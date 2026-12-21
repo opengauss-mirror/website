@@ -99,7 +99,6 @@ describe('旧源事件数据不受影响', () => {
 });
 
 describe('src-new 目录中无残留 zh.ts 引用', () => {
-  const srcNewDir = resolve(rootDir, 'app/.vitepress/src-new');
   const content = readFileSync(contentBridgePath, 'utf-8');
 
   it('content-bridge.ts 的 listData.zh 不依赖 zh.ts 导入的数据', () => {

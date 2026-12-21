@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../');
 const layoutCharterPath = resolve(rootDir, 'app/.vitepress/src-new/layouts/LayoutCharter.vue');
+const bannerTabStickyPath = resolve(rootDir, 'app/.vitepress/src-new/components/BannerTabSticky.vue');
 
 function readFile(filePath: string) {
   return readFileSync(filePath, 'utf-8');
@@ -46,14 +47,14 @@ describe('LayoutCharter .copy z-index 修复验证', () => {
   });
 });
 
-describe('LayoutCharter .charter-tab-wrapper z-index 未受影响', () => {
-  it('.charter-tab-wrapper 仍保留 z-index: 1', () => {
-    const content = readFile(layoutCharterPath);
+describe('Charter sticky/z-index 样式迁移至 BannerTabSticky 后仍保留', () => {
+  it('BannerTabSticky 仍保留 z-index: 1', () => {
+    const content = readFile(bannerTabStickyPath);
     expect(content).toContain('z-index: 1');
   });
 
-  it('.charter-tab-wrapper 仍保留 position: sticky', () => {
-    const content = readFile(layoutCharterPath);
+  it('BannerTabSticky 仍保留 position: sticky', () => {
+    const content = readFile(bannerTabStickyPath);
     expect(content).toContain('position: sticky');
   });
 });

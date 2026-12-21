@@ -45,7 +45,7 @@ afterEach(async () => {
   for (const d of adapterMap.values()) {
     try {
       d.resolve({});
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -54,7 +54,7 @@ afterEach(async () => {
   await new Promise((r) => setTimeout(r, 0));
   try {
     request.clearPendingPool();
-  } catch (e) {
+  } catch {
     // ignore
   }
 });
@@ -129,7 +129,7 @@ describe('CancelToken 重复请求取消', () => {
     adapterMap.get(url)?.resolve({});
     try {
       await first;
-    } catch (e) {
+    } catch {
       // ignore
     }
   });
@@ -222,7 +222,7 @@ describe('clearPendingPool', () => {
     adapterMap.get(url)?.resolve({});
     try {
       await first;
-    } catch (e) {
+    } catch {
       // ignore
     }
   });
