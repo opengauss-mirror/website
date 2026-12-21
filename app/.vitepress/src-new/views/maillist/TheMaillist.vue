@@ -8,8 +8,12 @@ import { GUIDES } from '~@/data/maillist/data';
 import sigContent from '#content/sig';
 
 import { useI18n } from '~@/i18n';
+import BannerLevel2 from '~@/components/BannerLevel2.vue';
+import { storeToRefs } from 'pinia';
+import { useCommon } from '@/stores/common';
 
-const { lang } = useData();
+const { lang, frontmatter } = useData();
+const { isDark } = storeToRefs(useCommon());
 const i18n = useI18n();
 const { lePadV, isPhone } = useScreen();
 
@@ -32,6 +36,7 @@ const pagedData = computed(() => {
 </script>
 
 <template>
+  <BannerLevel2 :background-image="isDark && frontmatter.bannerImgDark ? frontmatter.bannerImgDark : frontmatter.bannerImg" />
   <AppSection :title="i18n.maillist.title1">
     <div class="subscribe-guide">
       <ORow>
@@ -170,9 +175,7 @@ const pagedData = computed(() => {
 }
 
 .o-pagination {
-  @include respond('phone') {
-    margin-top: var(--o-gap-section-5);
-  }
+  margin-top: var(--o-r-gap-6);
 }
 
 .mail-list {

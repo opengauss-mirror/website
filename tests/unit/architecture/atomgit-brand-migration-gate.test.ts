@@ -89,14 +89,14 @@ function isExcluded(rel: string): boolean {
 }
 
 // 设计 §3/§4 明确「本期不动」或「保留」的 allowlist：
-//   - 后端 OAuth provider 身份串（3 处不动）：notification.ts / HomeCalendar.vue / type-user.ts
+//   - 后端 OAuth provider 身份串（2 处不动）：notification.ts / type-user.ts
+//     （原 HomeCalendar.vue 内的身份匹配随 OMeetingCalendar 组件替换自实现时一并移除，见 2026-12 改造）
 //   - TodoList 后端 source 解耦常量 NOTIFICATION_SOURCE 值（url-config）
 //   - 旧 header 内部 nav key id:'GitCode'（保留不动，非用户可见）
 //   - sig 详情页 item.gitcode_id：后端 API 返回字段名（camelCase），与已排除政策 md 的 GitCode ID 后端字段同类
 const ALLOWLIST = new Set([
   'app/.vitepress/src-new/data/url-config/index.ts',
   'app/.vitepress/src-new/stores/notification.ts',
-  'app/.vitepress/src-new/views/home/HomeCalendar.vue',
   'app/.vitepress/src/shared/@types/type-user.ts',
   'app/.vitepress/src/data/header/index.ts',
   'app/.vitepress/src-new/views/sig/TheSigDetail.vue',

@@ -1,18 +1,19 @@
 import { expect, describe, it } from 'vitest';
-import { readFileSync, existsSync, readdirSync } from 'fs';
+import { existsSync, readdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import yaml from 'js-yaml';
+
+import homeBannerData from '~@/data/home-banner';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../../');
 
-const yamlPath = resolve(rootDir, '.content/home/banner.yaml');
-const yamlContent = readFileSync(yamlPath, 'utf-8');
-const entries = yaml.load(yamlContent) as any[];
+const entries = homeBannerData as any[];
 
-// 国庆节 banner（commit 7362c33 新增，已于本次 issue 移除）使用 text_image_zh 内联文字图，
+// 国庆节 banner（commit 7362c33 新增，已移除）使用 text_image_zh 内联文字图，
 // 无 title/btn/href，仅以图片路径 ./images/banner/20261001/ 标识。
+// 轮播数据迁移为 TS 模块（src-new/data/home-banner）后，图片字段值为构建期资源 URL，
+// 仍可用 20261001 文件名标识做残留检查。
 const NATIONAL_DAY_MARKER = '20261001';
 const bgValues = (e: any) => [e.bg, e.bg_dark].filter(Boolean).flatMap((m: any) => Object.values(m));
 const nationalDayEntry = entries.find((e: any) =>
@@ -21,7 +22,7 @@ const nationalDayEntry = entries.find((e: any) =>
     .some((v: string) => v.includes(NATIONAL_DAY_MARKER))
 );
 
-describe('banner.yaml — 国庆节 banner 已移除', () => {
+describe('home-banner 数据 — 国庆节 banner 已移除', () => {
   it('列表中不存在引用 20261001 路径的条目', () => {
     expect(nationalDayEntry).toBeUndefined();
   });
@@ -55,23 +56,29 @@ describe('banner.yaml — 国庆节 banner 已移除', () => {
   });
 });
 
-describe('banner.yaml — 20261001 图片目录已删除', () => {
+describe('home-banner 图片 — 20261001 图片目录已删除', () => {
   const dir = resolve(rootDir, '.content/home/images/banner/20261001');
 
   it('20261001 目录不存在', () => {
     expect(existsSync(dir)).toBe(false);
   });
 
-  it('banner 子目录中无 20261001 目录残留', () => {
+  it('.content 遗留 banner 子目录中无 20261001 目录残留', () => {
     const bannerDir = resolve(rootDir, '.content/home/images/banner');
     const subdirs = readdirSync(bannerDir, { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name);
     expect(subdirs).not.toContain(NATIONAL_DAY_MARKER);
   });
+
+  it('迁移后的 home-banners 资源目录中无 20261001 残留', () => {
+    const assetDir = resolve(rootDir, 'app/.vitepress/src-new/assets/category/home-banners');
+    const names = readdirSync(assetDir);
+    expect(names.some((n) => n.includes(NATIONAL_DAY_MARKER))).toBe(false);
+  });
 });
 
-describe('banner.yaml — 移除国庆 banner 后其余条目完整', () => {
+describe('home-banner 数据 — 移除国庆 banner 后其余条目完整', () => {
   it('banner 列表仍非空', () => {
     expect(entries.length).toBeGreaterThan(0);
   });
@@ -88,13 +95,15 @@ describe('banner.yaml — 移除国庆 banner 后其余条目完整', () => {
     expect(aiCoding).toBeDefined();
   });
 
-  it('6.0.6 版本 banner 仍在列表中', () => {
-    const v606 = entries.find((e: any) => e.title_zh === 'openGauss 6.0.6 版本正式发布');
-    expect(v606).toBeDefined();
+  it('2026 峰会 banner 仍在列表中', () => {
+    const summit = entries.find(
+      (e: any) => typeof e.alt_zh === 'string' && e.alt_zh.includes('openGauss Summit 2026')
+    );
+    expect(summit).toBeDefined();
   });
 
-  it('SIG 中心 banner 仍在列表中', () => {
-    const sig = entries.find((e: any) => e.title_zh === 'SIG中心');
-    expect(sig).toBeDefined();
+  it('开源实习 banner 仍在列表中', () => {
+    const internship = entries.find((e: any) => e.title_zh === '欢迎参加 openGauss 开源实习');
+    expect(internship).toBeDefined();
   });
 });

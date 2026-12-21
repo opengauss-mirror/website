@@ -1,5 +1,6 @@
 ---
 title: '软件包'
+goBackUrl: '/zh/download/?version=all'
 ---
 
 <script setup>

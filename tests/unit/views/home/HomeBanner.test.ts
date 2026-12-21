@@ -2,14 +2,16 @@ import { expect, describe, it } from 'vitest';
 import { readFileSync, existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import yaml from 'js-yaml';
+
+import homeBannerData from '~@/data/home-banner';
+import bannerAiCoding from '~@/assets/category/home-banners/banner-ai-coding.png';
+import bannerAiCodingPad from '~@/assets/category/home-banners/banner-ai-coding_pad.png';
+import bannerAiCodingMo from '~@/assets/category/home-banners/banner-ai-coding_mo.png';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../../');
 
-const yamlPath = resolve(rootDir, '.content/home/banner.yaml');
-const yamlContent = readFileSync(yamlPath, 'utf-8');
-const entries = yaml.load(yamlContent) as any[];
+const entries = homeBannerData as any[];
 
 const NEW_ENTRY_TITLE_ZH = '《openGauss社区生成式AI工具使用与开源贡献策略》正式发布';
 const NEW_ENTRY_TITLE_EN = 'openGauss Community Generative AI Tool Usage and Open Source Contribution Strategy Released';
@@ -38,8 +40,8 @@ function foldBanner(raw: any, langCode: string) {
 
 const newEntry = entries.find((e: any) => e.title_zh === NEW_ENTRY_TITLE_ZH);
 
-describe('banner.yaml — new AI coding entry schema validation', () => {
-  it('new entry exists in banner.yaml', () => {
+describe('home-banner 数据 — new AI coding entry schema validation', () => {
+  it('new entry exists in home-banner data', () => {
     expect(newEntry).toBeDefined();
   });
 
@@ -47,17 +49,17 @@ describe('banner.yaml — new AI coding entry schema validation', () => {
     expect(newEntry.locale).toBe('zh,en');
   });
 
-  it('bg.default points to ./images/banner/banner-ai-coding.png', () => {
-    expect(newEntry.bg.default).toBe('./images/banner/banner-ai-coding.png');
+  it('bg.default references banner-ai-coding.png', () => {
+    expect(newEntry.bg.default).toBe(bannerAiCoding);
   });
 
-  it('bg.pad_h points to ./images/banner/banner-ai-coding_pad.png', () => {
-    expect(newEntry.bg.pad_h).toBe('./images/banner/banner-ai-coding_pad.png');
+  it('bg.pad_h references banner-ai-coding_pad.png', () => {
+    expect(newEntry.bg.pad_h).toBe(bannerAiCodingPad);
   });
 
-  it('bg.pad_v and bg.phone point to ./images/banner/banner-ai-coding_mo.png', () => {
-    expect(newEntry.bg.pad_v).toBe('./images/banner/banner-ai-coding_mo.png');
-    expect(newEntry.bg.phone).toBe('./images/banner/banner-ai-coding_mo.png');
+  it('bg.pad_v and bg.phone reference banner-ai-coding_mo.png', () => {
+    expect(newEntry.bg.pad_v).toBe(bannerAiCodingMo);
+    expect(newEntry.bg.phone).toBe(bannerAiCodingMo);
   });
 
   it('bg_theme is light', () => {
@@ -85,8 +87,8 @@ describe('banner.yaml — new AI coding entry schema validation', () => {
   });
 });
 
-describe('banner.yaml — new entry image files exist', () => {
-  const imgDir = resolve(rootDir, '.content/home/images/banner');
+describe('home-banner 数据 — new entry image files exist', () => {
+  const imgDir = resolve(rootDir, 'app/.vitepress/src-new/assets/category/home-banners');
 
   it('banner-ai-coding.png exists and is non-empty', () => {
     const p = resolve(imgDir, 'banner-ai-coding.png');
@@ -107,7 +109,7 @@ describe('banner.yaml — new entry image files exist', () => {
   });
 });
 
-describe('banner.yaml — target pages exist', () => {
+describe('home-banner 数据 — target pages exist', () => {
   it('zh ai-coding-assistants page exists', () => {
     expect(existsSync(resolve(rootDir, 'app/zh/ai-coding-assistants/index.md'))).toBe(true);
   });
@@ -137,19 +139,19 @@ describe('foldBanner — new entry zh locale processing', () => {
   });
 
   it('bg.laptop falls back to default (pc image)', () => {
-    expect(folded.bg?.laptop).toBe('./images/banner/banner-ai-coding.png');
+    expect(folded.bg?.laptop).toBe(bannerAiCoding);
   });
 
   it('bg.pad_h is the pad image', () => {
-    expect(folded.bg?.pad_h).toBe('./images/banner/banner-ai-coding_pad.png');
+    expect(folded.bg?.pad_h).toBe(bannerAiCodingPad);
   });
 
   it('bg.pad_v is the mobile image', () => {
-    expect(folded.bg?.pad_v).toBe('./images/banner/banner-ai-coding_mo.png');
+    expect(folded.bg?.pad_v).toBe(bannerAiCodingMo);
   });
 
   it('bg.phone is the mobile image', () => {
-    expect(folded.bg?.phone).toBe('./images/banner/banner-ai-coding_mo.png');
+    expect(folded.bg?.phone).toBe(bannerAiCodingMo);
   });
 
   it('bgDark is null (no dark images)', () => {
@@ -201,11 +203,11 @@ describe('foldBanner — new entry en locale processing', () => {
   });
 
   it('bg.laptop falls back to default (shared across locales)', () => {
-    expect(folded.bg?.laptop).toBe('./images/banner/banner-ai-coding.png');
+    expect(folded.bg?.laptop).toBe(bannerAiCoding);
   });
 
   it('bg.phone is the mobile image (shared across locales)', () => {
-    expect(folded.bg?.phone).toBe('./images/banner/banner-ai-coding_mo.png');
+    expect(folded.bg?.phone).toBe(bannerAiCodingMo);
   });
 });
 
@@ -219,11 +221,11 @@ describe('foldBanner — bg Proxy fallback', () => {
   });
 
   it('phone remains the mobile image when pad_h is missing', () => {
-    expect(folded.bg?.phone).toBe('./images/banner/banner-ai-coding_mo.png');
+    expect(folded.bg?.phone).toBe(bannerAiCodingMo);
   });
 });
 
-describe('banner.yaml — locale filtering verification', () => {
+describe('home-banner 数据 — locale filtering verification', () => {
   it('new entry is visible for zh locale', () => {
     const filtered = entries.filter((item: any) => {
       if (!item.locale) return true;

@@ -22,6 +22,8 @@
       (YAML 数据源)                      (字段映射 + 语言折叠)                 (消费数据)
 ```
 
+**例外**：活动列表不走 YAML——数据源就是 `app/{zh,en}/events/**/*.md` 的 frontmatter，由 `src-new/data/events/events-{zh,en}.data.ts` 用 `createContentLoader` 直接加载（见 `src-new/data/events/event-md-utils.ts`），首页日历与活动列表页共用 `content-bridge.ts` 导出的 `listData`。新增/修改活动只改 md，不要再在 `src/data` 或 `.content` 下维护副本。
+
 ### 数据源定位规则
 
 > **修改数据字段时，须先定位 `.content/` 中的 YAML 源文件，再同步修改 bridge 映射。**
@@ -33,7 +35,6 @@
 
 ```
 .content/
-├── activity/list.yaml          # 活动列表
 ├── ai/                         # AI 页面数据（agent/、common/、rag/）
 ├── certification/zh.yaml, en.yaml, images/  # 认证页面
 ├── compatibility/zh.yaml, en.yaml, images/  # 兼容性页面
@@ -43,7 +44,7 @@
 │       ├── download7.0.0-RC3.yaml
 │       ├── download6.0.5.yaml
 │       └── ...
-├── home/banner.yaml, organization.yaml, images/  # 首页 Banner 与组织信息
+├── home/organization.yaml, images/  # 首页合作单位（轮播图数据已迁至 src-new/data/home-banner/）
 ├── honor/zh.yaml, images/     # 荣誉页面
 ├── ogsp/zh.yaml, en.yaml, images/  # OGSP 页面
 ├── sig/zh.yaml, en.yaml        # SIG 页面

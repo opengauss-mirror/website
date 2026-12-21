@@ -31,11 +31,11 @@ const { isPhone } = useScreen();
       <div class="home-feature-content-main">
         <template v-for="(item, index) in i18n.home.CHARACTERR_INFO.LIST" :key="item.NAME">
           <div class="home-feature-content-main-item">
-            <OIcon class="feature-item-icon"><component :is="icons[index]" /></OIcon>
+            <OIcon class="feature-item-icon"><component :is="icons[index as number]" /></OIcon>
             <p class="feature-item-title">{{ item.NAME }}</p>
             <p v-if="!isPhone" class="feature-item-desc">{{ item.TEXT }}</p>
           </div>
-          <ODivider style="height: unset; align-self: stretch" v-if="index < i18n.home.CHARACTERR_INFO.LIST.length - 1" direction="v" />
+          <ODivider style="height: unset; align-self: stretch" v-if="index as number < i18n.home.CHARACTERR_INFO.LIST.length - 1" direction="v" />
         </template>
       </div>
       <div class="home-feature-content-footer">
@@ -170,23 +170,8 @@ const { isPhone } = useScreen();
   display: flex;
   justify-content: center;
   @include text1;
-  margin-top: 40px;
+  margin-top: var(--o-r-gap-6);
 
-  @include respond('laptop_s') {
-    margin-top: 33px;
-  }
-  @include respond('pad_h') {
-    margin-top: 25px;
-  }
-  @include respond('<=pad_v') {
-    margin-top: 19px;
-  }
-
-  @include respond('<=pad_v') {
-    font-size: 14px;
-    line-height: 22px;
-    margin-top: 20px;
-  }
   .o-icon {
     font-size: 24px;
     @include respond('<=pad_v') {

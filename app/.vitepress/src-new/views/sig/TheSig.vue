@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OPlusConfigProvider, OSigList } from '@opendesign-plus/components';
+import { OSigList } from '@opendesign-plus/components';
 import { useData } from 'vitepress';
 import { computed, onMounted, ref } from 'vue';
 import { getSigList, sigSearch } from '~@/api/api-sig';
@@ -9,8 +9,12 @@ import TheSigDesc from './TheSigDesc.vue';
 import { windowOpen } from '@/shared/utils';
 import sigContent from '#content/sig';
 import { ATOMGIT_LINK } from '~@/data/url-config/index.js';
+import BannerLevel2 from '~@/components/BannerLevel2.vue';
+import { storeToRefs } from 'pinia';
+import { useCommon } from '@/stores/common.js';
 
-const { lang } = useData();
+const { lang, frontmatter } = useData();
+const { isDark } = storeToRefs(useCommon());
 const sigDetailInfoData = ref<any[]>([]);
 const detailInfoMap = computed(() => {
   const map = new Map();
@@ -40,21 +44,20 @@ const list = computed(() => {
       ...(landscapeData?.maintainer_info && { maintainer_info: landscapeData.maintainer_info }),
       ...(landscapeData?.repositories && { repositories: landscapeData.repositories }),
       name: sig.sig_name,
-      atomgitUrl: `${ATOMGIT_LINK}/opengauss/tc/tree/master/sigs/${sig.sig_name}`,
-      subscribeUrl: sig.mailweb_link,
+      git_url: `${ATOMGIT_LINK}/opengauss/tc/tree/master/sigs/${sig.sig_name}`,
+      subscribe_url: sig.mailweb_link,
     };
   });
 });
 </script>
 
 <template>
+  <BannerLevel2 :background-image="isDark && frontmatter.bannerImgDark ? frontmatter.bannerImgDark : frontmatter.bannerImg" />
   <TheSigIntro />
   <TheSigDesc />
-  <OPlusConfigProvider :locale="lang">
-    <AppSection title="openGauss SIGs" data-cms="list">
-      <OSigList :sigList="list" :searchFn="sigSearch" @to-sig-detail="toSigDetail" />
-    </AppSection>
-  </OPlusConfigProvider>
+  <AppSection title="openGauss SIGs" data-cms="list">
+    <OSigList :sigList="list" :searchFn="sigSearch" @to-sig-detail="toSigDetail" />
+  </AppSection>
 </template>
 
 <style lang="scss" scoped>

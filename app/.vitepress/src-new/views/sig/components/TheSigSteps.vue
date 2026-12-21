@@ -198,8 +198,7 @@ const steps = computed(() => [
           white-space: nowrap;
           @include tip2;
           @include respond('phone') {
-            font-size: 8px;
-            line-height: 12px;
+            padding-left: 0;
           }
         }
       }

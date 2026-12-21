@@ -10,7 +10,12 @@
  * See the Mulan PSL v2 for more details.
  */
 
-import activityContent from '#content/activity';
+// 活动数据 bridge：数据源为 events-*.data.ts（createContentLoader 读取 zh/en events md），
+// 这里只做列表页展示所需的补充映射（城市封面图、状态等），不再单独维护 YAML / src/data 副本
+
+import { data as zhEventRecords } from './events-zh.data';
+import { data as enEventRecords } from './events-en.data';
+import type { EventRecordT } from './event-md-utils';
 import beijing from '~@/assets/category/events/list-posters/beijing.png';
 import xian from '~@/assets/category/events/list-posters/xian.png';
 import chengdu from '~@/assets/category/events/list-posters/chengdu.png';
@@ -48,36 +53,35 @@ export const EventState = new Map([
   [1, { value: 1, label: { zh: '已结束', en: 'Completed' } }],
 ]);
 
-const rawEvents = activityContent.list as any[];
+export interface EventListItemT extends EventRecordT {
+  category: 'events';
+  name: string;
+  city: string;
+  status: 'ended' | 'ongoing';
+  pic: string;
+  id: number;
+}
+
+// 状态由日期推导，不再手工维护（列表页筛选 / 角标本身也按日期计算）
+const isOngoing = (dateStr: string) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const date = new Date(dateStr.replace(/\//g, '-').substring(0, 10));
+  return date.getTime() >= today.getTime();
+};
+
+const toListItems = (records: EventRecordT[]): EventListItemT[] =>
+  records.map((item, id) => ({
+    ...item,
+    category: 'events',
+    name: item.title,
+    city: item.location,
+    status: isOngoing(item.date) ? 'ongoing' : 'ended',
+    pic: cityPicMap.get(item.location) || defaultPic,
+    id,
+  }));
 
 export const listData = {
-  zh: rawEvents
-    .map((item, id) => ({
-      title: item.title_zh,
-      time: item.display_date_zh,
-      date: item.start_date,
-      tags: item.series,
-      category: 'events',
-      label: item.format === 'online' ? '线上' : item.format === 'hybrid' ? '线上线下' : '线下',
-      location: item.city_zh,
-      img: item.poster_image,
-      img_mobile: item.poster_image_mb,
-      link: item.review_url,
-      author: 'openGauss',
-      summary: item.synopsis_zh,
-      name: item.title_zh,
-      city: item.city_zh,
-      path: item.review_url,
-      status: item.status,
-      pic: cityPicMap.get(item.city_zh || '') || defaultPic,
-      id,
-    }))
-    .sort((a, b) => {
-      const dateA = new Date(a.date.replace(/\//g, '-'));
-      const dateB = new Date(b.date.replace(/\//g, '-'));
-      if (dateA.getTime() < dateB.getTime()) return 1;
-      if (dateA.getTime() > dateB.getTime()) return -1;
-      return 0;
-    }),
-  en: [],
+  zh: toListItems(zhEventRecords),
+  en: toListItems(enEventRecords),
 };

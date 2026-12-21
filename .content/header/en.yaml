@@ -4,7 +4,7 @@
 #   id: nav item id (active-match & style class .nav-content.<id>, do not change)
 #   label: nav text
 #   with_picture: picture-panel mode (mapped to library's withPicture by bridge)
-#   children[]: column groups -> items (label/description/href, tag badge text,
+#   children[]: column groups -> items (label/description/href, tag badge textNEW
 #     icon = external-link marker (?raw inline svg, converted by bridge via createSvgIcon))
 #   shortcut[]: right-side quick links (PICTURE items carry picture/remark)
 # user_options: logged-in user menu
@@ -133,7 +133,7 @@ nav:
         children:
           - label: AI Zone
             description: 'Explore openGauss AI ecosystem: Agent, RAG, and more'
-            tag: new
+            tag: NEW
             href: /en/ai/agent/
   - label: Community
     id: community

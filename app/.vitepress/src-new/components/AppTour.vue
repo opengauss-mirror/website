@@ -321,10 +321,10 @@ onUnmounted(() => {
   .tour-close {
     width: 32px;
     height: 32px;
-    background-color: rgba(var(--o-mixedgray-14), 0.25);
+    background-color: rgba(var(--o-grey-14), 0.25);
     border-radius: 50%;
     font-size: 24px;
-    color: var(--o-color-fill2);
+    color: var(--o-color-white);
     position: absolute;
     top: 8px;
     right: 8px;

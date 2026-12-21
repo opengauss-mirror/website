@@ -49,6 +49,14 @@ const bannerDesc = computed(() => props.description || props.subtitle || default
 </template>
 
 <style lang="scss" scoped>
+.home-banner {
+  :deep(.banner-wrapper) {
+    max-width: var(--o-r-grid-section-width);
+    padding: 0;
+    margin: 0 auto;
+  }
+}
+
 .dark {
   .banner-bg,
   .banner-illustration {
@@ -73,23 +81,16 @@ const bannerDesc = computed(() => props.description || props.subtitle || default
     width: var(--o-r-grid-section-width);
     position: relative;
     margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     height: 280px;
+    display: flex;
+    flex-direction: column;
 
-    @include respond('<=pad') {
-      height: 220px;
-    }
-    @include respond('<=pad_v') {
-      padding: 16px 0;
-      height: auto;
-    }
     .banner-text {
+      margin: auto 0;
       display: flex;
       flex-direction: column;
       position: relative;
-      max-width: 60%;
+      max-width: var(--o-r-grid-12);
 
       .banner-text-bg {
         position: absolute;
@@ -100,16 +101,14 @@ const bannerDesc = computed(() => props.description || props.subtitle || default
         font-weight: bold;
         user-select: none;
       }
+
       .banner-title {
         position: relative;
         z-index: 1;
         color: var(--o-color-info1);
         margin-bottom: 0;
-        font-weight: 500;
+        font-weight: 600;
         @include display2;
-        @include respond('<=pad_v') {
-          font-size: 22px;
-        }
       }
 
       .banner-subtitle {
@@ -124,7 +123,21 @@ const bannerDesc = computed(() => props.description || props.subtitle || default
         margin-top: 8px;
         @include text2;
       }
+
+      @include respond('laptop') {
+        max-width: var(--o-r-grid-14);
+      }
+      @include respond('pad_h') {
+        max-width: var(--o-r-grid-7);
+      }
+      @include respond('pad_v') {
+        max-width: var(--o-r-grid-4);
+      }
+      @include respond('phone') {
+        max-width: var(--o-r-grid-3);
+      }
     }
+
     .banner-illustration {
       position: absolute;
       top: 50%;
@@ -144,6 +157,19 @@ const bannerDesc = computed(() => props.description || props.subtitle || default
           max-height: 94px;
         }
       }
+    }
+
+    @include respond('laptop') {
+      height: 220px;
+    }
+
+    @include respond('pad_h') {
+      height: 180px;
+    }
+
+    @include respond('<=pad_v') {
+      padding: 16px 0;
+      height: auto;
     }
   }
 

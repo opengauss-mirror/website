@@ -16,10 +16,12 @@ import IconCancel from '~icons/app/icon-cancel.svg';
 import IconAsk from '~icons/float/icon-ask.svg';
 import IconHeadsetBig from '~icons/float/icon-headset-big.svg';
 import IconScore from '~icons/float/icon-score.svg';
+import { useScreen } from '~@/composables/useScreen';
 
 const guideStore = useGuideStore();
 const screenWidth = useWindowResize();
 const { frontmatter, lang } = useData();
+const { gtPadV } = useScreen();
 const router = useRouter();
 
 const isPc = computed(() => screenWidth.value > 1100);
@@ -198,11 +200,6 @@ const floatData = [
 ];
 
 const floatServiceData = [
-  {
-    id: 'surver',
-    img: IconSmile,
-    text: '满意度问卷',
-  },
   { id: 'nss', img: IconScore, text: '我要评分' },
 ];
 
@@ -251,28 +248,15 @@ const startsWithSlashSummit = (path: string) => {
   return /^\/(zh|en)\/summit/.test(path);
 };
 
-const isFloatTipShow = ref(false);
 onMounted(() => {
   watch(
     () => router.route.path,
     (v) => {
-      if (v === '/zh/') {
-        isFloatTipShow.value = true;
-        setTimeout(() => {
-          isFloatTipShow.value = false;
-        }, 5000);
-      } else {
-        isFloatTipShow.value = false;
-      }
-
       isSummit.value = startsWithSlashSummit(v);
     },
     { immediate: true }
   );
 });
-const closeFloatTip = () => {
-  isFloatTipShow.value = false;
-};
 
 // 移动端评分
 const dialogVisible = ref(false);
@@ -320,14 +304,7 @@ watch(
 <template>
   <div v-if="lang === 'zh' && showFloat" class="float">
     <ClientOnly>
-      <div class="float-wrap">
-        <div v-show="isFloatTipShow" class="float-tip">
-          <h4 class="tip-title">{{ infoData.feedbackTitle }}</h4>
-          <div class="tip-detail">{{ infoData.welcome }}</div>
-          <div class="btn-box">
-            <OButton size="small" @click="closeFloatTip">{{ infoData.know }}</OButton>
-          </div>
-        </div>
+      <div v-if="gtPadV" class="float-wrap">
         <div class="feedback-box1">
           <template v-if="!frontmatter.hideNss">
             <div v-if="isPc" id="nss" class="feedback-item" @mouseenter="onMouseEnter" @mouseleave="useThrottleFn(onMouseLeave, 300)">
@@ -439,7 +416,6 @@ watch(
         <div v-if="isMobileFloatShow && !isSummit" class="float-mobile" :class="{ 'mobile-margin': isMargin }">
           <div class="float-head">
             <div class="head-title" @click="toggleDialogVisible">
-              <OIcon class="icon-box"><component :is="IconScore"></component> </OIcon>
               <p>
                 {{ title1 }}
                 <span class="title-name">{{ title2 }}</span>
@@ -593,8 +569,18 @@ watch(
   .feedback-box1 {
     margin-top: 12px;
     box-shadow: var(--e-shadow-l1);
+
+    .feedback-item:first-child {
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+    }
+    .feedback-item:last-child {
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
   }
   .feedback-box2 {
+    border-radius: 4px;
     margin-top: 12px;
     box-shadow: var(--e-shadow-l1);
     &.feedback-item {
@@ -643,9 +629,9 @@ watch(
 
   :deep(.popup-nss) {
     background-color: var(--o-color-fill2);
-    padding: 16px 32px !important;
+    padding: var(--o-r-gap-4) var(--o-r-gap-6);
     box-shadow: var(--o-shadow-2);
-    --popup-min-width: 360px;
+    --popup-min-width: calc(360px - var(--o-r-gap-6) * 2);
 
     .icon-cancel {
       position: absolute;
@@ -857,8 +843,9 @@ watch(
     }
   }
   .float-mobile {
-    width: 100%;
+    width: var(--o-r-grid-section-width);
     padding: 0;
+    margin: 0 auto;
     margin-bottom: 16px;
     &.mobile-margin {
       margin-top: 16px;
@@ -868,14 +855,13 @@ watch(
       padding: 12px;
       margin: 0 auto;
       text-align: center;
-      background: linear-gradient(90deg, #e8d8f7 0%, #ddcff5 100%);
+      background: linear-gradient(90deg,var(--o-color-control2-light) 0%,var(--o-color-control3-light) 100%);
       border-radius: 4px;
       display: flex;
       align-items: center;
       position: relative;
       .o-icon {
         font-size: 20px;
-        color: #000;
       }
       .icon-close {
         position: absolute;
@@ -896,9 +882,6 @@ watch(
         }
         .o-icon {
           margin-right: 8px;
-        }
-        p {
-          color: #000;
         }
       }
     }

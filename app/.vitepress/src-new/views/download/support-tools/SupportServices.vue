@@ -25,16 +25,15 @@ import { FORUM_LINK } from '@/data/url-config';
 <style lang="scss" scoped>
 .support-services {
   display: grid;
-  column-gap: 32px;
-  row-gap: 32px;
+  column-gap: var(--o-r-gap-6);
+  row-gap: var(--o-r-gap-6);
   width: 100%;
-  margin-top: 40px;
   @include respond('>pad_v') {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .item {
-    padding: 24px 32px;
+    padding: var(--o-r-gap-5) var(--o-r-gap-6);
     background-color: var(--o-color-fill2);
     display: flex;
     font-size: 40px;
@@ -42,7 +41,7 @@ import { FORUM_LINK } from '@/data/url-config';
     color: var(--o-color-info1);
     border-radius: 4px;
     .o-icon {
-      margin-right: 12px;
+      margin-right: var(--o-r-gap-3);
     }
 
     @include hover {
@@ -56,7 +55,7 @@ import { FORUM_LINK } from '@/data/url-config';
     .title {
       font-weight: 500;
       @include h2;
-      margin-bottom: 12px;
+      margin-bottom: var(--o-r-gap-3);
     }
 
     .desc {

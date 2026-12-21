@@ -25,7 +25,6 @@ import categories from '@/shared/category';
 
 import { useCommon, useCookieStore } from '@/stores/common';
 import EventDetail from '~@/layouts/LayoutEventDetail.vue';
-import LayoutWithBanner from './layouts/LayoutWithBanner.vue';
 import LayoutCharter from '~@/layouts/LayoutCharter.vue';
 import LayoutSigApply from '~@/layouts/LayoutSigApply.vue';
 import { getCustomCookie } from './shared/utils.js';
@@ -53,7 +52,6 @@ const compMapping: {
   showcase: LayoutShowcase,
   migration: LayoutMigration,
   faq: LayoutFaq,
-  'banner-layout': LayoutWithBanner,
   charter: LayoutCharter,
   'sig-apply': LayoutSigApply,
   contribution: LayoutContribution

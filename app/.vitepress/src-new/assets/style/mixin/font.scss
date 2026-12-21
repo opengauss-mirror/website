@@ -1,25 +1,7 @@
-@use "@opensig/opendesign/es/_styles/mixin.scss" as *;
-
 // 一级数据展示
 @mixin display1 {
-  font-size: 56px;
-  line-height: 80px;
-  @include respond('laptop_s') {
-    font-size: 48px;
-    line-height: 64px;
-  }
-  @include respond('pad_h') {
-    font-size: 40px;
-    line-height: 56px;
-  }
-  @include respond('pad_v') {
-    font-size: 40px;
-    line-height: 56px;
-  }
-  @include respond('phone') {
-    font-size: 22px;
-    line-height: 30px;
-  }
+  font-size: var(--o-r-font_size-display1);
+  line-height: var(--o-r-line_height-display1);
 }
 
 // 二级数据展示
@@ -30,198 +12,54 @@
 
 // 三级数据展示
 @mixin display3 {
-  font-size: 40px;
-  line-height: 56px;
-  @include respond('laptop_s') {
-    font-size: 32px;
-    line-height: 44px;
-  }
-  @include respond('pad_h') {
-    font-size: 24px;
-    line-height: 32px;
-  }
-  @include respond('pad_v') {
-    font-size: 22px;
-    line-height: 30px;
-  }
-  @include respond('phone') {
-    font-size: 18px;
-    line-height: 26px;
-  }
+  font-size: var(--o-r-font_size-display3);
+  line-height: var(--o-r-line_height-display3);
 }
 
 // 一级标题
 @mixin h1 {
-  font-size: 32px;
-  line-height: 44px;
-  @include respond('laptop_s') {
-    font-size: 20px;
-    line-height: 28px;
-  }
-  @include respond('pad_h') {
-    font-size: 20px;
-    line-height: 28px;
-  }
-  @include respond('pad_v') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-  @include respond('phone') {
-    font-size: 16px;
-    line-height: 24px;
-  }
+  font-size: var(--o-r-font_size-h1);
+  line-height: var(--o-r-line_height-h1);
 }
 
 // 二级标题
 @mixin h2 {
-  font-size: 24px;
-  line-height: 32px;
-  @include respond('laptop_s') {
-    font-size: 20px;
-    line-height: 28px;
-  }
-  @include respond('pad_h') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-  @include respond('pad_v') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-  @include respond('phone') {
-    font-size: 16px;
-    line-height: 24px;
-  }
+  font-size: var(--o-r-font_size-h2);
+  line-height: var(--o-r-line_height-h2);
 }
 
 // 三级标题
 @mixin h3 {
-  font-size: 22px;
-  line-height: 30px;
-  @include respond('laptop_s') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-  @include respond('pad_h') {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  @include respond('pad_v') {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  @include respond('phone') {
-    font-size: 16px;
-    line-height: 24px;
-  }
+  font-size: var(--o-r-font_size-h3);
+  line-height: var(--o-r-line_height-h3);
 }
 
 // 四级标题
 @mixin h4 {
-  font-size: 20px;
-  line-height: 28px;
-  @include respond('laptop_s') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-  @include respond('pad_h') {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  @include respond('pad_v') {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  @include respond('phone') {
-    font-size: 14px;
-    line-height: 22px;
-  }
+  font-size: var(--o-r-font_size-h4);
+  line-height: var(--o-r-line_height-h4);
 }
 
 // 常规正文
 @mixin text1 {
-  font-size: 16px;
-  line-height: 24px;
-  @include respond('laptop_s') {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  @include respond('pad_h') {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  @include respond('pad_v') {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  @include respond('phone') {
-    font-size: 12px;
-    line-height: 18px;
-  }
+  font-size: var(--o-r-font_size-text1);
+  line-height: var(--o-r-line_height-text1);
 }
 
 // 大号正文
 @mixin text2 {
-  font-size: 18px;
-  line-height: 26px;
-  @include respond('laptop_s') {
-    font-size: 16px;
-    line-height: 24px;
-  }
-  @include respond('pad_h') {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  @include respond('pad_v') {
-    font-size: 14px;
-    line-height: 22px;
-  }
-  @include respond('phone') {
-    font-size: 14px;
-    line-height: 22px;
-  }
+  font-size: var(--o-r-font_size-text2);
+  line-height: var(--o-r-line_height-text2);
 }
 
 // 提示文本1
 @mixin tip1 {
-  font-size: 14px;
-  line-height: 22px;
-  @include respond('laptop_s') {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  @include respond('pad_h') {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  @include respond('pad_v') {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  @include respond('phone') {
-    font-size: 10px;
-    line-height: 16px;
-  }
+  font-size: var(--o-r-font_size-tip1);
+  line-height: var(--o-r-line_height-tip1);
 }
 
 // 提示文本2
 @mixin tip2 {
-  font-size: 12px;
-  line-height: 18px;
-  @include respond('laptop_s') {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  @include respond('pad_h') {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  @include respond('pad_v') {
-    font-size: 12px;
-    line-height: 18px;
-  }
-  @include respond('phone') {
-    font-size: 10px;
-    line-height: 16px;
-  }
+  font-size: var(--o-r-font_size-tip2);
+  line-height: var(--o-r-line_height-tip2);
 }

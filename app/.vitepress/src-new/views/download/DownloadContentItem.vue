@@ -131,15 +131,13 @@ const collectDownloadData = (name: string) => {
   padding: 16px;
   @include tip1;
   color: var(--o-color-info1);
-  @include respond('<=pad_v') {
-    --card-radius: 4px;
-    padding: 12px 16px;
-    flex-direction: column;
-    gap: 8px;
-    @include text2;
-  }
   + .software-box {
     margin-top: 16px;
+  }
+  .software-size {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   .text {
     color: var(--o-color-info2);
@@ -199,6 +197,13 @@ const collectDownloadData = (name: string) => {
       width: 20px;
       height: 20px;
     }
+  }
+  @include respond('<=pad_v') {
+    --card-radius: 4px;
+    padding: 12px 16px;
+    flex-direction: column;
+    gap: 8px;
+    @include text2;
   }
 }
 </style>

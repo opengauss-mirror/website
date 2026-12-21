@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeMount, onMounted, ref } from 'vue';
 import { useLocale } from '~@/composables/useLocale';
-import { OEventsCalendar, OPlusConfigProvider } from '@opendesign-plus/components';
+import { OEventsCalendar } from '@opendesign-plus/components';
 
 import AppSection from '~@/components/AppSection.vue';
 import EventsApply from './EventsApply.vue';
@@ -132,10 +132,7 @@ const eventList = [
 
 <template>
   <AppSection :title="`${year} 年度规划`">
-    <!-- TODO -->
-    <OPlusConfigProvider :theme="theme">
-      <OEventsCalendar :data="eventList" />
-    </OPlusConfigProvider>
+    <OEventsCalendar :data="eventList" />
   </AppSection>
   <AppSection :title="t('events.COLLECT_EVENTS')" subtitle="资源面向openGauss社区所有成员开放，欢迎与openGauss社区共同组织开发者活动，繁荣openGauss生态">
     <EventsApply />

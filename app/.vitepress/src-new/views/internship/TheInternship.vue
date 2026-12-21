@@ -10,13 +10,17 @@ import { OIcon, OLink } from '@opensig/opendesign';
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
 import { ATOMGIT_LINK } from '~@/data/url-config/index.js';
 import { EMAIL_ADDRESS } from './components/types.js';
-import { useCommon } from '~@/stores/common.js';
+import { useCommon } from '@/stores/common.js';
 import { storeToRefs } from 'pinia';
+import BannerLevel2 from '~@/components/BannerLevel2.vue';
+import { useData } from 'vitepress';
 
-const { theme } = storeToRefs(useCommon());
+const { isDark } = storeToRefs(useCommon());
+const { frontmatter } = useData();
 </script>
 
 <template>
+  <BannerLevel2 :background-image="isDark && frontmatter.bannerImgDark ? frontmatter.bannerImgDark : frontmatter.bannerImg" />
   <AppSection title="实习介绍">
     <TheInternshipIntro />
   </AppSection>
@@ -37,7 +41,7 @@ const { theme } = storeToRefs(useCommon());
   </AppSection>
   <AppSection title="帮助咨询">
     <div class="internship-consult">
-      <img :src="theme === 'dark' ? qrCodeDark : qrCode" alt="qrcode" class="qrcode">
+      <img :src="isDark ? qrCodeDark : qrCode" alt="qrcode" class="qrcode">
       <div>
         <p>扫描二维码关注 openGauss 公众号，回复「开源实习」即可加入开源实习交流群。</p>
         <p>联系邮箱： <OLink :href="`mailto:${EMAIL_ADDRESS}`" color="primary">{{ EMAIL_ADDRESS }}</OLink></p>

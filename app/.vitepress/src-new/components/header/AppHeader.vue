@@ -91,7 +91,7 @@ const availableLangOptions = computed(() => {
 provide('availableLangOptions', availableLangOptions);
 
 const isSimpleHeader = computed(
-  () => params.value?.sig || frontmatter.value.category === 'events' || frontmatter.value.category === 'news' || frontmatter.value.category === 'blog'
+  () => params.value?.sig || frontmatter.value?.goBackUrl || frontmatter.value.category === 'events' || frontmatter.value.category === 'news' || frontmatter.value.category === 'blog'
 );
 
 const headerTitle = computed(() => {
@@ -106,6 +106,9 @@ const headerTitle = computed(() => {
   }
   if (frontmatter.value.category === 'blog') {
     return i18n.value.common.COMMON_CONFIG.BLOG;
+  }
+  if (frontmatter.value.goBackUrl) {
+    return frontmatter.value.title;
   }
   return '';
 });
@@ -141,18 +144,35 @@ const changeLanguage = ({ id }: { id: string }) => {
 };
 
 defineExpose({
-  height
+  height,
 });
 </script>
 
 <template>
-  <OHeaderMobile v-if="lePadV" ref="headerMobileRef" :active-index="activeIndex" :is-simple-header="isSimpleHeader" :header-title="headerTitle" :logo="logo" :nav-data="navData" data-cms="header:nav" @go-back="goBack">
+  <OHeaderMobile
+    v-if="lePadV"
+    ref="headerMobileRef"
+    :active-index="activeIndex"
+    :is-simple-header="isSimpleHeader"
+    :header-title="headerTitle"
+    :logo="logo"
+    :nav-data="navData"
+    data-cms="header:nav"
+    @go-back="goBack"
+    @go-home="goHome"
+  >
     <template #toolbar>
       <HeaderTools />
     </template>
     <template #tool>
       <!-- 语言 -->
-      <OHeaderLanguageSwitcher :disabled="availableLangOptions.length <= 1" :options="headerData.langOptions" type="mobile" @change="changeLanguage" :data-cms="lang === 'zh' ? 'header:lang_options' : undefined" />
+      <OHeaderLanguageSwitcher
+        :disabled="availableLangOptions.length <= 1"
+        :options="headerData.langOptions"
+        type="mobile"
+        @change="changeLanguage"
+        :data-cms="lang === 'zh' ? 'header:lang_options' : undefined"
+      />
       <!-- 皮肤 -->
       <OHeaderTheme type="mobile" :theme="commonStore.theme" @change="changeTheme" />
     </template>

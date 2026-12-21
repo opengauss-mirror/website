@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { storeToRefs } from 'pinia';
-import { OLogoSwiper, OLogoSwiperItems, OPlusConfigProvider } from '@opendesign-plus/components';
+import { OLogoSwiper, OLogoSwiperItems } from '@opendesign-plus/components';
 import type { OLogoSwiperItemT } from '@opendesign-plus/components';
 import homeContent from '#content/home';
 import AppSection from '~@/components/AppSection.vue';
 import { useLocale } from '~@/composables/useLocale';
-import { useCommon } from '~@/stores/common';
 
 const { t } = useLocale();
-const { theme } = storeToRefs(useCommon());
 
 type OrganizationItemT = (typeof homeContent)['organization'][number];
 
@@ -33,27 +30,23 @@ const rows = computed<OLogoSwiperItemT[][]>(() => {
 });
 
 const durationMap = computed(() => rows.value.map(row => Math.floor(row.length / 4) * 30));
-
-const swiperTheme = computed<'light' | 'dark'>(() => (theme.value === 'dark' ? 'dark' : 'light'));
 </script>
 
 <template>
   <!-- organization 被重新分桶成行(丢失原始下标),仅标区块级 -->
   <AppSection class="home-partner" :title="t('home.partners.title')" :full="true" data-cms="organization">
-    <OPlusConfigProvider :theme="swiperTheme">
-      <OLogoSwiper class="partner-swiper">
-        <OLogoSwiperItems
-          v-for="(row, index) in rows"
-          :key="index"
-          :data="row"
-          :reverse="index % 2 === 1"
-          :duration="durationMap[index]"
-        />
-        <template #tip>
-          <p class="partner-tip">{{ t('home.partners.orderDesc') }}</p>
-        </template>
-      </OLogoSwiper>
-    </OPlusConfigProvider>
+    <OLogoSwiper class="partner-swiper">
+      <OLogoSwiperItems
+        v-for="(row, index) in rows"
+        :key="index"
+        :data="row"
+        :reverse="index % 2 === 1"
+        :duration="durationMap[index]"
+      />
+      <template #tip>
+        <p class="partner-tip">{{ t('home.partners.orderDesc') }}</p>
+      </template>
+    </OLogoSwiper>
   </AppSection>
 </template>
 
