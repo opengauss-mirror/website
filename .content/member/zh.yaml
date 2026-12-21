@@ -121,11 +121,11 @@ member_list:
         title: 理事
         company: 清华大学
         email: andyli1@huawei.com
-      - img: ./images/zhouzhengde.png
-        name: 周正德
+      - img: ./images/da4a73e3-缂栫粍_5.png
+        name: 焦利涛
         title: 理事
         company: 深信服科技股份有限公司
-        email: zhouzhengde@sangfor.com
+        email: ""
       - img: ./images/zhangyi.png
         name: 张益
         title: 理事
@@ -1722,4 +1722,3 @@ member_list_old:
         title: 理事
         company: 中国邮政储蓄银行股份有限公司
         email: hejiajia@psbcoa.com.cn
-
