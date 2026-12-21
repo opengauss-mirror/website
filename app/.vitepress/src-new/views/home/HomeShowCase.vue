@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, onMounted, onUnmounted, watch, computed, Directive } from 'vue';
-import { ODropdown, ODropdownItem, OIcon, OFigure, ODivider, OLink, OScroller, OIconChevronRight } from '@opensig/opendesign';
+import { ODropdown, ODropdownItem, OIcon, OFigure, ODivider, OLink, OScroller } from '@opensig/opendesign';
 import { useLocale } from '~@/composables/useLocale';
 import { useScreen } from '~@/composables/useScreen';
 import AppSection from '~@/components/AppSection.vue';
@@ -158,7 +158,14 @@ const selectedOverflowTabIndex = computed<number>({
 });
 </script>
 <template>
-  <AppSection ref="containerRef" :title="t('home.USER_TITLE')" class="user-case" :footer="t('common.VIEW_MORE')" :footer-href="`/${locale}/user-practice/?industry=${activeTab + 1}`" v-show="isZh">
+  <AppSection
+    ref="containerRef"
+    :title="t('home.USER_TITLE')"
+    class="user-case"
+    :footer="t('common.VIEW_MORE')"
+    :footer-href="`/${locale}/user-practice/?industry=${activeTab + 1}`"
+    v-show="isZh"
+  >
     <div ref="userCase">
       <OScroller :disabled-y="true" id="scrollTab" show-type="hover">
         <div class="tab" ref="tabsRef">
@@ -182,7 +189,7 @@ const selectedOverflowTabIndex = computed<number>({
               :value="item.index"
               @click="selectedOverflowTabIndex = item.index"
             >
-              <p style="box-sizing: border-box; min-width: 136px; padding: 0 12px; font-size: 14px;">{{ item.label }}</p>
+              <p style="box-sizing: border-box; min-width: 136px; padding: 0 12px; font-size: 14px">{{ item.label }}</p>
             </ODropdownItem>
           </template>
         </ODropdown>

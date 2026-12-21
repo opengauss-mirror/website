@@ -7,7 +7,6 @@ import bigshotContent from '#content/bigshot-voice';
 
 import BreadCrumbs from '@/components/BreadCrumbs.vue';
 import AppContent from '@/components/AppContent.vue';
-import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
 
 const BigShotData = bigshotContent.zh;
 

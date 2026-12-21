@@ -19,7 +19,16 @@ const OLD_605_TITLE_ZH = 'openGauss 6.0.5 版本正式发布';
 
 function foldBanner(raw: any, langCode: string) {
   const s = (field: string) => raw[`${field}_${langCode}`] ?? raw[field];
+  // bg / bg_dark 为 { default, pad_h, pad_v, phone } 图映射，未配置的尺寸 key 回退到 default
   const bgProxy = (map: Record<string, string>) => new Proxy(map, { get: (t, p) => (p in t ? Reflect.get(t, p) : t.default) });
+  // 按钮当前最多支持 2 个：第 1 个为 solid 主按钮，第 2 个为 outline 次要按钮（对齐 HomeBanner.vue 组件实现）
+  const buttons = ((s('buttons') ?? []) as any[]).slice(0, 2).map((btn) => ({
+    text: btn.text ?? '',
+    link: btn.href ?? '',
+    target: btn.blank ? '_blank' : '_self',
+  }));
+  // 整图链接：无按钮项用 href 配置；有按钮时回退到第 1 个按钮的链接
+  const link = s('href') ?? buttons[0]?.link ?? '';
   return {
     bg: raw.bg ? bgProxy(raw.bg) : null,
     bgDark: raw.bg_dark ? bgProxy(raw.bg_dark) : null,
@@ -28,10 +37,11 @@ function foldBanner(raw: any, langCode: string) {
     titleMb: raw[`title_mb_${langCode}`] ?? [],
     subtitle: s('subtitle') ?? '',
     desc: s('desc') ?? [],
-    btn: s('btn') ?? '',
-    link: s('href') ?? '',
-    target: raw.is_blank ? '_blank' : '_self',
+    buttons,
+    link,
+    target: raw.is_blank ? '_blank' : (buttons[0]?.target ?? '_self'),
     textImg: raw[`text_image_${langCode}`] ?? '',
+    textImgPad: raw[`text_image_pad_${langCode}`] ?? '',
     textImgMb: raw[`text_image_mb_${langCode}`] ?? '',
     className: raw.class_name ?? '',
     rightInset: raw.attach ?? '',
@@ -71,24 +81,16 @@ describe('banner.yaml — 6.0.6 version entry schema validation', () => {
     expect(versionEntry.title_en).toBe(VERSION_TITLE_EN);
   });
 
-  it('btn_zh is 立即查看', () => {
-    expect(versionEntry.btn_zh).toBe('立即查看');
+  it('buttons_zh is the download CTA array (立即查看, new-tab)', () => {
+    expect(versionEntry.buttons_zh).toEqual([
+      { text: '立即查看', href: '/zh/download/?version=lts', blank: true },
+    ]);
   });
 
-  it('btn_en is Learn More', () => {
-    expect(versionEntry.btn_en).toBe('Learn More');
-  });
-
-  it('href_zh points to /zh/download/?version=lts', () => {
-    expect(versionEntry.href_zh).toBe('/zh/download/?version=lts');
-  });
-
-  it('href_en points to /en/download/?version=lts', () => {
-    expect(versionEntry.href_en).toBe('/en/download/?version=lts');
-  });
-
-  it('is_blank is true (new-tab navigation, consistent with prior download entry)', () => {
-    expect(versionEntry.is_blank).toBe(true);
+  it('buttons_en is the download CTA array (Learn More, new-tab)', () => {
+    expect(versionEntry.buttons_en).toEqual([
+      { text: 'Learn More', href: '/en/download/?version=lts', blank: true },
+    ]);
   });
 
   it('class_name is banner-version', () => {
@@ -156,15 +158,17 @@ describe('foldBanner — 6.0.6 entry zh locale processing', () => {
     expect(folded.title).toBe(VERSION_TITLE_ZH);
   });
 
-  it('btn resolves to btn_zh (立即查看)', () => {
-    expect(folded.btn).toBe('立即查看');
+  it('buttons[0] resolves to the zh download CTA (立即查看, new-tab)', () => {
+    expect(folded.buttons).toEqual([
+      { text: '立即查看', link: '/zh/download/?version=lts', target: '_blank' },
+    ]);
   });
 
-  it('link resolves to href_zh (download lts)', () => {
+  it('link falls back to buttons[0].link (download lts)', () => {
     expect(folded.link).toBe('/zh/download/?version=lts');
   });
 
-  it('target is _blank (is_blank is true)', () => {
+  it('target falls back to buttons[0].target (_blank)', () => {
     expect(folded.target).toBe('_blank');
   });
 
@@ -212,15 +216,17 @@ describe('foldBanner — 6.0.6 entry en locale processing', () => {
     expect(folded.title).toBe(VERSION_TITLE_EN);
   });
 
-  it('btn resolves to btn_en (Learn More)', () => {
-    expect(folded.btn).toBe('Learn More');
+  it('buttons[0] resolves to the en download CTA (Learn More, new-tab)', () => {
+    expect(folded.buttons).toEqual([
+      { text: 'Learn More', link: '/en/download/?version=lts', target: '_blank' },
+    ]);
   });
 
-  it('link resolves to href_en (download lts)', () => {
+  it('link falls back to buttons[0].link (download lts)', () => {
     expect(folded.link).toBe('/en/download/?version=lts');
   });
 
-  it('target is _blank (is_blank is true)', () => {
+  it('target falls back to buttons[0].target (_blank)', () => {
     expect(folded.target).toBe('_blank');
   });
 

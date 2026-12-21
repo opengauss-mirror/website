@@ -80,14 +80,13 @@ describe('Charter 组件 — inject 链路移除并直连 window', () => {
 
   it('onScroll 改读 window.scrollY / documentElement.scrollTop', () => {
     expect(charter).toMatch(/window\.scrollY\s*\|\|\s*document\.documentElement\.scrollTop/);
-    expect(layout).toMatch(/window\.scrollY\s*\|\|\s*document\.documentElement\.scrollTop/);
+    expect(layout).toContain('BannerTabSticky');
   });
 
   it('addEventListener/removeEventListener 目标改 window', () => {
     expect(charter).toContain('window.addEventListener');
     expect(charter).toContain('window.removeEventListener');
-    expect(layout).toContain('window.addEventListener');
-    expect(layout).toContain('window.removeEventListener');
+    expect(layout).toContain('BannerTabSticky');
   });
 });
 

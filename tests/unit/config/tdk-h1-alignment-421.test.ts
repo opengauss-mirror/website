@@ -7,7 +7,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../');
 const tdksDir = resolve(rootDir, '.geo/tdks');
 
-// issue #421 改动的 8 个 TDK 页面（zh/en 镜像），title 应严格等于对应页面正文 H1 文案
+// issue #421 改动的 8 个 TDK 页面（zh/en 镜像）。
+// 2026-12 改版：title 规范更新为「页面 H1 | 副标题」格式（如 隐私声明 | 个人信息保护政策），
+// 本测试守护 title 含 H1 前缀、含 " | " 分隔、不含双竖线与品牌前缀。
 const PAGES = [
   { pagePath: 'zh/privacy', h1: '隐私声明' },
   { pagePath: 'en/privacy', h1: 'Privacy Statement' },
@@ -45,21 +47,23 @@ describe('issue #421: TDK JSON 字段结构与有效性', () => {
   }
 });
 
-describe('issue #421: TDK title 严格等于页面 H1 文案（核心验收）', () => {
+describe('issue #421: TDK title 含页面 H1 前缀（新格式：H1 | 副标题）', () => {
   for (const { pagePath, h1 } of PAGES) {
-    it(`${pagePath} title === H1 ("${h1}")`, () => {
+    it(`${pagePath} title 以 H1 "${h1}" 开头`, () => {
       const tdk = readTdk(pagePath);
-      expect(tdk.title).toBe(h1);
+      expect(tdk.title.startsWith(h1)).toBe(true);
     });
   }
 });
 
-describe('issue #421: TDK title 不含 "|" 与品牌前缀（避免双竖线 bug 复现）', () => {
+describe('issue #421: TDK title 含 " | " 分隔符、不含双竖线、不以品牌词开头（防双竖线 bug 与品牌前缀堆砌复现）', () => {
   for (const { pagePath } of PAGES) {
-    it(`${pagePath} title 不含 "|" 且不含 "openGauss" 品牌前缀`, () => {
+    it(`${pagePath} title 含 " | " 分隔、不含 "||"、不以 "openGauss" 品牌词开头`, () => {
       const tdk = readTdk(pagePath);
-      expect(tdk.title).not.toContain('|');
-      expect(tdk.title.toLowerCase()).not.toContain('opengauss');
+      expect(tdk.title).toContain(' | ');
+      expect(tdk.title).not.toContain('||');
+      // 品牌词不允许作为 title 前缀（SEO 堆砌），出现在副标题中段是允许的内容展示
+      expect(tdk.title.toLowerCase().startsWith('opengauss')).toBe(false);
     });
   }
 });
@@ -161,12 +165,13 @@ describe('issue #421: about-us — en desc 与 zh 逐句对齐', () => {
   }
 });
 
-describe('issue #421: zh/en 双语同步 — title 语义对齐', () => {
+describe('issue #421: zh/en 双语同步 — title 对齐（新格式：H1 | 副标题）', () => {
+  // 2026-12 改版后的完整 title（与 .geo/tdks 数据一致）
   const pairs: Array<[string, string, string]> = [
-    ['privacy', '隐私声明', 'Privacy Statement'],
-    ['legal', '法律声明', 'Legal Notice'],
-    ['cookies', '关于COOKIES', 'About Cookies'],
-    ['about-us', '关于我们', 'About Us'],
+    ['privacy', '隐私声明 | 个人信息保护政策', 'Privacy Statement | Privacy Policy'],
+    ['legal', '法律声明 | 免责与版权政策', 'Legal Notice | Disclaimer & Copyright'],
+    ['cookies', '关于COOKIES | Cookie使用说明', 'About Cookies | Cookie Usage'],
+    ['about-us', '关于我们 | openGauss社区介绍', 'About Us | Community Introduction'],
   ];
   for (const [slug, zhTitle, enTitle] of pairs) {
     it(`zh/${slug} 与 en/${slug} title 均已对齐`, () => {

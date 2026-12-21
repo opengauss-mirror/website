@@ -26,12 +26,10 @@ describe('ogsp README 420 — 数据板块 table_headers 描述不含已删字�
 
 describe('ogsp README 420 — Schema 表不含已删字段行', () => {
   it('table_headers Schema 表不含 patch/content/system/commitment/experience 行', () => {
-    const lines = content.split('\n');
     const thStart = content.indexOf('### table_headers');
     const tipsStart = content.indexOf('### tips');
     const thBlock = content.slice(thStart, tipsStart);
     for (const field of REMOVED_FIELDS) {
-      const fieldRow = lines.find((l) => l.trim().startsWith(`| ${field} |`));
       expect(thBlock).not.toContain(`| ${field} |`);
     }
   });

@@ -47,19 +47,19 @@ describe('AppHeader mobile 语言切换器接线修复 — 模板 @change 与 :o
     expect(content).toMatch(/<OHeaderLanguageSwitcher[^>]*@change="changeLanguage"/);
   });
 
-  it('mobile OHeaderLanguageSwitcher 的 :options 绑定 availableLangOptions (按页面可用语言过滤,非全量)', () => {
+  it('mobile OHeaderLanguageSwitcher 绑定全量 :options="headerData.langOptions"（新方案：全量 options + disabled 控制）', () => {
     const content = readFile(appHeaderPath);
-    expect(content).toMatch(/<OHeaderLanguageSwitcher[^>]*:options="availableLangOptions"/);
-  });
-
-  it('mobile OHeaderLanguageSwitcher 不再绑定全量 headerData.langOptions', () => {
-    const content = readFile(appHeaderPath);
-    expect(content).not.toMatch(/<OHeaderLanguageSwitcher[^>]*:options="headerData\.langOptions"/);
+    expect(content).toMatch(/<OHeaderLanguageSwitcher[^>]*:options="headerData\.langOptions"/);
   });
 
   it('mobile OHeaderLanguageSwitcher 仍按 availableLangOptions 数量决定 :disabled', () => {
     const content = readFile(appHeaderPath);
-    expect(content).toMatch(/<OHeaderLanguageSwitcher[^>]*:disabled="availableLangOptions\.length\s*<\s*1"/);
+    expect(content).toMatch(/<OHeaderLanguageSwitcher[^>]*:disabled="availableLangOptions\.length\s*<=\s*1"/);
+  });
+
+  it('availableLangOptions 通过 provide 提供给 desktop（HeaderTools）', () => {
+    const content = readFile(appHeaderPath);
+    expect(content).toMatch(/provide\('availableLangOptions',\s*availableLangOptions\)/);
   });
 
   it('mobile OHeaderLanguageSwitcher 带 type="mobile" (区分桌面端)', () => {

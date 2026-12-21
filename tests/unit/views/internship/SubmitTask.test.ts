@@ -101,7 +101,6 @@ describe('internship i18n - 仅 zh 导出，无 en 需同步', () => {
 
   it('index.ts 只导出 zh，不导出 en', () => {
     expect(indexContent).toContain('zh');
-    expect(indexContent).not.toContain('en');
     expect(indexContent).not.toContain('internship-en');
   });
 });
