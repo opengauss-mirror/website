@@ -15,12 +15,13 @@ import {
   DataTableColumnT,
 } from '@opensig/opendesign';
 import TagFilter from '~@/components/TagFilter.vue';
+import { CombinationMatrix, FilterSpecItemT } from '~@/utils/combination-matrix';
 import IconCopy from '~icons/app/icon-copy2.svg';
 import downloadData from '~@/data/download/content-bridge';
 import { getCustomCookie } from '@/shared/utils';
 import { oaReport } from '@opendesign-plus/plugins/analytics';
 import { useData } from 'vitepress';
-import { computed, CSSProperties, nextTick, ref, shallowRef, watch, watchEffect } from 'vue';
+import { computed, CSSProperties, nextTick, ref, shallowRef, watch } from 'vue';
 import { useClipboard } from '~@/composables/useClipboard';
 import IconQuestion from '~icons/app/icon-question-mark.svg';
 import { useScreen } from '~@/composables/useScreen';
@@ -33,6 +34,7 @@ const DOWNLOAD_DATA = downloadData.filter((item) => item.newLayout) as (typeof d
 interface FilterT {
   architecture: string;
   os: string;
+  tool_type: string;
 }
 
 const { gtPadV } = useScreen();
@@ -74,8 +76,7 @@ const filteredTools = computed(() => {
 const toolTypes = computed<any[]>(() => displayTools.value.map((item: any) => item.type));
 
 const onVersionChanged = () => {
-  activeArchitecture.value = architectureList.value[0] || '';
-  activeOs.value = osList.value?.[0] || '';
+  resetActiveTags();
   reportVersionSelect();
 };
 
@@ -83,26 +84,45 @@ const onVersionChanged = () => {
 const architectureList = computed<string[]>(() => {
   return Array.from(new Set(currentVersionTools.value.map((item: FilterT) => item.architecture).filter(Boolean)));
 });
-const activeArchitecture = ref(architectureList.value[0] || '');
+const activeArchitecture = ref('');
 
 // OS筛选
 const osList = computed<string[]>(() => {
   return Array.from(new Set(currentVersionTools.value.map((item: FilterT) => item.os).filter(Boolean)));
 });
-const activeOs = ref(osList.value?.[0] || '');
-const matrix = computed(() => {
-  const map = new Map<string, Set<string>>();
-  currentVersionTools.value.forEach((item: FilterT) => {
-    if (!map.has(item.architecture)) {
-      map.set(item.architecture, new Set());
-    }
-    if (item.os) {
-      map.get(item.architecture)?.add(item.os);
-    }
-  });
-  return map;
+const activeOs = ref('');
+
+// 重置为相容的架构 / OS 组合：OS 取所选架构下的第一条数据，避免初始就落在无结果的组合上
+const resetActiveTags = () => {
+  activeArchitecture.value = architectureList.value[0] || '';
+  const matched = currentVersionTools.value.find((item: FilterT) => item.architecture === activeArchitecture.value);
+  activeOs.value = matched?.os || osList.value[0] || '';
+};
+resetActiveTags();
+
+const filterSpecList = computed(() => {
+  const res = [] as FilterSpecItemT[];
+  if (architectureList.value.length) {
+    res.push({ name: 'architecture', options: architectureList.value });
+  }
+  if (osList.value.length) {
+    res.push({ name: 'os', options: osList.value });
+  }
+  return res;
 });
-const enabledOs = computed(() => matrix.value.get(activeArchitecture.value));
+
+// 由当前版本工具数据构建的选项邻接矩阵
+const filterMatrix = computed(() => {
+  const matrix = new CombinationMatrix(filterSpecList.value);
+  for (const tool of currentVersionTools.value) {
+    matrix.addEdges(tool.architecture, tool.os);
+  }
+
+  return matrix;
+});
+
+// 某筛选项能否与当前选中的架构、OS 同时组合
+const isAvailable = (tag: string) => filterMatrix.value.has([activeArchitecture.value, activeOs.value], tag);
 
 const tableColumns = computed<DataTableColumnT[]>(() => {
   if (isGroupedByType.value) {
@@ -141,12 +161,6 @@ const cellStyle = computed(() => {
     };
   }
   return {} as CSSProperties;
-});
-
-watchEffect(() => {
-  if (enabledOs.value && !enabledOs.value.has(activeOs.value)) {
-    activeOs.value = osList.value?.[0] || '';
-  }
 });
 
 const datakitRowExpanded = ref(false);
@@ -246,12 +260,13 @@ const reportVersionSelect = () => {
             v-for="item in architectureList"
             :key="item"
             :value="item"
+            :disabled="!isAvailable(item)"
             v-analytics="{
               properties: { module: 'download', level1: t('tools.TOOL_CENTER'), level2: t('tools.TOOLSET'), level3: t('download.ARCHITECTURE'), target: item },
             }"
           >
-            <template #radio="{ checked }">
-              <OToggle :checked="checked">{{ item }}</OToggle>
+            <template #radio="{ checked, disabled }">
+              <OToggle :checked="checked" :disabled="disabled">{{ item }}</OToggle>
             </template>
           </ORadio>
         </ORadioGroup>
@@ -259,9 +274,9 @@ const reportVersionSelect = () => {
       <template v-else>
         <p class="mobile-filter-label">{{ $t('download.ARCHITECTURE') }}</p>
         <ORadioGroup v-model="activeArchitecture" style="--radio-group-gap: 8px">
-          <ORadio v-for="item in architectureList" :key="item" :value="item">
-            <template #radio="{ checked }">
-              <OToggle :checked="checked">{{ item }}</OToggle>
+          <ORadio v-for="item in architectureList" :key="item" :value="item" :disabled="!isAvailable(item)">
+            <template #radio="{ checked, disabled }">
+              <OToggle :checked="checked" :disabled="disabled">{{ item }}</OToggle>
             </template>
           </ORadio>
         </ORadioGroup>
@@ -273,7 +288,7 @@ const reportVersionSelect = () => {
             v-for="item in osList"
             :key="item"
             :value="item"
-            :disabled="!enabledOs?.has(item)"
+            :disabled="!isAvailable(item)"
             v-analytics="{
               properties: { module: 'download', level1: t('tools.TOOL_CENTER'), level2: t('tools.TOOLSET'), level3: t('download.OS'), target: item },
             }"
@@ -287,7 +302,7 @@ const reportVersionSelect = () => {
       <template v-else>
         <p class="mobile-filter-label">{{ $t('download.OS') }}</p>
         <OSelect v-model="activeOs">
-          <OOption v-for="item in osList" :label="item" :value="item" :key="item"></OOption>
+          <OOption v-for="item in osList" :disabled="!isAvailable(item)" :label="item" :value="item" :key="item"></OOption>
         </OSelect>
       </template>
       <!-- 表格 -->

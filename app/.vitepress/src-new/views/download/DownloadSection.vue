@@ -11,6 +11,7 @@ import { DownloadItemT } from '@/shared/@types/type-download';
 
 import { getCustomCookie } from '@/shared/utils';
 import { useLocale } from '~@/composables/useLocale';
+import { CombinationMatrix, FilterSpecItemT } from '~@/utils/combination-matrix';
 
 import TagFilter from '~@/components/TagFilter.vue';
 import DownloadContentItem from './DownloadContentItem.vue';
@@ -96,7 +97,9 @@ const activeOs = ref('');
 const initActiveTag = function () {
   if (tableData.value.content && tableData.value.content.length > 0) {
     activeArchitecture.value = architectureList.value[0];
-    activeOs.value = tableData.value.content[0].os;
+    // 初始 OS 取所选架构下的第一个组合，避免 content[0] 与排序后首位架构不相容
+    const matchedItem = tableData.value.content.find((item: DownloadItemT) => item.architecture === activeArchitecture.value);
+    activeOs.value = matchedItem ? matchedItem.os : tableData.value.content[0].os;
   }
 };
 
@@ -133,31 +136,33 @@ onMounted(() => {
   }
 });
 
-// 控制不能组合的tag的禁用
-const tempTag = ref('');
-const setTempTag = () => {
-  const matchedItem = tableData.value.content.find((item: DownloadItemT) => item.architecture === activeArchitecture.value);
-  if (matchedItem) {
-    tempTag.value = matchedItem.os;
+const filterSpecList = computed(() => {
+  const res = [] as FilterSpecItemT[];
+  if (architectureList.value.length) {
+    res.push({ name: 'architecture', options: architectureList.value });
   }
-};
+  if (osList.value.length) {
+    res.push({ name: 'os', options: osList.value });
+  }
+  return res;
+});
 
-const isDisable = (tag: string) => {
-  const isAvailable = tableData.value.content.some((item: DownloadItemT) => item.architecture === activeArchitecture.value && item.os === tag);
-
-  if (!isAvailable && activeOs.value === tag) {
-    activeOs.value = tempTag.value;
+// 由当前下载数据构建的选项邻接矩阵
+const filterMatrix = computed(() => {
+  const matrix = new CombinationMatrix(filterSpecList.value);
+  for (const tool of tableData.value.content) {
+    matrix.addEdges(tool.architecture, tool.os);
   }
 
-  return !isAvailable;
-};
+  return matrix;
+});
+
+// 某筛选项能否与当前选中的架构、OS 同时组合
+const isAvailable = (tag: string) => filterMatrix.value.has([activeArchitecture.value, activeOs.value], tag);
 
 watch(
   () => [activeOs.value, activeArchitecture.value],
   () => {
-    if (activeArchitecture.value) {
-      setTempTag();
-    }
     setRenderData();
   }
 );
@@ -166,7 +171,6 @@ watch(
   () => tableData.value.content,
   () => {
     initActiveTag();
-    setTempTag();
     setRenderData();
   },
   {
@@ -273,10 +277,11 @@ const reportTabChange = (val: string) => {
       <TagFilter class="architecture-box" :label="i18n.download.ARCHITECTURE">
         <ORadioGroup v-model="activeArchitecture">
           <template v-for="item in architectureList">
-            <ORadio v-if="item" :value="item" :key="item" class="radio">
-              <template #radio="{ checked }">
+            <ORadio v-if="item" :value="item" :key="item" :disabled="!isAvailable(item)" class="radio">
+              <template #radio="{ checked, disabled }">
                 <OToggle
                   :checked="checked"
+                  :disabled="disabled"
                   v-analytics.bubble="{
                     level4: isCn ? downloadName[tableData.name] : tableData.name,
                     level5: i18n.download.ARCHITECTURE,
@@ -292,7 +297,7 @@ const reportTabChange = (val: string) => {
       </TagFilter>
       <TagFilter class="os-box" :label="i18n.download.OS">
         <ORadioGroup v-if="gtPadV" v-model="activeOs">
-          <ORadio v-for="item in osList" :key="item" :value="item" :disabled="isDisable(item)" class="radio">
+          <ORadio v-for="item in osList" :key="item" :value="item" :disabled="!isAvailable(item)" class="radio">
             <template #radio="{ checked, disabled }">
               <OToggle
                 :checked="checked"
@@ -309,7 +314,7 @@ const reportTabChange = (val: string) => {
           </ORadio>
         </ORadioGroup>
         <OSelect v-else v-model="activeOs" size="large">
-          <OOption v-for="item in osList" :disabled="isDisable(item)" :key="item" :label="item" :value="item" />
+          <OOption v-for="item in osList" :disabled="!isAvailable(item)" :key="item" :label="item" :value="item" />
         </OSelect>
       </TagFilter>
     </div>
