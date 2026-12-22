@@ -9,71 +9,75 @@ import {
   ORadioGroup,
   OSelect,
   OToggle,
-  useMessage,
   OCollapse,
   OCollapseItem,
   DataTableColumnT,
 } from '@opensig/opendesign';
 import TagFilter from '~@/components/TagFilter.vue';
-import { CombinationMatrix, FilterSpecItemT } from '~@/utils/combination-matrix';
-import IconCopy from '~icons/app/icon-copy2.svg';
-import downloadData from '~@/data/download/content-bridge';
-import { getCustomCookie } from '@/shared/utils';
-import { oaReport } from '@opendesign-plus/plugins/analytics';
-import { useData } from 'vitepress';
-import { computed, CSSProperties, nextTick, ref, shallowRef, watch } from 'vue';
-import { useClipboard } from '~@/composables/useClipboard';
-import IconQuestion from '~icons/app/icon-question-mark.svg';
-import { useScreen } from '~@/composables/useScreen';
-import { useI18n } from 'vue-i18n';
 import TheTable from '~@/components/TheTable.vue';
 import AppSection from '~@/components/AppSection.vue';
+import { CombinationMatrix } from '~@/utils/combination-matrix';
+import type { FilterSpecItemT } from '~@/utils/combination-matrix';
+import IconCopy from '~icons/app/icon-copy2.svg';
+import IconQuestion from '~icons/app/icon-question-mark.svg';
+import versionMetas from '~@/data/download/content-bridge';
+import { getCookie } from '~@/utils/common';
+import { oaReport } from '@opendesign-plus/plugins/analytics';
+import { useData } from 'vitepress';
+import { computed, nextTick, ref, shallowRef, watch } from 'vue';
+import { useCopyFeedback } from '~@/composables/useCopyFeedback';
+import { useScreen } from '~@/composables/useScreen';
+import { useI18n } from 'vue-i18n';
+import type { CSSProperties } from 'vue';
+import type { DownloadLangT, DownloadLocalizedPackagesT, DownloadPackageItemT, DownloadVersionMetaT } from '~@/@types/type-download';
 
-const DOWNLOAD_DATA = downloadData.filter((item) => item.newLayout) as (typeof downloadData)[1][];
+type ToolSetVersionT = DownloadVersionMetaT & { data: DownloadLocalizedPackagesT };
 
-interface FilterT {
-  architecture: string;
-  os: string;
-  tool_type: string;
-}
+/** 工具中心只收录新版布局（数据为 { zh, en } 软件包列表）的版本 */
+const toolSetVersions = versionMetas.filter(
+  (meta): meta is ToolSetVersionT => Boolean(meta.newLayout) && meta.data !== undefined && !Array.isArray(meta.data)
+);
 
 const { gtPadV } = useScreen();
 const { lang } = useData();
 const { t } = useI18n();
-const message = useMessage(null);
+const { copyText } = useCopyFeedback();
 
 // 版本筛选
-const versions = DOWNLOAD_DATA.map((item) => ({ label: 'openGauss ' + item.name, value: item.name }));
-const currentVersion = ref(versions[0].value);
-const tableFilter = ref<{ prop: string; value: any[] }>();
+const versions = toolSetVersions.map((meta) => ({ label: 'openGauss ' + meta.name, value: meta.name }));
+const currentVersion = ref(versions[0]?.value ?? '');
+const tableFilter = ref<{ prop: string; value: (string | number)[] }>();
 
-const onTableFilterChange = (val: any) => {
-  tableFilter.value = val;
+const onTableFilterChange = (payload: { prop: string; value: (string | number)[] }) => {
+  tableFilter.value = payload;
 };
 
-const currentVersionTools = computed<any[]>(() => {
-  return DOWNLOAD_DATA.find((item) => item.name === currentVersion.value)?.data[lang.value].filter((item) => item.category === 'openGauss Tools') || [];
-});
+/** 取版本元信息在当前语言下的扁平软件包列表 */
+function localizedPackages(meta: ToolSetVersionT | undefined): DownloadPackageItemT[] {
+  const activeLang: DownloadLangT = lang.value === 'en' ? 'en' : 'zh';
+  return meta?.data[activeLang] ?? [];
+}
 
-// 表格布局由当前版本数据的实际结构决定（按 type 分组的新格式 / 扁平的旧格式），不依赖 versions 列表的排列顺序
-const isGroupedByType = computed(() => currentVersionTools.value.length > 0 && currentVersionTools.value.every((item: any) => Boolean(item.type)));
+const currentVersionTools = computed(() => localizedPackages(toolSetVersions.find((meta) => meta.name === currentVersion.value)).filter((pkg) => pkg.category === 'openGauss Tools'));
 
-const displayTools = computed(() => {
-  return currentVersionTools.value.filter((item: any) => {
-    return item.architecture === activeArchitecture.value && item.os === activeOs.value;
-  });
-});
+// 表格布局由当前版本数据的实际结构决定（按工具类型分组的新格式 / 扁平的旧格式），不依赖 versions 列表的排列顺序
+const isGroupedByType = computed(() => currentVersionTools.value.length > 0 && currentVersionTools.value.every((item) => Boolean(item.type)));
 
-const filteredTools = computed(() => {
+/** 与当前选中架构、OS 相容的工具包 */
+const archOsFilteredTools = computed(() => currentVersionTools.value.filter((tool) => tool.architecture === activeArchitecture.value && tool.os === activeOs.value));
+
+/** 再叠加表格列筛选（如按工具类型）后的可见行 */
+const visibleTools = computed(() => {
   const filter = tableFilter.value;
-  if (filter && filter.value.length > 0) {
-    const _value = Array.isArray(filter.value) ? new Set(filter.value) : new Set([filter.value]);
-    return displayTools.value.filter((item: any) => _value.has(item[filter.prop]));
+  if (!filter || filter.value.length === 0) {
+    return archOsFilteredTools.value;
   }
-  return displayTools.value;
+  const selectedValues = new Set(filter.value);
+  return archOsFilteredTools.value.filter((tool) => selectedValues.has((tool as Record<string, unknown>)[filter.prop] as string | number));
 });
 
-const toolTypes = computed<any[]>(() => displayTools.value.map((item: any) => item.type));
+/** 工具类型列的筛选项 */
+const toolTypeOptions = computed(() => [...new Set(archOsFilteredTools.value.map((tool) => tool.type).filter(Boolean))]);
 
 const onVersionChanged = () => {
   resetActiveTags();
@@ -81,43 +85,40 @@ const onVersionChanged = () => {
 };
 
 // 架构筛选
-const architectureList = computed<string[]>(() => {
-  return Array.from(new Set(currentVersionTools.value.map((item: FilterT) => item.architecture).filter(Boolean)));
-});
+const architectureList = computed(() => [
+  ...new Set(currentVersionTools.value.map((tool) => tool.architecture).filter((value): value is string => Boolean(value))),
+]);
 const activeArchitecture = ref('');
 
 // OS筛选
-const osList = computed<string[]>(() => {
-  return Array.from(new Set(currentVersionTools.value.map((item: FilterT) => item.os).filter(Boolean)));
-});
+const osList = computed(() => [
+  ...new Set(currentVersionTools.value.map((tool) => tool.os).filter((value): value is string => Boolean(value))),
+]);
 const activeOs = ref('');
 
 // 重置为相容的架构 / OS 组合：OS 取所选架构下的第一条数据，避免初始就落在无结果的组合上
 const resetActiveTags = () => {
   activeArchitecture.value = architectureList.value[0] || '';
-  const matched = currentVersionTools.value.find((item: FilterT) => item.architecture === activeArchitecture.value);
+  const matched = currentVersionTools.value.find((tool) => tool.architecture === activeArchitecture.value);
   activeOs.value = matched?.os || osList.value[0] || '';
 };
 resetActiveTags();
 
-const filterSpecList = computed(() => {
-  const res = [] as FilterSpecItemT[];
+// 由当前版本工具数据构建的「架构 × OS」选项邻接矩阵
+const filterMatrix = computed(() => {
+  const filterSpecList: FilterSpecItemT[] = [];
   if (architectureList.value.length) {
-    res.push({ name: 'architecture', options: architectureList.value });
+    filterSpecList.push({ name: 'architecture', options: architectureList.value });
   }
   if (osList.value.length) {
-    res.push({ name: 'os', options: osList.value });
+    filterSpecList.push({ name: 'os', options: osList.value });
   }
-  return res;
-});
-
-// 由当前版本工具数据构建的选项邻接矩阵
-const filterMatrix = computed(() => {
-  const matrix = new CombinationMatrix(filterSpecList.value);
+  const matrix = new CombinationMatrix(filterSpecList);
   for (const tool of currentVersionTools.value) {
-    matrix.addEdges(tool.architecture, tool.os);
+    if (tool.architecture && tool.os) {
+      matrix.addEdges(tool.architecture, tool.os);
+    }
   }
-
   return matrix;
 });
 
@@ -126,13 +127,13 @@ const isAvailable = (tag: string) => filterMatrix.value.has([activeArchitecture.
 
 const tableColumns = computed<DataTableColumnT[]>(() => {
   if (isGroupedByType.value) {
-    const filterOpts = toolTypes.value.map((item) => ({ label: item, value: item }));
+    const filterOptions = toolTypeOptions.value.map((item) => ({ label: item, value: item }));
     return [
       {
         key: 'type',
         label: t('download.TABLE_HEAD[0]'),
         width: 200,
-        filter: { multiple: true, optionsFn: () => filterOpts },
+        filter: { multiple: true, optionsFn: () => filterOptions },
       },
       { key: 'name', label: t('download.TABLE_HEAD[5]'), width: 300 },
       { key: 'description', label: t('download.TABLE_HEAD[6]'), width: 360 },
@@ -149,73 +150,39 @@ const tableColumns = computed<DataTableColumnT[]>(() => {
   ];
 });
 
+/** 分组布局时首列（工具类型列）补右侧分隔线，扁平布局无特殊样式 */
 const cellStyle = computed(() => {
   if (isGroupedByType.value) {
-    return ({ columnIndex }: { columnIndex: number }) => {
-      if (columnIndex === 0) {
-        return {
-          borderRight: 'var(--el-table-border)',
-        } as CSSProperties;
-      }
-      return {} as CSSProperties;
-    };
+    return ({ columnIndex }: { columnIndex: number }): CSSProperties =>
+      columnIndex === 0 ? { borderRight: 'var(--el-table-border)' } : {};
   }
   return {} as CSSProperties;
 });
 
-const datakitRowExpanded = ref(false);
-const tableRef = ref();
-const lastExpandedRow = shallowRef();
-watch(displayTools, async () => {
-  if (datakitRowExpanded.value) {
+// 分组行（如 DataKit）展开 / 收起状态：筛选数据重算后恢复展开
+const isGroupedRowExpanded = ref(false);
+const tableRef = ref<{ handleTableRef: (fn: (elTable: { toggleRowExpansion: (row: unknown, expanded: boolean) => void }) => void) => void }>();
+const lastExpandedRow = shallowRef<DownloadPackageItemT>();
+watch(archOsFilteredTools, async () => {
+  if (isGroupedRowExpanded.value) {
     await nextTick();
-    expandDatakitRow(lastExpandedRow.value);
+    expandGroupedRow(lastExpandedRow.value);
   }
 });
-const expandDatakitRow = (row: any) => {
+const expandGroupedRow = (row?: DownloadPackageItemT) => {
   if (!row) return;
   lastExpandedRow.value = row;
-  tableRef.value.handleTableRef((elTable: any) => {
-    elTable.toggleRowExpansion(row, (datakitRowExpanded.value = !datakitRowExpanded.value));
+  isGroupedRowExpanded.value = !isGroupedRowExpanded.value;
+  tableRef.value?.handleTableRef((elTable) => {
+    elTable.toggleRowExpansion(row, isGroupedRowExpanded.value);
   });
 };
 
-// ----------------复制----------------
-const isClipboard = ref(true);
-const initClipboard = (text: string, e: MouseEvent) => {
-  isClipboard.value = false;
-  useClipboard({
-    text,
-    target: e,
-    success: () => {
-      message.success({
-        content: t('common.COPY_SUCCESS'),
-      });
-      isClipboard.value = true;
-    },
-    error: () => {
-      message.danger({
-        content: t('common.COPY_FAILED'),
-      });
-      isClipboard.value = true;
-    },
-  });
-};
-
-function handleUrlCopy(value: string | undefined, e: MouseEvent) {
-  if (!value) {
-    return;
-  }
-
-  if (isClipboard.value) {
-    initClipboard(value, e);
-  }
-}
-
+// 下载埋点
 const collectDownloadData = (name: string) => {
   const { href } = window.location;
   const downloadTime = new Date();
-  const _U_T_ = getCustomCookie('_U_T_') || 'notLog';
+  const _U_T_ = getCookie('_U_T_') || 'notLog';
   oaReport('download', {
     profileType: 'download',
     origin: href,
@@ -227,6 +194,7 @@ const collectDownloadData = (name: string) => {
   });
 };
 
+// 版本选择埋点
 const reportVersionSelect = () => {
   oaReport('click', {
     module: 'download',
@@ -313,7 +281,7 @@ const reportVersionSelect = () => {
         v-if="gtPadV"
         :children-type="isGroupedByType ? 'span' : 'collapse'"
         :columns="tableColumns"
-        :data="filteredTools"
+        :data="visibleTools"
         row-key="name"
         @filter-change="onTableFilterChange"
       >
@@ -336,7 +304,7 @@ const reportVersionSelect = () => {
           <OLink
             v-if="row.sha_code"
             tag="button"
-            @click="handleUrlCopy(row.sha_code, $event)"
+            @click="copyText(row.sha_code, $event)"
             v-analytics="{
               properties: {
                 module: 'download',
@@ -380,14 +348,14 @@ const reportVersionSelect = () => {
             </OButton>
           </template>
         </template>
-        <!-- 软件包下载 -->
+        <!-- 软件包描述 -->
         <template #td_description="{ row }">
           <p class="table-description-cell">{{ row.description }}</p>
         </template>
       </TheTable>
       <template v-else-if="!isGroupedByType">
-        <!-- 移动端布局 -->
-        <div class="mobile-download-item-card" v-for="item in displayTools" :key="item.name">
+        <!-- 移动端布局（扁平工具列表） -->
+        <div class="mobile-download-item-card" v-for="item in archOsFilteredTools" :key="item.name">
           <p class="item-name">{{ item.name }}</p>
           <p class="desc" v-if="item.name?.includes('noLSE')">
             支持ARMv8.1以下芯片，适配飞腾2000和鲲鹏916平台（LSE即大型系统扩展指令集从ARMv8.1开始引入，ARMv8.1以下芯片不支持该特性）
@@ -396,7 +364,7 @@ const reportVersionSelect = () => {
             <p>{{ $t('download.TABLE_HEAD[1]') }}</p>
             <p>{{ item.size }}</p>
             <p>{{ $t('download.TABLE_HEAD[3]') }}</p>
-            <OLink tag="button" @click="handleUrlCopy(item.sha_code, $event)">
+            <OLink tag="button" @click="copyText(item.sha_code, $event)">
               SHA256
               <template #suffix>
                 <OIcon><IconCopy /></OIcon>
@@ -411,11 +379,11 @@ const reportVersionSelect = () => {
       </template>
     </div>
 
-    <!-- 新版移动端布局 -->
+    <!-- 新版移动端布局（按工具类型分组折叠） -->
     <template v-if="!gtPadV && isGroupedByType">
-      <div v-for="tool in displayTools" :key="tool.type" class="card" style="padding: 0">
+      <div v-for="tool in archOsFilteredTools" :key="tool.type ?? tool.name" class="card" style="padding: 0">
         <OCollapse>
-          <OCollapseItem :title="tool.type" :value="tool.type">
+          <OCollapseItem :title="tool.type" :value="tool.type ?? tool.name">
             <template v-if="tool.children?.length">
               <div v-for="item in tool.children" :key="item.name" class="mobile-download-item-card">
                 <p class="item-name">{{ item.name }}</p>
@@ -424,7 +392,7 @@ const reportVersionSelect = () => {
                   <p>{{ $t('download.TABLE_HEAD[1]') }}</p>
                   <p>{{ item.size }}</p>
                   <p>{{ $t('download.TABLE_HEAD[3]') }}</p>
-                  <OLink tag="button" @click="handleUrlCopy(item.sha_code, $event)">
+                  <OLink tag="button" @click="copyText(item.sha_code, $event)">
                     SHA256
                     <template #suffix>
                       <OIcon><IconCopy /></OIcon>
@@ -444,7 +412,7 @@ const reportVersionSelect = () => {
                 <p>{{ $t('download.TABLE_HEAD[1]') }}</p>
                 <p>{{ tool.size }}</p>
                 <p>{{ $t('download.TABLE_HEAD[3]') }}</p>
-                <OLink tag="button" @click="handleUrlCopy(tool.sha_code, $event)">
+                <OLink tag="button" @click="copyText(tool.sha_code, $event)">
                   SHA256
                   <template #suffix>
                     <OIcon><IconCopy /></OIcon>

@@ -1,92 +1,85 @@
 <script lang="ts" setup>
-import { toRefs, computed, PropType, provide } from 'vue';
-import { useI18n } from '~@/i18n';
+import { computed, provide } from 'vue';
 import { useData } from 'vitepress';
 import { OLink, ODivider, OTag, OTab, OTabPane } from '@opensig/opendesign';
-import { DownloadItem } from '~@/@types/type-download';
 import DownloadSection from './DownloadSection.vue';
 import { useLocale } from '~@/composables/useLocale';
 import { ATOMGIT_LINK, DOCS_LINK } from '~@/data/url-config';
-import { downloadName } from '~@/data/download/content-bridge';
-const props = defineProps({
-  contentData: {
-    required: true,
-    type: Object as PropType<DownloadItem>,
-    default: () => {
-      return {};
-    },
-  },
-});
-const i18n = useI18n();
+import { categoryToNameZh } from '~@/data/download/content-bridge';
+import type { DownloadLangT, DownloadPackageItemT, DownloadResourceGroupT, DownloadVersionMetaT } from '~@/@types/type-download';
+
+/** 当前版本的元信息（含已按数据源折叠的包数据 data） */
+const props = defineProps<{
+  versionMeta: DownloadVersionMetaT;
+}>();
+
 const { lang } = useData();
 const { isZh } = useLocale();
-const { contentData } = toRefs(props);
-const explainLink = computed(() => {
-  const docsList = contentData.value?.docs_list;
-  if (!docsList || docsList.length === 0) return '';
-  return docsList[0][lang.value === 'zh' ? 'path' : 'pathEn'] || '';
-});
 
-const newData = computed(() => {
-  const rawData = contentData.value?.data;
-  if (!rawData) return [];
-  
-  // 兼容新旧两种数据格式
-  let data: any[];
-  if (Array.isArray(rawData)) {
-    // 旧格式：数组，每个元素有 zh/en 字段
-    data = rawData.flatMap((item: any) => item[lang.value as 'zh' | 'en'] || []);
-  } else {
-    // 新格式：对象，有 zh/en 字段
-    data = rawData[lang.value as 'zh' | 'en'] || [];
+const activeLang = computed<DownloadLangT>(() => (lang.value === 'en' ? 'en' : 'zh'));
+
+/** 当前语言下的全部软件包（新版布局只处理 { zh, en } 形状；旧格式数据由 ArchiveContent 渲染） */
+const localizedPackages = computed<DownloadPackageItemT[]>(() => {
+  const versionData = props.versionMeta.data;
+  if (!versionData || Array.isArray(versionData)) {
+    return [];
   }
-  
-  if (!data || data.length === 0) return [];
-  
-  const res = [...new Set(data.map((item) => item.category))].map((item) => {
-    return {
-      name: item as string,
-      content: [] as any[],
-    };
-  });
-
-  res.forEach((item) => {
-    item.content = data.filter((subItem) => subItem.category === item.name);
-  });
-
-  return res;
+  return versionData[activeLang.value] ?? [];
 });
 
-provide('DOWNLOAD_VERSION_DATA', newData);
+/** 按 category 聚合的下载资源分组，供各 DownloadSection 渲染 */
+const resourceGroups = computed<DownloadResourceGroupT[]>(() => {
+  const categories = [...new Set(localizedPackages.value.map((pkg) => pkg.category))];
+  return categories.map((category) => ({
+    name: category,
+    content: localizedPackages.value.filter((pkg) => pkg.category === category),
+  }));
+});
 
-const getNewLink = (path: string) => {
-  const link = `${DOCS_LINK}/${lang.value}${path}`;
-  return path.startsWith('/docs/') ? link : path;
-};
+provide('DOWNLOAD_VERSION_GROUPS', resourceGroups);
 
-const hasOgracData = computed(() => newData.value.some((i) => (i.name as string)?.startsWith('oGRAC')));
+/** 相关文档链接列表（语言适配后的显示名 + 完整地址） */
+const docsLinks = computed(() =>
+  (props.versionMeta.docsList ?? []).map((doc) => ({
+    label: isZh.value ? doc.name : doc.nameEn || doc.name,
+    href: toFullDocsLink(isZh.value ? doc.path : doc.pathEn || doc.path),
+  }))
+);
+
+/** /docs/ 开头的文档路径需拼文档站源站与语言段，其余路径原样返回 */
+function toFullDocsLink(path: string): string {
+  return path.startsWith('/docs/') ? `${DOCS_LINK}/${lang.value}${path}` : path;
+}
+
+/** 分类展示名：中文按对照表译为中文名，英文沿用数据源分类名 */
+function categoryLabel(category: string): string {
+  return isZh.value ? categoryToNameZh[category] || category : category;
+}
+
+/** 是否含 oGRAC 数据（决定顶部用 openGauss / oGRAC 双 tab 还是平铺展示） */
+const hasOgracResources = computed(() => resourceGroups.value.some((group) => group.name.startsWith('oGRAC')));
 </script>
 
 <template>
   <div class="download-content">
-    <h2 class="title">{{ 'openGauss ' + contentData.name }} <OTag v-if="contentData.isEol"> {{ $t('download.EOM') }} </OTag></h2>
-    <div class="subtitle">{{ $t('download.EOM_DATE') }} ：{{ contentData.plannedEOL }}</div>
+    <h2 class="title">{{ 'openGauss ' + versionMeta.name }} <OTag v-if="versionMeta.isEol"> {{ $t('download.EOM') }} </OTag></h2>
+    <div v-if="versionMeta.plannedEOL" class="subtitle">{{ $t('download.EOM_DATE') }} ：{{ versionMeta.plannedEOL }}</div>
     <div class="other-link">
-      <template v-if="!hasOgracData">
-        <template v-for="item in contentData.docs_list" :key="item.name">
+      <template v-if="!hasOgracResources">
+        <template v-for="doc in docsLinks" :key="doc.label">
           <OLink
             color="primary"
-            :href="getNewLink(explainLink)"
+            :href="doc.href"
             target="_blank"
             rel="noopener noreferrer"
             v-analytics.bubble.addUrl="
-              (ev: any) => ({
-                to: ev.currentTarget.href,
-                target: isZh ? item.name : item.nameEn,
-                level3: 'openGauss ' + contentData.name,
+              (ev: MouseEvent) => ({
+                to: (ev.currentTarget as HTMLAnchorElement).href,
+                target: doc.label,
+                level3: 'openGauss ' + versionMeta.name,
               })
             "
-            >{{ isZh ? item.name : item.nameEn }}
+            >{{ doc.label }}
           </OLink>
           <ODivider direction="v" />
         </template>
@@ -97,13 +90,13 @@ const hasOgracData = computed(() => newData.value.some((i) => (i.name as string)
         target="_blank"
         rel="noopener noreferrer"
         v-analytics.bubble.addUrl="
-          (ev: any) => ({
-            to: ev.currentTarget.href,
-            target: i18n.download.FEEDBACK_QUESTION,
-            level3: 'openGauss ' + contentData.name,
+          (ev: MouseEvent) => ({
+            to: (ev.currentTarget as HTMLAnchorElement).href,
+            target: $t('download.FEEDBACK_QUESTION'),
+            level3: 'openGauss ' + versionMeta.name,
           })
         "
-        >{{ i18n.download.FEEDBACK_QUESTION }}
+        >{{ $t('download.FEEDBACK_QUESTION') }}
       </OLink>
       <ODivider direction="v" />
       <OLink
@@ -112,87 +105,82 @@ const hasOgracData = computed(() => newData.value.some((i) => (i.name as string)
         target="_blank"
         rel="noopener noreferrer"
         v-analytics.bubble.addUrl="
-          (ev: any) => ({
-            to: ev.currentTarget.href,
-            target: i18n.download.lifeCycle,
-            level3: 'openGauss ' + contentData.name,
+          (ev: MouseEvent) => ({
+            to: (ev.currentTarget as HTMLAnchorElement).href,
+            target: $t('download.lifeCycle'),
+            level3: 'openGauss ' + versionMeta.name,
           })
         "
-        >{{ i18n.download.lifeCycle }}
+        >{{ $t('download.lifeCycle') }}
       </OLink>
     </div>
-    <p v-if="contentData.desc" class="desc">{{ lang === 'zh' ? contentData.desc : contentData.desc_en || contentData.desc }}</p>
-    <ODivider v-if="!hasOgracData" class="divider-line" />
+    <p v-if="versionMeta.descZh || versionMeta.descEn" class="desc">{{ isZh ? versionMeta.descZh : versionMeta.descEn || versionMeta.descZh }}</p>
 
-    <template v-if="hasOgracData">
-      <!-- opengauss/ograc数据库 -->
+    <ODivider v-if="!hasOgracResources" class="divider-line" />
+
+    <template v-if="hasOgracResources">
+      <!-- openGauss / oGRAC 数据库 -->
       <OTab variant="text" size="medium" round="pill" line style="margin-top: 32px">
-        <OTabPane :label="lang === 'zh' ? downloadName['openGauss Server'] : 'openGauss Server'">
-          <template v-for="item in newData" :key="item.name">
-            <template v-if="item.name === 'openGauss Server'">
-              <DownloadSection
-                :hide-title="true"
-                :table-data="item"
-                :version-shown="contentData.name"
-                :version-capability="contentData.versionCapabilityPath"
-                :release-notes="contentData.releaseNotesDocs"
-              />
-            </template>
-          </template>
+        <OTabPane :label="categoryLabel('openGauss Server')">
+          <DownloadSection
+            v-for="group in resourceGroups.filter((group) => group.name === 'openGauss Server')"
+            :key="group.name"
+            :hide-title="true"
+            :group="group"
+            :version-name="versionMeta.name"
+            :version-capability-path="versionMeta.versionCapabilityPath"
+            :release-notes="versionMeta.releaseNotesDocs"
+          />
         </OTabPane>
-        <OTabPane :label="lang === 'en' ? 'oGRAC Server' : 'oGRAC数据库'">
-          <template v-for="item in newData" :key="item.name">
-            <template v-if="item.name === 'oGRAC Server'">
-              <DownloadSection
-                :hide-title="true"
-                :table-data="item"
-                :version-shown="contentData.name"
-                :version-capability="contentData.versionCapabilityPath"
-                :release-notes="contentData.releaseNotesDocs"
-                :is-ograc="true"
-              />
-            </template>
-          </template>
+        <OTabPane :label="categoryLabel('oGRAC Server')">
+          <DownloadSection
+            v-for="group in resourceGroups.filter((group) => group.name === 'oGRAC Server')"
+            :key="group.name"
+            :hide-title="true"
+            :group="group"
+            :version-name="versionMeta.name"
+            :version-capability-path="versionMeta.versionCapabilityPath"
+            :release-notes="versionMeta.releaseNotesDocs"
+            :is-ograc="true"
+          />
         </OTabPane>
       </OTab>
 
-      <!-- opengauss/ograc驱动 -->
+      <!-- openGauss / oGRAC 驱动 -->
       <OTab variant="text" size="medium" round="pill" line style="margin-top: 32px">
-        <OTabPane :label="lang === 'zh' ? downloadName['openGauss Connectors'] : 'openGauss Connectors'">
-          <template v-for="item in newData" :key="item.name">
-            <template v-if="item.name === 'openGauss Connectors'">
-              <DownloadSection
-                :hide-title="true"
-                :table-data="item"
-                :version-shown="contentData.name"
-                :version-capability="contentData.versionCapabilityPath"
-              />
-            </template>
-          </template>
+        <OTabPane :label="categoryLabel('openGauss Connectors')">
+          <DownloadSection
+            v-for="group in resourceGroups.filter((group) => group.name === 'openGauss Connectors')"
+            :key="group.name"
+            :hide-title="true"
+            :group="group"
+            :version-name="versionMeta.name"
+            :version-capability-path="versionMeta.versionCapabilityPath"
+          />
         </OTabPane>
-        <OTabPane :label="lang === 'en' ? 'oGRAC Connectors' : 'oGRAC驱动'">
-          <template v-for="item in newData" :key="item.name">
-            <template v-if="item.name === 'oGRAC Connectors'">
-              <DownloadSection
-                :hide-title="true"
-                :table-data="item"
-                :version-shown="contentData.name"
-                :version-capability="contentData.versionCapabilityPath"
-                :is-ograc="true"
-              />
-            </template>
-          </template>
+        <OTabPane :label="categoryLabel('oGRAC Connectors')">
+          <DownloadSection
+            v-for="group in resourceGroups.filter((group) => group.name === 'oGRAC Connectors')"
+            :key="group.name"
+            :hide-title="true"
+            :group="group"
+            :version-name="versionMeta.name"
+            :version-capability-path="versionMeta.versionCapabilityPath"
+            :is-ograc="true"
+          />
         </OTabPane>
       </OTab>
     </template>
 
-    <!-- opengauss数据库/驱动 -->
+    <!-- openGauss 数据库 / 驱动 -->
     <template v-else>
-      <template v-for="item in newData" :key="item.name">
-        <template v-if="item.name === 'openGauss Server' || item.name === 'openGauss Connectors'">
-          <DownloadSection :table-data="item" :version-shown="contentData.name" :version-capability="contentData.versionCapabilityPath" />
-        </template>
-      </template>
+      <DownloadSection
+        v-for="group in resourceGroups.filter((group) => group.name === 'openGauss Server' || group.name === 'openGauss Connectors')"
+        :key="group.name"
+        :group="group"
+        :version-name="versionMeta.name"
+        :version-capability-path="versionMeta.versionCapabilityPath"
+      />
     </template>
   </div>
 </template>

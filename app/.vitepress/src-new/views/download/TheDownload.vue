@@ -2,13 +2,13 @@
 import { ref, computed, onMounted, watchEffect, nextTick, onUnmounted } from 'vue';
 import { useData } from 'vitepress';
 import { OTab, OTabPane } from '@opensig/opendesign';
-import DownloadConfig from '~@/data/download/content-bridge';
+import versionMetas from '~@/data/download/content-bridge';
+import type { DownloadVersionMetaT } from '~@/@types/type-download';
 import BannerLevel2 from '~@/components/BannerLevel2.vue';
 import DownloadContent from './DownloadContent.vue';
 
 import { useLocale } from '~@/composables/useLocale';
 import { getUrlParam } from '~@/utils/common';
-import { useI18n } from '~@/i18n';
 
 import BannerImg from '~@/assets/category/download/banner.jpg';
 import DownloadAll from './DownloadAll.vue';
@@ -19,10 +19,10 @@ import AppSection from '~@/components/AppSection.vue';
 
 const { t, $t, locale } = useLocale();
 const { lang } = useData();
-const i18n = useI18n();
 
 watchEffect(() => (locale.value = lang.value ?? 'zh'));
 
+/** 顶部版本 tab：lts / rc 选中单个版本区块，all 展示全部版本列表 */
 const tabLists = [
   {
     id: 'lts',
@@ -40,8 +40,8 @@ const tabLists = [
 
 const tabsIds = tabLists.map((item) => item.id);
 
-const reportTabChange = (val: string) => {
-  const tab = tabLists.find((item) => item.id === val);
+const reportTabChange = (tabId: string) => {
+  const tab = tabLists.find((item) => item.id === tabId);
   if (tab) {
     oaReport('click', {
       module: 'download',
@@ -53,19 +53,16 @@ const reportTabChange = (val: string) => {
 };
 
 // tab切换
-const handleTabChange = (val: string) => {
-  reportTabChange(val);
-  const { pathname } = window.location;
-  if (val && tabsIds.includes(val)) {
-    activeTab.value = val;
-    history.replaceState(null, '', `${pathname}?version=${val}`);
+const handleTabChange = (val: string | number) => {
+  const tabId = String(val);
+  reportTabChange(tabId);
+  if (tabsIds.includes(tabId)) {
+    activeTab.value = tabId;
+    history.replaceState(null, '', `${window.location.pathname}?version=${tabId}`);
   }
 };
 // 当前选中tab
 const activeTab = ref(tabLists[0].id);
-
-// banner描述
-const bannerDes = computed(() => i18n.value.download.DESCRIPTION);
 
 let pushState: typeof History.prototype.pushState;
 onMounted(() => {
@@ -81,9 +78,9 @@ onMounted(() => {
       }
     });
   }
-  const version = getUrlParam('version');
-  if (decodeURIComponent(version) && tabsIds.includes(version)) {
-    activeTab.value = version;
+  const urlVersion = decodeURIComponent(getUrlParam('version'));
+  if (tabsIds.includes(urlVersion)) {
+    activeTab.value = urlVersion;
   }
 });
 
@@ -93,23 +90,16 @@ onUnmounted(() => {
   }
 });
 
-// 获取版版本数据
-const getData = computed(() => {
-  if (activeTab.value === 'all') {
-    return DownloadConfig;
-  }
-  const found = DownloadConfig.find((el) => el.name?.includes(activeTab.value.toLocaleUpperCase()));
-  return found || DownloadConfig[0];
+// lts / rc tab 对应的版本元信息（all tab 渲染 DownloadAll，不用该值）
+const activeVersionMeta = computed<DownloadVersionMetaT>(() => {
+  const matched = versionMetas.find((meta) => meta.name.toUpperCase().includes(activeTab.value.toUpperCase()));
+  return matched ?? versionMetas[0];
 });
 
 </script>
 
 <template>
-  <BannerLevel2 :title="$t('download.PAGE_TITLE')" :background-image="BannerImg" class="download-banner">
-    <p v-for="item in bannerDes" :key="item">
-      {{ item }}
-    </p>
-  </BannerLevel2>
+  <BannerLevel2 :title="$t('download.PAGE_TITLE')" :hide-description="true" :background-image="BannerImg"></BannerLevel2>
 
   <AppSection>
     <OTab v-model="activeTab" variant="text" :line="false" @change="handleTabChange" :lazy="true">
@@ -126,12 +116,8 @@ const getData = computed(() => {
             },
           }"
         >
-          <template v-if="activeTab === 'all'">
-            <DownloadAll />
-          </template>
-          <template v-else>
-            <DownloadContent :content-data="getData" />
-          </template>
+          <DownloadAll v-if="activeTab === 'all'" />
+          <DownloadContent v-else :version-meta="activeVersionMeta" />
         </div>
       </OTabPane>
     </OTab>
@@ -162,19 +148,6 @@ const getData = computed(() => {
 </template>
 
 <style lang="scss" scoped>
-:deep(.o-table thead::after) {
-  display: none;
-}
-
-.banner-level2 {
-  :deep(.banner-operation) {
-    @include respond('pad_h') {
-      max-height: 50%;
-      overflow: auto;
-    }
-  }
-}
-
 .download-panel {
   border-radius: 4px;
   background: var(--o-color-fill2);

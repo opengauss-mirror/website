@@ -1,41 +1,38 @@
 <script setup lang="ts">
 import { ODialog, OIcon, OIconChevronRight, OLink, OOption, ORadio, ORadioGroup, OScroller, OSelect, OTag, OToggle } from '@opensig/opendesign';
 import supportToolsContent from '#content/tools';
+import type { SupportToolCategoryT, SupportToolItemT } from '#content/tools';
 import { useLocale } from '~@/composables/useLocale';
-import { computed } from 'vue';
-import { ref } from 'vue';
-import { useCommon } from '@/stores/common';
+import { computed, ref } from 'vue';
+import { useCommon } from '~@/stores/common';
 import { useScreen } from '~@/composables/useScreen';
 import AppSection from '~@/components/AppSection.vue';
 
 const { gtPadV } = useScreen();
 const { isZh, t } = useLocale();
 
-const supporttoolsInfo = computed(() => isZh.value ? supportToolsContent.zh : supportToolsContent.en);
+/** 当前语言下的工具分类列表（分类 + 分类下工具） */
+const toolCategories = computed<SupportToolCategoryT[]>(() => (isZh.value ? supportToolsContent.zh : supportToolsContent.en));
 
-// 通过工具分类ID来查找工具分类名称的map，用来在页面上显示人类可读的工具名称
+/** 分类 ID → 分类名，用于把工具的 iden 字段渲染成人类可读的分类标签 */
 const typeIdNameMap = computed(() => {
-  return [...supporttoolsInfo.value].reduce((map, item) => {
-    return map.set(item.id, item.name);
-  }, new Map<string, string>());
+  return toolCategories.value.reduce((map, category) => map.set(category.id, category.name), new Map<string, string>());
 });
 
-// 所有工具的类型(id和名称)
-const toolTypes = computed(() => {
-  return [{ label: t('common.COMMON_CONFIG.ALL'), value: 'all' }].concat(...supporttoolsInfo.value.map((item) => ({ label: item.name, value: item.id })));
-});
+// 所有工具的类型(id和名称)，首位为「全部」
+const toolTypes = computed(() => [{ label: t('common.COMMON_CONFIG.ALL'), value: 'all' }, ...toolCategories.value.map((category) => ({ label: category.name, value: category.id }))]);
 
 // 当前选择的工具类型
 const selectedType = ref(toolTypes.value[0].value);
 
 // 筛选后的工具列表
-const filteredTools = computed(() => {
+const filteredTools = computed<SupportToolItemT[]>(() => {
   if (selectedType.value === 'all') {
-    // 筛选全部工具类型，直接吧所有工具分类下的children取出来打平成一个array
-    return supporttoolsInfo.value.flatMap((item) => item.children);
+    // 筛选全部工具类型，直接把所有工具分类下的 children 取出来打平成一个 array
+    return toolCategories.value.flatMap((category) => category.children);
   }
   // 只返回选定工具类型下的children
-  const selectedCategory = supporttoolsInfo.value.find((item) => item.id === selectedType.value);
+  const selectedCategory = toolCategories.value.find((category) => category.id === selectedType.value);
   return selectedCategory ? selectedCategory.children : [];
 });
 
@@ -43,8 +40,9 @@ const commonStore = useCommon();
 const isDark = computed(() => commonStore.theme === 'dark');
 
 const showDialog = ref(false);
-const selectedItem = ref();
-const onClickTool = (item: any) => {
+/** 移动端点击工具项后，在弹窗中展示详情的工具 */
+const selectedItem = ref<SupportToolItemT>();
+const onClickTool = (item: SupportToolItemT) => {
   selectedItem.value = item;
   showDialog.value = true;
 };
@@ -131,7 +129,7 @@ const onClickTool = (item: any) => {
       </div>
     </template>
     <ODialog v-model:visible="showDialog" size="medium" style="--dlg-radius: 4px">
-      <div class="support-tools-dlg-content">
+      <div v-if="selectedItem" class="support-tools-dlg-content">
         <p class="item-name">{{ selectedItem.name }}</p>
         <OTag variant="outline">{{ typeIdNameMap.get(selectedItem.iden) }}</OTag>
         <p class="desc">{{ selectedItem.desc }}</p>

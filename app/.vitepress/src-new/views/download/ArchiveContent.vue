@@ -1,101 +1,58 @@
 <script lang="ts" setup>
-import { toRefs, ref, computed, PropType } from 'vue';
-import { OLink, ODivider, OButton, OPopover, OIcon, useMessage, OTag } from '@opensig/opendesign';
-import { useI18n } from '@/i18n';
-import { useData } from 'vitepress';
+import { computed } from 'vue';
+import { OLink, ODivider, OButton, OPopover, OIcon, OTag } from '@opensig/opendesign';
 import { oaReport } from '@opendesign-plus/plugins/analytics';
 import { useScreen } from '~@/composables/useScreen';
 import { useLocale } from '~@/composables/useLocale';
-import { useClipboard } from '@/components/hooks/useClipboard';
-import { DownloadItem } from '~@/@types/type-download';
+import { useCopyFeedback } from '~@/composables/useCopyFeedback';
+import { categoryToNameZh } from '~@/data/download/content-bridge';
 import { ATOMGIT_LINK, DOCS_LINK } from '~@/data/url-config';
-import { downloadName } from '~@/data/download/content-bridge';
+import { useI18n } from '~@/i18n';
+import type { DownloadLegacyGroupT, DownloadVersionMetaT } from '~@/@types/type-download';
 
 import IconDownload from '~icons/app/icon-download.svg';
 import IconCopy from '~icons/app/icon-copy2.svg';
 import IconTips from '~icons/app/icon-tips.svg';
 
-const props = defineProps({
-  contentData: {
-    required: true,
-    type: Object as PropType<DownloadItem>,
-    default: () => {
-      return {};
-    },
-  },
-});
-
-const { contentData } = toRefs(props);
-const { lang } = useData();
+/** 旧版布局（1.0.0 ~ 3.1.0）的版本元信息，data 为按分类分组的表格数据 */
+const props = defineProps<{
+  versionMeta: DownloadVersionMetaT;
+}>();
 
 const i18n = useI18n();
-const message = useMessage();
 const { gtPadV } = useScreen();
 const { isZh, $t } = useLocale();
+const { copyText } = useCopyFeedback();
 
-const isCn = computed(() => lang.value === 'zh');
+const shaLabel = 'SHA256';
 
-// 复制sha值
-const SHATEXT = 'SHA256';
-const isClipboard = ref(true);
-const initClipboard = (text: string, e: MouseEvent) => {
-  isClipboard.value = false;
-  useClipboard({
-    text,
-    target: e,
-    success: () => {
-      message.success({
-        content: i18n.value.common.COPY_SUCCESS,
-      });
-      isClipboard.value = true;
-    },
-    error: () => {
-      message.danger({
-        content: i18n.value.common.COPY_FAILED,
-      });
-      isClipboard.value = true;
-    },
-  });
-};
+/** 旧格式分组列表（新版格式数据不走本组件，兜底空数组） */
+const legacyGroups = computed<DownloadLegacyGroupT[]>(() =>
+  Array.isArray(props.versionMeta.data) ? props.versionMeta.data : []
+);
 
-const handleUrlCopy = (value: string | undefined, e: MouseEvent) => {
-  if (!value) {
-    return;
-  }
+/** 分组下当前语言的表格行（老版本无英文内容时数据层已回退中文） */
+function localizedRows(group: DownloadLegacyGroupT) {
+  return isZh.value ? group.zh : group.en;
+}
 
-  if (isClipboard.value) {
-    initClipboard(value, e);
-  }
-};
-
-// 根据语言切换数据
-const changeLangData = computed(() => (item: any) => (isZh.value ? item.zh : item.en));
-
-// tips
-const hoverTips = computed(() => (type: string) => {
-  let tips = '';
-  switch (type) {
+/** 服务器版本 edition 对应的说明 tips */
+function editionTip(edition?: string): string {
+  switch (edition) {
     case 'enterprise':
-      tips = i18n.value.download.ENTERPRISE;
-      break;
+      return i18n.value.download.ENTERPRISE;
     case 'simple':
-      tips = i18n.value.download.SIMPLE;
-      break;
+      return i18n.value.download.SIMPLE;
     case 'lite':
-      tips = i18n.value.download.LITE;
-      break;
+      return i18n.value.download.LITE;
     case 'distributed':
-      tips = i18n.value.download.DISTRIBUTED;
-      break;
+      return i18n.value.download.DISTRIBUTED;
     default:
-      break;
+      return '';
   }
-  return tips;
-});
+}
 
-// 下载埋点
-
-// 老版本下载判断 不用登录
+/** 下载埋点：thead 列名为 "系统_架构"（如 centos_x86_64），拆开后分别上报 */
 const collectDownloadData = (name: string, architectureAndOs: string) => {
   const { href } = window.location;
   const downloadTime = new Date();
@@ -109,37 +66,36 @@ const collectDownloadData = (name: string, architectureAndOs: string) => {
   });
 };
 
-// 老版本没有英文内容
-const getNewLink = (path: string) => {
-  const link = `${DOCS_LINK}/zh${path}`;
-  return path.startsWith('/docs/') ? link : path;
-};
+/** 老版本没有英文内容，文档链接固定取 zh 路径 */
+function toZhDocsLink(path: string): string {
+  return path.startsWith('/docs/') ? `${DOCS_LINK}/zh${path}` : path;
+}
 </script>
 
 <template>
   <div class="download-version">
     <h2 class="title">
-      {{ 'openGauss ' + contentData.name }} <OTag v-if="contentData.isEol"> {{ $t('download.EOM') }} </OTag>
+      {{ 'openGauss ' + versionMeta.name }} <OTag v-if="versionMeta.isEol"> {{ $t('download.EOM') }} </OTag>
     </h2>
-    <div v-if="contentData.plannedEOL" class="subtitle">{{ $t('download.EOM_DATE') }} ：{{ contentData.plannedEOL }}</div>
+    <div v-if="versionMeta.plannedEOL" class="subtitle">{{ $t('download.EOM_DATE') }} ：{{ versionMeta.plannedEOL }}</div>
     <div class="other-link">
-      <template v-for="item in contentData.docs_list" :key="item.name">
-        <OLink :href="getNewLink(item.path)" color="primary" target="_blank" rel="noopener noreferrer">{{ isZh ? item.name : item.nameEn }}</OLink>
+      <template v-for="doc in versionMeta.docsList" :key="doc.name">
+        <OLink :href="toZhDocsLink(doc.path)" color="primary" target="_blank" rel="noopener noreferrer">{{ isZh ? doc.name : doc.nameEn || doc.name }}</OLink>
         <ODivider direction="v" />
       </template>
       <OLink :href="ATOMGIT_LINK + '/opengauss/community/issues'" color="primary" target="_blank" rel="noopener noreferrer">{{
         i18n.download.FEEDBACK_QUESTION
       }}</OLink>
     </div>
-    <p v-if="contentData.desc" class="desc">{{ contentData.desc }}</p>
+    <p v-if="versionMeta.descZh" class="desc">{{ versionMeta.descZh }}</p>
     <ODivider class="divider-line" />
   </div>
-  <div v-for="item in contentData.data" :key="item.name" class="download-panel">
-    <h2 class="title">{{ isCn ? downloadName[item.name.trim()] : item.name }}</h2>
+  <div v-for="item in legacyGroups" :key="item.name" class="download-panel">
+    <h2 class="title">{{ isZh ? categoryToNameZh[item.name.trim()] || item.name : item.name }}</h2>
 
     <!-- pc  -->
     <template v-if="gtPadV">
-      <OTable v-if="item.name.trim() !== 'openGauss Tools'" :data="changeLangData(item)" class="download-pc" style="width: 100%">
+      <OTable v-if="item.name.trim() !== 'openGauss Tools'" :data="localizedRows(item)" class="download-pc" style="width: 100%">
         <el-table-column :label="item.thead[0]" prop="name" width="286">
           <template #default="scope">
             <div class="name-info">
@@ -147,10 +103,10 @@ const getNewLink = (path: string) => {
               <template v-if="scope.row.table === 'server'">
                 <OPopover position="top" trigger="hover">
                   <template #target>
-                    <OIcon> <IconTips ref="installRef" class="server-tips" /></OIcon>
+                    <OIcon> <IconTips class="server-tips" /></OIcon>
                   </template>
                   <div class="lse-content">
-                    {{ hoverTips(scope.row.edition) }}
+                    {{ editionTip(scope.row.edition) }}
                   </div>
                 </OPopover>
               </template>
@@ -164,8 +120,8 @@ const getNewLink = (path: string) => {
                 {{ i18n.download.BTN_TEXT }}
               </OButton>
 
-              <OLink class="down-copy" size="small" @click="handleUrlCopy(scope.row.centos_sha, $event)">
-                {{ SHATEXT }}
+              <OLink class="down-copy" size="small" @click="copyText(scope.row.centos_sha, $event)">
+                {{ shaLabel }}
                 <OIcon>
                   <IconCopy />
                 </OIcon>
@@ -185,8 +141,8 @@ const getNewLink = (path: string) => {
                 {{ i18n.download.BTN_TEXT }}
               </OButton>
 
-              <OLink class="down-copy" size="small" animation @click="handleUrlCopy(scope.row.aarch_sha, $event)">
-                {{ SHATEXT }}
+              <OLink class="down-copy" size="small" animation @click="copyText(scope.row.aarch_sha, $event)">
+                {{ shaLabel }}
                 <OIcon>
                   <IconCopy />
                 </OIcon>
@@ -203,8 +159,8 @@ const getNewLink = (path: string) => {
                   {{ i18n.download.BTN_TEXT }}
                 </OButton>
 
-                <OLink class="down-copy" size="small" @click="handleUrlCopy(scope.row.x86_sha, $event)">
-                  {{ SHATEXT }}
+                <OLink class="down-copy" size="small" @click="copyText(scope.row.x86_sha, $event)">
+                  {{ shaLabel }}
                   <OIcon>
                     <IconCopy />
                   </OIcon>
@@ -215,7 +171,7 @@ const getNewLink = (path: string) => {
           </template>
         </el-table-column>
       </OTable>
-      <OTable v-else :data="changeLangData(item)" class="download-pc" style="width: 100%">
+      <OTable v-else :data="localizedRows(item)" class="download-pc" style="width: 100%">
         <el-table-column :label="item.thead[0]" prop="name" width="286">
           <template #default="scope">
             <div class="name-info">
@@ -223,10 +179,10 @@ const getNewLink = (path: string) => {
               <template v-if="scope.row.table === 'server'">
                 <OPopover position="top" trigger="hover">
                   <template #target>
-                    <OIcon> <IconTips ref="installRef" class="server-tips" /></OIcon>
+                    <OIcon> <IconTips class="server-tips" /></OIcon>
                   </template>
                   <div class="lse-content">
-                    {{ hoverTips(scope.row.edition) }}
+                    {{ editionTip(scope.row.edition) }}
                   </div>
                 </OPopover>
               </template>
@@ -240,8 +196,8 @@ const getNewLink = (path: string) => {
                 {{ i18n.download.BTN_TEXT }}
               </OButton>
 
-              <OLink class="down-copy" size="small" @click="handleUrlCopy(scope.row.centos_sha, $event)">
-                {{ SHATEXT }}
+              <OLink class="down-copy" size="small" @click="copyText(scope.row.centos_sha, $event)">
+                {{ shaLabel }}
                 <OIcon>
                   <IconCopy />
                 </OIcon>
@@ -262,8 +218,8 @@ const getNewLink = (path: string) => {
                   {{ i18n.download.BTN_TEXT }}
                 </OButton>
 
-                <OLink class="down-copy" size="small" animation @click="handleUrlCopy(scope.row.aarch_sha, $event)">
-                  {{ SHATEXT }}
+                <OLink class="down-copy" size="small" animation @click="copyText(scope.row.aarch_sha, $event)">
+                  {{ shaLabel }}
                   <OIcon>
                     <IconCopy />
                   </OIcon>
@@ -278,11 +234,11 @@ const getNewLink = (path: string) => {
 
     <!-- 手机端 -->
     <ul v-else class="download-mobile">
-      <li v-for="subitem in changeLangData(item)" :key="subitem.name" class="download-item">
+      <li v-for="subitem in localizedRows(item)" :key="subitem.name" class="download-item">
         <p class="title">{{ subitem.name }}</p>
         <div class="carousel-mobile-img">
           <p v-if="subitem.table === 'server'" class="text tips">
-            {{ hoverTips(subitem.edition) }}
+            {{ editionTip(subitem.edition) }}
           </p>
           <template v-if="subitem.centos_url !== ''">
             <p class="text">{{ item.thead[1] }}</p>
@@ -292,8 +248,8 @@ const getNewLink = (path: string) => {
                   {{ i18n.download.BTN_TEXT }}
                 </OButton>
               </a>
-              <OLink variant="text" size="small" class="down-copy" @click="handleUrlCopy(subitem.centos_sha, $event)">
-                {{ SHATEXT }}
+              <OLink variant="text" size="small" class="down-copy" @click="copyText(subitem.centos_sha, $event)">
+                {{ shaLabel }}
                 <OIcon>
                   <IconCopy />
                 </OIcon>
@@ -309,8 +265,8 @@ const getNewLink = (path: string) => {
               <OButton round="pill" :href="subitem.aarch_url" @click="collectDownloadData(subitem.name, item.thead[2])" variant="outline" size="small" color="primary">
                 {{ i18n.download.BTN_TEXT }}
               </OButton>
-              <OLink class="down-copy lable-name3" size="small" @click="handleUrlCopy(subitem.aarch_sha, $event)">
-                {{ SHATEXT }}
+              <OLink class="down-copy lable-name3" size="small" @click="copyText(subitem.aarch_sha, $event)">
+                {{ shaLabel }}
                 <OIcon>
                   <IconCopy />
                 </OIcon>
@@ -335,8 +291,8 @@ const getNewLink = (path: string) => {
                 </template>
               </OButton>
 
-              <OLink class="down-copy lable-name6" size="small" @click="handleUrlCopy(subitem.x86_sha, $event)">
-                {{ SHATEXT }}
+              <OLink class="down-copy lable-name6" size="small" @click="copyText(subitem.x86_sha, $event)">
+                {{ shaLabel }}
                 <OIcon>
                   <IconCopy />
                 </OIcon>

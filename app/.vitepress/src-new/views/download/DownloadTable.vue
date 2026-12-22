@@ -1,87 +1,49 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
-import { OLink, OButton, OPopover, OIcon, useMessage, TableRowT } from '@opensig/opendesign';
+import { OLink, OButton, OPopover, OIcon } from '@opensig/opendesign';
 import { useScreen } from '~@/composables/useScreen';
-import { useClipboard } from '@/components/hooks/useClipboard';
-import { useI18n } from '@/i18n';
 import { useLocale } from '~@/composables/useLocale';
+import { useCopyFeedback } from '~@/composables/useCopyFeedback';
+import type { DownloadPackageItemT } from '~@/@types/type-download';
+import TheTable from '~@/components/TheTable.vue';
 
 import IconDownload from '~icons/app/icon-download.svg';
 import IconCopy from '~icons/app/icon-copy2.svg';
 import IconTips from '~icons/app/icon-tips.svg';
-import TheTable from '~@/components/TheTable.vue';
 
-withDefaults(
-  defineProps<{
-    options: TableRowT[];
-    versionShown: string;
-    type: string;
-  }>(),
-  {
-    versionShown: '',
-    type: '',
-  }
-);
+const props = defineProps<{
+  /** 驱动（Connectors）软件包列表，已按当前架构 / OS 筛选 */
+  packages: DownloadPackageItemT[];
+}>();
 
-const i18n = useI18n();
-const message = useMessage();
 const { t } = useLocale();
 const { gtPadV } = useScreen();
-const emits = defineEmits(['report']);
+const { copyText } = useCopyFeedback();
+
+const emit = defineEmits<{
+  /** 点击下载，携带包名用于埋点上报 */
+  (e: 'report', name: string): void;
+}>();
+
+const shaLabel = 'SHA256';
+
 const columns = [
   { label: t('download.TABLE_HEAD[0]'), key: 'name' },
   { label: t('download.TABLE_HEAD[1]'), key: 'size' },
   { label: t('download.TABLE_HEAD[3]'), key: 'sha_code' },
   { label: t('download.TABLE_HEAD[2]'), key: 'down_url' },
 ];
-
-const shaText = 'SHA256';
-const isClipboard = ref(true);
-const initClipboard = (text: string, e: MouseEvent) => {
-  isClipboard.value = false;
-  useClipboard({
-    text,
-    target: e,
-    success: () => {
-      message.success({
-        content: i18n.value.common.COPY_SUCCESS,
-      });
-      isClipboard.value = true;
-    },
-    error: () => {
-      message.danger({
-        content: i18n.value.common.COPY_FAILED,
-      });
-      isClipboard.value = true;
-    },
-  });
-};
-
-const handleUrlCopy = (value: string | undefined, e: MouseEvent) => {
-  if (!value) {
-    return;
-  }
-
-  if (isClipboard.value) {
-    initClipboard(value, e);
-  }
-};
-
-const collectDownloadData = (name: string) => {
-  emits('report', name);
-};
 </script>
 
 <template>
   <!-- pc -->
   <template v-if="gtPadV">
-    <TheTable :columns="columns" :data="options" style="width: 100%">
+    <TheTable :columns="columns" :data="props.packages" style="width: 100%">
       <template #td_name="{ row }">
         {{ row.name }}
-        <template v-if="row.name.includes('noLSE')">
+        <template v-if="row.name?.includes('noLSE')">
           <OPopover position="top" trigger="hover">
             <template #target>
-              <OIcon> <IconTips ref="installRef" class="server-tips" /></OIcon>
+              <OIcon> <IconTips class="server-tips" /></OIcon>
             </template>
             <div class="lse-content">
               支持ARMv8.1以下芯片，适配飞腾2000和鲲鹏916平台（LSE即大型系统扩展指令集从ARMv8.1开始引入，ARMv8.1以下芯片不支持该特性）
@@ -95,12 +57,12 @@ const collectDownloadData = (name: string) => {
             round="pill"
             size="small"
             :href="row.down_url"
-            @click="collectDownloadData(row.name)"
+            @click="emit('report', row.name)"
             variant="outline"
             color="primary"
-            v-analytics.bubble="{ level5: row.name, target: i18n.download.BTN_TEXT }"
+            v-analytics.bubble="{ level5: row.name, target: t('download.BTN_TEXT') }"
           >
-            {{ i18n.download.BTN_TEXT }}
+            {{ t('download.BTN_TEXT') }}
             <template #suffixIcon>
               <IconDownload />
             </template>
@@ -109,9 +71,9 @@ const collectDownloadData = (name: string) => {
         <div v-else class="no-data">--</div>
       </template>
       <template #td_sha_code="{ row }">
-        <div v-if="row.x86_url !== ''" class="down-action">
-          <span class="sha-link" @click="handleUrlCopy(row.sha_code, $event)" v-analytics.bubble="{ level5: row.name, target: shaText }">
-            {{ shaText
+        <div v-if="row.sha_code !== ''" class="down-action">
+          <span class="sha-link" @click="copyText(row.sha_code, $event)" v-analytics.bubble="{ level5: row.name, target: shaLabel }">
+            {{ shaLabel
             }}<OIcon>
               <IconCopy />
             </OIcon>
@@ -123,25 +85,25 @@ const collectDownloadData = (name: string) => {
   </template>
   <!-- 手机端 -->
   <ul v-else class="download-mobile">
-    <li v-for="item in options" :key="item.name" class="download-item">
+    <li v-for="item in props.packages" :key="item.name" class="download-item">
       <p class="title">{{ item.name }}</p>
       <p class="item-text">
-        <span>{{ i18n.download.TABLE_HEAD[1] }}</span
+        <span>{{ t('download.TABLE_HEAD[1]') }}</span
         ><span class="text-size">{{ item.size }}</span>
       </p>
       <p class="item-text">
-        <span>{{ i18n.download.TABLE_HEAD[3] }}</span>
-        <OLink class="down-copy" size="mini" type="text" @click="handleUrlCopy(item.sha_code, $event)">
-          {{ shaText }}
+        <span>{{ t('download.TABLE_HEAD[3]') }}</span>
+        <OLink class="down-copy" size="small" variant="text" @click="copyText(item.sha_code, $event)">
+          {{ shaLabel }}
           <template #suffix>
             <IconCopy />
           </template>
         </OLink>
       </p>
       <p class="item-text">
-        <span>{{ i18n.download.TABLE_HEAD[2] }}</span>
-        <a :href="item.down_url" download @click="collectDownloadData(item.name)">
-          {{ i18n.download.BTN_TEXT_MO }}
+        <span>{{ t('download.TABLE_HEAD[2]') }}</span>
+        <a :href="item.down_url" download @click="emit('report', item.name)">
+          {{ t('download.BTN_TEXT_MO') }}
         </a>
       </p>
     </li>

@@ -1,45 +1,50 @@
 <script lang="ts" setup>
 import { OIcon, OIconArrowRight, OLink, OOption, ORadio, ORadioGroup, OScroller, OSelect, OTag, OToggle } from '@opensig/opendesign';
 import { useData } from 'vitepress';
-import { computed } from 'vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import TheTable from '~@/components/TheTable.vue';
 import { useScreen } from '~@/composables/useScreen';
-import downloadData, { eolTimePattern } from '~@/data/download/content-bridge';
+import versionMetas, { VERSION_DATE_PATTERN } from '~@/data/download/content-bridge';
+import type { DownloadVersionMetaT } from '~@/@types/type-download';
 
 const { t } = useI18n();
 
 const { gtPadV } = useScreen();
-const filterOptions = [
+
+/** 版本类型筛选（all 全量 / lts 长期支持 / rc 创新版本） */
+type VersionFilterT = 'all' | 'lts' | 'rc';
+
+const filterOptions: { label: string; value: VersionFilterT }[] = [
   { label: t('download.downloadAll.ALL'), value: 'all' },
   { label: t('download.downloadAll.LTS'), value: 'lts' },
   { label: t('download.downloadAll.RCX'), value: 'rc' },
 ];
 
-const selectedFilter = ref('all');
+const selectedFilter = ref<VersionFilterT>('all');
 
-const dataMap = {
-  all: downloadData,
-  lts: [],
-  rc: [],
-} as Record<string, (typeof downloadData)[number][]>;
+/** 版本名以 " (LTS)" 结尾即长期支持版本，其余归为 RC 创新版本 */
+const LTS_SUFFIX = '(LTS)';
+const ltsVersions = versionMetas.filter((meta) => meta.name.endsWith(LTS_SUFFIX));
+const rcVersions = versionMetas.filter((meta) => !meta.name.endsWith(LTS_SUFFIX));
 
-const LTS = '(LTS)';
-downloadData.forEach((item) => {
-  if (item.name.endsWith(LTS)) {
-    dataMap.lts.push(item);
-  } else {
-    dataMap.rc.push(item);
+const displayData = computed<DownloadVersionMetaT[]>(() => {
+  if (selectedFilter.value === 'lts') {
+    return ltsVersions;
   }
-});
-
-const displayData = computed(() => {
-  return dataMap[selectedFilter.value];
+  if (selectedFilter.value === 'rc') {
+    return rcVersions;
+  }
+  return versionMetas;
 });
 
 const { lang } = useData();
-const goToDownloadHref = (name: string) => `/${lang.value}/download/archive/?version=${encodeURIComponent(name)}`;
+
+/** 跳转历史版本页并带上版本名 */
+const goToDownloadHref = (versionName: string) => `/${lang.value}/download/archive/?version=${encodeURIComponent(versionName)}`;
+
+/** yyyy.MM[.dd] → yyyy/MM（列表仅展示到月），非法或缺失值返回 '' 走空占位 */
+const formatYearMonth = (date: string | undefined) => (date && VERSION_DATE_PATTERN.test(date) ? date.slice(0, 7).replace('.', '/') : '');
 
 const tableColumns = [
   { key: 'name', label: t('download.PKG_TYPE') },
@@ -87,14 +92,14 @@ const tableColumns = [
         </span>
       </template>
       <template #td_releaseDate="{ row }">
-        <span v-if="eolTimePattern.test(row.releaseDate ?? '')">
-          {{ row.releaseDate.slice(0, 7).replace('.', '/') }}
+        <span v-if="formatYearMonth(row.releaseDate)">
+          {{ formatYearMonth(row.releaseDate) }}
         </span>
         <span v-else class="no-data">--</span>
       </template>
       <template #td_plannedEOL="{ row }">
-        <span v-if="eolTimePattern.test(row.plannedEOL ?? '')">
-          {{ row.plannedEOL.slice(0, 7).replace('.', '/') }}
+        <span v-if="formatYearMonth(row.plannedEOL)">
+          {{ formatYearMonth(row.plannedEOL) }}
         </span>
         <span v-else class="no-data">--</span>
       </template>
@@ -124,13 +129,13 @@ const tableColumns = [
         <div class="info">
           <p>{{ $t('download.RELEASE_DATE') }}</p>
           <p>
-            <span v-if="item.releaseDate">{{ item.releaseDate.slice(0, 7).replace('.', '/') }}</span>
+            <span v-if="formatYearMonth(item.releaseDate)">{{ formatYearMonth(item.releaseDate) }}</span>
             <span v-else class="no-data">--</span>
           </p>
           <p>{{ $t('download.EOM_DATE') }}</p>
           <p>
-            <span v-if="item.plannedEOL && eolTimePattern.test(item.plannedEOL ?? '')">
-              {{ item.plannedEOL.slice(0, 7).replace('.', '/') }}
+            <span v-if="formatYearMonth(item.plannedEOL)">
+              {{ formatYearMonth(item.plannedEOL) }}
             </span>
             <span v-else class="no-data">--</span>
           </p>

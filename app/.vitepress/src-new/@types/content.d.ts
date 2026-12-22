@@ -24,6 +24,7 @@ declare module '#content/home' {
 }
 
 declare module '#content/download' {
+  /** versions.yaml docs_list 一条相关文档（YAML 原始字段，未折叠） */
   interface DocItemT {
     name_zh: string;
     name_en?: string;
@@ -31,6 +32,15 @@ declare module '#content/download' {
     path_en?: string;
   }
 
+  /** versions.yaml release_notes_docs 发行说明链接组（值可含 {DOCS_ORIGIN} 占位符） */
+  interface ReleaseNotesDocsT {
+    openGauss: string;
+    openGaussEn?: string;
+    ograc?: string;
+    ogracEn?: string;
+  }
+
+  /** versions.yaml 一条版本元数据（YAML 原始字段，snake_case） */
   interface VersionMetaT {
     version_name: string;
     new_layout?: boolean;
@@ -42,6 +52,9 @@ declare module '#content/download' {
     desc_en?: string;
     init_previous?: boolean;
     docs_list?: DocItemT[];
+    /** 版本能力矩阵文档链接，含 {ATOMGIT} / {DOCS_ORIGIN} 占位符 */
+    version_capability_path?: string;
+    release_notes_docs?: ReleaseNotesDocsT;
   }
 
   const data: {
