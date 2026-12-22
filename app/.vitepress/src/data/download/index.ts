@@ -55,7 +55,7 @@ const downloadData = [
     name: '6.0.2 (LTS)',
     newLayout: true,
     data: download602,
-    plannedEOL: 'Planned EOL: 2027.09.30',
+    plannedEOL: 'Planned EOL: 2028.09.30',
     docs_list: [
       {
         name: '发行说明',
@@ -69,7 +69,7 @@ const downloadData = [
     name: '6.0.1 (LTS)',
     newLayout: true,
     data: download601,
-    plannedEOL: 'Planned EOL: 2027.09.30',
+    plannedEOL: 'Planned EOL: 2028.09.30',
     docs_list: [
       {
         name: '发行说明',
@@ -83,7 +83,7 @@ const downloadData = [
     name: '6.0.0 (LTS)',
     newLayout: true,
     data: download600,
-    plannedEOL: 'Planned EOL: 2027.09.30',
+    plannedEOL: 'Planned EOL: 2028.09.30',
     docs_list: [
       {
         name: '发行说明',
