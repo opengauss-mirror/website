@@ -9,8 +9,6 @@
     "dev:edit": "VITE_EDIT_MODE=true vitepress dev app --port 9998",
     "build": "git fetch --unshallow && pnpm sync:blogs && vitepress build app",
     "postbuild": "node scripts/generate-llms-txt.js",
-    "build:geo": "vitepress build app --exclude=**/blogs/**/*,**/events/**/*,**/news/**/*",
-    "postbuild:geo": "node scripts/generate-llms-txt.js",
     "preview": "vitepress preview app",
     "test:e2e": "playwright test && playwright show-report",
     "test:unit": "vitest",
@@ -28,7 +26,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "@opendesign-plus/components": "0.0.1-rc.120",
+    "@opendesign-plus/components": "0.0.1-rc.127",
     "@opendesign-plus/composables": "0.0.1-rc.10",
     "@opendesign-plus/geo-scripts": "0.0.1-rc.1",
     "@opendesign-plus/plugins": "0.0.1-rc.10",

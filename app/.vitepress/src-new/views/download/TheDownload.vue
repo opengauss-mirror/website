@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted, watchEffect, nextTick, onUnmounted } from 'vue';
+import { ref, onMounted, watchEffect, nextTick, onUnmounted } from 'vue';
 import { useData } from 'vitepress';
 import { OTab, OTabPane } from '@opensig/opendesign';
 import versionMetas from '~@/data/download/content-bridge';
@@ -90,12 +90,15 @@ onUnmounted(() => {
   }
 });
 
-// lts / rc tab 对应的版本元信息（all tab 渲染 DownloadAll，不用该值）
-const activeVersionMeta = computed<DownloadVersionMetaT>(() => {
-  const matched = versionMetas.find((meta) => meta.name.toUpperCase().includes(activeTab.value.toUpperCase()));
-  return matched ?? versionMetas[0];
-});
-
+// 每个 tab 固定的版本区块列表：lts / rc 各取本系列前 3 个版本，all 渲染整表（不用该值）。
+// 这里必须按 tab 自身取，不能按当前选中 tab 取——否则切一次 tab 会把所有已挂载 pane 的
+// 内容整棵销毁重建（OTabPane 激活后不卸载），隐藏 pane 里还会多一份重复 DOM。
+const metasByTab: Record<string, DownloadVersionMetaT[]> = Object.fromEntries(
+  tabLists.map((tab) => [
+    tab.id,
+    versionMetas.filter((meta) => meta.name.toUpperCase().includes(tab.id.toUpperCase())).slice(0, 3),
+  ]),
+);
 </script>
 
 <template>
@@ -104,8 +107,9 @@ const activeVersionMeta = computed<DownloadVersionMetaT>(() => {
   <AppSection>
     <OTab v-model="activeTab" variant="text" :line="false" @change="handleTabChange" :lazy="true">
       <OTabPane v-for="item in tabLists" :key="item.id" :label="item.label" :value="item.id" >
-        <!-- 版本数据区块:选中版本经 find 取得(无原始下标)、包列表来自跨模块 download/versions,仅标区块级 -->
+        <!-- all tab：全部版本整表，单个区块承载 -->
         <div
+          v-if="item.id === 'all'"
           class="download-panel"
           data-cms="versions"
           v-analytics.catchBubble="{
@@ -116,8 +120,22 @@ const activeVersionMeta = computed<DownloadVersionMetaT>(() => {
             },
           }"
         >
-          <DownloadAll v-if="activeTab === 'all'" />
-          <DownloadContent v-else :version-meta="activeVersionMeta" />
+          <DownloadAll />
+        </div>
+        <!-- lts / rc tab：版本区块按所属 tab 取数（包列表来自跨模块 download/versions），每个版本各标区块级 -->
+        <div
+          class="download-panel"
+          v-for="meta in metasByTab[item.id]" :key="meta.name"
+          data-cms="versions"
+          v-analytics.catchBubble="{
+            properties: {
+              module: 'download',
+              level1: $t('download.PAGE_TITLE'),
+              level2: item.label,
+            },
+          }"
+        >
+          <DownloadContent :version-meta="meta" />
         </div>
       </OTabPane>
     </OTab>

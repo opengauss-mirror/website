@@ -299,7 +299,7 @@ const currentBgTheme = computed(() => {
           .subtitle {
             margin-top: var(--e-spacing-h8);
             font-weight: normal;
-            @include text2;
+            @include h4;
             @include respond('<=pad_v') {
               margin-top: 8px;
               text-align: center;

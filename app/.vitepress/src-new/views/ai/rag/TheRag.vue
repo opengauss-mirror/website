@@ -46,7 +46,9 @@ const bannerData = computed(() => ({ subtitle: i18n.value.ai.description, img: i
   <AppSection :title="ragData.use_cases.title" data-cms="ai/rag:use_cases">
     <div class="rag-cases-wrapper">
       <a v-for="(rag, i) in ragData.use_cases.cases" :key="rag.label" class="rag-case-item" :href="rag.href" target="_blank" rel="noopener noreferrer" :data-cms="`ai/rag:use_cases.cases[${i}]`">
-        {{ rag.label }}
+        <span>
+          {{ rag.label }}
+        </span>
       </a>
     </div>
   </AppSection>
@@ -122,31 +124,33 @@ const bannerData = computed(() => ({ subtitle: i18n.value.ai.description, img: i
 }
 
 .rag-case-item {
-  display: block;
   border-radius: 4px;
   background-color: var(--o-color-fill2);
-  padding: 32px 24px;
+  padding: var(--o-r-gap-5) var(--o-r-gap-6);
   cursor: pointer;
   color: var(--o-color-info1);
+
+  @include h3;
+  font-weight: 600;
+
   @include hover {
     box-shadow: var(--o-shadow-2);
     color: var(--e-color-link1);
   }
-  @include respond('laptop_s') {
-    padding: 16px 24px;
-  }
-  @include respond('pad_h') {
-    padding: 12px 16px;
-  }
-  @include respond('pad_v') {
-    padding: 12px;
-  }
   @include respond('phone') {
-    padding: 12px;
     margin-top: 28px;
   }
   &:first-child {
     margin-top: 0;
+  }
+
+  span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
