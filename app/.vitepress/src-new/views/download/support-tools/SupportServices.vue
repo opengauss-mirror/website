@@ -2,7 +2,7 @@
 import IconPage from '~icons/app/icon-page.svg';
 import IconChat from '~icons/app/icon-chat.svg';
 import { OIcon } from '@opensig/opendesign';
-import { FORUM_LINK } from '@/data/url-config';
+import { FORUM_LINK } from '~@/data/url-config';
 </script>
 <template>
   <div class="support-services">

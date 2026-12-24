@@ -1,86 +1,74 @@
 <script lang="ts" setup>
-import { ref, computed, watch, toRefs, onMounted, inject, nextTick, PropType, Ref } from 'vue';
-import { ORadioGroup, ORadio, OToggle, OIcon, OTab, OTabPane, OSelect, OOption, OLayer, OLink } from '@opensig/opendesign';
-import { useData } from 'vitepress';
-import { useI18n } from '@/i18n';
+import { ref, computed, watch, onMounted, inject, nextTick } from 'vue';
+import { ORadioGroup, ORadio, OToggle, OIcon, OTab, OTabPane, OSelect, OOption, OLayer, OLink, OIconArrowLeft } from '@opensig/opendesign';
+import { useCommon } from '~@/stores/common';
 import { useScreen } from '~@/composables/useScreen';
-import { downloadName } from '~@/data/download/content-bridge';
-import { useCommon } from '@/stores/common';
-
-import { DownloadItemT } from '@/shared/@types/type-download';
-
-import { getCustomCookie } from '@/shared/utils';
 import { useLocale } from '~@/composables/useLocale';
-import { CombinationMatrix, FilterSpecItemT } from '~@/utils/combination-matrix';
-
+import { getCookie } from '~@/utils/common';
+import { categoryToNameZh } from '~@/data/download/content-bridge';
+import { CombinationMatrix } from '~@/utils/combination-matrix';
+import type { FilterSpecItemT } from '~@/utils/combination-matrix';
+import type { DownloadPackageItemT, DownloadReleaseNotesT, DownloadResourceGroupT } from '~@/@types/type-download';
 import TagFilter from '~@/components/TagFilter.vue';
 import DownloadContentItem from './DownloadContentItem.vue';
 import DownloadTable from './DownloadTable.vue';
-
 import { oaReport } from '@opendesign-plus/plugins/analytics';
 import IconRight from '~icons/app/icon-chevron-right.svg';
-import IconLeft from '~icons/app-new/icon-arrow-left.svg';
 
-const props = defineProps({
-  tableData: {
-    required: true,
-    type: Object as PropType<{ name: string; content: any[] }>,
-    default: () => ({}),
+const props = withDefaults(
+  defineProps<{
+    /** 按分类聚合的下载资源分组（分类名 + 该分类全部软件包） */
+    group: DownloadResourceGroupT;
+    /** 版本展示名（如 "7.0.0-RC3"），用于锚点与埋点 */
+    versionName: string;
+    /** 版本能力矩阵文档链接，无则不展示入口 */
+    versionCapabilityPath?: string;
+    /** 隐藏分类标题（外层 tab 已表达分类语义时） */
+    hideTitle?: boolean;
+    /** 是否 oGRAC 产品线（影响符号表分类查找与发行说明链接） */
+    isOgrac?: boolean;
+    /** 发行说明链接组，有则在标题下展示入口 */
+    releaseNotes?: DownloadReleaseNotesT;
+  }>(),
+  {
+    hideTitle: false,
+    isOgrac: false,
   },
-  versionShown: {
-    required: true,
-    type: String,
-    default: '',
-  },
-  versionCapability: {
-    required: true,
-    type: String,
-    default: '',
-  },
-  hideTitle: {
-    type: Boolean,
-    required: false,
-    default: false,
-  },
-  isOgrac: {
-    type: Boolean,
-    required: false,
-  },
-  releaseNotes: {
-    type: Object as PropType<{ openGauss: string; openGaussEn?: string; ograc?: string; ogracEn?: string }>,
-    required: false,
-  },
-});
-const { tableData, versionShown } = toRefs(props);
+);
 
-const { lang } = useData();
-const { t } = useLocale();
-const i18n = useI18n();
+const { t, isZh } = useLocale();
 const { gtPadV } = useScreen();
 const commonStore = useCommon();
 const isDark = computed(() => commonStore.theme === 'dark');
 
-const currentVersionServersAndConnectors = inject<Ref<{ name: string; content: any }[]>>('DOWNLOAD_VERSION_DATA', ref([]));
-// 获取筛选数据
-const getFilterData = (name: string) => {
-  let res = [];
-  const serverItem = currentVersionServersAndConnectors.value.find((item) => item.name === name);
-  if (serverItem) {
-    res = serverItem.content.filter((contentItem: any) => contentItem.architecture === activeArchitecture.value && contentItem.os === activeOs.value);
-  }
-  return res;
+/** 分类展示名：zh 按对照表译为中文名，en 沿用数据源分类名 */
+function categoryLabel(category: string): string {
+  return isZh.value ? categoryToNameZh[category] || category : category;
+}
+
+/** 分类名 / 版本名拼成导航锚点 id 片段（空格替换为连字符），供跨页 #锚点 跳转定位 */
+function categoryAnchorId(value: string): string {
+  return value.replace(/ /g, '-');
+}
+
+/** 当前版本全部下载资源分组（由 DownloadContent 注入，含 Symbol 等非本页渲染的分类） */
+const versionResourceGroups = inject('DOWNLOAD_VERSION_GROUPS', ref<DownloadResourceGroupT[]>([]));
+
+/** 查询某分类下与当前选中架构 / OS 相容的软件包 */
+function getPackagesByCategory(category: string): DownloadPackageItemT[] {
+  const group = versionResourceGroups.value.find((item) => item.name === category);
+  return group?.content.filter((pkg) => pkg.architecture === activeArchitecture.value && pkg.os === activeOs.value) ?? [];
+}
+
+/** 架构展示优先级：aarch64 在前，x86_64 次之，其余按数据源出现顺序 */
+const archSortOrderMap: Record<string, number> = {
+  x86_64: 1,
+  aarch64: 0,
 };
 
-const isCn = computed(() => lang.value === 'zh');
-
-const archSortOrderMap = {
-  x86_64: 1,
-  aarch64: 0
-} as Record<string, number>;
-
-// tag筛选
 const architectureList = computed(() => {
-  return [...new Set(tableData.value.content.map((item) => item.architecture))].sort((a, b) => {
+  const archList = [...new Set(props.group.content.map((pkg) => pkg.architecture))].filter((arch): arch is string => Boolean(arch));
+  return archList.sort((a, b) => {
     if (a.toLowerCase() in archSortOrderMap && b.toLowerCase() in archSortOrderMap) {
       return archSortOrderMap[a.toLowerCase()] - archSortOrderMap[b.toLowerCase()];
     }
@@ -88,46 +76,68 @@ const architectureList = computed(() => {
   });
 });
 
-const osList = computed(() => {
-  return [...new Set(tableData.value.content.map((item) => item.os))];
-});
+const osList = computed(() => [...new Set(props.group.content.map((pkg) => pkg.os))].filter((os): os is string => Boolean(os)));
 
 const activeArchitecture = ref('');
 const activeOs = ref('');
-const initActiveTag = function () {
-  if (tableData.value.content && tableData.value.content.length > 0) {
-    activeArchitecture.value = architectureList.value[0];
-    // 初始 OS 取所选架构下的第一个组合，避免 content[0] 与排序后首位架构不相容
-    const matchedItem = tableData.value.content.find((item: DownloadItemT) => item.architecture === activeArchitecture.value);
-    activeOs.value = matchedItem ? matchedItem.os : tableData.value.content[0].os;
+
+/** 初始化选中的架构 / OS：OS 取所选架构下的第一个组合，避免初始就落在无结果的组合上 */
+function initActiveFilters() {
+  const firstPackage = props.group.content[0];
+  if (!firstPackage) {
+    return;
   }
-};
+  activeArchitecture.value = architectureList.value[0] ?? '';
+  const matchedPackage = props.group.content.find((pkg) => pkg.architecture === activeArchitecture.value);
+  activeOs.value = matchedPackage?.os ?? firstPackage.os ?? '';
+}
 
-const isLoading = ref(false); //强制刷新tabs页签
-const setRenderData = () => {
-  isLoading.value = true;
+/** 由当前分组数据构建的「架构 × OS」选项邻接矩阵，用于判定筛选项可否组合 */
+const filterMatrix = computed(() => {
+  const filterSpecList: FilterSpecItemT[] = [];
+  if (architectureList.value.length) {
+    filterSpecList.push({ name: 'architecture', options: architectureList.value });
+  }
+  if (osList.value.length) {
+    filterSpecList.push({ name: 'os', options: osList.value });
+  }
+  const matrix = new CombinationMatrix(filterSpecList);
+  for (const pkg of props.group.content) {
+    if (pkg.architecture && pkg.os) {
+      matrix.addEdges(pkg.architecture, pkg.os);
+    }
+  }
+  return matrix;
+});
 
-  nextTick(() => {
-    updateSymbolData();
-  });
-};
+/** 某筛选项能否与当前选中的架构、OS 同时组合 */
+function isAvailable(tag: string): boolean {
+  return filterMatrix.value.has([activeArchitecture.value, activeOs.value], tag);
+}
 
-const updateSymbolData = () => {
-  symbolData.value = getFilterData(`${props.isOgrac ? 'oGRAC' : 'openGauss'} Symbol`);
-  isLoading.value = false;
-};
+/** 切换架构 / OS 时翻转一次，借 v-if 强制重挂载 OTab 以重置其内部选中状态 */
+const isTabReloading = ref(false);
+/** 与当前架构 / OS 相容的符号表包（仅企业版 tab 下展示） */
+const symbolPackages = ref<DownloadPackageItemT[]>([]);
 
-// 替换空格
-const replaceSpace = (v: string) => {
-  return v.replace(/ /g, '-');
-};
+function refreshSymbolPackages() {
+  const symbolCategory = props.isOgrac ? 'oGRAC Symbol' : 'openGauss Symbol';
+  symbolPackages.value = getPackagesByCategory(symbolCategory);
+  isTabReloading.value = false;
+}
+
+/** 重读筛选依赖的数据：先让 tab 区卸载，nextTick 后取符号表数据并重挂载 */
+function reloadFilteredData() {
+  isTabReloading.value = true;
+  nextTick(refreshSymbolPackages);
+}
 
 onMounted(() => {
-  // 迁移专区跳转锚点显示
+  // 支持从其他页面带 #锚点（分类-版本）跳转，渲染完成后平滑滚到对应区块
   if (window.location.hash) {
     setTimeout(() => {
-      const toolId = window.location.hash?.split('#')[1] as string;
-      const top = document.getElementById(toolId)?.offsetTop;
+      const anchorId = window.location.hash.slice(1);
+      const top = document.getElementById(anchorId)?.offsetTop;
       window.scrollTo({
         top,
         behavior: 'smooth',
@@ -136,53 +146,24 @@ onMounted(() => {
   }
 });
 
-const filterSpecList = computed(() => {
-  const res = [] as FilterSpecItemT[];
-  if (architectureList.value.length) {
-    res.push({ name: 'architecture', options: architectureList.value });
-  }
-  if (osList.value.length) {
-    res.push({ name: 'os', options: osList.value });
-  }
-  return res;
-});
-
-// 由当前下载数据构建的选项邻接矩阵
-const filterMatrix = computed(() => {
-  const matrix = new CombinationMatrix(filterSpecList.value);
-  for (const tool of tableData.value.content) {
-    matrix.addEdges(tool.architecture, tool.os);
-  }
-
-  return matrix;
-});
-
-// 某筛选项能否与当前选中的架构、OS 同时组合
-const isAvailable = (tag: string) => filterMatrix.value.has([activeArchitecture.value, activeOs.value], tag);
+watch([activeOs, activeArchitecture], reloadFilteredData);
 
 watch(
-  () => [activeOs.value, activeArchitecture.value],
+  () => props.group.content,
   () => {
-    setRenderData();
-  }
-);
-
-watch(
-  () => tableData.value.content,
-  () => {
-    initActiveTag();
-    setRenderData();
+    initActiveFilters();
+    reloadFilteredData();
   },
   {
     immediate: true,
-  }
+  },
 );
 
-// 下载埋点
+/** 下载埋点 */
 const collectDownloadData = (name: string) => {
   const { href } = window.location;
   const downloadTime = new Date();
-  const _U_T_ = getCustomCookie('_U_T_') || 'notLog';
+  const _U_T_ = getCookie('_U_T_') || 'notLog';
   oaReport('download', {
     profileType: 'download',
     origin: href,
@@ -194,8 +175,8 @@ const collectDownloadData = (name: string) => {
   });
 };
 
-// 类型转换
-const mappingType: Record<string, string> = {
+/** 服务器版本 edition → 中文展示名 */
+const editionNameZhMap: Record<string, string> = {
   enterprise: '企业版',
   simple: '极简版',
   lite: '轻量版',
@@ -203,63 +184,76 @@ const mappingType: Record<string, string> = {
   'enterprise-noLSE': '企业版(noLSE)',
 };
 
-const serverTab = ref();
-const symbolData = ref<any[]>([]);
+/** 版本类型展示名：zh 显示中文名，en 显示数据源 edition 原值 */
+function editionLabel(edition?: string): string {
+  if (!edition) {
+    return '';
+  }
+  return isZh.value ? editionNameZhMap[edition] || edition : edition;
+}
 
-const filteredData = computed(() => {
-  return props.tableData.content.filter((item: any) => item.architecture === activeArchitecture.value && item.os === activeOs.value);
-});
+/** 与当前选中架构、OS 都相容的软件包（Server 分组即各版本，Connectors 分组即驱动列表） */
+const packagesOfActiveFilters = computed(() =>
+  props.group.content.filter((pkg) => pkg.architecture === activeArchitecture.value && pkg.os === activeOs.value),
+);
 
-watch(filteredData, () => {
-  if (filteredData.value && filteredData.value.length > 0) {
-    serverTab.value = filteredData.value[0].edition;
+/** 当前选中的服务器版本（Server 分组内的 edition tab）；上方内容 watcher 的 immediate 回调已同步好筛选，直接取首个可见包 */
+const activeEdition = ref(packagesOfActiveFilters.value[0]?.edition ?? '');
+
+// 筛选组合变化后，edition tab 回到该组合下的第一个版本
+watch(packagesOfActiveFilters, (pkgs) => {
+  if (pkgs.length > 0) {
+    activeEdition.value = pkgs[0].edition ?? '';
   }
 });
 
-const layerShow = ref(false);
-const layerData = ref();
-const changeLayer = (item: any) => {
-  layerData.value = item;
-  serverTab.value = item.edition;
-  layerShow.value = !layerShow.value;
-};
+// 移动端：点击版本条目打开全屏详情抽屉
+const editionSheetVisible = ref(false);
+const selectedEditionPkg = ref<DownloadPackageItemT>();
 
-const tabLists = {
+function openEditionSheet(pkg: DownloadPackageItemT) {
+  selectedEditionPkg.value = pkg;
+  activeEdition.value = pkg.edition ?? '';
+  editionSheetVisible.value = true;
+}
+
+/** 版本 tab 标签，与 ?version= 地址参数同键，埋点里作为 level2 */
+const versionTabLabels: Record<string, string> = {
   lts: t('download.VERSION_LTS'),
   rc: t('download.VERSION_RCX'),
   all: t('download.VERSION_ALL'),
-} as Record<string, string>;
+};
 
-const reportTabChange = (val: string) => {
-  const tabLabel = mappingType[val] || val;
-  const versionMatch = location.search.match(/version=(.+)/);
-  const versionKey = versionMatch ? versionMatch[1] : 'lts';
+/** edition tab 切换埋点 */
+const reportEditionTabChange = (val: string | number) => {
+  const edition = String(val);
+  const versionKey = new URLSearchParams(location.search).get('version') ?? 'lts';
   oaReport('click', {
     module: 'download',
     level1: t('download.PAGE_TITLE'),
-    level2: tabLists[versionKey] || tabLists.lts,
-    level3: 'openGauss ' + props.versionShown,
-    level4: isCn.value ? downloadName[props.tableData.name] : props.tableData.name,
-    target: tabLabel,
+    level2: versionTabLabels[versionKey] || versionTabLabels.lts,
+    level3: 'openGauss ' + props.versionName,
+    level4: categoryLabel(props.group.name),
+    target: editionNameZhMap[edition] || edition,
     type: 'tab',
   });
 };
 </script>
 <template>
   <div
-    :id="replaceSpace(tableData.name) + '-' + replaceSpace(versionShown)"
+    :id="`${categoryAnchorId(group.name)}-${categoryAnchorId(versionName)}`"
     class="content-item"
     v-analytics.bubble.noTrigger="{
-      level3: 'openGauss ' + props.versionShown,
-      level4: isCn ? downloadName[tableData.name] : tableData.name,
+      level3: 'openGauss ' + versionName,
+      level4: categoryLabel(group.name),
       architecture: activeArchitecture,
       os: activeOs,
     }"
   >
-    <h3 v-if="!hideTitle">{{ isCn ? downloadName[tableData.name] : tableData.name }}</h3>
+    <h3 v-if="!hideTitle">{{ categoryLabel(group.name) }}</h3>
 
     <template v-if="releaseNotes">
-      <p class="release-notes-url" v-if="lang === 'zh'">
+      <p class="release-notes-url" v-if="isZh">
         请前往文档中心，直接查看<OLink color="primary" :href="isOgrac ? releaseNotes.ograc : releaseNotes.openGauss" hover-underline
           >{{ isOgrac ? 'oGRAC' : 'openGauss' }}数据库发行说明</OLink
         >。
@@ -274,28 +268,26 @@ const reportTabChange = (val: string) => {
     </template>
 
     <div class="filter-card">
-      <TagFilter class="architecture-box" :label="i18n.download.ARCHITECTURE">
+      <TagFilter class="architecture-box" :label="t('download.ARCHITECTURE')">
         <ORadioGroup v-model="activeArchitecture">
-          <template v-for="item in architectureList">
-            <ORadio v-if="item" :value="item" :key="item" :disabled="!isAvailable(item)" class="radio">
-              <template #radio="{ checked, disabled }">
-                <OToggle
-                  :checked="checked"
-                  :disabled="disabled"
-                  v-analytics.bubble="{
-                    level4: isCn ? downloadName[tableData.name] : tableData.name,
-                    level5: i18n.download.ARCHITECTURE,
-                    target: item,
-                    type: 'architecture',
-                  }"
-                  >{{ item }}</OToggle
-                >
-              </template>
-            </ORadio>
-          </template>
+          <ORadio v-for="item in architectureList" :value="item" :key="item" :disabled="!isAvailable(item)" class="radio">
+            <template #radio="{ checked, disabled }">
+              <OToggle
+                :checked="checked"
+                :disabled="disabled"
+                v-analytics.bubble="{
+                  level4: categoryLabel(group.name),
+                  level5: t('download.ARCHITECTURE'),
+                  target: item,
+                  type: 'architecture',
+                }"
+                >{{ item }}</OToggle
+              >
+            </template>
+          </ORadio>
         </ORadioGroup>
       </TagFilter>
-      <TagFilter class="os-box" :label="i18n.download.OS">
+      <TagFilter class="os-box" :label="t('download.OS')">
         <ORadioGroup v-if="gtPadV" v-model="activeOs">
           <ORadio v-for="item in osList" :key="item" :value="item" :disabled="!isAvailable(item)" class="radio">
             <template #radio="{ checked, disabled }">
@@ -303,8 +295,8 @@ const reportTabChange = (val: string) => {
                 :checked="checked"
                 :disabled="disabled"
                 v-analytics.bubble="{
-                  level4: isCn ? downloadName[tableData.name] : tableData.name,
-                  level5: i18n.download.OS,
+                  level4: categoryLabel(group.name),
+                  level5: t('download.OS'),
                   target: item,
                   type: 'os',
                 }"
@@ -320,33 +312,33 @@ const reportTabChange = (val: string) => {
     </div>
 
     <div class="download-pc">
-      <template v-if="tableData.name?.endsWith('Server')">
-        <!-- openGauss Server -->
+      <template v-if="group.name.endsWith('Server')">
+        <!-- openGauss Server：按版本类型分 tab -->
         <OTab
           class="software-type-tab"
-          v-if="gtPadV && !isLoading"
-          v-model="serverTab"
+          v-if="gtPadV && !isTabReloading"
+          v-model="activeEdition"
           variant="text"
           :line="false"
-          :class="{ en: !isCn, dark: isDark }"
-          @change="reportTabChange"
+          :class="{ en: !isZh, dark: isDark }"
+          @change="reportEditionTabChange"
         >
-          <OTabPane v-for="item in filteredData" :key="item.edition" :label="isCn ? mappingType[item.edition] : item.edition" :value="item.edition">
+          <OTabPane v-for="item in packagesOfActiveFilters" :key="item.edition" :label="editionLabel(item.edition)" :value="item.edition">
             <div class="download-panel">
               <p v-if="!isOgrac" class="edition-text">
                 {{ t('download.' + item.edition) }}
-                <template v-if="versionCapability">
+                <template v-if="versionCapabilityPath">
                   {{ t('download.versionCapability') }}
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
-                    :href="versionCapability"
+                    :href="versionCapabilityPath"
                     v-analytics.bubble.addUrl="
                       (ev: MouseEvent) => ({
-                        to: ev.target.href,
-                        level3: 'openGauss ' + props.versionShown,
-                        level4: isCn ? downloadName[tableData.name] : tableData.name,
-                        level5: mappingType[item.edition],
+                        to: (ev.currentTarget as HTMLAnchorElement).href,
+                        level3: 'openGauss ' + versionName,
+                        level4: categoryLabel(group.name),
+                        level5: editionNameZhMap[item.edition ?? ''],
                         target: $t('download.capabilityMatrix'),
                       })
                     "
@@ -356,63 +348,61 @@ const reportTabChange = (val: string) => {
               </p>
               <p class="caption">{{ $t('download.TABLE_HEAD[2]') }}</p>
               <DownloadContentItem
-                :data="item"
-                :version-shown="versionShown"
+                :pkg="item"
                 @report="collectDownloadData"
-                v-analytics.bubble.noTrigger="{ level5: mappingType[item.edition], level6: $t('download.TABLE_HEAD[2]') }"
+                v-analytics.bubble.noTrigger="{ level5: editionNameZhMap[item.edition ?? ''], level6: $t('download.TABLE_HEAD[2]') }"
               />
 
-              <!-- openGauss Symbol -->
-              <div v-if="symbolData.length && serverTab === 'enterprise'" class="symbol-enterprise">
-                <p class="caption">{{ isCn ? downloadName['openGauss Symbol'] : 'openGauss Symbol' }}</p>
+              <!-- openGauss Symbol：仅企业版下展示 -->
+              <div v-if="symbolPackages.length && activeEdition === 'enterprise'" class="symbol-enterprise">
+                <p class="caption">{{ categoryLabel('openGauss Symbol') }}</p>
                 <DownloadContentItem
-                  v-for="subitem in symbolData"
+                  v-for="subitem in symbolPackages"
                   :key="subitem.sha_code"
-                  :data="subitem"
-                  :version-shown="versionShown"
-                  type="symbol"
-                  @download="collectDownloadData"
-                  v-analytics.bubble.noTrigger="{ level5: mappingType[item.edition], level6: isCn ? downloadName['openGauss Symbol'] : 'openGauss Symbol' }"
+                  :pkg="subitem"
+                  :is-symbol="true"
+                  @report="collectDownloadData"
+                  v-analytics.bubble.noTrigger="{ level5: editionNameZhMap[item.edition ?? ''], level6: categoryLabel('openGauss Symbol') }"
                 />
               </div>
             </div>
           </OTabPane>
         </OTab>
+        <!-- 移动端：版本条目列表，点击进详情抽屉 -->
         <ul v-else class="server-list">
-          <li v-for="item in filteredData" :key="item.sha_code">
-            <div @click="changeLayer(item)" class="server-item">
-              <p class="title">{{ mappingType[item.edition] }}</p>
+          <li v-for="item in packagesOfActiveFilters" :key="item.sha_code">
+            <div @click="openEditionSheet(item)" class="server-item" :class="{ en: !isZh }">
+              <p class="title">{{ editionLabel(item.edition) }}</p>
               <OIcon><IconRight /></OIcon>
             </div>
           </li>
         </ul>
-        <OLayer v-if="layerShow && !gtPadV" v-model:visible="layerShow" :unmount-on-hide="false">
+        <OLayer v-if="editionSheetVisible && !gtPadV && selectedEditionPkg" v-model:visible="editionSheetVisible" :unmount-on-hide="false">
           <div class="edition-wrap">
-            <div class="edition-head">
-              <OIcon @click="layerShow = false"><IconLeft /></OIcon>
-              {{ mappingType[layerData.edition] }}
+            <div class="edition-head" :class="{ en: !isZh }">
+              <OIcon @click="editionSheetVisible = false"><OIconArrowLeft /></OIcon>
+              {{ editionLabel(selectedEditionPkg.edition) }}
             </div>
             <div class="edition-main">
               <div class="edition-panel">
                 <p class="text">
-                  {{ t('download.' + layerData.edition) }}
-                  <template v-if="versionCapability"
-                    >{{ t('download.versionCapability') }}<a target="_blank" rel="noopener noreferrer" :href="versionCapability">版本能力矩阵图</a></template
+                  {{ t('download.' + selectedEditionPkg.edition) }}
+                  <template v-if="versionCapabilityPath"
+                    >{{ t('download.versionCapability') }} <a target="_blank" rel="noopener noreferrer" :href="versionCapabilityPath">{{ $t('download.capabilityMatrix') }}</a></template
                   >
                 </p>
-                <p class="caption">软件包下载</p>
-                <DownloadContentItem :data="layerData" :version-shown="versionShown" @report="collectDownloadData" />
+                <p class="caption">{{ $t('download.TABLE_HEAD[2]') }}</p>
+                <DownloadContentItem :pkg="selectedEditionPkg" @report="collectDownloadData" />
 
                 <!-- openGauss Symbol -->
-                <div v-if="symbolData && serverTab === 'enterprise'" class="symbol-enterprise">
-                  <p class="caption">{{ isCn ? downloadName['openGauss Symbol'] : 'openGauss Symbol' }}</p>
+                <div v-if="symbolPackages.length && activeEdition === 'enterprise'" class="symbol-enterprise">
+                  <p class="caption">{{ categoryLabel('openGauss Symbol') }}</p>
                   <DownloadContentItem
-                    v-for="subitem in symbolData"
+                    v-for="subitem in symbolPackages"
                     :key="subitem.sha_code"
-                    :data="subitem"
-                    :version-shown="versionShown"
-                    type="symbol"
-                    @download="collectDownloadData"
+                    :pkg="subitem"
+                    :is-symbol="true"
+                    @report="collectDownloadData"
                   />
                 </div>
               </div>
@@ -421,8 +411,8 @@ const reportTabChange = (val: string) => {
         </OLayer>
       </template>
     </div>
-    <!-- openGauss Connectors -->
-    <DownloadTable v-if="tableData.name.endsWith(' Connectors')" :options="filteredData" :versionShown="versionShown" @report="collectDownloadData" />
+    <!-- openGauss / oGRAC Connectors：驱动以表格列表展示 -->
+    <DownloadTable v-if="group.name.endsWith(' Connectors')" :packages="packagesOfActiveFilters" @report="collectDownloadData" />
   </div>
 </template>
 <style lang="scss" scoped>
@@ -569,6 +559,9 @@ const reportTabChange = (val: string) => {
       position: relative;
       background: var(--o-color-fill1);
       position: relative;
+      &.en .title {
+        text-transform: capitalize;
+      }
     }
     .title {
       @include text2;
@@ -599,6 +592,9 @@ const reportTabChange = (val: string) => {
     .o-icon {
       font-size: 24px;
     }
+    &.en {
+      text-transform: capitalize;
+    }
   }
   .edition-main {
     flex: 1;
@@ -627,26 +623,6 @@ const reportTabChange = (val: string) => {
       }
     }
   }
-}
-
-.o-toggle:not(.o-toggle-disabled):not(.o-toggle-checked) {
-  --toggle-size: 32px;
-  --toggle-padding: 3px 15px;
-  --toggle-radius: 4px;
-  max-height: 32px;
-  color: var(--o-color-info1);
-  --toggle-bg-color: var(--o-color-fill1);
-  --toggle-bg-color-hover: var(--o-color-control2-light);
-  @include text1;
-
-  &.active {
-    background-color: transparent;
-    border: 1px solid var(--o-color-primary1);
-  }
-}
-
-:deep(.o-toggle-checked) {
-  color: var(--o-color-primary1);
 }
 
 .o-radio-group {

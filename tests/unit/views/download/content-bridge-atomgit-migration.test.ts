@@ -17,8 +17,8 @@ describe('content-bridge 占位符 {GITCODE}→{ATOMGIT} 迁移', () => {
     expect(content).not.toContain('GITCODE_LINK');
   });
 
-  it('局部量改名为 ATOMGIT，引用 ATOMGIT_LINK', () => {
-    expect(content).toContain('const ATOMGIT = ATOMGIT_LINK');
+  it('占位符替换直接使用 ATOMGIT_LINK 常量', () => {
+    expect(content).toContain('.replace(/\\{ATOMGIT\\}/g, ATOMGIT_LINK)');
     expect(content).not.toContain('const GITCODE');
   });
 

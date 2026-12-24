@@ -1,117 +1,75 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
-import { useMessage, OButton, OIcon } from '@opensig/opendesign';
-import { useClipboard } from '@/components/hooks/useClipboard';
-import { useI18n } from '~@/i18n';
+import { OButton, OIcon } from '@opensig/opendesign';
+import { useCopyFeedback } from '~@/composables/useCopyFeedback';
 import { useScreen } from '~@/composables/useScreen';
+import { useLocale } from '~@/composables/useLocale';
+import type { DownloadPackageItemT } from '~@/@types/type-download';
 
 import IconDownload from '~icons/app/icon-download.svg';
 import IconCopy from '~icons/app/icon-copy2.svg';
 
-defineProps({
-  data: {
-    required: true,
-    type: Object,
-    default: () => {
-      return {};
-    },
-  },
-  versionShown: {
-    required: true,
-    type: String,
-    default: '',
-  },
-  type: {
-    type: String,
-    default: '',
-  },
-});
+defineProps<{
+  /** 软件包数据（名称 / 大小 / 下载地址 / SHA256 校验码） */
+  pkg: DownloadPackageItemT;
+  /** 是否为符号表包：符号表行首展示包名 + 尺寸标签，而非「软件包大小」文案 */
+  isSymbol?: boolean;
+}>();
 
-const message = useMessage();
-const i18n = useI18n();
+const { t } = useLocale();
 const { lePadV } = useScreen();
+const { copyText } = useCopyFeedback();
 
-const shaText = 'SHA256';
-const isClipboard = ref(true);
-const initClipboard = (text: string, e: MouseEvent) => {
-  isClipboard.value = false;
-  useClipboard({
-    text,
-    target: e,
-    success: () => {
-      message.success({
-        content: i18n.value.common.COPY_SUCCESS,
-      });
-      isClipboard.value = true;
-    },
-    error: () => {
-      message.danger({
-        content: i18n.value.common.COPY_FAILED,
-      });
-      isClipboard.value = true;
-    },
-  });
-};
+const shaLabel = 'SHA256';
 
-const handleUrlCopy = (value: string | undefined, e: MouseEvent) => {
-  if (!value) {
-    return;
-  }
-
-  if (isClipboard.value) {
-    initClipboard(value, e);
-  }
-};
-
-const emits = defineEmits(['report']);
-const collectDownloadData = (name: string) => {
-  emits('report', name);
-};
+const emit = defineEmits<{
+  /** 点击下载，携带包名用于埋点上报 */
+  (e: 'report', name: string): void;
+}>();
 </script>
 
 <template>
   <div class="software-box">
     <div class="software-size">
-      <p v-if="type === 'symbol'">
-        {{ data.name }} <span class="tag">{{ data.size }}</span>
+      <p v-if="isSymbol">
+        {{ pkg.name }} <span class="tag">{{ pkg.size }}</span>
       </p>
       <p v-else>
-        <span class="text">{{ $t('download.TABLE_HEAD[1]') }}：</span><span class="size">{{ data.size }}</span>
+        <span class="text">{{ t('download.TABLE_HEAD[1]') }}：</span><span class="size">{{ pkg.size }}</span>
       </p>
     </div>
     <div class="software-info">
       <div class="software-code">
-        <span class="text">{{ $t('download.TABLE_HEAD[3]') }}：</span>
+        <span class="text">{{ t('download.TABLE_HEAD[3]') }}：</span>
         <span
-          v-if="data.sha_code !== ''"
+          v-if="pkg.sha_code !== ''"
           class="sha-link"
-          @click="handleUrlCopy(data.sha_code, $event)"
+          @click="copyText(pkg.sha_code, $event)"
           v-analytics.bubble="{
-            target: shaText,
-            ...(type === 'symbol' ? { level7: data.name } : {}),
+            target: shaLabel,
+            ...(isSymbol ? { level7: pkg.name } : {}),
           }"
         >
-          {{ shaText
+          {{ shaLabel
           }}<OIcon>
             <IconCopy />
           </OIcon>
         </span>
       </div>
-      <div v-if="data.down_url !== ''" class="down-action">
-        <span v-if="lePadV" class="text">{{ $t('download.TABLE_HEAD[1]') }}：</span>
+      <div v-if="pkg.down_url !== ''" class="down-action">
+        <span v-if="lePadV" class="text">{{ t('download.TABLE_HEAD[1]') }}：</span>
         <OButton
           round="pill"
           size="small"
-          :href="data.down_url"
-          @click="collectDownloadData(data.name)"
-          :variant="lePadV ? 'text' : type === 'symbol' ? 'outline' : 'solid'"
+          :href="pkg.down_url"
+          @click="emit('report', pkg.name)"
+          :variant="lePadV ? 'text' : isSymbol ? 'outline' : 'solid'"
           color="primary"
           v-analytics.bubble="{
-            ...(type === 'symbol' ? { level7: data.name } : {}),
-            target: i18n.download.BTN_TEXT,
+            ...(isSymbol ? { level7: pkg.name } : {}),
+            target: t('download.BTN_TEXT'),
           }"
         >
-          {{ i18n.download.BTN_TEXT }}
+          {{ t('download.BTN_TEXT') }}
           <template #suffixIcon>
             <IconDownload />
           </template>

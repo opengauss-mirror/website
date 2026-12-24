@@ -2,44 +2,50 @@
 import { ref, computed, onMounted, watchEffect } from 'vue';
 import { useData, useRouter } from 'vitepress';
 import { ORadioGroup, ORadio, OBreadcrumb, OBreadcrumbItem, OSelect, OOption, OIcon } from '@opensig/opendesign';
-import DownloadConfig from '~@/data/download/content-bridge';
+import { useI18n } from 'vue-i18n';
+import versionMetas from '~@/data/download/content-bridge';
+import type { DownloadVersionMetaT } from '~@/@types/type-download';
 import ContentWrapper from '~@/components/ContentWrapper.vue';
 import DownloadContent from './DownloadContent.vue';
 import ArchiveContent from './ArchiveContent.vue';
 import AppHiddenPageTitle from '~@/components/AppHiddenPageTitle.vue';
 import { useScreen } from '~@/composables/useScreen';
-import { getUrlParams } from '@/shared/utils';
+import { getUrlParam } from '~@/utils/common';
 
 import IconVersion from '~icons/app-new/icon-version.svg';
-import { useI18n } from 'vue-i18n';
 
 const { size, gtPadV } = useScreen();
 const { lang } = useData();
 const router = useRouter();
-
-const activeTab = ref('');
 const { locale } = useI18n();
+
 watchEffect(() => (locale.value = lang.value ?? 'zh'));
 
-const getData = computed(() => {
-  return activeTab.value === 'all' ? DownloadConfig : DownloadConfig.find((el) => el.name.includes(activeTab.value));
+/** 当前选中的版本名（与 versions.yaml 的 version_name 一致，初始为列表首位，挂载后读取 ?version= 参数） */
+const activeVersion = ref(versionMetas[0].name);
+
+/** 选中版本的元信息；版本名含无 query 的旧链接片段时按包含匹配，找不到则兜底列表首位 */
+const selectedVersionMeta = computed<DownloadVersionMetaT>(() => {
+  return versionMetas.find((meta) => meta.name.includes(activeVersion.value)) ?? versionMetas[0];
 });
 
 onMounted(() => {
-  const { href } = window.location;
-  const paramsArr = getUrlParams(href);
-  activeTab.value = decodeURIComponent(paramsArr?.version) || DownloadConfig[0].name;
+  const urlVersion = decodeURIComponent(getUrlParam('version'));
+  if (urlVersion) {
+    activeVersion.value = urlVersion;
+  }
 });
 
-const onChange = (option: string) => {
-  router.go(`/${lang.value}/download/archive/?version=${option}`);
+/** 切换版本：写入 ?version= 参数重新进入本页 */
+const onChange = (val: string | number | boolean) => {
+  router.go(`/${lang.value}/download/archive/?version=${encodeURIComponent(String(val))}`);
 };
 </script>
 
 <template>
   <ContentWrapper :vertical-padding="['32px', '32px']">
     <AppHiddenPageTitle>
-      {{ $t('common.COMMON_CONFIG.DOWNLOAD') }} | {{ $t('download.VERSION_ALL') }} | {{ activeTab }}
+      {{ $t('common.COMMON_CONFIG.DOWNLOAD') }} | {{ $t('download.VERSION_ALL') }} | {{ activeVersion }}
     </AppHiddenPageTitle>
     <OBreadcrumb v-if="gtPadV" class="app-breadcrumb">
       <OBreadcrumbItem>
@@ -48,7 +54,7 @@ const onChange = (option: string) => {
       <OBreadcrumbItem>
         <a :href="`/${lang}/download/?version=all`"> {{ $t('download.VERSION_ALL') }} </a>
       </OBreadcrumbItem>
-      <OBreadcrumbItem>openGauss {{ activeTab }} </OBreadcrumbItem>
+      <OBreadcrumbItem>openGauss {{ activeVersion }} </OBreadcrumbItem>
     </OBreadcrumb>
     <div class="download-archive" :class="{ select: size.width <= 1600 }">
       <div class="archive-side">
@@ -56,9 +62,9 @@ const onChange = (option: string) => {
           <h3>
             <OIcon><IconVersion /></OIcon>{{ $t('download.VERSIONS') }}
           </h3>
-          <ORadioGroup direction="v" v-model="activeTab" @change="onChange">
+          <ORadioGroup direction="v" v-model="activeVersion" @change="onChange">
             <ORadio
-              v-for="(option, i) in DownloadConfig"
+              v-for="(option, i) in versionMetas"
               :key="option.name"
               :value="option.name"
               v-analytics="{
@@ -76,9 +82,9 @@ const onChange = (option: string) => {
             </ORadio>
           </ORadioGroup>
         </template>
-        <OSelect v-else size="large" v-model="activeTab" @change="onChange">
+        <OSelect v-else size="large" v-model="activeVersion" @change="onChange">
           <OOption
-            v-for="(item, i) in DownloadConfig"
+            v-for="(item, i) in versionMetas"
             :key="item.name"
             :value="item.name"
             :label="item.name"
@@ -100,8 +106,8 @@ const onChange = (option: string) => {
       <div class="archive-main">
         <div class="archive-content">
           <DownloadContent
-            v-if="getData?.newLayout"
-            :content-data="getData"
+            v-if="selectedVersionMeta.newLayout"
+            :version-meta="selectedVersionMeta"
             v-analytics.catchBubble="{
               properties: {
                 module: 'download',
@@ -110,7 +116,7 @@ const onChange = (option: string) => {
               },
             }"
           />
-          <ArchiveContent v-else :content-data="getData" />
+          <ArchiveContent v-else :versionMeta="selectedVersionMeta" />
         </div>
       </div>
     </div>

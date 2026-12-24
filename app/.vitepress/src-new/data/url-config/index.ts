@@ -18,6 +18,7 @@ export const DOCS_LINK = 'https://docs.opengauss.org'; // gauss文档
 export const BILIBILI_LINK2 = 'https://www.bilibili.com'; // bilibili官网
 export const ENMOEDU_LINK = 'https://enmoedu.com'; // 恩墨学院
 export const ATOMGIT_LINK = 'https://atomgit.com'; // atomgit官网
+export const FORUM_LINK = 'https://discuss.opengauss.org'; // 社区论坛
 export const NOTIFICATION_SOURCE = 'https://gitcode.com'; // 后端通知 source 字段,待 maintainer 确认后端已迁后再改为 atomgit.com
 export const GITEE_LINK = 'https://gitee.com'; // gitee官网
 export const OBS_VIDEO_LINK = 'https://opengauss-showroom-video.obs.cn-north-4.myhuaweicloud.com'; // 峰会录播存储的obs地址
