@@ -1,22 +1,18 @@
 <script setup lang="ts">
 import { OIcon, OLink } from '@opensig/opendesign';
-import IconSalary from '~icons/internship/icon-internship-salary.svg';
-import IconCertificate from '~icons/internship/icon-internship-certificate.svg';
-import IconOutstanding from '~icons/internship/icon-outstanding-internship-cerficate.svg';
+import { createSvgIcon } from '@opendesign-plus/components';
 import IconCheckMark from '~icons/app-new/icon-checkmark.svg';
-import salaryBgLight from '~@/assets/category/internship/internship-salary-bg-light.png';
-import salaryBgDark from '~@/assets/category/internship/internship-salary-bg-dark.png';
-import certificateBgLight from '~@/assets/category/internship/internship-certificate-bg-light.png';
-import certificateBgDark from '~@/assets/category/internship/internship-certificate-bg-dark.png';
-import outstandingBgLight from '~@/assets/category/internship/outstanding-internship-bg-light.png';
-import outstandingBgDark from '~@/assets/category/internship/outstanding-internship-bg-dark.png';
-import { EMAIL_ADDRESS } from './types';
+import internshipContent from '#content/internship';
 import { useI18n } from '~@/i18n';
 import { useCommon } from '@/stores/common';
 import { computed } from 'vue';
 
 const i18n = useI18n();
 const commonStore = useCommon();
+
+const data = internshipContent.zh;
+const contactEmail = data.contact_email;
+const [salaryCard, certificateCard, outstandingCard] = data.reward.cards;
 
 const isDark = computed(() => {
   return commonStore.theme === 'dark' ? true : false;
@@ -25,8 +21,8 @@ const isDark = computed(() => {
 const rewardCards = computed(() => [
   {
     title: i18n.value.internship.rewardCardTitle1,
-    icon: IconSalary,
-    bg: isDark.value ? salaryBgDark : salaryBgLight,
+    icon: salaryCard.icon,
+    bg: isDark.value ? salaryCard.bg_dark : salaryCard.bg_light,
     items: [
       i18n.value.internship.rewardSalary1,
     ],
@@ -36,8 +32,8 @@ const rewardCards = computed(() => [
   },
   {
     title: i18n.value.internship.rewardCardTitle2,
-    icon: IconCertificate,
-    bg: isDark.value ? certificateBgDark : certificateBgLight,
+    icon: certificateCard.icon,
+    bg: isDark.value ? certificateCard.bg_dark : certificateCard.bg_light,
     items: [
       i18n.value.internship.report1,
       i18n.value.internship.report2,
@@ -47,8 +43,8 @@ const rewardCards = computed(() => [
   },
   {
     title: i18n.value.internship.rewardCardTitle3,
-    icon: IconOutstanding,
-    bg: isDark.value ? outstandingBgDark : outstandingBgLight,
+    icon: outstandingCard.icon,
+    bg: isDark.value ? outstandingCard.bg_dark : outstandingCard.bg_light,
     items: [
       i18n.value.internship.excellentComment1,
       i18n.value.internship.excellentComment2,
@@ -69,7 +65,7 @@ const rewardCards = computed(() => [
         :style="{ backgroundImage: `url(${card.bg})` }"
       >
         <div class="card-header">
-          <OIcon class="card-icon"><component :is="card.icon" /></OIcon>
+          <OIcon class="card-icon"><component :is="createSvgIcon(card.icon)" /></OIcon>
           <h3 class="card-title">{{ card.title }}</h3>
         </div>
         <div class="reward-content">
@@ -87,7 +83,7 @@ const rewardCards = computed(() => [
           </ul>
           <p v-if="card.desc" class="card-desc">
             {{ card.desc }}
-            <OLink v-if="card.hasEmail" color="primary" :href="`mailto:${EMAIL_ADDRESS}`">{{ EMAIL_ADDRESS }}</OLink>
+            <OLink v-if="card.hasEmail" color="primary" :href="`mailto:${contactEmail}`">{{ contactEmail }}</OLink>
           </p>
         </div>
       </li>

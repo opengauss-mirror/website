@@ -1,0 +1,154 @@
+# 开源实习页面数据（/zh/internship/，站点无 en 页面，仅 zh）
+#
+# 板块按页面从上到下视觉顺序排列，各板块字段含义：
+#
+# contact_email: 全页公共联系邮箱（顶层字段）
+#   咨询区「联系邮箱：」、介绍区联系行、薪资与证明步骤卡、优秀实习生卡的 mailto 链接共用此值
+#
+# intro: 实习介绍区
+#   title: AppSection 区块标题（「实习介绍」）
+#   steps: 流程四步的图标，数组顺序即页面顺序，与 i18n internship.step1-4 标题按序对应
+#     id: 步骤语义标识（apply/receive/submit/salary），组件按序解构，此字段仅作注释与排序锚点
+#     icon: ./images/*.svg?raw，解析为 SVG 源码字符串，模板传参处 createSvgIcon 包裹内联渲染
+#       （currentColor 跟随步骤激活态高亮与暗黑主题，勿去掉 ?raw 否则无法染色）
+#   notes: 活动描述段落下方的长期规则圆点列表（逐条渲染为 <li>），步骤标题与段落正文走 i18n
+#
+# apply: 「申请实习」步骤卡（intro 区 tab1）
+#   test_task_url: 「点我体验」OLink 指向的体验任务 issue 外链
+#   template_file: 申请材料模板下载路径，指向 app/.vitepress/public/category/internship/ 下
+#     静态资源；以 / 开头的绝对路径书写（不走 Vite 管线、不带 hash），须与 public 目录实际文件名一致
+#   template_filename: 点击下载时另存的文件名；按钮文案走 i18n internship.applyInternshipDesc8
+#
+# receive: 「领取任务」步骤卡（intro 区 tab2）
+#   email_template_file: 任务认领邮件模板下载路径（public 静态资源，同上约定）
+#   email_template_filename: 点击下载时另存的文件名；按钮文案走 i18n internshipTaskEmailTemplate
+#   other_internship_links: 「其他开源社区实习任务」外链，按社区名分键
+#     mindspore/openeuler/openubmc/vllm: 各社区实习官网 URL；链接文案走 i18n 同名键
+#     （mindspore/openeuler/openubmc/vLLM），故键名不可随意改
+#   01-04 领取步骤正文含 /intern-assign 等命令 code 标记，属富文本仍保留在 ReceiveTask.vue 模板
+#
+# submit: 「提交任务」步骤卡（intro 区 tab3）
+#   flow_img_light/flow_img_dark: 提交流程图亮/暗主题变体，<img> 消费（不带 ?raw，解析为带 hash 的资源 URL）
+#   ai_coding_url: 「社区AI贡献策略」OLink 外链（链接文案走 i18n attention1Link）
+#
+# salary: 「薪资与证明」步骤卡（intro 区 tab4）
+#   cert_template_file: 实习证明申请材料与邮件模板下载路径（public 静态资源，同上约定）
+#   cert_template_filename: 点击下载时另存的文件名；按钮文案走 i18n internshipCertTemplate，
+#     薪资对照表格（score1-7/salary1-7）与注意事项均在 i18n，不入本文件
+#
+# tasks: 实习任务区
+#   title: 区块标题（「实习任务」）
+#   link_text: 每张任务卡底部「查看实习任务」链接文案
+#   view_all_text: 区块底部「查看全部实习任务」链接文案
+#   view_all_url: 区块底部查看全部任务的外链
+#   list: 任务卡片（OCard 渲染），title 为卡标题（兼作 v-for key，需保持唯一），
+#     url 为对应 issue 外链，desc 为任务一句话简介
+#
+# reward: 实习薪资与证明区（三张奖励卡）
+#   title: 区块标题（「实习薪资与证明」）
+#   cards: 卡片素材数组，顺序即页面顺序（salary 实习工资 / certificate 实习证明 /
+#     outstanding 优秀实习证明），组件按序解构与 i18n 文案拼装，勿调整顺序或删项
+#     id: 卡片语义标识（同上三个取值）
+#     icon: ./images/*.svg?raw 内联图标（createSvgIcon 消费，同 intro.steps.icon）
+#     bg_light/bg_dark: 卡片背景图亮/暗变体，以 style backgroundImage 消费（不带 ?raw），按 theme 取值
+#   卡片标题/条目/描述文案走 i18n（rewardCardTitle1-3、rewardSalary1-2、report1-3、excellentComment1-2 等）
+#
+# faq: 实习规则FAQ区
+#   title: 区块标题（「实习规则FAQ」；三条问答走 i18n faqQ1-3/faqA1-3）
+#
+# consult: 帮助咨询区
+#   title: 区块标题（「帮助咨询」）
+#   tip: 公众号扫码引导句（整段一个 <p>，「开源实习」为群口令保持原样）
+#   contact_label: 「联系邮箱：」标签文案（全角冒号，模板中与其后的 mailto 链接同行拼接）
+#   qr_code_light/qr_code_dark: 公众号二维码亮/暗图，<img> 消费（不带 ?raw），按 theme 取值
+
+contact_email: common@public.opengauss.org
+
+intro:
+  title: 实习介绍
+  steps:
+    - id: apply
+      icon: ./images/icon-apply-internship.svg?raw
+    - id: receive
+      icon: ./images/icon-receive-task.svg?raw
+    - id: submit
+      icon: ./images/icon-submit-result.svg?raw
+    - id: salary
+      icon: ./images/icon-salary-certificate.svg?raw
+  notes:
+    - 本实习项目将在社区长期进行。
+    - 学生实习合同期限一次为6个月，合同期限结束后仍可以继续在社区领取处理任务，但无法再领取实习工资，不可重复入职实习。
+
+apply:
+  test_task_url: https://atomgit.com/openeuler/opensource-intern/issues/120
+  template_file: /category/internship/实习申请材料模板.rar
+  template_filename: 实习申请材料模板.rar
+
+receive:
+  email_template_file: /category/internship/实习任务认领邮件模板.txt
+  email_template_filename: 实习任务认领邮件模板.txt
+  other_internship_links:
+    mindspore: https://www.mindspore.cn/internship/
+    openeuler: https://www.openeuler.org/zh/internship/
+    openubmc: https://www.openubmc.cn/zh/internship
+    vllm: https://www.chaspark.com/#/s/AscendInternship?multi=z
+
+submit:
+  flow_img_light: ./images/submit-task-light.png
+  flow_img_dark: ./images/submit-task-dark.png
+  ai_coding_url: https://opengauss.org/zh/ai-coding-assistants/
+
+salary:
+  cert_template_file: /category/internship/实习证明申请材料和邮件模板.rar
+  cert_template_filename: 实习证明申请材料和邮件模板.rar
+
+tasks:
+  title: 实习任务
+  link_text: 查看实习任务
+  view_all_text: 查看全部实习任务
+  view_all_url: https://atomgit.com/opengauss/opensource-intership/issues
+  list:
+    - title: openGauss 工具链
+      url: https://atomgit.com/opengauss/opensource-intership/issues/101
+      desc: 修复和补齐 Datakit API 自动化测试框架
+    - title: openGauss AI 生态组件
+      url: https://atomgit.com/opengauss/opensource-intership/issues/103
+      desc: 对接主流 AI 框架和记忆系统
+    - title: openGauss 性能测试工具
+      url: https://atomgit.com/opengauss/opensource-intership/issues/102
+      desc: 在基准测试框架中新增向量索引测试
+    - title: openGauss 应用适配
+      url: https://atomgit.com/opengauss/opensource-intership/issues/104
+      desc: 适配 MySQL 原生语法和生态，覆盖五大语言主流框架，系统性提升兼容能力
+    - title: openGauss MySQL兼容性提升
+      url: https://atomgit.com/opengauss/opensource-intership/issues/100
+      desc: 适配 MySQL 原生语法
+    - title: oGRAC 易用性
+      url: https://atomgit.com/opengauss/opensource-intership/issues/99
+      desc: 扩充监控指标并补充参数文档
+
+reward:
+  title: 实习薪资与证明
+  cards:
+    - id: salary
+      icon: ./images/icon-internship-salary.svg?raw
+      bg_light: ./images/internship-salary-bg-light.png
+      bg_dark: ./images/internship-salary-bg-dark.png
+    - id: certificate
+      icon: ./images/icon-internship-certificate.svg?raw
+      bg_light: ./images/internship-certificate-bg-light.png
+      bg_dark: ./images/internship-certificate-bg-dark.png
+    - id: outstanding
+      icon: ./images/icon-outstanding-internship-cerficate.svg?raw
+      bg_light: ./images/outstanding-internship-bg-light.png
+      bg_dark: ./images/outstanding-internship-bg-dark.png
+
+faq:
+  title: 实习规则FAQ
+
+consult:
+  title: 帮助咨询
+  tip: 扫描二维码关注 openGauss 公众号，回复「开源实习」即可加入开源实习交流群。
+  contact_label: 联系邮箱：
+  qr_code_light: ./images/qrCode.png
+  qr_code_dark: ./images/qrCode-dark.png

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { OButton, OTable, type TableColumnT, OLink } from '@opensig/opendesign';
 import IconDownload from '~icons/app/icon-download.svg';
-import { EMAIL_ADDRESS, internshipCertTemplate } from '../types';
+import internshipContent from '#content/internship';
 import { useScreen } from '~@/composables/useScreen';
 import { computed } from 'vue';
 import { useI18n } from '~@/i18n';
@@ -9,6 +9,8 @@ import { downloadByUrl } from '../internshipTask';
 
 const i18n = useI18n();
 const { lePadV } = useScreen();
+const data = internshipContent.zh;
+const contactEmail = data.contact_email;
 
 const columns = computed<TableColumnT[]>(() => [
   { label: i18n.value.internship.scoreTable, key: 'score', style: { width: '80px' } },
@@ -58,7 +60,7 @@ const mobileTableData = computed(() => [
       <span>{{ i18n.internship.applyCertificate1 }}</span>
       <span class="certificate">{{ i18n.internship.applyCertificate2 }}</span>
       <span>{{ i18n.internship.applyCertificate3 }}</span>
-      <OLink class="contact" :href="`mailto:${EMAIL_ADDRESS}`">{{ EMAIL_ADDRESS }}</OLink>
+      <OLink class="contact" :href="`mailto:${contactEmail}`">{{ contactEmail }}</OLink>
       <span>{{ i18n.internship.salaryAndCertificateDesc3 }}</span>
     </div>
     <div class="attention">
@@ -76,7 +78,7 @@ const mobileTableData = computed(() => [
         size="small"
         class="icon-download"
         color="primary"
-        @click="downloadByUrl(internshipCertTemplate.file, internshipCertTemplate.filename)"
+        @click="downloadByUrl(data.salary.cert_template_file, data.salary.cert_template_filename)"
         :icon="IconDownload"
       >
         {{ i18n.internship.internshipCertTemplate }}

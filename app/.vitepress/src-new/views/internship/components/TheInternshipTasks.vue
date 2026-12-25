@@ -1,51 +1,21 @@
 <script setup lang="ts">
 import { OCard, OIcon, OLink } from '@opensig/opendesign';
-import { ATOMGIT_LINK } from '~@/data/url-config';
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
+import internshipContent from '#content/internship';
 
-const internshipTasks = [
-  {
-    title: 'openGauss 工具链',
-    link: `${ATOMGIT_LINK}/opengauss/opensource-intership/issues/101`,
-    desc: '修复和补齐 Datakit API 自动化测试框架',
-  },
-  {
-    title: 'openGauss AI 生态组件',
-    link: `${ATOMGIT_LINK}/opengauss/opensource-intership/issues/103`,
-    desc: '对接主流 AI 框架和记忆系统',
-  },
-  {
-    title: 'openGauss 性能测试工具',
-    link: `${ATOMGIT_LINK}/opengauss/opensource-intership/issues/102`,
-    desc: '在基准测试框架中新增向量索引测试',
-  },
-  {
-    title: 'openGauss 应用适配',
-    link: `${ATOMGIT_LINK}/opengauss/opensource-intership/issues/104`,
-    desc: '适配 MySQL 原生语法和生态，覆盖五大语言主流框架，系统性提升兼容能力',
-  },
-  {
-    title: 'openGauss MySQL兼容性提升',
-    link: `${ATOMGIT_LINK}/opengauss/opensource-intership/issues/100`,
-    desc: '适配 MySQL 原生语法',
-  },
-  {
-    title: 'oGRAC 易用性',
-    link: `${ATOMGIT_LINK}/opengauss/opensource-intership/issues/99`,
-    desc: '扩充监控指标并补充参数文档',
-  },
-];
+const data = internshipContent.zh;
+const internshipTasks = data.tasks.list;
 </script>
 
 <template>
   <div class="internship-tasks">
     <OCard class="internship-task-item" v-for="item in internshipTasks" :key="item.title" :title="item.title" hoverable>
       <p class="internship-task-item-desc">{{ item.desc }}</p>
-      <OLink variant="text" color="primary" :href="item.link" target="_blank" rel="noopener noreferrer">
+      <OLink variant="text" color="primary" :href="item.url" target="_blank" rel="noopener noreferrer">
         <template #suffix
           ><OIcon><IconOutlink /></OIcon
         ></template>
-        查看实习任务
+        {{ data.tasks.link_text }}
       </OLink>
     </OCard>
   </div>
