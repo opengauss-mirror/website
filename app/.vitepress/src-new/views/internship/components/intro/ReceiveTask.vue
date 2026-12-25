@@ -2,12 +2,13 @@
 import { OIcon, OButton, OLink } from '@opensig/opendesign';
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
 import IconDownload from '~icons/app/icon-download.svg';
-import { downloadByUrl, internshipTaskLinks } from '../internshipTask';
-import { internshipTaskEmailTemplate } from '../types';
+import { downloadByUrl } from '../internshipTask';
+import internshipContent from '#content/internship';
 import { useScreen } from '~@/composables/useScreen';
 import { useI18n } from '~@/i18n';
 const i18n = useI18n();
 const { lePadV } = useScreen();
+const data = internshipContent.zh;
 </script>
 
 <template>
@@ -32,7 +33,7 @@ const { lePadV } = useScreen();
           size="small"
           class="icon-download"
           color="primary"
-          @click="downloadByUrl(internshipTaskEmailTemplate.file, internshipTaskEmailTemplate.filename)"
+          @click="downloadByUrl(data.receive.email_template_file, data.receive.email_template_filename)"
           target="_blank"
           :icon="IconDownload"
         >
@@ -70,25 +71,25 @@ const { lePadV } = useScreen();
     <div class="step">{{ i18n.internship.receiveTaskDesc8 }}</div>
     <div class="link-row" :class="{ 'mobile-link-row': lePadV }">
       <div class="link-group">
-        <OLink class="contact" color="primary" :href="internshipTaskLinks.mindsporeLink" target="_blank">
+        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.mindspore" target="_blank">
           <template #suffix><OIcon><IconOutlink /></OIcon></template>
           {{ i18n.internship.mindspore }}
         </OLink>
       </div>
       <div class="link-group">
-        <OLink class="contact" color="primary" :href="internshipTaskLinks.openeulerLink" target="_blank">
+        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.openeuler" target="_blank">
           <template #suffix><OIcon><IconOutlink /></OIcon></template>
           {{ i18n.internship.openeuler }}
         </OLink>
       </div>
       <div class="link-group">
-        <OLink class="contact" color="primary" :href="internshipTaskLinks.openubmcLink" target="_blank">
+        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.openubmc" target="_blank">
           <template #suffix><OIcon><IconOutlink /></OIcon></template>
           {{ i18n.internship.openubmc }}
         </OLink>
       </div>
       <div class="link-group">
-        <OLink class="contact" color="primary" :href="internshipTaskLinks.vllmAscendLink" target="_blank">
+        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.vllm" target="_blank">
           <template #suffix><OIcon><IconOutlink /></OIcon></template>
           {{ i18n.internship.vLLM }}
         </OLink>

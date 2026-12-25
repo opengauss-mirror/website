@@ -2,12 +2,13 @@
 import { OIcon, OButton, OLink } from '@opensig/opendesign';
 import IconOutlink from '~icons/app-new/icon-out-link.svg';
 import IconDownload from '~icons/app/icon-download.svg';
-import { downloadByUrl, internshipTaskLinks } from '../internshipTask';
-import { internshipTaskTemplate } from '../types';
+import { downloadByUrl } from '../internshipTask';
+import internshipContent from '#content/internship';
 import { useScreen } from '~@/composables/useScreen';
 import { useI18n } from '~@/i18n';
 const i18n = useI18n();
 const { lePadV } = useScreen();
+const data = internshipContent.zh;
 </script>
 
 <template>
@@ -17,7 +18,7 @@ const { lePadV } = useScreen();
     <div class="step">
       <span>{{ i18n.internship.applyInternshipDesc2 }}</span>
       <span class="contact-container">
-        <OLink class="contact" :href="internshipTaskLinks.internshipTestTask" color="primary" target="_blank">
+        <OLink class="contact" :href="data.apply.test_task_url" color="primary" target="_blank">
           <template #suffix><OIcon><IconOutlink /></OIcon></template>
           {{ i18n.internship.applyInternshipDesc3 }}
         </OLink>
@@ -37,7 +38,7 @@ const { lePadV } = useScreen();
         size="small"
         class="icon-download"
         color="primary"
-        @click="downloadByUrl(internshipTaskTemplate.file, internshipTaskTemplate.filename)"
+        @click="downloadByUrl(data.apply.template_file, data.apply.template_filename)"
         :icon="IconDownload"
         >{{ i18n.internship.applyInternshipDesc8 }}
       </OButton>

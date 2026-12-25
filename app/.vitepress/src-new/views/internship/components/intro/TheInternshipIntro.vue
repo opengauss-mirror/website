@@ -1,47 +1,49 @@
 <script setup lang="ts">
 import { OLink, OIcon, OIconChevronDown } from '@opensig/opendesign';
-import IconApply from '~icons/internship/icon-apply-internship.svg';
-import IconReceive from '~icons/internship/icon-receive-task.svg';
-import IconSubmit from '~icons/internship/icon-submit-result.svg';
-import IconCertificate from '~icons/internship/icon-salary-certificate.svg';
+import { createSvgIcon } from '@opendesign-plus/components';
 import IconTriangle from '~icons/app-new/icon-triangle-arrow.svg';
-import { EMAIL_ADDRESS, InternshipStep } from '../types';
+import internshipContent from '#content/internship';
+import { InternshipStep } from '../types';
 import ApplyInternship from './ApplyInternship.vue';
 import ReceiveTask from './ReceiveTask.vue';
 import SubmitTask from './SubmitTask.vue';
 import SalaryAndCertificate from './SalaryAndCertificate.vue';
 import { useI18n } from '~@/i18n';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useScreen } from '~@/composables/useScreen';
 
 const { lePadV } = useScreen();
 const i18n = useI18n();
 
+const data = internshipContent.zh;
+const contactEmail = data.contact_email;
+const [applyStep, receiveStep, submitStep, salaryStep] = data.intro.steps;
+
 const activeStep = ref(InternshipStep.APPLY);
 const expandedSteps = ref<Set<InternshipStep>>(new Set([InternshipStep.APPLY]));
 
-const stepList = [
+const stepList = computed(() => [
   {
     title: i18n.value.internship.step1,
-    icon: IconApply,
+    icon: applyStep.icon,
     val: InternshipStep.APPLY,
   },
   {
     title: i18n.value.internship.step2,
-    icon: IconReceive,
+    icon: receiveStep.icon,
     val: InternshipStep.RECEIVE,
   },
   {
     title: i18n.value.internship.step3,
-    icon: IconSubmit,
+    icon: submitStep.icon,
     val: InternshipStep.SUBMIT,
   },
   {
     title: i18n.value.internship.step4,
-    icon: IconCertificate,
+    icon: salaryStep.icon,
     val: InternshipStep.SALARY,
   },
-];
+]);
 
 const handleStepClick = (clickedStep: InternshipStep) => {
   activeStep.value = clickedStep;
@@ -63,11 +65,10 @@ const isExpanded = (step: InternshipStep) => expandedSteps.value.has(step);
     <div class="activity-intro-container">
       <p>{{ i18n.internship.activityDesc1 }}</p>
       <ul class="activity-intro-list-desc">
-        <li>本实习项目将在社区长期进行。</li>
-        <li>学生实习合同期限一次为6个月，合同期限结束后仍可以继续在社区领取处理任务，但无法再领取实习工资，不可重复入职实习。</li>
+        <li v-for="(note, i) in data.intro.notes" :key="i">{{ note }}</li>
       </ul>
       <div class="intro-contact">
-        <span>{{ i18n.internship.activityDesc2 }}</span> <OLink color="primary" :href="`mailto:${EMAIL_ADDRESS}`">{{ EMAIL_ADDRESS }}</OLink>
+        <span>{{ i18n.internship.activityDesc2 }}</span> <OLink color="primary" :href="`mailto:${contactEmail}`">{{ contactEmail }}</OLink>
       </div>
       <div class="steps-container">
         <div class="custom-steps">
@@ -84,7 +85,7 @@ const isExpanded = (step: InternshipStep) => expandedSteps.value.has(step);
               :class="{ active: activeStep === step.val}"
               @click="handleStepClick(step.val)"
             >
-              <component :is="step.icon" />
+              <component :is="createSvgIcon(step.icon)" />
             </div>
           </div>
           <div class="steps-titles-row">
@@ -117,7 +118,7 @@ const isExpanded = (step: InternshipStep) => expandedSteps.value.has(step);
       <p>{{ i18n.internship.activityDesc1 }}</p>
       <div class="mobile-contact">
         <span>{{ i18n.internship.activityDesc2 }}</span>
-        <OLink color="primary" :href="`mailto:${EMAIL_ADDRESS}`">{{ EMAIL_ADDRESS }}</OLink>
+        <OLink color="primary" :href="`mailto:${contactEmail}`">{{ contactEmail }}</OLink>
       </div>
     </div>
     <div class="mobile-step-list">
@@ -132,7 +133,7 @@ const isExpanded = (step: InternshipStep) => expandedSteps.value.has(step);
           @click="toggleMobileStep(step.val)"
         >
           <div class="mobile-step-title">
-            <component :is="step.icon" />
+            <component :is="createSvgIcon(step.icon)" />
             <span>{{ step.title }}</span>
           </div>
           <OIcon

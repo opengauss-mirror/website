@@ -9,6 +9,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../../');
 const submitTaskVuePath = resolve(rootDir, 'app/.vitepress/src-new/views/internship/components/intro/SubmitTask.vue');
 const internshipZhPath = resolve(rootDir, 'app/.vitepress/src-new/i18n/internship/internship-zh.ts');
+const internshipYamlPath = resolve(rootDir, '.content/internship/zh.yaml');
 
 const AI_LINK_URL = 'https://opengauss.org/zh/ai-coding-assistants/';
 
@@ -61,9 +62,11 @@ describe('SubmitTask.vue - 模板拆分为两个 attention 区块', () => {
     expect(content).toContain('i18n.internship.attention2');
   });
 
-  it('attention1 区块包含 OLink 超链接', () => {
+  it('attention1 区块包含 OLink 超链接（URL 已提取至 zh.yaml submit.ai_coding_url）', () => {
+    const yamlContent = readFileSync(internshipYamlPath, 'utf-8');
     expect(content).toContain('OLink');
-    expect(content).toContain(AI_LINK_URL);
+    expect(content).toContain('data.submit.ai_coding_url');
+    expect(yamlContent).toContain(AI_LINK_URL);
   });
 
   it('OLink 包含 target="_blank"', () => {

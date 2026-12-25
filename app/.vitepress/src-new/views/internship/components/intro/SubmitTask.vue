@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import imgLight from '~@/assets/category/internship/submit-task-light.png';
-import imgDark from '~@/assets/category/internship/submit-task-dark.png';
 import { useScreen } from '~@/composables/useScreen';
 import { useI18n } from '~@/i18n';
 import { computed } from 'vue';
 import { OLink } from '@opensig/opendesign';
 import { useCommon } from '@/stores/common';
+import internshipContent from '#content/internship';
 
 const i18n = useI18n();
 const { lePadV } = useScreen();
 const commonStore = useCommon();
+const data = internshipContent.zh;
 
 const isDark = computed(() => {
   return commonStore.theme === 'dark' ? true : false;
 });
 
-const flowImg = computed(() => (isDark.value ? imgDark : imgLight));
+const flowImg = computed(() => (isDark.value ? data.submit.flow_img_dark : data.submit.flow_img_light));
 </script>
 
 <template>
@@ -40,7 +40,7 @@ const flowImg = computed(() => (isDark.value ? imgDark : imgLight));
       <span class="attention-text">{{ i18n.internship.attention1 }}</span>
       <div>
         <span>{{ i18n.internship.attention1Desc }}</span>
-        <OLink color="primary" href="https://opengauss.org/zh/ai-coding-assistants/" target="_blank" rel="noopener noreferrer">{{ i18n.internship.attention1Link }}</OLink>
+        <OLink color="primary" :href="data.submit.ai_coding_url" target="_blank" rel="noopener noreferrer">{{ i18n.internship.attention1Link }}</OLink>
         <span>{{ i18n.internship.attention1Desc2 }}</span>
       </div>
     </div>
