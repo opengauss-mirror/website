@@ -73,7 +73,7 @@ describe('DownloadContentItem — 登录弹窗及权限逻辑移除', () => {
   });
 
   it('下载按钮直接使用 :href 指向 down_url（无 v-if/v-else 分支）', () => {
-    const btnPattern = /<OButton[^>]*:href="props\.pkg\.down_url"/;
+    const btnPattern = /<OButton[^>]*:href="pkg\.down_url"/;
     expect(btnPattern.test(content)).toBe(true);
   });
 
