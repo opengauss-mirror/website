@@ -846,10 +846,6 @@ watch(
     width: var(--o-r-grid-section-width);
     padding: 0;
     margin: 0 auto;
-    margin-bottom: 16px;
-    &.mobile-margin {
-      margin-top: 16px;
-    }
     .float-head {
       height: 40px;
       padding: 12px;
@@ -1101,12 +1097,6 @@ watch(
         }
       }
     }
-  }
-}
-
-@include in-dark {
-  .float-head {
-    @include img-in-dark;
   }
 }
 </style>
