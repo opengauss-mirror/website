@@ -76,11 +76,11 @@ member_list:
         title: 理事长
         company: 华为技术有限公司
         email: xiongwei888@huawei.com
-      - img: ./images/caiyajie.png
-        name: 蔡亚杰
+      - img: ./images/2095c564-熊钦.png
+        name: 熊钦
         title: 秘书长
         company: 华为技术有限公司
-        email: jikey.cai@huawei.com
+        email: xiongqin3@huawei.com
       - img: ./images/wanghaitao.png
         name: 王海涛
         title: 理事
@@ -212,11 +212,11 @@ member_list:
         title: 委员
         company: 烽火通信科技股份有限公司
         email: lhjnjnu@sina.com
-      - img: ./images/huangxianru.png
-        name: 黄贤儒
+      - img: ./images/115f9d51-冯伟.png
+        name: 冯伟
         title: 委员
         company: 华为技术有限公司
-        email: huangxianru@huawei.com
+        email: f.fengwei@huawei.com
       - img: ./images/yangzhenquan.png
         name: 杨震泉
         title: 委员
@@ -242,11 +242,6 @@ member_list:
         title: 委员
         company: 邮储银行运营数据中心
         email: rhqjy@126.com
-      - img: ./images/sunpeiyuan.png
-        name: 孙培源
-        title: 委员
-        company: 云和恩墨(北京)信息技术有限公司
-        email: peiyuan.sun@enmotech.com
       - img: ./images/liutianyu.png
         name: 刘田宇
         title: 委员
@@ -275,10 +270,10 @@ member_list:
         name: 陈栋
         title: Member
         email: 1209756284@qq.com
-      - img: ./images/guangang.png
-        name: 关刚
+      - img: ./images/0e7f9b47-杜贵彬.png
+        name: 杜贵彬
         title: Member
-        email: guangang@vastadata.com.cn
+        email: dugb@vastdata.com.cn
       - img: ./images/herui.png
         name: 何睿
         title: Member
@@ -295,18 +290,10 @@ member_list:
         name: 彭炯
         title: Member
         email: pengjiong1@huawei.com
-      - img: ./images/quemingjian.png
-        name: 阙鸣健
-        title: Member
-        email: quemingjian2@huawei.com
       - img: ./images/wanglei.png
         name: 王磊
         title: Member
         email: wanglei110@huawei.com
-      - img: ./images/wangwei.png
-        name: 王炜
-        title: Member
-        email: wangwei5@huawei.com
       - img: ./images/weikewei.png
         name: 魏可伟
         title: Member
@@ -315,7 +302,7 @@ member_list:
         name: 吴明远
         title: Member
         email: wumingyuan@gbase.cn
-      - img: ./images/xiongqin.png
+      - img: ./images/2095c564-熊钦.png
         name: 熊钦
         title: Member
         email: xiongqin3@huawei.com
@@ -331,18 +318,10 @@ member_list:
         name: 杨维强
         title: Member
         email: wqyang@cmbchina.com
-      - img: ./images/zhangchengwei.png
-        name: 张程伟
-        title: Member
-        email: flashspy@hotmail.com
       - img: ./images/zhouqin.png
         name: 周芹
         title: Member
         email: zhouqin@supermap.com
-      - img: ./images/zhouzhaoqi.png
-        name: 周兆琦
-        title: Member
-        email: zhouzhaoqi1@huawei.com
       - img: ./images/zhujinwei.png
         name: 朱金伟
         title: Member
@@ -417,18 +396,14 @@ member_list:
     id: secretariat
     name_text: 秘书处成员：
     list:
-      - img: ./images/caiyajie.png
-        name: 蔡亚杰
+      - img: ./images/2095c564-熊钦.png
+        name: 熊钦
         title: 秘书长
-        email: jikey.cai@huawei.com
-      - img: ./images/wangjiang.png
-        name: 王江
+        email: xiongqin3@huawei.com
+      - img: ./images/115f9d51-冯伟.png
+        name: 冯伟
         title: 执行秘书
-        email: wangjiang16@huawei.com
-      - img: ./images/huangxianru.png
-        name: 黄贤儒
-        title: 执行秘书
-        email: huangxianru@huawei.com
+        email: f.fengwei@huawei.com
       - img: ./images/sunshuang.png
         name: 孙爽
         title: 执行秘书
