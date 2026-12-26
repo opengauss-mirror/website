@@ -67,11 +67,11 @@ member_list:
         title: Chair
         company: Huawei
         email: xiongwei888@huawei.com
-      - img: ./images/caiyajie.png
-        name: jikey.cai
+      - img: ./images/2095c564-熊钦.png
+        name: Qin Xiong
         title: Secretary General
         company: Huawei
-        email: jikey.cai@huawei.com
+        email: xiongqin3@huawei.com
       - img: ./images/wanghaitao.png
         name: Haitao Wang
         title: Director
@@ -112,11 +112,11 @@ member_list:
         title: Director
         company: Tsinghua University
         email: andyli1@huawei.com
-      - img: ./images/zhouzhengde.png
-        name: Zhengde Zhou
+      - img: ./images/da4a73e3-焦利涛.png
+        name: Litao Jiao
         title: Director
         company: Sangfor Technologies Inc
-        email: zhouzhengde@sangfor.com.cn
+        email: ""
       - img: ./images/zhangyi.png
         name: Yi Zhang
         title: Director
@@ -203,11 +203,11 @@ member_list:
         title: Member
         company: FiberHome Telecommunication Technologies Co., Ltd.
         email: lhjnjnu@sina.com
-      - img: ./images/huangxianru.png
-        name: Xianru Huang
+      - img: ./images/115f9d51-冯伟.png
+        name: Wei Feng
         title: Member
         company: Huawei
-        email: huangxianru@huawei.com
+        email: f.fengwei@huawei.com
       - img: ./images/yangzhenquan.png
         name: Zhenquan Yang
         title: Member
@@ -233,11 +233,6 @@ member_list:
         title: Member
         company: Postal Savings Bank of China Co., Ltd.
         email: rhqjy@126.com
-      - img: ./images/sunpeiyuan.png
-        name: Peiyuan Sun
-        title: Member
-        company: enmotech
-        email: peiyuan.sun@enmotech.com
       - img: ./images/liutianyu.png
         name: Tianyu Liu
         title: Member
@@ -266,10 +261,10 @@ member_list:
         name: Dong Chen
         title: Member
         email: 1209756284@qq.com
-      - img: ./images/guangang.png
-        name: Gang Guan
+      - img: ./images/0e7f9b47-杜贵彬.png
+        name: Guibin Du
         title: Member
-        email: guangang@vastadata.com.cn
+        email: dugb@vastdata.com.cn
       - img: ./images/yanghao.png
         name: Hao Yang
         title: Member
@@ -286,10 +281,6 @@ member_list:
         name: Lei Wang
         title: Member
         email: wanglei110@huawei.com
-      - img: ./images/quemingjian.png
-        name: Mingjian Que
-        title: Member
-        email: quemingjian2@huawei.com
       - img: ./images/wumingyuan2.png
         name: Mingyuan Wu
         title: Member
@@ -314,10 +305,6 @@ member_list:
         name: Shifu Li
         title: Member
         email: lishifu@huawei.com
-      - img: ./images/wangwei.png
-        name: Wei Wang
-        title: Member
-        email: wangwei5@huawei.com
       - img: ./images/weikewei.png
         name: Weike Wei
         title: Member
@@ -334,10 +321,6 @@ member_list:
         name: Yongsheng Liu
         title: Member
         email: Liuyongsheng@shentongdata.com
-      - img: ./images/zhouzhaoqi.png
-        name: Zhaoqi Zhou
-        title: Member
-        email: zhouzhaoqi1@huawei.com
   - name: Brand Committee
     id: bc
     git_path: https://atomgit.com/opengauss/bc
@@ -408,18 +391,14 @@ member_list:
     id: secretariat
     name_text: Secretariat Members
     list:
-      - img: ./images/caiyajie.png
-        name: Yajie Cai
+      - img: ./images/2095c564-熊钦.png
+        name: Xiong Qin
         title: Secretary General
-        email: jikey.cai@huawei.com
-      - img: ./images/wangjiang.png
-        name: Jiang Wang
+        email: xiongqin3@huawei.com
+      - img: ./images/115f9d51-冯伟.png
+        name: Feng Wei
         title: Executive Secretary
-        email: wangjiang16@huawei.com
-      - img: ./images/huangxianru.png
-        name: Xianru Huang
-        title: Executive Secretary
-        email: huangxianru@huawei.com
+        email: f.fengwei@huawei.com
       - img: ./images/sunshuang.png
         name: Shuang Sun
         title: Executive Secretary
@@ -1723,4 +1702,3 @@ member_list_old:
         title: Director
         company: Postal Savings Bank of China Co., Ltd.
         email: hejiajia@psbcoa.com.cn
-
