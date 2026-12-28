@@ -20,7 +20,11 @@ const PUBLIC_DIR = path.join(path.resolve(__dirname, '../../..'), 'public')
 
 function bannerExists(bannerUrl: string): boolean {
   if (!bannerUrl.startsWith('/')) return false
-  return fs.existsSync(path.join(PUBLIC_DIR, bannerUrl))
+  const exists = fs.existsSync(path.join(PUBLIC_DIR, bannerUrl))
+  if (!exists) {
+    console.warn(`[news-zh] Missing banner file: ${bannerUrl}`)
+  }
+  return exists
 }
 
 export default createContentLoader('zh/news/**/*.md', {
