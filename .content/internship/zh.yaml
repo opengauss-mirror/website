@@ -15,6 +15,9 @@
 #
 # apply: 「申请实习」步骤卡（intro 区 tab1）
 #   test_task_url: 「点我体验」OLink 指向的体验任务 issue 外链
+#   summary: 报名流程说明段（.summary 灰底块，原 i18n applyInternshipDesc6）
+#   attentions: 「注意」条目列表（渲染在「注意: 」标签右侧，逐条成行；首条为原 i18n
+#     applyInternshipDesc7，可在其后追加新条目）
 #   template_file: 申请材料模板下载路径，指向 app/.vitepress/public/category/internship/ 下
 #     静态资源；以 / 开头的绝对路径书写（不走 Vite 管线、不带 hash），须与 public 目录实际文件名一致
 #   template_filename: 点击下载时另存的文件名；按钮文案走 i18n internship.applyInternshipDesc8
@@ -22,19 +25,25 @@
 # receive: 「领取任务」步骤卡（intro 区 tab2）
 #   email_template_file: 任务认领邮件模板下载路径（public 静态资源，同上约定）
 #   email_template_filename: 点击下载时另存的文件名；按钮文案走 i18n internshipTaskEmailTemplate
-#   other_internship_links: 「其他开源社区实习任务」外链，按社区名分键
-#     mindspore/openeuler/openubmc/vllm: 各社区实习官网 URL；链接文案走 i18n 同名键
-#     （mindspore/openeuler/openubmc/vLLM），故键名不可随意改
-#   01-04 领取步骤正文含 /intern-assign 等命令 code 标记，属富文本仍保留在 ReceiveTask.vue 模板
+#   other_internships: 「其他开源社区实习任务」标题下方的内容（标题本身仍走 i18n）
+#     desc: 引导段（.step 纯文本，原 i18n receiveTaskDesc8）
+#     links: 社区实习官网链接列表（text 为显示文案，url 为外链；原为
+#       i18n mindspore/openeuler/openubmc/vLLM 四键 + other_internship_links 映射）
+#     attentions: 「注意」条目列表（首条为原 i18n receiveTaskDesc9，可追加）
+#   01-04 领取步骤正文、认领规则注意段（含 /intern-assign 等命令 code 标记）属富文本，
+#     保留在 ReceiveTask.vue 模板与 i18n，不入本文件
 #
 # submit: 「提交任务」步骤卡（intro 区 tab3）
 #   flow_img_light/flow_img_dark: 提交流程图亮/暗主题变体，<img> 消费（不带 ?raw，解析为带 hash 的资源 URL）
 #   ai_coding_url: 「社区AI贡献策略」OLink 外链（链接文案走 i18n attention1Link）
+#   attentions: 追加注意项列表（组件已内置「注意1/注意2」两块走 i18n，不在此抽取；
+#     本列表仅存放其后要新增的额外项，每项 {label, text}，可为空数组）
 #
 # salary: 「薪资与证明」步骤卡（intro 区 tab4）
 #   cert_template_file: 实习证明申请材料与邮件模板下载路径（public 静态资源，同上约定）
-#   cert_template_filename: 点击下载时另存的文件名；按钮文案走 i18n internshipCertTemplate，
-#     薪资对照表格（score1-7/salary1-7）与注意事项均在 i18n，不入本文件
+#   cert_template_filename: 点击下载时另存的文件名；按钮文案走 i18n internshipCertTemplate
+#   attentions: 「注意」条目列表（原 i18n salaryAndCertificateDesc4-6 三条，逐条渲染为 <p>，可追加）
+#   薪资对照表格（score1-7/salary1-7）仍在 i18n，不入本文件
 #
 # tasks: 实习任务区
 #   title: 区块标题（「实习任务」）
@@ -81,26 +90,42 @@ intro:
 
 apply:
   test_task_url: https://atomgit.com/openeuler/opensource-intern/issues/120
+  summary: 在《实习申请材料模板》里仔细阅读实习报名流程，在线表单填写完毕后等待审核，组织方将以邮件反馈审核结果。组织方会根据所提交的资料对报名学生进行一定的审核筛选。审核通过后，将分配账号开始实习。
+  attentions:
+    - openGauss开源实习offer发放时间为—实习积分满10分后。
   template_file: /category/internship/实习申请材料模板.rar
   template_filename: 实习申请材料模板.rar
 
 receive:
   email_template_file: /category/internship/实习任务认领邮件模板.txt
   email_template_filename: 实习任务认领邮件模板.txt
-  other_internship_links:
-    mindspore: https://www.mindspore.cn/internship/
-    openeuler: https://www.openeuler.org/zh/internship/
-    openubmc: https://www.openubmc.cn/zh/internship
-    vllm: https://www.chaspark.com/#/s/AscendInternship?multi=z
+  other_internships:
+    desc: 若您在实习有效期内，已经完成了openGauss实习任务，可以继续参加Mindspore、openEuler、openUBMC及Ascend开源实习，具体如下：
+    links:
+      - text: MindSpore 开源实习官网
+        url: https://www.mindspore.cn/internship/
+      - text: openEuler 开源实习官网
+        url: https://www.openeuler.org/zh/internship/
+      - text: openUBMC 开源实习官网
+        url: https://www.openubmc.cn/zh/internship
+      - text: Ascend 开源实习官网
+        url: https://www.chaspark.com/#/s/AscendInternship?multi=z
+    attentions:
+      - 在进行Mindspore社区及Ascend开源实习之前，均需通过前置机考测试
 
 submit:
   flow_img_light: ./images/submit-task-light.png
   flow_img_dark: ./images/submit-task-dark.png
   ai_coding_url: https://opengauss.org/zh/ai-coding-assistants/
+  attentions: []
 
 salary:
   cert_template_file: /category/internship/实习证明申请材料和邮件模板.rar
   cert_template_filename: 实习证明申请材料和邮件模板.rar
+  attentions:
+    - 以上工资金额为总计金额，每月月初按上月积分结算一次应发工资，在月底发放到实习生账户。应发工资为达到相应积分标准的总计工资金额减去已结算金额。
+    - 总计100分为工资结算上限，超过100分不再计算工资，可选择结束实习，或继续贡献社区
+    - 证明开具后视为实习结束，不再计算实习工资。
 
 tasks:
   title: 实习任务

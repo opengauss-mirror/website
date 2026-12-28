@@ -25,30 +25,46 @@ declare module '#content/internship' {
 
   export interface InternshipApplyT {
     test_task_url: string;
+    summary: string;
+    /** 「注意: 」标签下的条目列表，可追加 */
+    attentions: string[];
     template_file: string;
     template_filename: string;
+  }
+
+  export interface InternshipOtherLinkT {
+    text: string;
+    url: string;
   }
 
   export interface InternshipReceiveT {
     email_template_file: string;
     email_template_filename: string;
-    other_internship_links: {
-      mindspore: string;
-      openeuler: string;
-      openubmc: string;
-      vllm: string;
+    other_internships: {
+      desc: string;
+      links: InternshipOtherLinkT[];
+      attentions: string[];
     };
+  }
+
+  export interface InternshipSubmitExtraT {
+    label: string;
+    text: string;
   }
 
   export interface InternshipSubmitT {
     flow_img_light: string;
     flow_img_dark: string;
     ai_coding_url: string;
+    /** 内置注意1/注意2之后的追加注意项，可为空 */
+    attentions: InternshipSubmitExtraT[];
   }
 
   export interface InternshipSalaryT {
     cert_template_file: string;
     cert_template_filename: string;
+    /** 「注意: 」标签下的条目列表（逐条 <p> 渲染），可追加 */
+    attentions: string[];
   }
 
   export interface InternshipTaskItemT {

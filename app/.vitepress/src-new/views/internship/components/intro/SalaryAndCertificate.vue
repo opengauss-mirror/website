@@ -66,9 +66,7 @@ const mobileTableData = computed(() => [
     <div class="attention">
       <span class="attention-text">{{ i18n.internship.attention }}</span>
       <div>
-        <p>{{ i18n.internship.salaryAndCertificateDesc4 }}</p>
-        <p>{{ i18n.internship.salaryAndCertificateDesc5 }}</p>
-        <p>{{ i18n.internship.salaryAndCertificateDesc6 }}</p>
+        <p v-for="(text, i) in data.salary.attentions" :key="i">{{ text }}</p>
       </div>
     </div>
     <div class="download-file">

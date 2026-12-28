@@ -68,36 +68,20 @@ const data = internshipContent.zh;
       </div>
     </div>
     <h2 class="other-title">{{ i18n.internship.OtherInternship }}</h2>
-    <div class="step">{{ i18n.internship.receiveTaskDesc8 }}</div>
+    <div class="step">{{ data.receive.other_internships.desc }}</div>
     <div class="link-row" :class="{ 'mobile-link-row': lePadV }">
-      <div class="link-group">
-        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.mindspore" target="_blank">
+      <div class="link-group" v-for="link in data.receive.other_internships.links" :key="link.url">
+        <OLink class="contact" color="primary" :href="link.url" target="_blank">
           <template #suffix><OIcon><IconOutlink /></OIcon></template>
-          {{ i18n.internship.mindspore }}
-        </OLink>
-      </div>
-      <div class="link-group">
-        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.openeuler" target="_blank">
-          <template #suffix><OIcon><IconOutlink /></OIcon></template>
-          {{ i18n.internship.openeuler }}
-        </OLink>
-      </div>
-      <div class="link-group">
-        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.openubmc" target="_blank">
-          <template #suffix><OIcon><IconOutlink /></OIcon></template>
-          {{ i18n.internship.openubmc }}
-        </OLink>
-      </div>
-      <div class="link-group">
-        <OLink class="contact" color="primary" :href="data.receive.other_internship_links.vllm" target="_blank">
-          <template #suffix><OIcon><IconOutlink /></OIcon></template>
-          {{ i18n.internship.vLLM }}
+          {{ link.text }}
         </OLink>
       </div>
     </div>
     <div class="attention" :class="{ 'mobile-attention': lePadV }">
       <span class="attention-text">{{ i18n.internship.attention }}</span>
-      <span>{{ i18n.internship.receiveTaskDesc9 }}</span>
+      <div>
+        <div v-for="(text, i) in data.receive.other_internships.attentions" :key="i">{{ text }}</div>
+      </div>
     </div>
   </div>
 </template>

@@ -26,10 +26,12 @@ const data = internshipContent.zh;
       <span>{{ i18n.internship.applyInternshipDesc4 }}</span>
     </div>
     <div class="step">{{ i18n.internship.applyInternshipDesc5 }}</div>
-    <div class="summary">{{ i18n.internship.applyInternshipDesc6 }}</div>
+    <div class="summary">{{ data.apply.summary }}</div>
     <div class="attention">
       <div class="attention-text">{{ i18n.internship.attention }}</div>
-      <div>{{ i18n.internship.applyInternshipDesc7 }}</div>
+      <div>
+        <div v-for="(text, i) in data.apply.attentions" :key="i">{{ text }}</div>
+      </div>
     </div>
     <div class="download-file">
       <OButton
