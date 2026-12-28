@@ -20,7 +20,7 @@ const { theme } = storeToRefs(useCommon());
 
 const userCase = ref<HTMLElement>();
 const caseCategories = showCaseData.category;
-const activeTab = ref(caseCategories[0].id);
+const activeTab = ref(0);
 
 const tabs = ref();
 const activeWidth = ref();
