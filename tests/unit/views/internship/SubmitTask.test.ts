@@ -1,5 +1,6 @@
 import { expect, describe, it } from 'vitest';
 import { readFileSync } from 'fs';
+import yaml from 'js-yaml';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -92,10 +93,44 @@ describe('SubmitTask.vue - 模板拆分为两个 attention 区块', () => {
     expect(content).toContain('i18n.internship.noPoints3');
   });
 
-  it('存在两个 .attention 区块', () => {
-    const matches = content.match(/class="attention"/g);
-    expect(matches).not.toBeNull();
-    expect(matches!.length).toBe(2);
+  it('内置两个静态注意区块，额外项由 yaml attentions 列表的 v-for 区块承接', () => {
+    expect(content.match(/class="attention">/g)).toHaveLength(2);
+    expect(content).toContain('class="attention" v-for="(extra, i) in data.submit.attentions"');
+  });
+});
+
+describe('zh.yaml - 步骤卡注意项与外链列表契约', () => {
+  const doc = yaml.load(readFileSync(internshipYamlPath, 'utf-8')) as {
+    apply: { summary: string; attentions: string[] };
+    receive: { other_internships: { desc: string; links: { text: string; url: string }[]; attentions: string[] } };
+    submit: { attentions: { label: string; text: string }[] };
+    salary: { attentions: string[] };
+  };
+
+  it('apply 提供 summary 与 attentions 列表', () => {
+    expect(doc.apply.summary).toBeTruthy();
+    expect(Array.isArray(doc.apply.attentions)).toBe(true);
+    expect(doc.apply.attentions.length).toBeGreaterThan(0);
+  });
+
+  it('receive.other_internships 提供 desc、links（text+url）与 attentions 列表', () => {
+    const other = doc.receive.other_internships;
+    expect(other.desc).toBeTruthy();
+    expect(other.links.length).toBe(4);
+    other.links.forEach((link) => {
+      expect(link.text).toBeTruthy();
+      expect(link.url).toMatch(/^https:\/\//);
+    });
+    expect(Array.isArray(other.attentions)).toBe(true);
+  });
+
+  it('submit.attentions 为数组（内置注意1/注意2不抽取，列表只放追加项）', () => {
+    expect(Array.isArray(doc.submit.attentions)).toBe(true);
+  });
+
+  it('salary.attentions 迁入原 i18n 三条注意文本', () => {
+    expect(doc.salary.attentions).toHaveLength(3);
+    expect(doc.salary.attentions[0]).toContain('工资金额');
   });
 });
 

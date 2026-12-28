@@ -52,6 +52,11 @@ const flowImg = computed(() => (isDark.value ? data.submit.flow_img_dark : data.
         <span>{{ i18n.internship.noPoints3 }}</span>
       </div>
     </div>
+    <!-- zh.yaml submit.attentions 的额外注意项，排在内置注意1/注意2之后 -->
+    <div class="attention" v-for="(extra, i) in data.submit.attentions" :key="`extra-${i}`">
+      <span class="attention-text">{{ extra.label }}</span>
+      <div>{{ extra.text }}</div>
+    </div>
     <div class="flow-img">
       <img :src="flowImg" alt="flow" />
     </div>

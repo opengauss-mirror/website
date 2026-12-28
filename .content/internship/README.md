@@ -18,10 +18,10 @@
 |------|------|------|
 | `contact_email` | 字段 | 全页公共联系邮箱（咨询/介绍/证明申请/优秀实习卡共用） |
 | `intro` | 对象 | 实习介绍区：区标题、流程四步图标、长期说明列表 |
-| `apply` | 对象 | 「申请实习」步骤卡：体验任务 issue 链接、申请材料模板下载 |
-| `receive` | 对象 | 「领取任务」步骤卡：邮件模板下载、其他社区实习外链 |
-| `submit` | 对象 | 「提交任务」步骤卡：亮/暗流程图、AI 辅助编码工具页外链 |
-| `salary` | 对象 | 「薪资与证明」步骤卡：证明申请材料模板下载 |
+| `apply` | 对象 | 「申请实习」步骤卡：体验任务 issue 链接、报名流程说明、注意条目列表、申请材料模板下载 |
+| `receive` | 对象 | 「领取任务」步骤卡：邮件模板下载、「其他开源社区实习任务」小节（引导段、社区链接列表、注意条目列表） |
+| `submit` | 对象 | 「提交任务」步骤卡：亮/暗流程图、AI 辅助编码工具页外链、追加注意项列表 |
+| `salary` | 对象 | 「薪资与证明」步骤卡：证明申请材料模板下载、注意条目列表 |
 | `tasks` | 对象 | 实习任务区：区标题、「查看全部」链接、六张任务卡片 |
 | `reward` | 对象 | 实习薪资与证明区：三张奖励卡的图标与亮/暗背景图 |
 | `faq` | 对象 | 实习规则FAQ区标题 |
@@ -31,7 +31,7 @@
 
 - 按文件拆分 locale：仅 `zh.yaml`（站点无 en 页面，禁止编造 en 数据）
 - 字段统一 snake_case（`test_task_url`、`template_file`、`link_text`、`view_all_url` 等）
-- **正文文案仍走 i18n**：`app/.vitepress/src-new/i18n/internship/internship-zh.ts` 中的步骤说明、FAQ 问答、奖励卡文案、薪资表格等成段正文不在本目录重复存储；yaml 只存原组件/数据文件里硬编码的区标题、链接、任务卡、素材路径
+- **正文文案仍以 i18n 为主**：步骤标题、活动描述、01-04 操作说明、FAQ 问答、奖励卡文案、薪资表格等留在 `app/.vitepress/src-new/i18n/internship/internship-zh.ts`；本目录仅按内容维护需要抽取了步骤卡的 `summary`/`attentions` 注意条目与「其他开源社区实习」小节文案链接。**例外**：`applyInternshipDesc6/7`、`receiveTaskDesc8/9`、`salaryAndCertificateDesc4-6`、`mindspore/openeuler/openubmc/vLLM` 已迁入 yaml，i18n 中同名 key 保留但已无组件引用，以 yaml 为准
 - **SVG 图标 `?raw` 内联**：`intro.steps[].icon`、`reward.cards[].icon` 原经 unplugin-icons（`~icons/internship/xxx`）导入为组件，迁移后源文件复制入 `images/`（保留原名），yaml 带 `?raw`，模板传参处 `createSvgIcon(...)` 包裹（继承 currentColor，暗黑适配）
 - **主题变体**：`bg_light`/`bg_dark`、`qr_code_light`/`qr_code_dark`、`flow_img_light`/`flow_img_dark` 成对出现，组件按 `theme` 取值
 - **public 下载资源不入 images/**：`template_file` 等指向 `app/.vitepress/public/category/internship/` 下的 rar/txt，以 `/category/internship/<原文件名>` 绝对路径书写（经 Vite 管线会带 hash 且中文文件名下载模板需保持原路径）
@@ -77,6 +77,8 @@ const data = internshipContent.zh;
 | 字段 | 必填 | 说明 |
 |------|------|------|
 | `test_task_url` | 是 | 体验任务 issue 外链（「点我体验」链接） |
+| `summary` | 是 | 报名流程说明段（`.summary` 灰底块，原 i18n `applyInternshipDesc6`） |
+| `attentions` | 是 | 「注意: 」标签下的条目列表，逐条成行，可追加（首条原 i18n `applyInternshipDesc7`） |
 | `template_file` | 是 | 申请材料模板下载路径（public 静态资源） |
 | `template_filename` | 是 | 另存为文件名 |
 
@@ -86,7 +88,9 @@ const data = internshipContent.zh;
 |------|------|------|
 | `email_template_file` | 是 | 任务认领邮件模板下载路径（public 静态资源） |
 | `email_template_filename` | 是 | 另存为文件名 |
-| `other_internship_links.mindspore/openeuler/openubmc/vllm` | 是 | 其他社区实习官网外链（链接文案走 i18n `internship.mindspore` 等键） |
+| `other_internships.desc` | 是 | 「其他开源社区实习任务」标题下的引导段（原 i18n `receiveTaskDesc8`） |
+| `other_internships.links[]` | 是 | 社区实习官网列表（`text` 显示文案 + `url` 外链，整行渲染 OLink + 外跳图标） |
+| `other_internships.attentions` | 是 | 该小节「注意: 」条目列表，可追加（首条原 i18n `receiveTaskDesc9`） |
 
 ### submit
 
@@ -94,6 +98,7 @@ const data = internshipContent.zh;
 |------|------|------|
 | `flow_img_light` / `flow_img_dark` | 是 | 提交任务流程图（亮/暗，`<img>` 消费，不带 `?raw`） |
 | `ai_coding_url` | 是 | AI 辅助编码工具页外链（链接文案走 i18n `attention1Link`） |
+| `attentions` | 是 | **追加**注意项列表 `{label, text}`：内置「注意1/注意2」两块仍走 i18n **不抽取**，本列表只存放其后要新增的额外项，可为空数组 |
 
 ### salary
 
@@ -101,6 +106,7 @@ const data = internshipContent.zh;
 |------|------|------|
 | `cert_template_file` | 是 | 实习证明申请材料模板下载路径（public 静态资源） |
 | `cert_template_filename` | 是 | 另存为文件名 |
+| `attentions` | 是 | 「注意: 」条目列表（逐条 `<p>` 渲染，原 i18n `salaryAndCertificateDesc4-6` 三条），可追加 |
 
 ### tasks
 
