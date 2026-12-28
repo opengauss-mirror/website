@@ -2,7 +2,7 @@
 title: '华为全联接大会 2026｜openGauss 携超节点多写、AI多模原生能力亮相，展示面向核心交易与Agentic AI场景的数据底座能力'
 date: '2026-09-21'
 tags: ['华为全联接大会', '超节点多写']
-banner: ''
+banner: '/category/news/2026-09-21/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '【中国，上海，2026 年 9 月 17 日 - 19 日】为期3天的华为全联接大会 2026 在上海成功举办！'

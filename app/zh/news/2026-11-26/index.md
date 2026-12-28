@@ -2,7 +2,7 @@
 title: '活动回顾丨openGauss 走进华北高校：面向智能时代的数据库演进'
 date: '2026-11-26'
 tags: ['高校行', '活动回顾']
-banner: ''
+banner: '/category/news/2026-11-26/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '活动回顾丨openGauss 走进华北高校：面向智能时代的数据库演进'

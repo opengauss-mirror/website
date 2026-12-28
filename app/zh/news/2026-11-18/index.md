@@ -2,7 +2,7 @@
 title: '2026年度openGauss社区贡献之星评选启动！'
 date: '2026-11-18'
 tags: ['贡献之星', '社区评选']
-banner: ''
+banner: '/category/news/2026-11-18/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '2026年度openGauss社区贡献之星评选启动！'

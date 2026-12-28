@@ -2,7 +2,7 @@
 title: 'openGauss Summit 2026 | 打造面向Agentic Infra的数据底座'
 date: '2026-12-16'
 tags: ['Summit 2026', 'Agentic Infra']
-banner: ''
+banner: '/category/news/2026-12-16/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: 'openGauss Summit 2026 | 打造面向Agentic Infra的数据底座'

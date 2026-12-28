@@ -2,7 +2,7 @@
 title: '关注 | “薪火杯”—— 2026年度openGauss标杆应用实践案例征集工作正式启动'
 date: '2026-11-28'
 tags: ['薪火杯', '标杆案例']
-banner: ''
+banner: '/category/news/2026-11-28/cover.webp'
 category: 'news'
 author: 'openGauss'
 summary: '2026年度openGauss标杆应用实践案例征集工作正式启动'

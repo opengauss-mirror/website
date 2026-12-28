@@ -2,7 +2,7 @@
 title: '当数据库走向多读多写： openGauss oGRAC 走进华南高校'
 date: '2026-11-17'
 tags: ['高校行', 'oGRAC']
-banner: ''
+banner: '/category/news/2026-11-17/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '11月7日至8日，鲲鹏昇腾开源技术高校行·华南站在华南理工大学大学城校区举办，吸引近150名学生参加。'

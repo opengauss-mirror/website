@@ -2,7 +2,7 @@
 title: 'openGauss 社区 2026 年 7 月运作报告'
 date: '2026-08-07'
 tags: ['社区运作报告']
-banner: ''
+banner: '/category/news/2026-08-07/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: 'openGauss 社区 2026 年 7 月运作报告'

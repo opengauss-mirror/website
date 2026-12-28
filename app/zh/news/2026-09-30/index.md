@@ -2,7 +2,7 @@
 title: 'openGauss 7.0.0(LTS) 版本正式上线！'
 date: '2026-09-30'
 tags: ['7.0.0 LTS', '版本发布']
-banner: ''
+banner: '/category/news/2026-09-30/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: 'openGauss 7.0.0(LTS) 正式发布'

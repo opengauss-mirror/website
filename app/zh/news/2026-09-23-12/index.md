@@ -2,7 +2,7 @@
 title: '技术向深，生态向远：openGauss走进华东区高校回顾'
 date: '2026-09-23'
 tags: ['高校行', '生态']
-banner: ''
+banner: '/category/news/2026-09-23-12/cover.jpg'
 category: 'news'
 author: 'openGauss'
 summary: '鲲鹏昇腾开源技术高校行·华东站回顾'

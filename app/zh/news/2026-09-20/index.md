@@ -2,7 +2,7 @@
 title: '华为全联接大会 2026｜openGauss联合汇智通信发布基于异构加速的新一代 AI 知识湖方案'
 date: '2026-09-20'
 tags: ['华为全联接大会', 'AI知识湖']
-banner: ''
+banner: '/category/news/2026-09-20/cover.jpg'
 category: 'news'
 author: 'openGauss'
 summary: '【中国，上海，2026 年 9 月 18 日】 openGauss 社区联合广州汇智通信技术有限公司，在华为全'

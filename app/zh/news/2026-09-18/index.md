@@ -2,7 +2,7 @@
 title: 'BIC-QA进驻openGauss社区，佰晟智算与openGauss达成全面生态合作'
 date: '2026-09-18'
 tags: ['生态合作', 'BIC-QA']
-banner: ''
+banner: '/category/news/2026-09-18/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '佰晟智算BIC-QA入驻openGauss社区，双方将在智能运维、故障诊断、SQL优化等领域深度协同。平台沉淀330万+知识点、10万+openGauss专属知识，提供精准可溯源问答，作为社区官方智能知识助手免费服务。'

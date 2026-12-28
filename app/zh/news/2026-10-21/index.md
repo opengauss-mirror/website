@@ -2,7 +2,7 @@
 title: 'GOSIM Shenzhen 2026 openGauss 数据库与生态协同论坛活动回顾'
 date: '2026-10-21'
 tags: ['GOSIM', '生态协同论坛']
-banner: ''
+banner: '/category/news/2026-10-21/cover.jpg'
 category: 'news'
 author: 'openGauss'
 summary: 'GOSIM Shenzhen 2026openGauss 数据库与生态协同论坛举办'
