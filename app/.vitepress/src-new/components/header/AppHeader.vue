@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, provide, useTemplateRef } from 'vue';
+import { computed, onMounted, provide, ref, useTemplateRef } from 'vue';
 import { useData, useRoute, useRouter } from 'vitepress';
 import { useElementSize } from '@vueuse/core';
 import { canonicalPagePath } from '@/shared/page-language';
@@ -20,6 +20,18 @@ const router = useRouter();
 const route = useRoute();
 const commonStore = useCommon();
 const i18n = useI18n();
+
+/**
+ * 首帧阶段标记：SSG 构建期没有浏览器环境，useScreen 的宽度是写死的桌面初值（1440），
+ * 因此产物里恒定预渲染桌面 header（v-else 分支）；真实视口宽度要等 hydration 后
+ * onMounted 里才能拿到，手机上就会先画一帧被窄屏压扁的桌面导航。
+ * 该标记用于在这段时间撑起一条移动端占位横条（见模板 .header-ssr-shell 与
+ * 样式里 html.js 的门控），保证任何时刻 DOM 里只有一份 header，语义与 SEO 不受影响。
+ */
+const hydrated = ref(false);
+onMounted(() => {
+  hydrated.value = true;
+});
 
 const headerRef = useTemplateRef('headerRef');
 const headerMobileRef = useTemplateRef('headerMobileRef');
@@ -149,6 +161,12 @@ defineExpose({
 </script>
 
 <template>
+  <!--
+    移动端首帧占位横条：只在 <=pad_v 可见（样式控制），预渲染产物里就存在，
+    用于填补「桌面分支被 CSS 藏掉」到「hydration 换上 OHeaderMobile」之间的空窗。
+    刻意不带 nav / 链接 / data-cms，纯视觉占位；hydrated 置真后即从 DOM 移除。
+  -->
+  <div v-if="!hydrated" class="header-ssr-shell" aria-hidden="true"></div>
   <OHeaderMobile
     v-if="lePadV"
     ref="headerMobileRef"
@@ -177,7 +195,7 @@ defineExpose({
       <OHeaderTheme type="mobile" :theme="commonStore.theme" @change="changeTheme" />
     </template>
   </OHeaderMobile>
-  <OHeader v-else ref="headerRef" community="openGauss" :logo="logo" :nav-data="navData" :active-index="activeIndex" @go-home="goHome" data-cms="header:nav">
+  <OHeader v-else ref="headerRef" class="header-desktop" community="openGauss" :logo="logo" :nav-data="navData" :active-index="activeIndex" @go-home="goHome" data-cms="header:nav">
     <template #toolbar>
       <HeaderTools />
     </template>
@@ -185,6 +203,42 @@ defineExpose({
 </template>
 
 <style lang="scss" scoped>
+/*
+ * ===== 首帧防闪（SSG 预渲染恒为桌面分支，缘由见 script 里的 hydrated 注释） =====
+ * 1) html.js .header-desktop —— 窄屏下先把预渲染的桌面 header 藏掉，杜绝「被压扁的桌面导航」
+ *    画出来；hydration 后 v-if 换成 OHeaderMobile，桌面分支已从 DOM 移除，本规则不会误伤。
+ * 2) .header-ssr-shell —— 藏掉后到 hydration 之间补一条同高占位横条，避免顶部空一截。
+ * 断点 '<=pad_v'(840) 与 useScreen.lePadV 同源，改一处必须同步另一处。
+ * html.js 由 head 内同步脚本 public/check-dark-mode-v2.js 打在 <html> 上：禁用 JS 的访客
+ * 不进本门控，仍直接显示预渲染的桌面 header（导航链接不被隐藏），行为与改造前一致。
+ */
+html.js .header-desktop {
+  @include respond('<=pad_v') {
+    display: none;
+  }
+}
+
+.header-ssr-shell {
+  display: none;
+}
+
+html.js .header-ssr-shell {
+  @include respond('<=pad_v') {
+    background-color: var(--o-color-fill2);
+    backdrop-filter: blur(5px);
+    box-shadow: var(--o-shadow-1);
+    align-items: center;
+    position: fixed;
+    z-index: 999;
+    display: flex;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 56px; // 与 OHeaderMobile 的 --o-header-height 同高，替换时不产生位移
+    padding: 0 var(--o-gap-4);
+  }
+}
+
 header :deep(.o-tag) {
   border-radius: 4px !important;
 }
