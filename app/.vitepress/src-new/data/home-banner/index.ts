@@ -125,7 +125,6 @@ const homeBannerList: HomeBannerItemT[] = [
     title_en: '',
     buttons_zh: [
       { text: '查看详情', href: '/zh/summit/summit2026/' },
-      { text: '立即报名', href: 'https://events01.huawei.com/t/bu6zim', blank: true },
     ],
   },
   {
