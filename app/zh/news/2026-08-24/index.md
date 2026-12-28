@@ -2,7 +2,7 @@
 title: '锚定 "1+2" 战略 共筑技术高地 ——openGauss 亮相 DTCC 2026'
 date: '2026-08-24'
 tags: ['DTCC', 'openGauss']
-banner: ''
+banner: '/category/news/2026-08-24/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '锚定 "1+2" 战略 共筑技术高地 ——openGauss 亮相 DTCC 2026'

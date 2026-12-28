@@ -2,7 +2,7 @@
 title: 'openGauss发布面向Agent的AI原生数据服务体系，加速构建Agentic Infra数据底座'
 date: '2026-12-18'
 tags: ['AI原生', 'Agentic Infra']
-banner: ''
+banner: '/category/news/2026-12-18/cover.png'
 category: 'news'
 author: 'openGauss'
 summary: '2026年12月16日，openGauss Summit 2026在北京北辰万豪侯爵酒店成功举办。'

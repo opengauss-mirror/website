@@ -2,7 +2,7 @@
 title: 'openGauss Meetup｜西北工业大学站圆满落幕，共探数据库内核，解锁开源实习新机遇'
 date: '2026-09-23'
 tags: ['Meetup', '开源实习']
-banner: '/category/news/2026-09-23-13/cover.png'
+banner: '/category/news/2026-09-23-13/cover.jpg'
 category: 'news'
 author: 'openGauss'
 summary: 'openGauss Meetup｜西北工业大学站圆满落幕，共探数据库内核，解锁开源实习新机遇'

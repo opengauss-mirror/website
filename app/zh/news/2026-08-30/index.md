@@ -1,7 +1,7 @@
 ---
 title: 'openGauss 6.0.6版本正式发布！'
 date: '2026-08-30'
-banner: '/category/news/2026-08-30/606.png'
+banner: '/category/news/2026-08-30/新闻封面.png'
 tags: ['theme']
 author: 'openGauss'
 category: 'news'

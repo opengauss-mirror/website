@@ -3,7 +3,7 @@ title: 'openGauss 7.0.0-RC1 版本正式发布'
 date: '2025-03-31'
 tags: ['theme']
 category: 'news'
-banner: '/category/news/2024-03-31/banner.jpg'
+banner: '/category/news/2025-03-31/banner.jpg'
 author: 'openGauss'
 summary: 'openGauss 7.0.0-RC1 版本正式发布'
 ---
