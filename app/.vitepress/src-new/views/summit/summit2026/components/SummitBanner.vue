@@ -14,6 +14,13 @@ defineProps<{
 // 报名跳转地址仍由数据 banner.link 驱动）
 const TEXT_ALT =
   '汇聚产业创新力量，共筑AI时代数据库新范式 openGauss Summit 2026，时间：2026年12月16日，地点：中国北京';
+
+const reviewLive = () => {
+  document.getElementById('live')?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
+  });
+};
 </script>
 <template>
   <div class="summit-banner" data-cms="banner">
@@ -23,7 +30,7 @@ const TEXT_ALT =
     <div class="inner" data-o-theme="dark">
       <div>
         <img class="cover" :src="textImg" :alt="TEXT_ALT" />
-        <OButton size="large" round="pill" color="primary" variant="solid" :href="link" target="_blank" data-cms="banner.link">立即报名</OButton>
+        <OButton size="large" round="pill" color="primary" variant="solid" data-cms="banner.link" @click="reviewLive">精彩回顾</OButton>
       </div>
     </div>
   </div>
