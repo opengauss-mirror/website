@@ -44,6 +44,17 @@ import bannerInternshipMo from '~@/assets/category/home-banners/banner-internshi
 import bannerAiCoding from '~@/assets/category/home-banners/banner-ai-coding.png';
 import bannerAiCodingPad from '~@/assets/category/home-banners/banner-ai-coding_pad.png';
 import bannerAiCodingMo from '~@/assets/category/home-banners/banner-ai-coding_mo.png';
+import bannerNewYear2027GeLaptop from '~@/assets/category/home-banners/2027-new-year/geLaptop.jpg';
+import bannerNewYear2027GeLaptopDark from '~@/assets/category/home-banners/2027-new-year/geLaptop-dark.jpg';
+import bannerNewYear2027GtPadV from '~@/assets/category/home-banners/2027-new-year/gtPadV.jpg';
+import bannerNewYear2027GtPadVDark from '~@/assets/category/home-banners/2027-new-year/gtPadV-dark.jpg';
+import bannerNewYear2027GtPadVText from '~@/assets/category/home-banners/2027-new-year/gtPadV-text.png';
+import bannerNewYear2027GtPadVTextEn from '~@/assets/category/home-banners/2027-new-year/en/gtPadV-text.png';
+import bannerNewYear2027LePadV from '~@/assets/category/home-banners/2027-new-year/lePadV.jpg';
+import bannerNewYear2027LePadVDark from '~@/assets/category/home-banners/2027-new-year/lePadV-dark.jpg';
+import bannerNewYear2027LePadVEn from '~@/assets/category/home-banners/2027-new-year/en/lePadV.jpg';
+import bannerNewYear2027LePadVDarkEn from '~@/assets/category/home-banners/2027-new-year/en/lePadV-dark.jpg';
+import { YEAR_2026 } from '../url-config';
 
 /** useScreen current 的屏幕分级名，default 为断点对象的兜底键 */
 export type HomeBannerSizeKeyT = ScreenSizeT | 'default';
@@ -69,10 +80,8 @@ export interface HomeBannerItemT {
   bg_theme?: 'light' | 'dark';
   /** PC 端文字图（字符串或断点对象，可选） */
   text_image_zh?: HomeBannerResponsiveT<string>;
-  /** pad 端文字图（可选） */
-  text_image_pad_zh?: HomeBannerResponsiveT<string>;
-  /** 移动端文字图（可选） */
-  text_image_mb_zh?: HomeBannerResponsiveT<string>;
+  /** PC 端英文文字图（字符串或断点对象，可选） */
+  text_image_en?: HomeBannerResponsiveT<string>;
   /** banner 背景图的 object-position 样式（可选） */
   banner_img_position?: HomeBannerResponsiveT<string>;
   /** 中文标题（字符串、数组或断点对象） */
@@ -114,6 +123,35 @@ export interface HomeBannerItemT {
 }
 
 const homeBannerList: HomeBannerItemT[] = [
+  {
+    // 2027 元旦（英文）：桌面 / pad_h 档底图与中文条目共用，≤pad_v 档与文字图换 en/ 目录的英文版；
+    // 小屏档「Unfold the Data Horizon + Happy new year」已烧在背景图里，故该档隐藏文字图，改由 alt 承载文案
+    locale: 'en',
+    bg: { default: bannerNewYear2027GeLaptop, pad_h: bannerNewYear2027GtPadV, pad_v: bannerNewYear2027LePadVEn, phone: bannerNewYear2027LePadVEn },
+    bg_dark: { default: bannerNewYear2027GeLaptopDark, pad_h: bannerNewYear2027GtPadVDark, pad_v: bannerNewYear2027LePadVDarkEn, phone: bannerNewYear2027LePadVDarkEn },
+    bg_theme: 'light',
+    text_image_en: { default: bannerNewYear2027GtPadVTextEn, pad_v: '', phone: '' },
+    title_en: '',
+    buttons_en: [
+      { text: 'Explore your Year in Review', href: YEAR_2026, blank: true },
+    ],
+    alt_en: 'Happy new year 2027 from openGauss: Unfold the Data Horizon, building the database open source ecosystem together',
+  },
+  {
+    // 2027 元旦：三档背景图各配亮暗两套（geLaptop → default，即 laptop/pc/gtPc；gtPadV → pad_h；
+    // lePadV → pad_v/phone）；≤pad_v 档「聚数启新 笃行致远 + 祝福语」已烧在背景图里，
+    // 故该档隐藏文字图，改由 alt 承载文案
+    locale: 'zh',
+    bg: { default: bannerNewYear2027GeLaptop, pad_h: bannerNewYear2027GtPadV, pad_v: bannerNewYear2027LePadV, phone: bannerNewYear2027LePadV },
+    bg_dark: { default: bannerNewYear2027GeLaptopDark, pad_h: bannerNewYear2027GtPadVDark, pad_v: bannerNewYear2027LePadVDark, phone: bannerNewYear2027LePadVDark },
+    bg_theme: 'light',
+    text_image_zh: { default: bannerNewYear2027GtPadVText, pad_v: '', phone: '' },
+    title_zh: '',
+    buttons_zh: [
+      { text: '查看您的年度贡献报告', href: YEAR_2026, blank: true },
+    ],
+    alt_zh: 'openGauss 祝您 2027 元旦快乐：聚数启新，笃行致远，同心共建数据库开源生态',
+  },
   {
     locale: 'zh',
     bg: { default: bannerSummit2026, pad_h: bannerSummit2026Pad, pad_v: bannerSummit2026Mb, phone: bannerSummit2026Mb },
