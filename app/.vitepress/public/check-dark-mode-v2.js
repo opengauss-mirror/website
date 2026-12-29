@@ -10,6 +10,11 @@
  * See the Mulan PSL v2 for more details.
  */
 
+// 标记「JS 可用」：SSG 产物预渲染的是桌面端分支（构建期拿不到真实视口），组件里那些
+// 「窄屏先藏掉桌面 header、hydration 后换成移动端」的首帧防闪门控只在 html.js 下生效；
+// 禁用 JS 的访客不进门控，退回直接显示预渲染的桌面 header，导航不被隐藏。
+document.documentElement.classList.add('js');
+
 function getCookie(key) {
   const name = `${encodeURIComponent(key)}=`;
   const decodedCookies = decodeURIComponent(document.cookie);
