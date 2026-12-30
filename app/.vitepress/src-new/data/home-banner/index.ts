@@ -133,7 +133,7 @@ const homeBannerList: HomeBannerItemT[] = [
     text_image_en: { default: bannerNewYear2027GtPadVTextEn, pad_v: '', phone: '' },
     title_en: '',
     buttons_en: [
-      { text: 'Explore your Year in Review', href: YEAR_2026, blank: true },
+      { text: 'Explore your Year in Review', href: `${YEAR_2026}/en`, blank: true },
     ],
     alt_en: 'Happy new year 2027 from openGauss: Unfold the Data Horizon, building the database open source ecosystem together',
   },
