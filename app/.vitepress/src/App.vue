@@ -20,6 +20,7 @@ import LayoutFaq from '@/layouts/LayoutFaq.vue';
 
 import AppFloat from '@/components/AppFloat.vue';
 import AppTour from '~@/components/AppTour.vue';
+import AppYear from '~@/components/AppYear.vue';
 
 import categories from '@/shared/category';
 
@@ -131,6 +132,7 @@ provide('appHeaderHeight', headerHeight);
   </OPlusConfigProvider>
   <AppFooter />
   <ClientOnly>
+    <AppYear />
     <AppTour />
   </ClientOnly>
 </template>
