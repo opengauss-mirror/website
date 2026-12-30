@@ -1,5 +1,5 @@
 ---
-title: '下载 - 生命周期'
+title: 'openGauss Lifecycle | Download'
 ---
 
 <script setup>
@@ -14,15 +14,15 @@ import ImgLifeCycle from '~@/assets/category/download/life-cycle-en.png';
 <ClientOnly>
  <OBreadcrumb class="app-breadcrumb">
     <OBreadcrumbItem>
-      <a :href="`/en/download/`"> 下载 </a>
+      <a :href="`/en/download/`"> Download </a>
     </OBreadcrumbItem> 
-    <OBreadcrumbItem>生命周期 </OBreadcrumbItem>
+    <OBreadcrumbItem> Lifecycle </OBreadcrumbItem>
   </OBreadcrumb>
 </ClientOnly>
 
 <div class="life-cycle-content">
 
-# openGauss社区版本生命周期管理规范
+# openGauss Release Lifecycle Guidelines
 
 - LTS version: a large-scale rollout version released every 2 years, with 3 years of community support, followed by additional maintenance support by oGSPs.
 
@@ -32,11 +32,11 @@ The planned and developed features in RCx will be incorporated into the correspo
 
 <img :src="ImgLifeCycle" alt="life-cycle" />
 
-Maintenance Support: CVE、Bigfix和少量新特性
+Maintenance Support: CVEs, bug fixes, and minor new features.
 
-Extend Support: 修复“主要”以上CVE和Bug
+Extend Support: Major and critical CVEs and bug fixes.
 
-单个版本生命周期结束前，以邮件和公告的方式提前3个月知会
+End-of-Life Notice: 3 months' advance notice via email and community bulletins before a release reaches EOL.
 
 </div>
 
