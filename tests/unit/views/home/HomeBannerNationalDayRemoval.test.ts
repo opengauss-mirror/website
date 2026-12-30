@@ -15,11 +15,17 @@ const entries = homeBannerData as any[];
 // 轮播数据迁移为 TS 模块（src-new/data/home-banner）后，图片字段值为构建期资源 URL，
 // 仍可用 20261001 文件名标识做残留检查。
 const NATIONAL_DAY_MARKER = '20261001';
-const bgValues = (e: any) => [e.bg, e.bg_dark].filter(Boolean).flatMap((m: any) => Object.values(m));
+// 图片字段有两种形态：普通字符串，或按断点分组的对象（{ default, pad_h, pad_v, phone, ... }），
+// 统一摊平成字符串数组再匹配，避免断点对象形态漏检
+const imageValues = (v: any): string[] => {
+  if (typeof v === 'string') return [v];
+  if (v && typeof v === 'object') return Object.values(v).filter((x: any): x is string => typeof x === 'string');
+  return [];
+};
+const IMG_FIELDS = ['bg', 'bg_dark', 'text_image_zh', 'text_image_pad_zh', 'text_image_mb_zh'];
+const bgValues = (e: any) => ['bg', 'bg_dark'].flatMap((f) => imageValues(e[f]));
 const nationalDayEntry = entries.find((e: any) =>
-  [...bgValues(e), e.text_image_zh, e.text_image_pad_zh, e.text_image_mb_zh]
-    .filter(Boolean)
-    .some((v: string) => v.includes(NATIONAL_DAY_MARKER))
+  IMG_FIELDS.flatMap((f) => imageValues(e[f])).some((v) => v.includes(NATIONAL_DAY_MARKER))
 );
 
 describe('home-banner 数据 — 国庆节 banner 已移除', () => {
@@ -27,18 +33,13 @@ describe('home-banner 数据 — 国庆节 banner 已移除', () => {
     expect(nationalDayEntry).toBeUndefined();
   });
 
-  it('没有任何字段的值包含 20261001 标识（含 bg / bg_dark 图映射）', () => {
+  it('没有任何字段的值包含 20261001 标识（含断点对象形态的图片字段）', () => {
     const offenders = entries.flatMap((e: any, i: number) =>
-      [
-        ...Object.entries(e)
-          .filter(([, v]) => typeof v === 'string' && v.includes(NATIONAL_DAY_MARKER))
-          .map(([k, v]) => `entries[${i}].${k}=${v}`),
-        ...['bg', 'bg_dark'].flatMap((f) =>
-          Object.entries(e[f] ?? {})
-            .filter(([, v]) => typeof v === 'string' && (v as string).includes(NATIONAL_DAY_MARKER))
-            .map(([k, v]) => `entries[${i}].${f}.${k}=${v}`)
-        ),
-      ]
+      Object.entries(e).flatMap(([k, v]) =>
+        imageValues(v)
+          .filter((s) => s.includes(NATIONAL_DAY_MARKER))
+          .map((s) => `entries[${i}].${k}=${s}`)
+      )
     );
     expect(offenders).toEqual([]);
   });
@@ -48,10 +49,8 @@ describe('home-banner 数据 — 国庆节 banner 已移除', () => {
     expect(users.length).toBe(0);
   });
 
-  it('text_image_zh 字段无 20261001 引用', () => {
-    const users = entries.filter(
-      (e: any) => typeof e.text_image_zh === 'string' && e.text_image_zh.includes(NATIONAL_DAY_MARKER)
-    );
+  it('text_image_zh 字段无 20261001 引用（字符串与断点对象两种形态都查）', () => {
+    const users = entries.filter((e: any) => imageValues(e.text_image_zh).some((v) => v.includes(NATIONAL_DAY_MARKER)));
     expect(users.length).toBe(0);
   });
 });

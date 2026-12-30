@@ -383,9 +383,16 @@ const currentBgTheme = computed(() => {
     }
   }
   .text-img {
-    object-fit: cover;
+    object-fit: contain;
     height: 180px;
     display: block;
+    // 宽度上限与 .title 的 max-width 取齐：文字图按自身比例完整显示，超宽横条不会溢出压到 banner 右侧主视觉
+    @include respond('>laptop') {
+      max-width: calc(var(--o-r-grid-12) + 1em);
+    }
+    @include respond('laptop') {
+      max-width: calc(var(--o-r-grid-14) + 1em);
+    }
     @include respond('laptop_s') {
       width: inherit;
       height: 160px;
@@ -393,10 +400,12 @@ const currentBgTheme = computed(() => {
     @include respond('pad_h') {
       width: inherit;
       height: 120px;
+      max-width: var(--o-r-grid-7);
     }
     @include respond('<=pad_v') {
       width: inherit;
       height: 110px;
+      max-width: var(--o-r-grid-3);
     }
   }
   .video-box {
