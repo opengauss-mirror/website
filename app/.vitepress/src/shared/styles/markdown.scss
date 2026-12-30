@@ -5,7 +5,6 @@
   padding: 40px;
   margin: var(--e-spacing-h2) auto;
   margin-bottom: 0;
-  background-color: var(--e-color-bg2);
   box-shadow: var(--e-shadow-l1);
   & > *:first-child {
     margin-top: 0 !important;
@@ -259,7 +258,6 @@
   padding-top: 64px;
   padding-bottom: var(--e-spacing-h1);
   max-width: 880px;
-  background: var(--e-color-bg1);
   box-shadow: none;
   ol {
     list-style-type: decimal;
