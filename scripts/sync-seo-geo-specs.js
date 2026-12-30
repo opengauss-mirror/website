@@ -15,27 +15,30 @@
  * 同步 SEO/GEO 规范与技能到本项目（从 daily-check-workflow 仓库线上拉取）
  *
  * 用途：从 https://github.com/opensourceways/daily-check-workflow.git 的
- * specifications 分支拉取最新的各维度（01-xx ~ 10-xx）规范文档与落地包：
- *   1. {NN-name}/specification.md、{NN-name}/implementation.md
+ * main 分支拉取最新的各维度（01-xx ~ 10-xx）规范文档与落地包。
+ * 2026-12 上游布局重构后 specifications 分支已冻结废弃：规范与 skill 收编至
+ * main 分支 specs/ 目录（拉取方式见上游 specs/README.md，稀疏检出只取所需
+ * 目录），html-tools 收编至 main 分支 tools/html-tools/ 目录。
+ *   1. specs/{NN-name}/specification.md、specs/{NN-name}/implementation.md
  *      → 复制到本项目 rules/seo-geo/{NN-name}/ 下（目录不存在则新建）
- *   2. {NN-name}/skills/（或 {NN-name}/skill/）下的各 skill（含 SKILL.md 的目录）
+ *   2. specs/{NN-name}/skills/（或 {NN-name}/skill/）下的各 skill（含 SKILL.md 的目录）
  *      → 复制到 rules/seo-geo/skills/（固定落点，随规范文档同根、随 rules/seo-geo/
  *        整目录不入 git）。不落 .agents/skills/：该目录由 skills-lock.json 与
  *        pnpm skills:install（skills CLI）管理，本脚本的覆盖式同步混入后
  *        会冲掉/污染 CLI 管理的内容
- *   3. 仓库根 html-tools/（to-md-snapshot / calc-content-fit 脚本包）
+ *   3. tools/html-tools/（to-md-snapshot / calc-content-fit 脚本包）
  *      → 复制到用户级全局工具目录（默认 ~/.seo-geo/html-tools，
  *        SEO_GEO_TOOLS_DIR 可覆盖；跨项目共享），随后在该目录执行
  *        pnpm install 并 pnpm add -g 注册全局命令；--disable-sync-tools 可关闭本步
  *
  * 使用方式（在其他前端项目中）：
  *   将本脚本放到该项目的 scripts/ 下（项目根 = 脚本目录的上一级），然后：
- *     node scripts/sync-seo-geo-specs.mjs [--disable-sync-tools]
+ *     node scripts/sync-seo-geo-specs.js [--disable-sync-tools]
  *   可接入 package.json：postinstall / predev / 手动 script（如 "specs:sync"）。
  *
  * 环境变量：
  *   SEO_GEO_SPECS_REPO   覆盖仓库地址（默认 opensourceways/daily-check-workflow）
- *   SEO_GEO_SPECS_REF    覆盖分支/tag/commit（默认 specifications）
+ *   SEO_GEO_SPECS_REF    覆盖分支/tag/commit（默认 main，specs/ 与 tools/html-tools/ 均在此）
  *   SEO_GEO_TOOLS_DIR    覆盖 html-tools 全局工具目录（默认 ~/.seo-geo/html-tools）
  *   SEO_GEO_SYNC_SKIP=1  强制跳过（CI、离线环境用）
  *   CI=true              自动跳过（GitHub Actions 等自动设置）
@@ -56,12 +59,15 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(__dirname, '..');
 
 const REPO = process.env.SEO_GEO_SPECS_REPO || 'https://github.com/opensourceways/daily-check-workflow.git';
-const REF = process.env.SEO_GEO_SPECS_REF || 'specifications';
+const REF = process.env.SEO_GEO_SPECS_REF || 'main';
 const STRICT = process.env.SEO_GEO_SYNC_STRICT === '1';
 const SKIP = process.env.SEO_GEO_SYNC_SKIP === '1' || process.env.CI === 'true' || process.env.CI === '1';
 const SYNC_TOOLS = !process.argv.includes('--disable-sync-tools');
 const TOOLS_DIR = resolve(process.env.SEO_GEO_TOOLS_DIR || join(homedir(), '.seo-geo', 'html-tools'));
-const TOOLS_SUBDIR = 'html-tools';
+// 上游目录（2026-12 布局重构后）：规范在 main 分支 specs/（接替原 specifications
+// 分支），html-tools 并入 tools/html-tools/；稀疏检出只取所需目录
+const SPECS_SUBDIR = 'specs';
+const TOOLS_SUBDIR = join('tools', 'html-tools');
 // 复制 html-tools 时跳过的目录（保留全局工具目录里已安装的 node_modules，加快 install）
 const TOOLS_SKIP_DIRS = new Set(['node_modules', '.git']);
 
@@ -98,6 +104,10 @@ const bail = (msg, err) => {
   process.exit(0);
 };
 
+/**
+ * 执行命令，opts 透传给 execFileSync 的 options；
+ * 指定工作目录用 opts.cwd（如 git 命令免去 '-C', dir 参数）
+ */
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'inherit'], ...opts });
 
 // execFileSync 不走 shell，Windows 下 pnpm 实际是 pnpm.cmd，需带扩展名；
@@ -238,21 +248,30 @@ try {
   console.log(`${tag} 仓库：${REPO}`);
   console.log(`${tag} 分支/标签：${REF}`);
 
+  // 稀疏检出（拉取方式见上游 specs/README.md）：--filter=blob:none 只先下
+  // commit/tree，blob 按需拉取；--sparse 初始仅检出根文件，再 sparse-checkout set
+  // 补齐真正需要的目录，避免拉下整仓历史与无关目录内容
+  const sparsePaths = [SPECS_SUBDIR];
+  if (SYNC_TOOLS) sparsePaths.push(TOOLS_SUBDIR);
   try {
-    run('git', ['clone', '--depth', '1', '--branch', REF, '--single-branch', '--quiet', REPO, workTmp]);
+    run('git', ['clone', '--filter=blob:none', '--sparse', '--depth', '1', '--branch', REF, '--single-branch', '--quiet', REPO, workTmp]);
+    run('git', ['sparse-checkout', 'set', ...sparsePaths], { cwd: workTmp });
   } catch (err) {
     bailAfterCleanup(`git clone 失败（可能是网络不可达 / 仓库不存在 / ${REF} 不存在）`, err);
   }
 
-  const sha = run('git', ['-C', workTmp, 'rev-parse', '--short', 'HEAD']).toString().trim();
+  const sha = run('git', ['rev-parse', '--short', 'HEAD'], { cwd: workTmp }).toString().trim();
 
-  const dims = readdirSync(workTmp, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && DIM_PATTERN.test(e.name))
-    .map((e) => e.name)
-    .sort();
+  const specsRoot = join(workTmp, SPECS_SUBDIR);
+  const dims = existsSync(specsRoot)
+    ? readdirSync(specsRoot, { withFileTypes: true })
+        .filter((e) => e.isDirectory() && DIM_PATTERN.test(e.name))
+        .map((e) => e.name)
+        .sort()
+    : [];
 
   if (dims.length === 0) {
-    bailAfterCleanup(`上游仓库结构异常：未找到任何 {NN-name}/ 维度目录（${REF} 分支）`);
+    bailAfterCleanup(`上游仓库结构异常：${SPECS_SUBDIR}/ 下未找到任何 {NN-name}/ 维度目录（${REF} 分支）`);
   }
 
   // 1. 规范文档 → rules/seo-geo/
@@ -264,7 +283,7 @@ try {
     const destDir = join(rulesRoot, dim);
     mkdirSync(destDir, { recursive: true });
     for (const file of SPEC_FILES) {
-      const src = join(workTmp, dim, file);
+      const src = join(specsRoot, dim, file);
       if (existsSync(src)) {
         copyFileSync(src, join(destDir, file));
         fileCount += 1;
@@ -277,7 +296,7 @@ try {
   const pendingSkills = [];
   for (const dim of dims) {
     for (const container of SKILLS_CONTAINER_NAMES) {
-      const containerDir = join(workTmp, dim, container);
+      const containerDir = join(specsRoot, dim, container);
       if (existsSync(containerDir) && statSync(containerDir).isDirectory()) {
         for (const skillDir of findSkillDirs(containerDir)) {
           const fallbackName = skillDir === containerDir ? dim : skillDir.split(/[/\\]/).pop();

@@ -63,7 +63,7 @@
 | `pnpm test:contract` | 产物契约测试（先构建再检查产物，见第 5 节） |
 | `pnpm test:e2e` | Playwright e2e（跑完自动打开报告页，前置与提示见第 5 节） |
 
-> **装依赖的副作用**：`pnpm install` 会触发 `postinstall`（`pnpm geo-specs:sync`）——浅克隆外部规范仓、覆盖式同步 `rules/seo-geo/` 与技能文件，并把工具装进用户级全局目录 `~/.seo-geo/`（离线 / CI 环境可用环境变量跳过，详见 3.1）。
+> **装依赖的副作用**：`pnpm install` 会触发 `postinstall`（`pnpm geo-specs:sync`）——稀疏克隆外部规范仓 `main` 分支（只检出 `specs/` 与 `tools/html-tools/`）、覆盖式同步 `rules/seo-geo/` 与技能文件，并把工具装进用户级全局目录 `~/.seo-geo/`（离线 / CI 环境可用环境变量跳过，详见 3.1）。
 
 > **跑 `pnpm build` 前先看这两条**（均为脚本行为实测）：
 > 1. 构建命令的第一步是 `git fetch --unshallow`，只在浅克隆上有意义——完整克隆（普通 `git clone` 得到的）跑这步会直接报错「on a complete repository does not make sense」，构建链停在那。完整克隆上不需要展开历史，可直接跑后两步（`pnpm sync:blogs && vitepress build app`）。
@@ -124,7 +124,7 @@ openGauss-website/
 
 ## 3. SEO/GEO 机制
 
-SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensourceways/daily-check-workflow](https://github.com/opensourceways/daily-check-workflow) 的 `specifications` 分支**，通过脚本同步进本仓库；禁止另行维护本地副本或凭记忆改规范。做 robots.txt / llms.txt / sitemap / JSON-LD / TDK / a 标签 / 标签结构 / img-alt / 内链 / HTML 语义化相关任务前，先同步，再按 `rules/seo-geo/` 对应维度执行。
+SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensourceways/daily-check-workflow](https://github.com/opensourceways/daily-check-workflow) `main` 分支的 `specs/` 目录**（2026-12 上游布局重构后原 `specifications` 分支已冻结废弃，规范收编至 `specs/`、html-tools 收编至 `tools/html-tools/`），通过脚本同步进本仓库；禁止另行维护本地副本或凭记忆改规范。做 robots.txt / llms.txt / sitemap / JSON-LD / TDK / a 标签 / 标签结构 / img-alt / 内链 / HTML 语义化相关任务前，先同步，再按 `rules/seo-geo/` 对应维度执行。
 
 > 页面 title 实现细节：网站首页的 title 固定为中文（`/zh/`） -> `openGauss社区官网 | 企业级开源多模数据库`，英文（`/en/`） -> `openGauss Community Website | Enterprise-Grade Open-Source Multi-Model Database`，其他页面的 title 按 `页面主题 | 模块 or 补充说明 | openGauss社区（openGauss Community）` 的格式设置。
 
@@ -132,20 +132,20 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 
 | 命令 | 说明 |
 |------|------|
-| `pnpm geo-specs:sync` | 运行 [scripts/sync-seo-geo-specs.js](./scripts/sync-seo-geo-specs.js)：浅克隆 `specifications` 分支 → 覆盖式同步规范与 skills + html-tools 全局工具（幂等，可重复执行）；已接入 `postinstall`，`pnpm install` 时自动跑 |
+| `pnpm geo-specs:sync` | 运行 [scripts/sync-seo-geo-specs.js](./scripts/sync-seo-geo-specs.js)：按上游 `specs/README.md` 的方式稀疏克隆 `main` 分支（只检出 `specs/`，同步工具时加 `tools/html-tools/`）→ 覆盖式同步规范与 skills + html-tools 全局工具（幂等，可重复执行）；已接入 `postinstall`，`pnpm install` 时自动跑 |
 | `pnpm geo-specs:sync -- --disable-sync-tools` | 只同步规范/skills，跳过 html-tools 全局工具同步与安装（`CI=true` 时整脚本本就跳过） |
 
 落点规则：
 
-- **规范文档**：各 `{NN-name}/specification.md`（规范）与 `{NN-name}/implementation.md`（构建时落地实现方式）→ 复制到 `rules/seo-geo/{NN-name}/`（目录不存在则新建）
-- **skills**：各维度 `skills/`（兼容单数 `skill/`）下含 `SKILL.md` 的目录 → 复制到 `rules/seo-geo/skills/`（固定落点，与规范文档同根，随 `rules/seo-geo/` 整目录不入 git）；skill 目录名取 `SKILL.md` frontmatter 的 `name`。不落 `.agents/skills/`：该目录由 skills-lock.json 与 `pnpm skills:install`（skills CLI）管理，本脚本的覆盖式同步混入后会冲掉 CLI 管理的内容
-- **html-tools**：上游规范仓根目录的 `html-tools/`（`to-md-snapshot` / `calc-content-fit` 脚本包，fix-tdk 等 skill 的运行时工具）→ 复制到用户级全局目录 `~/.seo-geo/html-tools`（跨项目共享，保留已装 node_modules），随后 `pnpm install` 并 `pnpm add -g` 注册全局命令；各步失败仅 warn
+- **规范文档**：上游 `specs/{NN-name}/specification.md`（规范）与 `specs/{NN-name}/implementation.md`（构建时落地实现方式）→ 复制到 `rules/seo-geo/{NN-name}/`（目录不存在则新建）
+- **skills**：上游 `specs/` 各维度 `skills/`（兼容单数 `skill/`）下含 `SKILL.md` 的目录 → 复制到 `rules/seo-geo/skills/`（固定落点，与规范文档同根，随 `rules/seo-geo/` 整目录不入 git）；skill 目录名取 `SKILL.md` frontmatter 的 `name`。不落 `.agents/skills/`：该目录由 skills-lock.json 与 `pnpm skills:install`（skills CLI）管理，本脚本的覆盖式同步混入后会冲掉 CLI 管理的内容
+- **html-tools**：上游 `main` 分支 `tools/html-tools/`（`to-md-snapshot` / `calc-content-fit` 脚本包，fix-tdk 等 skill 的运行时工具）→ 复制到用户级全局目录 `~/.seo-geo/html-tools`（跨项目共享，保留已装 node_modules），随后 `pnpm install` 并 `pnpm add -g` 注册全局命令；各步失败仅 warn
 
 环境变量：
 
 | 变量 | 作用 |
 |------|------|
-| `SEO_GEO_SPECS_REPO` / `SEO_GEO_SPECS_REF` | 覆盖仓库地址 / 分支（默认 daily-check-workflow / `specifications`） |
+| `SEO_GEO_SPECS_REPO` / `SEO_GEO_SPECS_REF` | 覆盖仓库地址 / 分支（默认 daily-check-workflow / `main`） |
 | `SEO_GEO_TOOLS_DIR` | 覆盖 html-tools 全局工具目录（默认 `~/.seo-geo/html-tools`） |
 | `SEO_GEO_SYNC_SKIP=1` 或 `CI=true` | 跳过同步（CI / 离线环境） |
 | `SEO_GEO_SYNC_STRICT=1` | 失败时退出码 1（默认 graceful，仅 warn 不阻塞 install/dev） |
@@ -202,7 +202,7 @@ llms-full.txt由脚本 `app/.vitepress/config.ts` 的 `buildEnd` 钩子调用 `g
 |------|------|------|--------|----------|
 | 自建技能 | 仓内维护的技能文档 | 本仓维护 | ✅ | 克隆即得，直接维护 |
 | 外部技能 | skills CLI 管理的技能（来源与 hash 见 [skills-lock.json](skills-lock.json)） | 各自的源仓（见 lock） | ❌ | 克隆后跑一次 `pnpm skills:install` 恢复（需网络） |
-| SEO/GEO 维度技能 | SEO/GEO 维度配套技能 | 规范仓库 daily-check-workflow 的 `specifications` 分支 | ❌ | `pnpm geo-specs:sync` 带入 `rules/seo-geo/skills/`（见 §3.1） |
+| SEO/GEO 维度技能 | SEO/GEO 维度配套技能 | 规范仓库 daily-check-workflow `main` 分支的 `specs/` 目录 | ❌ | `pnpm geo-specs:sync` 带入 `rules/seo-geo/skills/`（见 §3.1） |
 
 **外部技能**：由 [skills-lock.json](skills-lock.json) 逐条登记源仓与 commit，用 skills CLI 管理——新增外部技能用 `npx -y skills@latest add <源>`，已登记的更新用 `npx -y skills@latest update -p -y`；两者都写回 lock，变更随提交入库。克隆后跑一次 `pnpm skills:install` 按 lock 校验内容 hash 后恢复到 `.agents/skills/`（需网络）。未恢复时技能不在场——恢复不了就如实说明判据未在场，不凭记忆代替判据（git 写动作本就须用户授权）。
 
