@@ -321,17 +321,21 @@ member_list:
         name: Yongsheng Liu
         title: Member
         email: Liuyongsheng@shentongdata.com
+      - img: ./images/c2deef30-郑晓军.png
+        name: Xiaojun Zheng
+        title: 13801167396@139.com
+        email: Consultant
   - name: Brand Committee
     id: bc
     git_path: https://atomgit.com/opengauss/bc
     email: bc@opengauss.org
     name_text: BC Members
     list:
-      - img: ./images/liangbing11.png
-        name: Bing Liang
+      - img: ./images/064cefea-王凯慧.png
+        name: Kaihui Wang
         title: Chair
         company: Huawei
-        email: liangbing11@huawei.com
+        email: wangkaihui4@huawei.com
       - img: ./images/wangdan2.png
         name: Dan Wang
         title: Member
@@ -352,11 +356,6 @@ member_list:
         title: Member
         company: xugu
         email: huangyuanxia@xugudb.com
-      - img: ./images/wangkaihui.png
-        name: Kaihui Wang
-        title: Member
-        company: Huawei
-        email: wangkaihui4@huawei.com
       - img: ./images/zhangyong05.png
         name: Yong Zhang
         title: Member
