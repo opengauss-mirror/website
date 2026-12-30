@@ -1,82 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
-import gaussYear from '~@/assets/category/year/gauss-PC-zh.png';
-import gaussYearMb from '~@/assets/category/year/gauss-MB-zh.png';
-import gaussYearEN from '~@/assets/category/year/gauss-PC-en.png';
-import gaussYearMbEN from '~@/assets/category/year/gauss-MB-en.png';
-import { YEAR_2025 } from '@/data/url-config';
-
-import useWindowResize from '@/components/hooks/useWindowResize';
-import { inBrowser, useData } from 'vitepress';
-
-const screenWidth = useWindowResize();
-const CLOSED_FLAG = 'summary_close';
-
-const isShow = ref(inBrowser ? sessionStorage.getItem(CLOSED_FLAG) !== '1' : true);
-function closeYear() {
-  isShow.value = false;
-  sessionStorage.setItem(CLOSED_FLAG, '1');
-}
+import { computed } from 'vue';
+import { useData } from 'vitepress';
+import { OFloatPoster } from '@opendesign-plus/components';
+import { useScreen } from '~@/composables/useScreen';
+import { YEAR_2026 } from '~@/data/url-config';
+import posterPc from '~@/assets/category/year/float-poster-2026-pc.png';
+import posterMb from '~@/assets/category/year/float-poster-2026-mb.png';
+import posterPcEn from '~@/assets/category/year/float-poster-2026-en-pc.png';
+import posterMbEn from '~@/assets/category/year/float-poster-2026-en-mb.png';
 
 const { lang } = useData();
-</script>
-<template>
-  <Teleport to="body">
-    <div v-show="isShow" class="gauss-year">
-      <div class="close-year" @click="closeYear"></div>
-      <a class="year-link" :href="`${YEAR_2025}/${lang ?? 'zh'}`" rel="noopener noreferrer" target="_blank"></a>
-      <img :src="screenWidth > 840 ? (lang === 'en' ? gaussYearEN : gaussYear) : (lang === 'en' ? gaussYearMbEN : gaussYearMb)" alt="" />
-    </div>
-  </Teleport>
-</template>
-<style lang="scss" scoped>
-.gauss-year {
-  position: fixed;
-  left: 64px;
-  bottom: 160px;
-  z-index: 12;
-  @include respond('laptop_s') {
-    bottom: 120px;
-  }
-  @media (max-width: 1200px) {
-    left: 16px;
-  }
-  @include respond('phone') {
-    left: 12px;
-  }
+const { gtPadV } = useScreen();
 
-  .year-link {
-    position: absolute;
-    width: 100%;
-    height: calc(100% - 20px);
-    bottom: 0;
-    @media screen and (max-width: 1200px) {
-      height: calc(100% - 16px);
-    }
+const posterImg = computed(() => {
+  const isEn = lang.value === 'en';
+  if (gtPadV.value) {
+    return isEn ? posterPcEn : posterPc;
   }
-  .close-year {
-    cursor: pointer;
-    position: absolute;
-    right: 0px;
-    top: 0px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    @media screen and (max-width: 1200px) {
-      width: 16px;
-      height: 16px;
-      right: 0px;
-    }
-  }
-  img {
-    width: 125px;
-    @include respond-to('pad-laptop') {
-      width: 94px;
-    }
-    @include respond('<=pad_v') {
-      width: 83px;
-    }
-  }
-}
-</style>
+  return isEn ? posterMbEn : posterMb;
+});
+const posterHref = computed(() => `${YEAR_2026}/${lang.value || 'zh'}`);
+</script>
+
+<template>
+  <OFloatPoster id="year-poster" :img="posterImg" :href="posterHref" target="_blank" close-storage-key="summary-close" />
+</template>
