@@ -260,83 +260,87 @@ member_list:
     list:
       - img: ./images/liguoliang.png
         name: 李国良
-        title: Chair
+        title: 委员
         email: andyli1@huawei.com
       - img: ./images/chaipeng.png
         name: 柴鹏
-        title: Member
+        title: 委员
         email: chaip3@chinaunicom.cn
       - img: ./images/chendong.png
         name: 陈栋
-        title: Member
+        title: 委员
         email: 1209756284@qq.com
       - img: ./images/0e7f9b47-杜贵彬.png
         name: 杜贵彬
-        title: Member
+        title: 委员
         email: dugb@vastdata.com.cn
       - img: ./images/herui.png
         name: 何睿
-        title: Member
+        title: 委员
         email: he.rui@139.com
       - img: ./images/lishifu.png
         name: 李士福
-        title: Member
+        title: 委员
         email: lishifu@huawei.com
       - img: ./images/liuyongsheng.png
         name: 刘勇生
-        title: Member
+        title: 委员
         email: Liuyongsheng@shentongdata.com
       - img: ./images/pengjiong.png
         name: 彭炯
-        title: Member
+        title: 委员
         email: pengjiong1@huawei.com
       - img: ./images/wanglei.png
         name: 王磊
-        title: Member
+        title: 委员
         email: wanglei110@huawei.com
       - img: ./images/weikewei.png
         name: 魏可伟
-        title: Member
+        title: 委员
         email: weikewei@chinamobile.com
       - img: ./images/wumingyuan2.png
         name: 吴明远
-        title: Member
+        title: 委员
         email: wumingyuan@gbase.cn
       - img: ./images/2095c564-熊钦.png
         name: 熊钦
-        title: Member
+        title: 委员
         email: xiongqin3@huawei.com
       - img: ./images/xiongxiaojun.png
         name: 熊小军
-        title: Member
+        title: 委员
         email: xiong_xiaojun@yeah.net
       - img: ./images/yanghao.png
         name: 杨皓
-        title: Member
+        title: 委员
         email: yanghao37@huawei.com
       - img: ./images/yangweiqiang.png
         name: 杨维强
-        title: Member
+        title: 委员
         email: wqyang@cmbchina.com
       - img: ./images/zhouqin.png
         name: 周芹
-        title: Member
+        title: 委员
         email: zhouqin@supermap.com
       - img: ./images/zhujinwei.png
         name: 朱金伟
-        title: Member
+        title: 委员
         email: zhujinwei@huawei.com
+      - img: ./images/c2deef30-郑晓军.png
+        name: 郑晓军
+        title: 顾问
+        email: 13801167396@139.com
   - name: 品牌宣传委员会
     id: bc
     git_path: https://atomgit.com/opengauss/bc
     email: bc@opengauss.org
     name_text: 品牌宣传委员会成员：
     list:
-      - img: ./images/liangbing11.png
-        name: 梁冰
+      - img: ./images/064cefea-王凯慧.png
+        name: 王凯慧
         title: 主席
         company: 华为技术有限公司
-        email: liangbing11@huawei.com
+        email: wangkaihui4@huawei.com
       - img: ./images/wangdan2.png
         name: 王丹
         title: 委员
@@ -357,11 +361,6 @@ member_list:
         title: 委员
         company: 成都虚谷伟业科技有限公司
         email: huangyuanxia@xugudb.com
-      - img: ./images/wangkaihui.png
-        name: 王凯慧
-        title: 委员
-        company: 华为技术有限公司
-        email: wangkaihui4@huawei.com
       - img: ./images/zhangyong05.png
         name: 张勇
         title: 委员
