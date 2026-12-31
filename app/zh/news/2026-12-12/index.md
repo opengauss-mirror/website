@@ -2,7 +2,7 @@
 title: '迈入AI时代，数据库如何重构？openGauss Summit 2026剧透来袭！'
 date: '2026-12-12'
 tags: ['Summit 2026', 'AI原生']
-banner: '/category/news/2026-12-12/cover.png'
+banner: '/category/news/2026-12-12/cover.jpg'
 category: 'news'
 author: 'openGauss'
 summary: '迈入AI时代，数据库如何重构？openGauss Summit 2026剧透来袭！'
