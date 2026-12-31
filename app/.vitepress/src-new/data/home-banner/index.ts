@@ -45,15 +45,11 @@ import bannerAiCoding from '~@/assets/category/home-banners/banner-ai-coding.png
 import bannerAiCodingPad from '~@/assets/category/home-banners/banner-ai-coding_pad.png';
 import bannerAiCodingMo from '~@/assets/category/home-banners/banner-ai-coding_mo.png';
 import bannerNewYear2027GeLaptop from '~@/assets/category/home-banners/2027-new-year/geLaptop.jpg';
-import bannerNewYear2027GeLaptopDark from '~@/assets/category/home-banners/2027-new-year/geLaptop-dark.jpg';
 import bannerNewYear2027GtPadV from '~@/assets/category/home-banners/2027-new-year/gtPadV.jpg';
-import bannerNewYear2027GtPadVDark from '~@/assets/category/home-banners/2027-new-year/gtPadV-dark.jpg';
 import bannerNewYear2027GtPadVText from '~@/assets/category/home-banners/2027-new-year/gtPadV-text.png';
 import bannerNewYear2027GtPadVTextEn from '~@/assets/category/home-banners/2027-new-year/en/gtPadV-text.png';
 import bannerNewYear2027LePadV from '~@/assets/category/home-banners/2027-new-year/lePadV.jpg';
-import bannerNewYear2027LePadVDark from '~@/assets/category/home-banners/2027-new-year/lePadV-dark.jpg';
 import bannerNewYear2027LePadVEn from '~@/assets/category/home-banners/2027-new-year/en/lePadV.jpg';
-import bannerNewYear2027LePadVDarkEn from '~@/assets/category/home-banners/2027-new-year/en/lePadV-dark.jpg';
 import { YEAR_2026 } from '../url-config';
 
 /** useScreen current 的屏幕分级名，default 为断点对象的兜底键 */
@@ -128,7 +124,6 @@ const homeBannerList: HomeBannerItemT[] = [
     // 小屏档「Unfold the Data Horizon + Happy new year」已烧在背景图里，故该档隐藏文字图，改由 alt 承载文案
     locale: 'en',
     bg: { default: bannerNewYear2027GeLaptop, pad_h: bannerNewYear2027GtPadV, pad_v: bannerNewYear2027LePadVEn, phone: bannerNewYear2027LePadVEn },
-    bg_dark: { default: bannerNewYear2027GeLaptopDark, pad_h: bannerNewYear2027GtPadVDark, pad_v: bannerNewYear2027LePadVDarkEn, phone: bannerNewYear2027LePadVDarkEn },
     bg_theme: 'light',
     text_image_en: { default: bannerNewYear2027GtPadVTextEn, pad_v: '', phone: '' },
     title_en: '',
@@ -143,7 +138,6 @@ const homeBannerList: HomeBannerItemT[] = [
     // 故该档隐藏文字图，改由 alt 承载文案
     locale: 'zh',
     bg: { default: bannerNewYear2027GeLaptop, pad_h: bannerNewYear2027GtPadV, pad_v: bannerNewYear2027LePadV, phone: bannerNewYear2027LePadV },
-    bg_dark: { default: bannerNewYear2027GeLaptopDark, pad_h: bannerNewYear2027GtPadVDark, pad_v: bannerNewYear2027LePadVDark, phone: bannerNewYear2027LePadVDark },
     bg_theme: 'light',
     text_image_zh: { default: bannerNewYear2027GtPadVText, pad_v: '', phone: '' },
     title_zh: '',
