@@ -4,17 +4,13 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 import homeBannerData from '~@/data/home-banner';
-import { SUMMARY_LINK } from '~@/data/url-config';
+import { YEAR_2026 } from '~@/data/url-config';
 import geLaptop from '~@/assets/category/home-banners/2027-new-year/geLaptop.jpg';
-import geLaptopDark from '~@/assets/category/home-banners/2027-new-year/geLaptop-dark.jpg';
 import gtPadV from '~@/assets/category/home-banners/2027-new-year/gtPadV.jpg';
-import gtPadVDark from '~@/assets/category/home-banners/2027-new-year/gtPadV-dark.jpg';
 import textZh from '~@/assets/category/home-banners/2027-new-year/gtPadV-text.png';
 import textEn from '~@/assets/category/home-banners/2027-new-year/en/gtPadV-text.png';
 import lePadVZh from '~@/assets/category/home-banners/2027-new-year/lePadV.jpg';
-import lePadVZhDark from '~@/assets/category/home-banners/2027-new-year/lePadV-dark.jpg';
 import lePadVEn from '~@/assets/category/home-banners/2027-new-year/en/lePadV.jpg';
-import lePadVEnDark from '~@/assets/category/home-banners/2027-new-year/en/lePadV-dark.jpg';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '../../../../');
@@ -87,26 +83,14 @@ describe('home-banner 数据 — 2027 元旦条目按屏宽分档取图', () => 
     expect(pick(zhEntry.bg, 'phone')).toBe(lePadVZh);
   });
 
-  it('中文条目 bg_dark 与 bg 同分档，逐档换成 -dark 图', () => {
-    expect(pick(zhEntry.bg_dark, 'default')).toBe(geLaptopDark);
-    expect(pick(zhEntry.bg_dark, 'pc')).toBe(geLaptopDark);
-    expect(pick(zhEntry.bg_dark, 'pad_h')).toBe(gtPadVDark);
-    expect(pick(zhEntry.bg_dark, 'pad_v')).toBe(lePadVZhDark);
-    expect(pick(zhEntry.bg_dark, 'phone')).toBe(lePadVZhDark);
-  });
-
   it('英文条目桌面 / pad_h 档与中文共用同一套底图', () => {
     expect(pick(enEntry.bg, 'default')).toBe(geLaptop);
     expect(pick(enEntry.bg, 'pad_h')).toBe(gtPadV);
-    expect(pick(enEntry.bg_dark, 'default')).toBe(geLaptopDark);
-    expect(pick(enEntry.bg_dark, 'pad_h')).toBe(gtPadVDark);
   });
 
   it('英文条目 pad_v / phone 用 en/ 目录的小屏图（图内为英文文案）', () => {
     expect(pick(enEntry.bg, 'pad_v')).toBe(lePadVEn);
     expect(pick(enEntry.bg, 'phone')).toBe(lePadVEn);
-    expect(pick(enEntry.bg_dark, 'pad_v')).toBe(lePadVEnDark);
-    expect(pick(enEntry.bg_dark, 'phone')).toBe(lePadVEnDark);
   });
 });
 
@@ -141,18 +125,18 @@ describe('home-banner 数据 — 2027 元旦文案与跳转', () => {
 
   it('中文按钮指向年度总结站，新窗口打开', () => {
     expect(zhEntry.buttons_zh).toEqual([
-      { text: '查看您的年度贡献报告', href: SUMMARY_LINK, blank: true },
+      { text: '查看您的年度贡献报告', href: YEAR_2026, blank: true },
     ]);
   });
 
   it('英文按钮指向年度总结站，新窗口打开', () => {
     expect(enEntry.buttons_en).toEqual([
-      { text: 'Explore your Year in Review', href: SUMMARY_LINK, blank: true },
+      { text: 'Explore your Year in Review', href: `${YEAR_2026}/en`, blank: true },
     ]);
   });
 
   it('按钮链接是跨站绝对地址，必须新窗口并留 rel 由组件补 noopener', () => {
-    expect(SUMMARY_LINK).toMatch(/^https:\/\//);
+    expect(YEAR_2026).toMatch(/^https:\/\//);
     expect(zhEntry.buttons_zh[0].blank).toBe(true);
     expect(enEntry.buttons_en[0].blank).toBe(true);
   });
@@ -171,15 +155,11 @@ describe('home-banner 图片 — 2027-new-year 资源齐全', () => {
   const imgDir = resolve(rootDir, 'app/.vitepress/src-new/assets/category/home-banners/2027-new-year');
   const files = [
     'geLaptop.jpg',
-    'geLaptop-dark.jpg',
     'gtPadV.jpg',
-    'gtPadV-dark.jpg',
     'gtPadV-text.png',
     'lePadV.jpg',
-    'lePadV-dark.jpg',
     'en/gtPadV-text.png',
     'en/lePadV.jpg',
-    'en/lePadV-dark.jpg',
   ];
 
   it.each(files)('%s 存在且非空', (name) => {

@@ -449,4 +449,10 @@ const currentBgTheme = computed(() => {
     }
   }
 }
+
+// 2027元旦banner特别调整
+.home-banner-item:first-child .content-left .text-img {
+  width: 50%;
+  transform: translateX(-1em);
+}
 </style>
